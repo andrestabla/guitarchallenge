@@ -90,6 +90,20 @@ function reto(d, r) {
       if (!Array.isArray(r.lista) || r.lista.length < 3) mal(d, 'lista de autoevaluación (3 o más)');
       break;
     }
+    case 'ubicar': {
+      const it = r.items;
+      if (!Array.isArray(it) || it.length < 4 || it.length > 10) mal(d, `debe tener 4 a 10 ítems (tiene ${it?.length})`);
+      (it || []).forEach((q, i) => {
+        const dq = `${d} #${i + 1}`;
+        if (!texto(q.p, 5)) mal(dq, 'ítem sin enunciado'); if (!texto(q.por, 5)) mal(dq, 'falta «por»');
+        notas(dq, q.meta); if (q.ref) notas(dq, q.ref);
+        if (q.ref && q.ref.split('-')[0] !== q.meta.split('-')[0]) mal(dq, 'ref y meta deben estar en la misma cuerda');
+        if (!q.ref && !q.meta.endsWith('-0')) mal(dq, 'sin ref, la meta va al aire (traste 0)');
+        if (q.fig) figura(dq, q.fig);
+      });
+      if (!num(r.minimo, 1, it?.length ?? 0)) mal(d, 'minimo inválido');
+      break;
+    }
     default: mal(d, `comprobador desconocido «${r.comprobador}»`);
   }
 }

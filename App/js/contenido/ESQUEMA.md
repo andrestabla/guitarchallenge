@@ -70,6 +70,7 @@ Cada reto declara `comprobador` y sus parámetros. Todos los retos llevan `consi
 | Comprobador | Para qué | Parámetros |
 |---|---|---|
 | `saber` | Conceptos, lectura, teoría | `preguntas: [{ p, op: ['…','…','…'], ok: índice, por: 'por qué', fig?: FIGURA }]`, `minimo` (aciertos). 5 a 8 preguntas, 3 o 4 opciones de extensión parecida. |
+| `ubicar` | Tocar en la guitarra la parte por la que se pregunta (cuerdas, trastes, marcadores, clavijas) | `items: [{ p, meta: '1-0', ref?: '1-0', gira?: true, por, fig? }]`, `minimo`. 4 a 10 ítems. Sin `ref`, `meta` es una cuerda al aire y se reconoce por su registro. Con `ref` (la misma cuerda al aire o en otro traste), el traste de `meta` se mide contra `ref`, así que no exige guitarra afinada. `gira: true`: tocar `meta` al aire y girar su clavija mientras suena. La práctica usa sus propios ítems en `practica.ajustes.items`, distintos de los del reto. |
 | `oido` | Entrenar el oído | `items: [{ suena: SONIDO, p, op, ok, por }]`, `minimo`. 5 a 8 ítems. |
 | `nota` | Notas sueltas afinadas y sostenidas | `notas: '6-0 5-0 4-0'`, `tolerancia` (cents, 15 a 30), `sostenido` (s, 0.5 a 1.5), `modo: 'secuencia'` (en orden) o `'libre'` (cualquier orden). |
 | `acorde` | Acorde limpio, cuerda por cuerda | `acordes: ['Em','Am']`, `racha` (acordes limpios seguidos, 2 a 6). |

@@ -9,7 +9,7 @@ import { sql } from './bd.js';
 const error = (status, msg) => Object.assign(new Error(msg), { status });
 export const ESTADOS = ['publicada', 'oculta', 'eliminada'];
 export const ID_LECCION = /^[1-4]\.\d{2,3}$/;
-export const COMPROBADORES = ['saber', 'oido', 'nota', 'acorde', 'pulso', 'cancion', 'melodia', 'tecnica', 'creacion'];
+export const COMPROBADORES = ['saber', 'oido', 'nota', 'acorde', 'pulso', 'cancion', 'melodia', 'tecnica', 'creacion', 'ubicar'];
 const BLOQUES = ['h', 'p', 'pasos', 'lista', 'tip', 'fig', 'oir', 'tabla', 'img'];
 
 const txt = (v, max, campo, req = false) => {

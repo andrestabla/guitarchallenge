@@ -63,6 +63,6 @@ export function aplicarCapa(capa) {
 export function retoPara(l, momento) {
   const r = { ...l.reto };
   if (momento === 'practica') Object.assign(r, l.practica?.ajustes || {});
-  if (momento === 'muestra') for (const k of ['notas', 'acordes', 'compases', 'bpm']) if (l.muestra?.[k] != null) r[k] = l.muestra[k];
+  if (momento === 'muestra') for (const k of ['notas', 'acordes', 'compases', 'bpm', 'items']) if (l.muestra?.[k] != null) r[k] = l.muestra[k];
   return r;
 }

@@ -218,6 +218,15 @@ svg.mapa .tope { fill: #f2b33d; }
 div.op { cursor: default; }
 .quiz-por { font-size: 15px; color: var(--tinta-2); padding-left: 12px; border-left: 3px solid var(--aviso); }
 .quiz-por.bien { border-left-color: var(--ok); }
+/* Reto «toca la parte» */
+.ub-sim:empty { display: none; }
+.ub-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: paso; }
+.ub-pasos li { counter-increment: paso; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 14px; border-radius: 8px; border: 1.5px solid var(--linea); font-weight: 600; }
+.ub-pasos li::before { content: counter(paso); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 13px var(--mono, monospace); background: var(--linea); }
+.ub-pasos li.ahora { border-color: var(--vivo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--vivo) 25%, transparent); }
+.ub-pasos li.hecho { border-color: var(--ok); background: var(--ok-fondo); }
+.ub-pasos li.hecho::before { content: '✓'; background: var(--ok); color: #fff; }
+.ub-oido { font-weight: 700; min-height: 1.4em; }
 
 /* Afinador / Nota */
 .objetivos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }

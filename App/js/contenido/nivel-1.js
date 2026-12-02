@@ -51,22 +51,33 @@ export const NIVEL = {
           'Todo este nivel sirve en cualquiera de las tres.'
         ] }
       ],
-      muestra: { texto: 'Mira el recorrido de la pala al puente. Después busca cada parte en tu guitarra y tócala con el dedo mientras dices su nombre.' },
-      practica: { texto: 'Repasa el dibujo y responde sin límite de intentos. Ten tu guitarra al lado y señala cada parte.', ajustes: { minimo: 5 } },
+      muestra: { texto: 'Mira el recorrido de la pala al puente. Después busca cada parte en tu guitarra y tócala con el dedo mientras dices su nombre.',
+        items: [{ p: 'En la 1.ª cuerda, pisa el traste 5.', ref: '1-0', meta: '1-5', por: 'Primero suena la cuerda al aire; después, pisada en el traste 5. La app compara las dos notas.' }] },
+      practica: {
+        texto: 'Toca en tu guitarra cada parte que se pide. Intentos sin límite; si fallas dos veces, aparece una pista. Las preguntas del reto son otras.',
+        ajustes: { minimo: 5, items: [
+          { p: 'Toca la cuerda más gruesa.', meta: '6-0', por: 'La más gruesa es la 6.ª: suena grave y queda arriba, cerca de tu cara.' },
+          { p: 'Toca la cuerda más delgada.', meta: '1-0', por: 'La más delgada es la 1.ª: suena aguda y queda abajo, cerca del piso.' },
+          { p: 'Cuenta desde la más delgada y toca la 3.ª cuerda al aire.', meta: '3-0', por: 'Desde abajo: 1.ª, 2.ª, 3.ª. Se cuenta desde la más delgada.' },
+          { p: 'Pisa la 2.ª cuerda en el traste 2.', ref: '2-0', meta: '2-2', por: 'Los trastes se cuentan desde la cejuela: el 1 es el más cercano a la pala y el 2 viene después.' },
+          { p: 'En la 3.ª cuerda, pisa el traste del segundo marcador.', ref: '3-0', meta: '3-5', por: 'Los marcadores están en los trastes 3, 5, 7, 9 y 12: el segundo es el 5.', fig: { guitarra: 'partes' } },
+          { p: 'Toca la 5.ª cuerda al aire y, mientras suena, gira un poco la parte que sirve para afinarla.', meta: '5-0', gira: true, por: 'Es la clavija: tensa o afloja la cuerda y la nota sube o baja. Regrésala hasta que suene como antes.' }
+        ] }
+      },
       reto: {
-        comprobador: 'saber',
-        consigna: 'Responde las preguntas sobre las partes de la guitarra.',
-        criterio: 'Aprueba con 7 de 8 respuestas correctas.',
+        comprobador: 'ubicar',
+        consigna: 'Toca en tu guitarra cada parte que se pide. El micrófono comprueba la cuerda y el traste.',
+        criterio: 'Aprueba con 7 de 8 partes encontradas, con dos intentos por parte.',
         minimo: 7,
-        preguntas: [
-          { p: '¿Qué parte giras para afinar una cuerda?', op: ['El puente', 'La clavija', 'El traste'], ok: 1, por: 'La clavija tensa o afloja la cuerda. Más tensión, sonido más agudo.', fig: { guitarra: 'partes' } },
-          { p: '¿Cómo se llaman las barras de metal que cruzan el diapasón?', op: ['Trastes', 'Cejuelas', 'Aros'], ok: 0, por: 'Los trastes dividen el diapasón. Cada uno da un sonido distinto.' },
-          { p: '¿Cuál es la cuerda 1?', op: ['La más gruesa', 'La del medio', 'La más delgada'], ok: 2, por: 'La 1.ª es la más delgada y la más aguda. La 6.ª es la más gruesa.' },
-          { p: '¿Qué parte pasa la vibración de las cuerdas a la tapa?', op: ['La pala', 'El puente', 'La cejuela'], ok: 1, por: 'El puente está pegado a la tapa: la vibración pasa por él y la caja la amplifica.' },
-          { p: 'Con la guitarra puesta, ¿dónde queda la 6.ª cuerda?', op: ['Arriba, cerca de tu cara', 'Abajo, cerca del piso', 'En el centro del mástil'], ok: 0, por: 'La 6.ª, la gruesa, queda arriba. Por eso al principio confunde.' },
-          { p: '¿Cuál es el traste 1?', op: ['El más cercano a la boca', 'El del primer marcador', 'El más cercano a la cejuela'], ok: 2, por: 'Los trastes se cuentan desde la pala hacia el cuerpo.' },
-          { p: '¿Por dónde sale el sonido de la caja?', op: ['Por la boca', 'Por los aros', 'Por la pala'], ok: 0, por: 'La boca es el hueco de la tapa por donde sale el sonido.' },
-          { p: '¿Para qué sirven los marcadores del diapasón?', op: ['Para apoyar los dedos', 'Para ubicarte en los trastes', 'Para afinar las cuerdas'], ok: 1, por: 'Los puntos te dicen dónde estás: trastes 3, 5, 7, 9 y 12.' }
+        items: [
+          { p: 'Toca la cuerda que queda abajo, cerca del piso.', meta: '1-0', por: 'Con la guitarra puesta, la 1.ª, la más delgada, queda abajo.' },
+          { p: 'Toca la cuerda que queda arriba, cerca de tu cara.', meta: '6-0', por: 'La 6.ª, la más gruesa, queda arriba.' },
+          { p: 'Toca la 4.ª cuerda al aire.', meta: '4-0', por: 'Cuenta desde la más delgada: 1.ª, 2.ª, 3.ª, 4.ª.' },
+          { p: 'Toca la 2.ª cuerda al aire.', meta: '2-0', por: 'La 2.ª está justo encima de la más delgada.' },
+          { p: 'En la 1.ª cuerda, pisa el traste más cercano a la cejuela.', ref: '1-0', meta: '1-1', por: 'Es el traste 1: los trastes se cuentan desde la cejuela.' },
+          { p: 'En la 2.ª cuerda, pisa el traste del primer marcador.', ref: '2-0', meta: '2-3', por: 'El primer marcador está en el traste 3.' },
+          { p: 'En la 6.ª cuerda, pisa el traste del marcador doble.', ref: '6-0', meta: '6-12', por: 'El marcador doble está en el traste 12: ahí la cuerda suena una octava más aguda que al aire.' },
+          { p: 'Toca la 3.ª cuerda al aire y, mientras suena, gira un poco la parte con la que se afina.', meta: '3-0', gira: true, por: 'Es la clavija de esa cuerda. Regrésala hasta que suene como antes.' }
         ]
       },
       errores: [

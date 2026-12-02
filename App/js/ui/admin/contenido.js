@@ -34,6 +34,7 @@ const PLANTILLA_RETO = {
   cancion: { bpm: 60, compas: 4, patron: 'D_D_D_D_', compases: ['G', 'C', 'G', 'D'], tolerancia: 0.1, umbralRitmo: 0.8, umbralAcordes: 0.75, cuentaAtras: 1 },
   melodia: { notas: '1-0/1 1-1/1 1-3/2', bpm: 60, tolerancia: 0.12, umbral: 0.85, repeticiones: 1 },
   tecnica: { tipo: 'ligado', desde: '3-5', hasta: '3-7', repeticiones: 3 },
+  ubicar: { minimo: 4, items: [{ p: 'Toca la cuerda más delgada.', meta: '1-0', por: 'La 1.ª es la más delgada.' }] },
   creacion: { bpm: 70, compas: 4, compases: 8, requisitos: { minAcordes: 3 }, lista: ['Mi canción tiene un ritmo que se repite.'] },
 };
 const AYUDA_FIG = 'Ejemplos: {"acorde":"Em"} · {"acordes":["G","C","D"]} · {"tab":"1-0/1 1-1/1"} · {"diapason":["6-0","6-3"],"etiquetas":true} · {"ritmo":"D_DU_UDU","compas":4} · {"guitarra":"partes"}';
