@@ -1,5 +1,6 @@
 // Vista de una lección: se enseña, se muestra, se practica, se valida.
 import { h, vaciar, puas, botonSonido } from './piezas.js';
+import { icono } from './iconos.js';
 import { figura } from './figuras.js';
 import { reproducir } from './reproductor.js';
 import { montarReto, necesitaSonido, NOMBRE_COMPROBADOR } from './retos/index.js';
@@ -89,7 +90,7 @@ export function vistaLeccion(l, momento, ctx) {
         h('nav.migas', { 'aria-label': 'Ubicación' }, h('a', { href: `#/nivel/${n.n}` }, `Nivel ${n.n} · `, h('span.serif', n.insignia)), h('span', '›'), h('span', b?.titulo ?? '')),
         h('div.lec-titulo', h('span.lec-id.num-tab', l.id), h('div', h('h1', l.titulo), texto('p.objetivo', l.objetivo))),
         h('div.fila.lec-datos', h('span.chip', `${l.minutos} min`), h('span.chip', NOMBRE_COMPROBADOR[l.reto.comprobador]), l.insignia ? h('span.chip.vivo', 'Reto de insignia') : null, hecho ? h('span.chip', puas(hecho.puas), 'superada') : null),
-        h('nav.momentos', { 'aria-label': 'Momentos de la lección' }, MOMENTOS.map(([k, t], j) => h('a' + (k === momento ? '.aqui' : j < i ? '.visto' : ''), { href: `#/l/${l.id}/${k}`, 'aria-current': k === momento ? 'step' : null }, h('i', j + 1), h('span', t)))))),
+        h('nav.momentos', { 'aria-label': 'Momentos de la lección' }, MOMENTOS.map(([k, t], j) => h('a' + (k === momento ? '.aqui' : j < i ? '.visto' : ''), { href: `#/l/${l.id}/${k}`, 'aria-current': k === momento ? 'step' : null }, h('i', { html: icono(k) }), h('span', t)))))),
     h('div.ancho.lec-cuerpo', principal, lateral),
     h('footer.ancho.lec-pie',
       i > 0 ? h('a.btn', { href: `#/l/${l.id}/${MOMENTOS[i - 1][0]}` }, `← ${MOMENTOS[i - 1][1]}`) : ant ? h('a.btn', { href: `#/l/${ant.id}/ensena` }, `← ${ant.id}`) : h('span'),

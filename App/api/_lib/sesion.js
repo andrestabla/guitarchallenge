@@ -1,0 +1,72 @@
+// Sesiones: un token aleatorio de 32 bytes viaja en la cookie gc_sesion (HttpOnly).
+// En la base de datos solo se guarda su SHA-256, con fecha de expiración. No hace falta ningún secreto.
+import { randomBytes, createHash } from 'node:crypto';
+import { sql, preparar } from './bd.js';
+
+export const COOKIE = 'gc_sesion';
+export const DURACION_S = 60 * 24 * 60 * 60;        // 60 días
+const TOKEN = /^[A-Za-z0-9_-]{43}$/;                  // 32 bytes en base64url
+
+export const hash = token => createHash('sha256').update(token).digest('hex');
+
+export function leerCookies(req) {
+  const out = {};
+  for (const parte of String(req.headers.cookie || '').split(';')) {
+    const i = parte.indexOf('=');
+    if (i < 0) continue;
+    const k = parte.slice(0, i).trim();
+    if (!k || k in out) continue;
+    try { out[k] = decodeURIComponent(parte.slice(i + 1).trim()); } catch { out[k] = parte.slice(i + 1).trim(); }
+  }
+  return out;
+}
+
+const host = req => String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
+const esLocal = req => /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host(req));
+const esHttps = req => String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https' || !!req.socket?.encrypted;
+
+// Secure siempre, salvo en http://localhost (el servidor local de desarrollo)
+function atributos(req, maxAge) {
+  const a = ['Path=/', 'HttpOnly', 'SameSite=Lax', `Max-Age=${maxAge}`];
+  if (!esLocal(req) || esHttps(req)) a.push('Secure');
+  return a.join('; ');
+}
+export const ponerCookie = (req, res, token) => res.setHeader('Set-Cookie', `${COOKIE}=${token}; ${atributos(req, DURACION_S)}`);
+export const borrarCookie = (req, res) => res.setHeader('Set-Cookie', `${COOKIE}=; ${atributos(req, 0)}`);
+
+// Protección básica contra CSRF: si llega Origin, su host debe ser el de la petición
+export function origenValido(req) {
+  const origen = req.headers.origin;
+  if (!origen) return true;
+  try { return new URL(origen).host.toLowerCase() === host(req); } catch { return false; }
+}
+
+export async function crearSesion(usuarioId) {
+  const token = randomBytes(32).toString('base64url');
+  await sql`DELETE FROM sesiones WHERE usuario_id = ${usuarioId} AND expira < now()`;
+  await sql`INSERT INTO sesiones (token_hash, usuario_id, expira)
+            VALUES (${hash(token)}, ${usuarioId}, now() + make_interval(secs => ${DURACION_S}))`;
+  return token;
+}
+
+const publico = f => ({ id: String(f.id), nombre: f.nombre, email: f.email, foto: f.foto || null });
+
+// Usuario de la sesión de esta petición, o null
+export async function usuarioDeSesion(req) {
+  const token = leerCookies(req)[COOKIE];
+  if (!token || !TOKEN.test(token)) return null;
+  await preparar();
+  const [f] = await sql`
+    SELECT u.id, u.nombre, u.email, u.foto FROM sesiones s JOIN usuarios u ON u.id = s.usuario_id
+    WHERE s.token_hash = ${hash(token)} AND s.expira > now()`;
+  return f ? publico(f) : null;
+}
+
+export async function cerrarSesion(req) {
+  const token = leerCookies(req)[COOKIE];
+  if (!token || !TOKEN.test(token)) return;
+  await preparar();
+  await sql`DELETE FROM sesiones WHERE token_hash = ${hash(token)}`;
+}
+
+export { publico as usuarioPublico };

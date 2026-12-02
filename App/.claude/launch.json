@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "guitar-challenge", "runtimeExecutable": "python3", "runtimeArgs": ["servir.py", "5173"], "port": 5173 }
+    { "name": "guitar-challenge", "runtimeExecutable": "node", "runtimeArgs": ["servir.mjs", "5173"], "port": 5173 }
   ]
 }

@@ -1,5 +1,6 @@
 // Piezas de interfaz compartidas: creación de elementos, púas, diagrama de acorde.
 import { ACORDES, ORDINAL, AIRE, nombreNota } from '../dsp/notas.js';
+import { icono } from './iconos.js';
 
 // h('div.clase', {onclick, title…}, hijos…)
 export function h(sel, attrs, ...hijos) {
@@ -70,7 +71,7 @@ export const notaAlAire = i => nombreNota(AIRE[i]);
 // Botón con icono de sonido
 export function botonSonido(texto, alPulsar, clase = '') {
   return h('button.btn.suave' + (clase ? '.' + clase : ''), { type: 'button', onclick: alPulsar },
-    h('span.ico', { html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6l4.9 4V5.5l-4.9 4H4Zm11.2-1.9a6 6 0 0 1 0 8.8l-1.2-1.3a4.2 4.2 0 0 0 0-6.2l1.2-1.3Z"/></svg>' }), texto);
+    h('span.ico-caja', { html: icono('sonido') }), texto);
 }
 
 // Tarjeta de resultado de un desafío

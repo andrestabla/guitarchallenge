@@ -1,0 +1,59 @@
+// Ingreso con Google: verifica el ID token de Google Identity Services, crea o actualiza el usuario y abre sesión.
+// Las claves públicas de Google se piden a su JWKS. Las pruebas inyectan otro juego de claves llamando a
+// crearManejadorGoogle({ claves }) desde código; no hay ninguna vía por entorno ni por petición para cambiarlas.
+import { createRemoteJWKSet, jwtVerify } from 'jose';
+import { sql, preparar, cuerpo, sinBD, fallo, metodoNoPermitido } from './bd.js';
+import { crearSesion, ponerCookie, origenValido, usuarioPublico } from './sesion.js';
+
+const EMISORES = ['accounts.google.com', 'https://accounts.google.com'];
+let clavesGoogle = null;
+const clavesPorDefecto = () => (clavesGoogle ??= createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs')));
+
+// Devuelve el payload verificado o lanza un error
+export async function verificarCredencial(credencial, { claves, clientId }) {
+  if (!clientId) throw new Error('Falta el client id');
+  const { payload } = await jwtVerify(credencial, claves, {
+    issuer: EMISORES,
+    audience: clientId,
+    algorithms: ['RS256'],
+    clockTolerance: 30,
+    requiredClaims: ['sub', 'exp', 'iat'],
+  });
+  if (payload.email_verified !== true && payload.email_verified !== 'true') throw new Error('Correo sin verificar');
+  if (typeof payload.sub !== 'string' || !payload.sub || typeof payload.email !== 'string' || !payload.email) throw new Error('Faltan datos');
+  return payload;
+}
+
+const texto = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const fotoSegura = v => (typeof v === 'string' && v.length <= 1000 && /^https:\/\//.test(v) ? v : null);
+
+export function crearManejadorGoogle({ claves, clientId } = {}) {
+  return async function handler(req, res) {
+    res.setHeader('Cache-Control', 'no-store');
+    if (req.method !== 'POST') return metodoNoPermitido(res, 'POST');
+    if (!origenValido(req)) return res.status(403).json({ error: 'Origen no permitido' });
+    const id = clientId ?? process.env.GOOGLE_CLIENT_ID;
+    if (!id) return res.status(503).json({ error: 'El ingreso con Google no está configurado' });
+    if (!sql) return sinBD(res);
+    const b = cuerpo(req);
+    const credencial = b && typeof b.credential === 'string' ? b.credential : '';
+    if (!credencial || credencial.length > 4096) return res.status(400).json({ error: 'Falta la credencial' });
+
+    let p;
+    try { p = await verificarCredencial(credencial, { claves: claves ?? clavesPorDefecto(), clientId: id }); }
+    catch { return res.status(401).json({ error: 'Credencial no válida' }); }
+
+    try {
+      await preparar();
+      const email = texto(p.email, 320).toLowerCase(), nombre = texto(p.name, 200) || email.split('@')[0], foto = fotoSegura(p.picture);
+      const [u] = await sql`
+        INSERT INTO usuarios (google_sub, email, nombre, foto) VALUES (${p.sub}, ${email}, ${nombre}, ${foto})
+        ON CONFLICT (google_sub) DO UPDATE
+          SET email = EXCLUDED.email, nombre = EXCLUDED.nombre, foto = EXCLUDED.foto, ultimo_ingreso = now()
+        RETURNING id, nombre, email, foto`;
+      const token = await crearSesion(u.id);
+      ponerCookie(req, res, token);
+      return res.status(200).json({ usuario: usuarioPublico(u) });
+    } catch (e) { return fallo(res, 'auth/google', e); }
+  };
+}

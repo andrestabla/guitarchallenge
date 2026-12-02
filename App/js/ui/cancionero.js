@@ -1,6 +1,7 @@
 // Cancionero público: #/cancionero y #/cancionero/<slug>.
 // Solo el repertorio del curso (dominio público u original). Se muestra cifrado por compases o tablatura: nunca letra.
 import { h, vaciar, diagramaAcorde, botonSonido } from './piezas.js';
+import { icono } from './iconos.js';
 import { ACORDES, leerNotas, leerCompases } from '../dsp/notas.js';
 import { leerAcorde, voicings, transponer, clavesDe, notasDeForma } from '../dsp/voicings.js';
 import { LECCIONES, NIVELES } from '../contenido/indice.js';
@@ -86,9 +87,9 @@ function golpeForma(c, letra, t) {
 function indice(ctx) {
   const todas = canciones();
   const estado = { q: '', nivel: 0, tipo: '' };
-  const lista = h('ul.can-lista'), cuenta = h('p.can-cuenta', { 'aria-live': 'polite' });
+  const lista = h('ul.can-lista'), cuenta = h('p.can-cuenta', { 'aria-live': 'polite' }), externos = h('div.can-externos');
   const pajares = new Map(todas.map(c => [c.slug, pajar(c)]));
-  const campo = h('input.campo.bus-campo', { type: 'search', id: 'can-buscar', placeholder: 'Título, acorde (Am), ritmo (bolero)…', autocomplete: 'off', enterkeyhint: 'search',
+  const campo = h('input.campo.bus-campo', { type: 'search', id: 'can-buscar', placeholder: 'Canción, artista, acorde (Am) o ritmo (bolero)', autocomplete: 'off', enterkeyhint: 'search',
     oninput: e => { estado.q = e.target.value; pintar(); } });
   const chipsNivel = [[0, 'Todos'], ...NIVELES.map(n => [n.n, (n.insignia || `Nivel ${n.n}`).replace(/^Cuerda de /, '')])].map(([n, t]) => h('button.can-filtro' + (n ? `.metal-${NIVELES[n - 1].metal}` : ''), {
     type: 'button', 'aria-pressed': String(n === 0), onclick: () => { estado.nivel = n; pintar(); }
@@ -116,15 +117,31 @@ function indice(ctx) {
     const vistas = todas.filter(c => (!estado.nivel || c.nivel === estado.nivel) && (!estado.tipo || c.tipo === estado.tipo) && palabras.every(p => cumple(c, p)));
     vaciar(lista).append(...vistas.map(tarjeta));
     cuenta.textContent = vistas.length === todas.length ? `${todas.length} piezas del curso` : vistas.length ? `${vistas.length} de ${todas.length} piezas` : '';
-    if (!vistas.length) lista.append(h('li.can-vacio', h('p', 'Ninguna pieza coincide con esa búsqueda.'), h('p.nota', 'Prueba con un acorde (Am, G7), un ritmo (bolero, cumbia, blues) o quita algún filtro.')));
+    if (!vistas.length) lista.append(h('li.can-vacio', h('p', 'Ninguna pieza del curso coincide con esa búsqueda.'), h('p.nota', 'Prueba con un acorde (Am, G7), un ritmo (bolero, cumbia, blues), quita algún filtro o busca la canción en los sitios de abajo.')));
+    pintarExternos(estado.q.trim());
+  }
+  // Metabuscador: la misma búsqueda en sitios especializados (abren en otra pestaña; aquí no se copian letras)
+  function pintarExternos(q) {
+    vaciar(externos); externos.hidden = !q;
+    if (!q) return;
+    const e = encodeURIComponent(q), con = true;
+    const fuentes = [
+      ['LaCuerda.net', 'Acordes y tablaturas en español', `https://acordes.lacuerda.net/busca.php?exp=${e}`, 'https://lacuerda.net/'],
+      ['Ultimate Guitar', 'El archivo de acordes más grande, en inglés', `https://www.ultimate-guitar.com/search.php?search_type=title&value=${e}`, 'https://www.ultimate-guitar.com/'],
+      ['Cifra Club', 'Cifrados con video y afinación', `https://www.google.com/search?q=${encodeURIComponent('site:cifraclub.com ' + q)}`, 'https://www.cifraclub.com/']
+    ];
+    vaciar(externos).append(
+      h('div.can-ext-cab', h('h2', con ? `«${q}» en otros cancioneros` : 'Busca cualquier canción en otros cancioneros'),
+        h('p.nota', con ? 'Abre la búsqueda con sus acordes completos en sitios especializados.' : 'Escribe arriba el título o el artista y te llevamos a sus acordes completos en sitios especializados.')),
+      h('ul.can-ext-lista', fuentes.map(([n, d, url, raiz]) => h('li', h('a.can-ext' + (con ? '' : '.sin-q'), { href: con ? url : raiz, target: '_blank', rel: 'noopener noreferrer' },
+        h('b', n), h('span', d), h('span.ico-caja', { html: icono('externo', { clase: 's' }) }))))));
   }
   pintar();
   return h('div.bus-vista.can-vista',
     h('section.bus-banda.bus-cabecera.can-cabecera', { 'aria-labelledby': 'can-titulo' },
       h('div.ancho',
-        h('p.bus-antetitulo', 'Guitar Challenge · Cancionero'),
         h('h1', { id: 'can-titulo' }, 'Cancionero'),
-        h('p.bus-lema', 'El repertorio del curso para tocar a tu ritmo: canciones de dominio público y piezas escritas para Guitar Challenge. Cifrado por compases, tablatura y acompañamiento con metrónomo.'),
+        h('p.bus-lema', 'Busca una canción y tócala con sus acordes completos: las piezas del curso, con transpositor, cejilla y metrónomo, y cualquier otra canción en los grandes cancioneros de la red. Sin cuenta.'),
         h('form.bus-form', { role: 'search', onsubmit: e => e.preventDefault() },
           h('label.bus-oculto', { for: 'can-buscar' }, 'Busca en el cancionero'),
           h('div.bus-caja', campo)),
@@ -134,7 +151,7 @@ function indice(ctx) {
         h('div.can-filtros',
           h('div.can-filtro-grupo', { role: 'group', 'aria-label': 'Nivel' }, chipsNivel),
           h('div.can-filtro-grupo', { role: 'group', 'aria-label': 'Tipo' }, chipsTipo)),
-        cuenta, lista,
+        cuenta, externos, lista,
         h('p.can-legal', 'Solo cifrado y tablatura: aquí no se publican letras de canciones ni obras protegidas. Todo el repertorio es tradicional, de dominio público o escrito para el curso.'))));
 }
 

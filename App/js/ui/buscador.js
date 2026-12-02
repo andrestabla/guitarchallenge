@@ -103,7 +103,6 @@ function cabecera(ctx, inicial, ir) {
   const rapidos = ['C', 'G', 'D', 'Am', 'Em', 'F', 'Bm', 'E7', 'Cmaj7', 'Dsus4'];
   return h('section.bus-banda.bus-cabecera', { 'aria-labelledby': 'bus-titulo' },
     h('div.ancho',
-      h('p.bus-antetitulo', 'Guitar Challenge · Herramientas'),
       h('h1', { id: 'bus-titulo' }, 'Buscador de acordes'),
       h('p.bus-lema', 'Escribe el acorde como lo ves en un cifrado (Cmaj7, F#m, Bb) o como lo dices: «Re menor», «Sol séptima». Te mostramos cómo se arma, cómo suena y en qué lección lo aprendes.'),
       h('form.bus-form', { role: 'search', onsubmit: enviar },

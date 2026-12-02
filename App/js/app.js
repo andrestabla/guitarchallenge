@@ -4,12 +4,21 @@ import { h, vaciar } from './ui/piezas.js';
 import { leccion } from './contenido/indice.js';
 import { vistaPortada } from './ui/portada.js';
 import { vistaLeccion, MOMENTOS } from './ui/leccion.js';
+import { vistaInicio } from './ui/inicio.js';
+import { vistaEntrar, pintarCuenta } from './ui/entrar.js';
+import { icono } from './ui/iconos.js';
 import * as P from './progreso.js';
+import * as cuenta from './cuenta.js';
 
 const sonido = new Sonido();
 window.gc = { sonido };              // a mano en la consola, para calibrar
 const principal = document.getElementById('principal');
 const ctx = { sonido, irA: hash => { location.hash = hash; }, elegirFuente: () => abrirFuente(() => ir()) };
+
+// ---------- Iconos de la barra ----------
+document.querySelectorAll('.nav a[data-i]').forEach(a => a.insertAdjacentHTML('afterbegin', icono(a.dataset.i)));
+document.getElementById('tema').innerHTML = icono('tema');
+document.getElementById('abrir-lab').innerHTML = icono('laboratorio');
 
 // ---------- Tema ----------
 const raiz = document.documentElement;
@@ -81,7 +90,7 @@ function abrirLab() {
     labQuitar = [sonido.motor.on('altura', p => { ult.altura = p; }), sonido.motor.on('ataque', a => { ult.ataques++; ult.fuerza = a.fuerza; registro.prepend(h('li', `golpe · ${(a.cuadro / sonido.motor.sr).toFixed(2)} s · ${a.fuerza.toFixed(1)}`)); while (registro.children.length > 8) registro.lastChild.remove(); })];
   };
   const desliz = h('input', { type: 'range', min: 0, max: 400, step: 5, value: sonido.ajuste ?? 0, 'aria-label': 'Latencia fijada en milisegundos', oninput: ev => { sonido.fijarAjuste(Number(ev.target.value)); pintar(); } });
-  const codigo = h('code', P.codigo() ?? '–'), otro = h('input.campo', { placeholder: 'Pega aquí tu código', 'aria-label': 'Código de otro equipo' });
+  const u = P.usuario();
   vaciar(lab).append(
     h('div.lab-cab', h('h2', 'Laboratorio'), h('button.btn.mini', { type: 'button', onclick: cerrarLab }, 'Cerrar')),
     h('p.nota', 'Medidas del motor para calibrarlo con tu guitarra y tu equipo.'), datos,
@@ -91,9 +100,9 @@ function abrirLab() {
     h('label.lab-desliz', 'Latencia fijada', desliz, h('button.btn.mini', { type: 'button', onclick: () => { sonido.fijarAjuste(null); desliz.value = 0; pintar(); } }, 'Automática')),
     aviso, h('h3', 'Últimos golpes'), registro,
     h('h3', 'Tu progreso'),
-    h('p.nota', P.conServidor() ? 'Se guarda en este navegador y en el servidor.' : 'Se guarda en este navegador.', ' Con este código lo recuperas en otro equipo:'), codigo,
-    h('div.fila', otro, h('button.btn.mini', { type: 'button', onclick: async () => { const c = otro.value.trim(); if (!c) return; aviso.textContent = (await P.sincronizar(c)) ? 'Progreso recuperado.' : 'No pude recuperar ese código (¿hay conexión con el servidor?).'; codigo.textContent = P.codigo(); ir(); } }, 'Recuperar')),
-    h('div.fila', h('button.btn.mini', { type: 'button', onclick: () => { P.borrar(); aviso.textContent = 'Progreso borrado en este navegador.'; ir(); } }, 'Borrar el progreso')));
+    h('p.nota', u ? `Tu avance se guarda en tu cuenta (${u.email}) y viaja contigo a cualquier equipo.` : 'Entra con tu cuenta de Google para guardar tu avance.'),
+    h('div.fila', u ? h('button.btn.mini', { type: 'button', onclick: async () => { aviso.textContent = (await P.sincronizar()) ? 'Avance sincronizado con tu cuenta.' : 'No hubo conexión con el servidor.'; } }, 'Sincronizar ahora') : h('a.btn.mini', { href: '#/entrar' }, 'Entrar'),
+      h('button.btn.mini', { type: 'button', onclick: () => { P.borrar(); aviso.textContent = 'Borrada la copia de este navegador.'; ir(); } }, 'Borrar la copia local')));
   lab.hidden = false; document.body.classList.add('con-lab');
   labTimer = setInterval(() => { engancha(); pintar(); }, 300); engancha(); pintar();
 }
@@ -106,33 +115,64 @@ async function vistaExterna(modulo, fn, resto) {
   try { const m = await import(modulo); return m[fn](resto, ctx); }
   catch (e) { console.error(e); return { el: h('div.ancho.vacio', h('h1', 'Muy pronto'), h('p', 'Esta sección todavía se está construyendo.')) }; }
 }
+// Lo que pide cuenta: la ruta, los niveles y las lecciones
+const PRIVADA = /^#\/(ruta|nivel|l)\b/;
+const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+function puedeEntrar() {
+  const e = cuenta.estado();
+  if (e.usuario) return true;
+  return local && !e.configurado;            // en el equipo de desarrollo, sin client id, no hay puerta
+}
 async function ir() {
   const hash = location.hash || '#/';
   try { desmontar?.(); } catch {}
   desmontar = null; sonido.callar?.();
-  let v, seccion = 'ruta';
-  let m;
-  if ((m = /^#\/l\/([\d.]+)(?:\/(\w+))?$/.exec(hash)) && leccion(m[1]) && MOMENTOS.some(x => x[0] === (m[2] ??= 'ensena'))) {
-    v = vistaLeccion(leccion(m[1]), m[2], ctx);
+  let v, seccion = '', m, ancla = null;
+  if (PRIVADA.test(hash)) await cuenta.iniciar();
+  if (PRIVADA.test(hash) && !puedeEntrar()) {
+    seccion = 'ruta'; v = vistaEntrar(hash, ctx); document.title = 'Entrar · Guitar Challenge';
+  } else if ((m = /^#\/l\/([\d.]+)(?:\/(\w+))?$/.exec(hash)) && leccion(m[1]) && MOMENTOS.some(x => x[0] === (m[2] ??= 'ensena'))) {
+    seccion = 'ruta'; v = vistaLeccion(leccion(m[1]), m[2], ctx);
     document.title = `${m[1]} · ${leccion(m[1]).titulo} · Guitar Challenge`;
+  } else if ((m = /^#\/(ruta|nivel\/([1-4]))$/.exec(hash))) {
+    seccion = 'ruta'; v = vistaPortada(m[2] ? Number(m[2]) : null, ctx); if (m[2]) ancla = 'niveles';
+    document.title = 'Mi ruta · Guitar Challenge';
   } else if ((m = /^#\/acordes(\/.*)?$/.exec(hash))) {
     seccion = 'acordes'; v = await vistaExterna('./ui/buscador.js', 'vistaAcordes', m[1] || ''); document.title = 'Buscador de acordes · Guitar Challenge';
   } else if ((m = /^#\/cancionero(\/.*)?$/.exec(hash))) {
     seccion = 'cancionero'; v = await vistaExterna('./ui/cancionero.js', 'vistaCancionero', m[1] || ''); document.title = 'Cancionero · Guitar Challenge';
+  } else if (/^#\/afinador$/.test(hash)) {
+    seccion = 'afinador'; v = await vistaExterna('./ui/afinador.js', 'vistaAfinador', ''); document.title = 'Afinador · Guitar Challenge';
+  } else if (/^#\/entrar$/.test(hash)) {
+    await cuenta.iniciar();
+    if (cuenta.estado().usuario) { location.replace('#/ruta'); return; }
+    v = vistaEntrar('#/ruta', ctx); document.title = 'Entrar · Guitar Challenge';
   } else {
-    m = /^#\/nivel\/([1-4])$/.exec(hash);
-    v = vistaPortada(m ? Number(m[1]) : null, ctx);
-    document.title = 'Guitar Challenge · De principiante a creativo';
+    v = vistaInicio(ctx); document.title = 'Guitar Challenge · Aprende guitarra gratis, a tu ritmo';
+    if (/^#\/(preguntas|niveles-curso|como)$/.test(hash)) ancla = hash.slice(2);
   }
   vaciar(principal).append(v.el);
   desmontar = v.desmontar || null;
   document.querySelectorAll('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.s === seccion ? 'page' : 'false'));
   pintarFuente();
-  if (m && /^#\/nivel/.test(hash)) document.getElementById('niveles')?.scrollIntoView({ block: 'start' });
+  if (ancla) document.getElementById(ancla)?.scrollIntoView({ block: 'start' });
   else window.scrollTo(0, 0);
   principal.focus({ preventScroll: true });
 }
 window.addEventListener('hashchange', ir);
+const ranura = document.getElementById('cuenta');
+let antes = null;
+cuenta.alCambiar(e => {
+  pintarCuenta(ranura, e, ctx);
+  const ahora = e.usuario?.id ?? null;
+  if (e.listo && ahora !== antes) {
+    const entro = ahora && !antes; antes = ahora;
+    if (entro && /^#\/entrar$/.test(location.hash)) location.replace('#/ruta');
+    else if (PRIVADA.test(location.hash) || /^#\/?$/.test(location.hash || '#/')) ir();
+  }
+});
+pintarCuenta(ranura, cuenta.estado(), ctx);
 ir();
-P.alCambiar(() => { if (!/^#\/(l|acordes|cancionero)/.test(location.hash)) ir(); });
+cuenta.iniciar();
+P.alCambiar(() => { if (/^#\/(ruta|nivel)/.test(location.hash)) ir(); });
 P.sincronizar();

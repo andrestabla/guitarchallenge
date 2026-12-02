@@ -3,32 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guitar Challenge · De principiante a creativo</title>
-<meta name="description" content="Aprende guitarra a tu ritmo: 128 lecciones en cuatro niveles. La aplicación escucha tu guitarra y valida cada reto. Buscador de acordes y cancionero.">
-<meta name="theme-color" content="#071c98">
+<title>Guitar Challenge · Aprende guitarra gratis, a tu ritmo</title>
+<meta name="description" content="Proyecto sin ánimo de lucro de Rico Producciones para quienes aprenden guitarra por su cuenta. 128 lecciones gratuitas que escuchan tu guitarra, cancionero con acordes, buscador de acordes y afinador.">
+<meta name="theme-color" content="#9ed9c3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15100d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/sitio.css">
 <link rel="stylesheet" href="css/buscador.css">
 </head>
 <body>
+<a class="saltar" href="#principal">Ir al contenido</a>
 <header class="barra">
   <div class="ancho">
-    <a class="marca" href="#/"><b>Guitar Challenge</b><span>Rico Producciones</span></a>
+    <a class="marca" href="#/" aria-label="Guitar Challenge, inicio">
+      <img class="m" src="img/marca/marca.svg" alt="" width="34" height="34">
+      <svg class="p" viewBox="0 0 243.7 34" aria-hidden="true"><use href="img/logo.svg#palabra"/></svg>
+    </a>
     <nav class="nav" aria-label="Secciones">
-      <a href="#/" data-s="ruta">Ruta</a>
-      <a href="#/acordes" data-s="acordes">Acordes</a>
-      <a href="#/cancionero" data-s="cancionero">Cancionero</a>
+      <a href="#/cancionero" data-s="cancionero" data-i="cancionero">Cancionero</a>
+      <a href="#/acordes" data-s="acordes" data-i="acordes">Acordes</a>
+      <a href="#/afinador" data-s="afinador" data-i="afinador">Afinador</a>
+      <a href="#/ruta" data-s="ruta" data-i="ruta">Mi ruta</a>
     </nav>
     <div class="barra-der">
       <button id="fuente" class="pastilla" type="button" title="Elegir con qué vas a sonar">
         <span class="punto"></span><b>Sin sonido</b><span class="medidor" aria-hidden="true"><i id="nivel"></i></span>
       </button>
-      <button id="abrir-lab" class="btn mini" type="button">Lab</button>
-      <button id="tema" class="btn-tema" type="button" aria-label="Cambiar tema claro u oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-.9-.1-1.4A5.5 5.5 0 0 1 13.4 3.1 9 9 0 0 0 12 3Z"/></svg></button>
+      <button id="abrir-lab" class="btn-tema solo-ancho" type="button" aria-label="Laboratorio del motor de sonido" title="Laboratorio"></button>
+      <button id="tema" class="btn-tema" type="button" aria-label="Cambiar tema claro u oscuro" title="Tema claro u oscuro"></button>
+      <span id="cuenta" class="cuenta-ranura"></span>
     </div>
   </div>
 </header>
@@ -36,12 +44,21 @@
 <aside id="lab" class="lab" hidden aria-label="Laboratorio"></aside>
 <dialog id="dialogo" class="dialogo"></dialog>
 <footer class="pie">
-  <div class="ancho">
-    <p><b class="serif">Guitar Challenge</b> · Rico Producciones</p>
-    <p class="nota">Repertorio de dominio público y ejercicios originales. El cancionero muestra solo cifrado, sin letras. El sonido del micrófono se analiza en tu equipo y no se graba.</p>
+  <div class="ancho pie-rejilla">
+    <div class="pie-marca">
+      <img src="img/marca/marca.svg" alt="" width="44" height="44">
+      <div>
+        <p><b>Guitar Challenge</b> es un proyecto sin ánimo de lucro de <b>Rico Producciones</b>.</p>
+        <p class="nota">Gratis para siempre, sin publicidad y sin vender tus datos.</p>
+      </div>
+    </div>
+    <nav class="pie-nav" aria-label="Pie de página">
+      <a href="#/cancionero">Cancionero</a><a href="#/acordes">Buscador de acordes</a><a href="#/afinador">Afinador</a><a href="#/ruta">Mi ruta</a><a href="#/preguntas">Preguntas frecuentes</a>
+    </nav>
+    <p class="nota pie-legal">Repertorio de dominio público y ejercicios originales. El cancionero muestra solo el cifrado, nunca letras. El sonido del micrófono se analiza en tu equipo: no se graba ni se envía.</p>
   </div>
 </footer>
-<noscript>Esta aplicación necesita JavaScript.</noscript>
+<noscript><p class="ancho">Guitar Challenge necesita JavaScript para escuchar tu guitarra.</p></noscript>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

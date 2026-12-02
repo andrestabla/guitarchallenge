@@ -1,0 +1,221 @@
+// Pruebas de cuentas con Google, sesiones y avance contra la base de datos real (Neon).
+//   node --env-file=<archivo con DATABASE_URL> pruebas/probar-cuentas.mjs
+// Firma los ID token con un par de claves RSA generado aquí y se los pasa al manejador mediante
+// crearManejadorGoogle({ claves, clientId }); el manejador de producción sigue usando las claves de Google.
+// Los usuarios de prueba tienen google_sub «prueba-…» y se borran al terminar (con sus sesiones y su avance).
+import { generateKeyPair, exportJWK, SignJWT, createLocalJWKSet } from 'jose';
+
+if (!process.env.DATABASE_URL && !process.env.POSTGRES_URL) {
+  console.error('Falta DATABASE_URL. Uso: node --env-file=<archivo> pruebas/probar-cuentas.mjs');
+  process.exit(2);
+}
+
+const CLIENTE = 'prueba-cliente.apps.googleusercontent.com';
+const { sql, preparar } = await import('../api/_lib/bd.js');
+const { crearManejadorGoogle } = await import('../api/_lib/google.js');
+const { hash } = await import('../api/_lib/sesion.js');
+const config = (await import('../api/config.js')).default;
+const yo = (await import('../api/auth/yo.js')).default;
+const salir = (await import('../api/auth/salir.js')).default;
+const progreso = (await import('../api/progreso.js')).default;
+const googleProduccion = (await import('../api/auth/google.js')).default;
+
+// Claves de prueba
+const { publicKey, privateKey } = await generateKeyPair('RS256');
+const otra = await generateKeyPair('RS256');
+const jwk = { ...(await exportJWK(publicKey)), kid: 'prueba-1', alg: 'RS256', use: 'sig' };
+const claves = createLocalJWKSet({ keys: [jwk] });
+const google = crearManejadorGoogle({ claves, clientId: CLIENTE });
+
+const ahora = () => Math.floor(Date.now() / 1000);
+function token(datos = {}, { clave = privateKey, kid = 'prueba-1', aud = CLIENTE, iss = 'https://accounts.google.com', exp = ahora() + 3600, iat = ahora() } = {}) {
+  return new SignJWT({ email_verified: true, ...datos })
+    .setProtectedHeader({ alg: 'RS256', kid, typ: 'JWT' })
+    .setIssuer(iss).setAudience(aud).setIssuedAt(iat).setExpirationTime(exp)
+    .sign(clave);
+}
+
+// Llama a un manejador con req/res mínimos al estilo de Vercel
+async function llamar(manejador, { method = 'GET', headers = {}, body, host = 'www.guitarchallenge.org', https = true } = {}) {
+  const cab = {};
+  let fin = null;
+  const res = {
+    statusCode: 200,
+    setHeader(k, v) { cab[k.toLowerCase()] = v; return this; },
+    getHeader(k) { return cab[k.toLowerCase()]; },
+    status(c) { this.statusCode = c; return this; },
+    json(o) { fin = { status: this.statusCode, body: o, headers: cab }; return this; },
+  };
+  const req = { method, headers: { host, ...(https ? { 'x-forwarded-proto': 'https' } : {}), ...headers }, body, query: {} };
+  await manejador(req, res);
+  return fin;
+}
+const cookieDe = r => (String(r.headers['set-cookie'] || '').match(/^gc_sesion=([^;]*)/) || [])[1] ?? null;
+const conCookie = c => ({ cookie: `otra=1; gc_sesion=${c}` });
+
+let ok = 0, mal = 0;
+function comprobar(nombre, cond, detalle) {
+  if (cond) { ok++; console.log('  ✓', nombre); }
+  else { mal++; console.log('  ✗', nombre, detalle !== undefined ? JSON.stringify(detalle) : ''); }
+}
+
+const sufijo = Math.random().toString(36).slice(2, 10);
+const SUB_A = `prueba-${sufijo}-a`, SUB_B = `prueba-${sufijo}-b`;
+
+try {
+  await preparar();
+  await sql`DELETE FROM usuarios WHERE google_sub LIKE 'prueba-%'`;     // restos de ejecuciones anteriores
+
+  console.log('Configuración');
+  const antes = process.env.GOOGLE_CLIENT_ID;
+  delete process.env.GOOGLE_CLIENT_ID;
+  let r = await llamar(config);
+  comprobar('sin GOOGLE_CLIENT_ID → googleClientId null', r.status === 200 && r.body.googleClientId === null, r);
+  process.env.GOOGLE_CLIENT_ID = CLIENTE;
+  r = await llamar(config);
+  comprobar('con GOOGLE_CLIENT_ID → lo devuelve', r.status === 200 && r.body.googleClientId === CLIENTE, r);
+
+  console.log('Ingreso con Google');
+  r = await llamar(google, { method: 'POST', body: { credential: await token({ sub: SUB_A, email: 'Ana.Prueba@gmail.com', name: 'Ana Prueba', picture: 'https://lh3.googleusercontent.com/a/prueba' }) } });
+  const cookieA = cookieDe(r);
+  comprobar('token válido → 200 y usuario', r.status === 200 && r.body.usuario?.nombre === 'Ana Prueba' && r.body.usuario.email === 'ana.prueba@gmail.com' && r.body.usuario.foto?.startsWith('https://') && typeof r.body.usuario.id === 'string', r);
+  comprobar('cookie gc_sesion HttpOnly, Secure, SameSite=Lax, Path=/, 60 días', /HttpOnly/.test(r.headers['set-cookie']) && /Secure/.test(r.headers['set-cookie']) && /SameSite=Lax/.test(r.headers['set-cookie']) && /Path=\//.test(r.headers['set-cookie']) && /Max-Age=5184000/.test(r.headers['set-cookie']) && /^[A-Za-z0-9_-]{43}$/.test(cookieA || ''), r.headers['set-cookie']);
+  const idA = r.body.usuario?.id;
+  const [ses] = await sql`SELECT token_hash, expira > now() + interval '59 days' AS largo FROM sesiones WHERE usuario_id = ${idA}::bigint`;
+  comprobar('en la BD solo está el SHA-256 del token', ses && ses.token_hash === hash(cookieA) && ses.token_hash !== cookieA && ses.largo, ses);
+
+  r = await llamar(google, { method: 'POST', body: { credential: await token({ sub: SUB_A, email: 'ana.prueba@gmail.com', name: 'Ana P.' }, { iss: 'accounts.google.com' }) } });
+  comprobar('segundo ingreso (iss sin https) → misma cuenta, datos actualizados', r.status === 200 && r.body.usuario.id === idA && r.body.usuario.nombre === 'Ana P.' && r.body.usuario.foto === null, r.body);
+  const cookieA2 = cookieDe(r);
+  const [{ n: nUsuarios }] = await sql`SELECT count(*)::int AS n FROM usuarios WHERE google_sub = ${SUB_A}`;
+  comprobar('no se duplica el usuario', nUsuarios === 1, nUsuarios);
+
+  r = await llamar(google, { method: 'POST', host: 'localhost:5173', https: false, headers: { origin: 'http://localhost:5173' }, body: { credential: await token({ sub: SUB_B, email: 'beto.prueba@gmail.com', name: 'Beto' }) } });
+  const cookieB = cookieDe(r), idB = r.body.usuario?.id;
+  comprobar('en http://localhost la cookie no lleva Secure', r.status === 200 && !/Secure/.test(r.headers['set-cookie']), r.headers['set-cookie']);
+
+  console.log('Rechazos');
+  const rechazo = async (nombre, cred, esperado = 401, extra = {}) => {
+    const rr = await llamar(google, { method: 'POST', body: { credential: cred }, ...extra });
+    comprobar(nombre, rr.status === esperado && !rr.headers['set-cookie'], { status: rr.status, body: rr.body });
+  };
+  await rechazo('aud equivocado → 401', await token({ sub: SUB_A, email: 'a@gmail.com' }, { aud: 'otro-cliente.apps.googleusercontent.com' }));
+  await rechazo('token caducado → 401', await token({ sub: SUB_A, email: 'a@gmail.com' }, { iat: ahora() - 7200, exp: ahora() - 3600 }));
+  await rechazo('email_verified false → 401', await token({ sub: SUB_A, email: 'a@gmail.com', email_verified: false }));
+  await rechazo('sin email_verified → 401', await token({ sub: SUB_A, email: 'a@gmail.com', email_verified: undefined }));
+  await rechazo('emisor ajeno → 401', await token({ sub: SUB_A, email: 'a@gmail.com' }, { iss: 'https://evil.example.com' }));
+  await rechazo('firmado con otra clave → 401', await token({ sub: SUB_A, email: 'a@gmail.com' }, { clave: otra.privateKey }));
+  await rechazo('firma alterada → 401', (await token({ sub: SUB_A, email: 'a@gmail.com' })).slice(0, -4) + 'AAAA');
+  await rechazo('sin credencial → 400', '', 400);
+  await rechazo('Origin de otro sitio → 403', await token({ sub: SUB_A, email: 'a@gmail.com' }), 403, { headers: { origin: 'https://evil.example.com' } });
+  r = await llamar(google, { method: 'GET' });
+  comprobar('GET → 405', r.status === 405, r);
+  const manejadorSinId = crearManejadorGoogle({ claves });
+  delete process.env.GOOGLE_CLIENT_ID;
+  r = await llamar(manejadorSinId, { method: 'POST', body: { credential: await token({ sub: SUB_A, email: 'a@gmail.com' }) } });
+  comprobar('sin GOOGLE_CLIENT_ID → 503', r.status === 503, r);
+  process.env.GOOGLE_CLIENT_ID = CLIENTE;
+  r = await llamar(googleProduccion, { method: 'POST', body: { credential: await token({ sub: SUB_A, email: 'a@gmail.com' }) } });
+  comprobar('el manejador de producción (claves de Google) rechaza un token firmado aquí', r.status === 401 && !r.headers['set-cookie'], r);
+
+  console.log('Sesión');
+  r = await llamar(yo);
+  comprobar('/yo sin cookie → 401 { usuario: null }', r.status === 401 && r.body.usuario === null, r);
+  r = await llamar(yo, { headers: conCookie(cookieA) });
+  comprobar('/yo con cookie → usuario', r.status === 200 && r.body.usuario?.id === idA, r);
+  r = await llamar(yo, { headers: conCookie('x'.repeat(43)) });
+  comprobar('/yo con cookie inventada → 401', r.status === 401, r);
+  await sql`UPDATE sesiones SET expira = now() - interval '1 minute' WHERE token_hash = ${hash(cookieA2)}`;
+  r = await llamar(yo, { headers: conCookie(cookieA2) });
+  comprobar('/yo con sesión caducada → 401', r.status === 401, r);
+
+  console.log('Progreso');
+  r = await llamar(progreso);
+  comprobar('GET sin sesión → 401', r.status === 401, r);
+  r = await llamar(progreso, { method: 'POST', body: { leccion: '1.01', puas: 3, puntaje: 1 } });
+  comprobar('POST sin sesión → 401', r.status === 401, r);
+  r = await llamar(progreso, { headers: conCookie(cookieA) });
+  comprobar('GET de cuenta nueva → vacío', r.status === 200 && Object.keys(r.body.lecciones).length === 0, r.body);
+
+  const post = (c, body, headers = {}) => llamar(progreso, { method: 'POST', headers: { ...conCookie(c), ...headers }, body });
+  const leerA = async () => (await llamar(progreso, { headers: conCookie(cookieA) })).body.lecciones;
+  r = await post(cookieA, { leccion: '1.01', puas: 2, puntaje: 0.7, fecha: '2026-11-01' });
+  comprobar('POST marca → ok', r.status === 200 && r.body.ok, r);
+  await post(cookieA, { leccion: '1.01', puas: 1, puntaje: 1, fecha: '2026-11-02' });
+  let l = await leerA();
+  comprobar('menos púas no baja la marca', l['1.01']?.puas === 2 && l['1.01'].puntaje === 0.7 && l['1.01'].fecha === '2026-11-01', l);
+  await post(cookieA, { leccion: '1.01', puas: 2, puntaje: 0.5 });
+  l = await leerA();
+  comprobar('mismas púas y menor puntaje no cambia', l['1.01']?.puntaje === 0.7, l);
+  await post(cookieA, { leccion: '1.01', puas: 2, puntaje: 0.9, fecha: '2026-11-03' });
+  l = await leerA();
+  comprobar('mismas púas y mayor puntaje sí cambia', l['1.01']?.puntaje === 0.9 && l['1.01'].fecha === '2026-11-03', l);
+  await post(cookieA, { leccion: '1.01', puas: 3, puntaje: 0.6, fecha: '2026-11-04' });
+  l = await leerA();
+  comprobar('más púas sube la marca', l['1.01']?.puas === 3 && l['1.01'].puntaje === 0.6, l);
+  r = await post(cookieA, { leccion: '9.99', puas: 3 });
+  comprobar('lección no válida → 400', r.status === 400, r);
+  r = await post(cookieA, { leccion: '1.02', puas: 4 });
+  comprobar('púas fuera de rango → 400', r.status === 400, r);
+  r = await post(cookieA, { leccion: '1.02', puas: 2 }, { origin: 'https://evil.example.com' });
+  comprobar('POST con Origin ajeno → 403', r.status === 403, r);
+
+  console.log('Unión en bloque');
+  r = await post(cookieA, { lecciones: {
+    '1.01': { puas: 2, puntaje: 1, fecha: '2026-10-01' },       // peor que la del servidor
+    '1.02': { puas: 1, puntaje: 0.4, fecha: '2026-10-02' },
+    '2.05': { puas: 3, puntaje: 0.95, fecha: '2026-10-03' },
+    '7.00': { puas: 3 },                                         // no válida: se ignora
+    '1.03': { puas: 'x' },                                       // no válida: se ignora
+  } });
+  comprobar('bloque → ok con 3 aceptadas', r.status === 200 && r.body.aceptadas === 3, r.body);
+  l = await leerA();
+  comprobar('bloque conserva la mejor marca', l['1.01']?.puas === 3 && l['1.02']?.puas === 1 && l['2.05']?.puntaje === 0.95 && !l['7.00'] && !l['1.03'] && Object.keys(l).length === 3, l);
+  r = await post(cookieA, { lecciones: { '1.02': { puas: 3, puntaje: 0.8 }, '2.05': { puas: 2, puntaje: 1 } } });
+  l = await leerA();
+  comprobar('bloque sube una y respeta la otra', l['1.02']?.puas === 3 && l['2.05']?.puas === 3, l);
+  const grande = {};
+  for (let i = 0; i < 201; i++) grande[`${1 + (i % 4)}.${String(i).padStart(2, '0').slice(-2)}x${i}`] = { puas: 1 };
+  r = await post(cookieA, { lecciones: grande });
+  comprobar('más de 200 entradas → 400', r.status === 400, r.body);
+  const doscientas = {};
+  for (let n = 1; n <= 4; n++) for (let k = 0; k < 50; k++) doscientas[`${n}.${String(k).padStart(2, '0')}`] = { puas: 1, puntaje: 0.1 };
+  r = await post(cookieA, { lecciones: doscientas });
+  comprobar('200 entradas → ok', r.status === 200 && r.body.aceptadas === 200, r.body);
+  l = await leerA();
+  comprobar('tras 200 entradas no se pierde ninguna mejor marca', Object.keys(l).length === 200 && l['1.01'].puas === 3 && l['1.02'].puas === 3 && l['2.05'].puas === 3, Object.keys(l).length);
+  r = await post(cookieA, { lecciones: [] });
+  comprobar('lecciones como lista → 400', r.status === 400, r);
+
+  console.log('Aislamiento');
+  r = await llamar(progreso, { host: 'localhost:5173', https: false, headers: conCookie(cookieB) });
+  comprobar('otra cuenta no ve el avance ajeno', r.status === 200 && Object.keys(r.body.lecciones).length === 0, r.body);
+
+  console.log('Salir');
+  r = await llamar(salir, { method: 'POST', headers: { ...conCookie(cookieA), origin: 'https://evil.example.com' } });
+  comprobar('salir con Origin ajeno → 403', r.status === 403, r);
+  r = await llamar(salir, { method: 'POST', headers: { ...conCookie(cookieA), origin: 'https://www.guitarchallenge.org' } });
+  comprobar('salir → ok y cookie borrada', r.status === 200 && /^gc_sesion=;/.test(r.headers['set-cookie']) && /Max-Age=0/.test(r.headers['set-cookie']), r);
+  const [{ n: nSes }] = await sql`SELECT count(*)::int AS n FROM sesiones WHERE token_hash = ${hash(cookieA)}`;
+  comprobar('la sesión ya no está en la BD', nSes === 0, nSes);
+  r = await llamar(yo, { headers: conCookie(cookieA) });
+  comprobar('/yo con la cookie vieja → 401', r.status === 401, r);
+  r = await llamar(progreso, { headers: conCookie(cookieA) });
+  comprobar('progreso con la cookie vieja → 401', r.status === 401, r);
+  r = await llamar(salir, { method: 'POST' });
+  comprobar('salir sin sesión → ok', r.status === 200, r);
+
+  if (antes === undefined) delete process.env.GOOGLE_CLIENT_ID; else process.env.GOOGLE_CLIENT_ID = antes;
+} catch (e) {
+  mal++;
+  console.error('Error inesperado:', e);
+} finally {
+  await sql`DELETE FROM usuarios WHERE google_sub LIKE 'prueba-%'`;
+  const [{ u }] = await sql`SELECT count(*)::int AS u FROM usuarios WHERE google_sub LIKE 'prueba-%'`;
+  const [{ s }] = await sql`SELECT count(*)::int AS s FROM sesiones s LEFT JOIN usuarios u ON u.id = s.usuario_id WHERE u.id IS NULL`;
+  const [{ a }] = await sql`SELECT count(*)::int AS a FROM avance v LEFT JOIN usuarios u ON u.id = v.usuario_id WHERE u.id IS NULL`;
+  comprobar('limpieza: sin usuarios, sesiones ni avance de prueba', u === 0 && s === 0 && a === 0, { u, s, a });
+}
+
+console.log(`\n${ok} correctas, ${mal} fallidas`);
+process.exit(mal ? 1 : 0);

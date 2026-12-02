@@ -1,5 +1,6 @@
 // Piezas comunes de las vistas de reto: arranque con cuenta atrás, guitarra simulada, tarjeta de resultado.
 import { h, puas } from '../piezas.js';
+import { icono } from '../iconos.js';
 import { partitura, medidas } from '../../motor/interprete.js';
 import { tocar } from '../reproductor.js';
 import { azar } from '../../dsp/sintesis.js';
@@ -64,6 +65,6 @@ export const ms = s => `${Math.round(Math.abs(s) * 1000)} ms`;
 
 // Botón grande de inicio con estado
 export function botonEmpezar(texto, alPulsar) {
-  return h('button.btn.primario.grande', { type: 'button', onclick: alPulsar }, h('span.ico', { html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5L7 4.5Z"/></svg>' }), texto);
+  return h('button.btn.primario.grande', { type: 'button', onclick: alPulsar }, h('span.ico-caja', { html: icono('muestra') }), texto);
 }
 export const textoInicio = momento => (momento === 'muestra' ? 'Ver la demostración' : momento === 'practica' ? 'Empezar a practicar' : 'Empezar el reto');

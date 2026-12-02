@@ -15,7 +15,7 @@ function mastil() {
   const W = 1280, H = 300, x0 = 196, x1 = W - 18, dx = (x1 - x0) / maxL, ys = [72, 132, 192, 252];
   let s = '<defs>';
   for (const [k, [a, b, c]] of Object.entries(METAL)) s += `<linearGradient id="m-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b}"/><stop offset=".5" stop-color="${a}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
-  s += '<linearGradient id="madera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a52"/><stop offset="1" stop-color="#060c30"/></linearGradient></defs>';
+  s += '<linearGradient id="madera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a1f"/><stop offset="1" stop-color="#2e1910"/></linearGradient></defs>';
   s += `<path d="M0 30h${x0 - 16}l16 12v236l-16 12H0Z" class="pala"/>`;
   s += `<rect x="${x0}" y="34" width="${x1 - x0}" height="252" rx="6" fill="url(#madera)"/>`;
   s += `<rect x="${x0 - 7}" y="30" width="9" height="260" rx="3" class="cejuela-m"/>`;
@@ -68,10 +68,9 @@ export function vistaPortada(nSel, ctx) {
     h('section.heroe',
       h('div.ancho.heroe-rejilla',
         h('div.heroe-txt',
-          h('p.sobre', 'Guitar Challenge · Rico Producciones'),
-          h('h1', 'De principiante a creativo'),
+          h('h1', 'Tu ruta, de principiante a creativo'),
           h('p.bajada', `${LECCIONES.length} lecciones en cuatro niveles. Cada una se enseña, se muestra, se practica y se valida: la aplicación escucha tu guitarra y te dice qué sonó bien.`),
-          h('div.fila', h('a.btn.primario.grande', { href: `#/l/${sigue.id}/ensena` }, hechas ? `Continuar: ${sigue.id}` : 'Empezar por la 1.01'), h('a.btn.claro', { href: '#/acordes' }, 'Buscar un acorde'))),
+          h('div.fila', h('a.btn.primario.grande', { href: `#/l/${sigue.id}/ensena` }, hechas ? `Continuar: ${sigue.id}` : 'Empezar por la 1.01'), h('a.btn.claro', { href: '#/cancionero' }, 'Abrir el cancionero'))),
         h('dl.cifras',
           h('div', h('dt', 'Lecciones superadas'), h('dd.num-tab', `${hechas}`, h('small', ` / ${LECCIONES.length}`))),
           h('div', h('dt', 'Púas ganadas'), h('dd.num-tab', `${totalPuas}`, h('small', ` / ${LECCIONES.length * 3}`))),
@@ -98,6 +97,6 @@ export function vistaPortada(nSel, ctx) {
     h('section.herramientas.ancho',
       h('a.herr', { href: '#/acordes' }, h('b', 'Buscador de acordes'), h('span', 'Cualquier acorde, con sus formas en el mástil, cómo suena y de qué notas está hecho.')),
       h('a.herr', { href: '#/cancionero' }, h('b', 'Cancionero'), h('span', 'Las canciones del curso con su cifrado, transpositor, cejilla y modo para tocar con metrónomo.')),
-      h('a.herr', { href: '#/l/1.07/valida' }, h('b', 'Afinador'), h('span', 'Afina las seis cuerdas con el micrófono, cuerda por cuerda.'))));
+      h('a.herr', { href: '#/afinador' }, h('b', 'Afinador'), h('span', 'Afina las seis cuerdas con el micrófono, en estándar o en afinaciones abiertas.'))));
   return { el };
 }
