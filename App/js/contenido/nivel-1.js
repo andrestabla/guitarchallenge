@@ -206,12 +206,12 @@ export const NIVEL = {
         'Sostener el mástil con la mano izquierda: se cansa y no puede pisar. El peso va en la pierna y el antebrazo derecho.',
         'Sentarse al fondo de un sofá: la espalda se curva. Usa una silla firme sin brazos.'
       ],
-      video: { titulo: 'Cómo sentarte con la guitarra', minutos: 3, puntos: [
+      video: { titulo: 'Siéntate y sostén la guitarra', minutos: 2, puntos: [
         'La silla, los pies y la espalda.',
         'Dónde va la guitarra y cómo se pega al cuerpo.',
         'El antebrazo derecho y el pulgar izquierdo.',
         'La prueba de soltar la mano izquierda.'
-      ], url: null }
+      ], url: 'https://youtu.be/YUYDwLhmCzo' }
     },
     {
       id: '1.04',
