@@ -15,8 +15,8 @@
 .bus-cabecera h1 { margin-top: 10px; font-size: clamp(40px, 7.5vw, 84px); font-weight: 800; letter-spacing: -.045em; line-height: .98; max-width: 14ch; }
 .bus-lema { margin-top: 16px; max-width: 60ch; font-size: clamp(16px, 1.6vw, 18px); color: color-mix(in srgb, #fff 82%, transparent); }
 .bus-cabecera a { color: #fff; }
-.bus-cabecera .btn:not(.primario) { background: transparent; color: #fff; border-color: color-mix(in srgb, #fff 45%, transparent); }
-.bus-cabecera .btn:not(.primario):hover { border-color: var(--cian); }
+.bus-cabecera .btn:not(.primario):not(.bus-ir) { background: transparent; color: #fff; border-color: color-mix(in srgb, #fff 45%, transparent); }
+.bus-cabecera .btn:not(.primario):not(.bus-ir):hover { border-color: var(--cian); }
 .bus-cabecera .btn.primario { background: var(--cian); border-color: var(--cian); color: var(--marino); }
 .bus-form { margin-top: 28px; display: flex; gap: 10px; max-width: 760px; }
 .bus-caja { position: relative; flex: 1; }
@@ -55,6 +55,7 @@
 .bus-formula span { font-size: 14px; font-weight: 600; color: var(--tinta-2); margin-right: 6px; }
 .bus-formula b { font-family: var(--display); font-weight: 800; font-size: 17px; padding: 2px 10px; border-radius: 8px; background: var(--fondo-2); }
 .bus-acciones { margin-top: 26px; }
+.bus-vista .btn.suave.primario { background: var(--acento); border-color: var(--acento); color: var(--acento-tinta); }
 .bus-leccion { margin-top: 28px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 14px 18px; max-width: 560px;
   border-radius: 16px; background: var(--menta); color: var(--marino); text-decoration: none; }
 .bus-leccion:hover { box-shadow: 0 0 0 2px var(--marino) inset; }
@@ -208,16 +209,19 @@
 .can-tono { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .can-etiqueta { font-weight: 700; margin-right: 4px; }
 .can-paso.btn { width: 40px; padding: 0; justify-content: center; font-size: 20px; }
-.can-tono-valor { min-width: 9em; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
+.can-tono-grupo { display: inline-flex; align-items: center; gap: 8px; }
+.can-tono-valor { min-width: 7.5em; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
 .can-h2.can-h2 { margin-top: 36px; font-size: 24px; letter-spacing: -.03em; }
 .can-lado .can-bloque:first-child .can-h2 { margin-top: 0; }
 .can-ayuda { margin-top: 6px; max-width: 60ch; }
 
 .can-cifrado { margin-top: 18px; display: grid; gap: 22px; }
 .can-seccion-nombre { font-size: 15px; font-weight: 800; letter-spacing: -.005em; color: var(--acento); margin-bottom: 8px; }
-.can-compases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-right: 4px double var(--tinta); }
+.can-compases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .can-compas { position: relative; min-height: 72px; display: grid; place-items: center; padding: 18px 6px 10px; border-left: 2px solid var(--tinta); border-bottom: 1px solid var(--linea);
   transition: background .12s; }
+.can-compas:nth-child(4n), .can-compas:last-child { border-right: 2px solid var(--tinta); }
+.can-seccion:last-child .can-compas:last-child { border-right: 5px double var(--tinta); }
 .can-compas.actual { background: color-mix(in srgb, var(--cian) 34%, transparent); box-shadow: inset 0 -4px 0 var(--vivo); }
 .can-num { position: absolute; left: 6px; top: 4px; font-size: 11px; font-weight: 700; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
 .can-acorde { font-family: var(--display); font-weight: 800; font-size: clamp(19px, 2.4vw, 26px); letter-spacing: -.03em; }

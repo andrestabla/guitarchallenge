@@ -90,7 +90,7 @@ function indice(ctx) {
   const pajares = new Map(todas.map(c => [c.slug, pajar(c)]));
   const campo = h('input.campo.bus-campo', { type: 'search', id: 'can-buscar', placeholder: 'Título, acorde (Am), ritmo (bolero)…', autocomplete: 'off', enterkeyhint: 'search',
     oninput: e => { estado.q = e.target.value; pintar(); } });
-  const chipsNivel = [[0, 'Todos'], ...NIVELES.map(n => [n.n, n.insignia || `Nivel ${n.n}`])].map(([n, t]) => h('button.can-filtro' + (n ? `.metal-${NIVELES[n - 1].metal}` : ''), {
+  const chipsNivel = [[0, 'Todos'], ...NIVELES.map(n => [n.n, (n.insignia || `Nivel ${n.n}`).replace(/^Cuerda de /, '')])].map(([n, t]) => h('button.can-filtro' + (n ? `.metal-${NIVELES[n - 1].metal}` : ''), {
     type: 'button', 'aria-pressed': String(n === 0), onclick: () => { estado.nivel = n; pintar(); }
   }, n ? h('i.can-punto', { 'aria-hidden': 'true' }) : null, t));
   const chipsTipo = [['', 'Todo'], ['acompanamiento', 'Acompañamiento'], ['melodia', 'Melodía']].map(([k, t]) => h('button.can-filtro', {
@@ -235,7 +235,8 @@ function pagina(ctx, c) {
   const btnOriginal = h('button.btn.mini.suave', { type: 'button', onclick: () => cambiarTono(-semis) }, 'Original');
   function pintarTono() {
     const tonica = c.acordes.length ? acordeDe(c.acordes[0], semis) : null;
-    tonoTxt.textContent = (semis ? (semis > 0 ? `+${semis}` : `${semis}`) : 'Tono original') + (tonica ? ` · en ${bonito(tonica.simbolo)}` : '');
+    tonoTxt.textContent = (semis ? `${semis > 0 ? '+' : '−'}${Math.abs(semis)} st` : 'Original') + (tonica ? ` · en ${bonito(tonica.simbolo)}` : '');
+    tonoTxt.title = semis ? `${Math.abs(semis)} semitono${Math.abs(semis) > 1 ? 's' : ''} ${semis > 0 ? 'arriba' : 'abajo'}` : 'Tono original';
     btnOriginal.disabled = !semis; btnMenos.disabled = semis <= -6; btnMas.disabled = semis >= 6;
   }
   function cambiarTono(d) {
@@ -394,7 +395,7 @@ function pagina(ctx, c) {
       h('div.ancho.can-rejilla',
         h('div.can-principal',
           reproductor,
-          h('div.can-tono', h('span.can-etiqueta', 'Transponer'), btnMenos, tonoTxt, btnMas, btnOriginal),
+          h('div.can-tono', h('span.can-etiqueta', 'Transponer'), h('div.can-tono-grupo', btnMenos, tonoTxt, btnMas), btnOriginal),
           h('h2.can-h2', 'Cifrado'),
           h('p.nota.can-ayuda', 'Un acorde por compás. ', h('b', '%'), ' repite el compás anterior; dos acordes en un compás se reparten mitad y mitad.'),
           cifrado),

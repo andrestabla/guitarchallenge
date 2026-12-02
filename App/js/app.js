@@ -112,7 +112,7 @@ async function ir() {
   desmontar = null; sonido.callar?.();
   let v, seccion = 'ruta';
   let m;
-  if ((m = /^#\/l\/([\d.]+)\/(\w+)$/.exec(hash)) && leccion(m[1]) && MOMENTOS.some(x => x[0] === m[2])) {
+  if ((m = /^#\/l\/([\d.]+)(?:\/(\w+))?$/.exec(hash)) && leccion(m[1]) && MOMENTOS.some(x => x[0] === (m[2] ??= 'ensena'))) {
     v = vistaLeccion(leccion(m[1]), m[2], ctx);
     document.title = `${m[1]} · ${leccion(m[1]).titulo} · Guitar Challenge`;
   } else if ((m = /^#\/acordes(\/.*)?$/.exec(hash))) {
