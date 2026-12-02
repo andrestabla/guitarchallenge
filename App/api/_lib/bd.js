@@ -35,6 +35,22 @@ export const preparar = () => (tablasListas ??= (async () => {
       actualizado timestamptz NOT NULL DEFAULT now(),
       PRIMARY KEY (usuario_id, leccion)
     )`;
+  await sql`
+    CREATE TABLE IF NOT EXISTS aportes (
+      id          bigserial   PRIMARY KEY,
+      usuario_id  bigint      NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+      pasarela    text        NOT NULL,
+      externo     text        NOT NULL,
+      plan        text        NOT NULL,
+      estado      text        NOT NULL,
+      hasta       timestamptz,
+      renueva     boolean     NOT NULL DEFAULT false,
+      gestion     text,
+      creado      timestamptz NOT NULL DEFAULT now(),
+      actualizado timestamptz NOT NULL DEFAULT now(),
+      UNIQUE (pasarela, externo)
+    )`;
+  await sql`CREATE INDEX IF NOT EXISTS aportes_usuario ON aportes (usuario_id)`;
 })().catch(e => { tablasListas = null; throw e; }));
 
 // Cuerpo JSON de la petición (Vercel ya lo entrega parseado si llega como application/json)

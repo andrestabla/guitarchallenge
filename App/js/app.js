@@ -9,6 +9,8 @@ import { vistaEntrar, pintarCuenta } from './ui/entrar.js';
 import { icono } from './ui/iconos.js';
 import * as P from './progreso.js';
 import * as cuenta from './cuenta.js';
+import * as A from './aportes.js';
+import { vistaAportes, vistaConAporte } from './ui/aportes.js';
 
 const sonido = new Sonido();
 window.gc = { sonido };              // a mano en la consola, para calibrar
@@ -132,15 +134,22 @@ async function ir() {
   if (PRIVADA.test(hash) && !puedeEntrar()) {
     seccion = 'ruta'; v = vistaEntrar(hash, ctx); document.title = 'Entrar · Guitar Challenge';
   } else if ((m = /^#\/l\/([\d.]+)(?:\/(\w+))?$/.exec(hash)) && leccion(m[1]) && MOMENTOS.some(x => x[0] === (m[2] ??= 'ensena'))) {
-    seccion = 'ruta'; v = vistaLeccion(leccion(m[1]), m[2], ctx);
+    seccion = 'ruta';
+    if (!A.esLibre(m[1])) await A.cargar();
+    if (hash !== (location.hash || '#/')) return;          // cambió la ruta mientras se esperaba
+    v = A.puedeVer(m[1]) ? vistaLeccion(leccion(m[1]), m[2], ctx) : vistaConAporte(leccion(m[1]));
     document.title = `${m[1]} · ${leccion(m[1]).titulo} · Guitar Challenge`;
   } else if ((m = /^#\/(ruta|nivel\/([1-4]))$/.exec(hash))) {
+    A.cargar();
     seccion = 'ruta'; v = vistaPortada(m[2] ? Number(m[2]) : null, ctx); if (m[2]) ancla = 'niveles';
     document.title = 'Mi ruta · Guitar Challenge';
   } else if ((m = /^#\/acordes(\/.*)?$/.exec(hash))) {
     seccion = 'acordes'; v = await vistaExterna('./ui/buscador.js', 'vistaAcordes', m[1] || ''); document.title = 'Buscador de acordes · Guitar Challenge';
   } else if ((m = /^#\/cancionero(\/.*)?$/.exec(hash))) {
     seccion = 'cancionero'; v = await vistaExterna('./ui/cancionero.js', 'vistaCancionero', m[1] || ''); document.title = 'Cancionero · Guitar Challenge';
+  } else if ((m = /^#\/aportes(\/listo)?$/.exec(hash))) {
+    await cuenta.iniciar();
+    seccion = 'aportes'; v = vistaAportes(m[1] || ''); document.title = 'Aportes · Guitar Challenge';
   } else if (/^#\/afinador$/.test(hash)) {
     seccion = 'afinador'; v = await vistaExterna('./ui/afinador.js', 'vistaAfinador', ''); document.title = 'Afinador · Guitar Challenge';
   } else if (/^#\/entrar$/.test(hash)) {
@@ -148,7 +157,7 @@ async function ir() {
     if (cuenta.estado().usuario) { location.replace('#/ruta'); return; }
     v = vistaEntrar('#/ruta', ctx); document.title = 'Entrar · Guitar Challenge';
   } else {
-    v = vistaInicio(ctx); document.title = 'Guitar Challenge · Aprende guitarra gratis, a tu ritmo';
+    v = vistaInicio(ctx); document.title = 'Guitar Challenge · Aprende guitarra a tu ritmo';
     if (/^#\/(preguntas|niveles-curso|como)$/.test(hash)) ancla = hash.slice(2);
   }
   vaciar(principal).append(v.el);
@@ -172,6 +181,16 @@ cuenta.alCambiar(e => {
   }
 });
 pintarCuenta(ranura, cuenta.estado(), ctx);
+// Si cambia el acceso (aporte confirmado o vencido), se repinta la ruta o la lección con aporte
+let teniaAcceso;
+A.alCambiar(e => {
+  if (!e.cargado) return;
+  const ahora = !!e.acceso?.activo, primera = teniaAcceso === undefined, cambio = !primera && ahora !== teniaAcceso;
+  teniaAcceso = ahora;
+  const hs = location.hash, lec = /^#\/l\/([\d.]+)/.exec(hs);
+  if ((/^#\/(ruta|nivel)/.test(hs) && (primera || cambio)) || (cambio && lec && !A.esLibre(lec[1]))) ir();
+});
+if (/[?&]aporte=/.test(location.search)) A.volverDePasarela();   // deja la URL en #/aportes/listo antes de pintar
 ir();
 cuenta.iniciar();
 P.alCambiar(() => { if (/^#\/(ruta|nivel)/.test(location.hash)) ir(); });

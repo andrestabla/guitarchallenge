@@ -3,6 +3,7 @@ import { h, vaciar } from './piezas.js';
 import { icono } from './iconos.js';
 import * as cuenta from '../cuenta.js';
 import * as P from '../progreso.js';
+import * as A from '../aportes.js';
 
 const ico = (n, o) => h('span.ico-caja', { html: icono(n, o) });
 
@@ -30,9 +31,9 @@ export function vistaEntrar(destino) {
     h('section.entrar-banda', h('div.ancho.entrar-rejilla',
       h('div.entrar-txt',
         h('h1', lecc ? 'Esta lección es parte de tu ruta' : 'Tu ruta te está esperando'),
-        h('p.bajada', 'La ruta, las lecciones y tu avance se guardan en tu cuenta. Entra con tu Gmail: es gratis, no hay formularios ni contraseñas nuevas.'),
+        h('p.bajada', 'La ruta, las lecciones y tu avance se guardan en tu cuenta. Entra con tu Gmail: crear la cuenta no cuesta nada y no hay formularios ni contraseñas nuevas.'),
         h('ul.entrar-lista',
-          h('li', ico('gratis'), h('span', h('b', 'Gratis de verdad. '), 'Rico Producciones lo sostiene sin ánimo de lucro: sin pagos, sin publicidad.')),
+          h('li', ico('gratis'), h('span', h('b', 'Las 10 primeras lecciones son libres. '), 'Después, un aporte desde 2,50 USD al mes sostiene este proyecto sin ánimo de lucro. Sin publicidad.')),
           h('li', ico('cuenta'), h('span', h('b', 'Solo tu nombre, tu correo y tu foto de Google. '), 'Con eso guardamos tus púas e insignias, y las ves en cualquier equipo.')),
           h('li', ico('microfono'), h('span', h('b', 'El micrófono no graba. '), 'El sonido se analiza en tu equipo y nunca sale de él.')))),
       h('div.entrar-tarjeta.panel',
@@ -56,7 +57,11 @@ function confirmarBorrado() {
   } }, 'Sí, borrar mi cuenta');
   vaciar(dlg).append(h('form', { method: 'dialog' },
     h('h2', '¿Borrar tu cuenta?'),
-    h('p', 'Se borran tu nombre, tu correo, tu foto y todo tu avance: púas, lecciones e insignias. No se puede deshacer. Si vuelves a entrar con Google, empezarás de cero.'),
+    h('p', 'Se borran tu nombre, tu correo, tu foto, todo tu avance (púas, lecciones e insignias) y el registro de tus aportes. No se puede deshacer. Si vuelves a entrar con Google, empezarás de cero.'),
+    A.estado().acceso?.activo && A.estado().acceso.renueva
+      ? h('p.aviso-aporte', h('b', 'Tu aporte se renueva solo. '), 'Borrar la cuenta no cancela la renovación: cancélala primero ',
+        A.estado().acceso.gestion ? h('a', { href: A.estado().acceso.gestion, target: '_blank', rel: 'noopener noreferrer' }, 'en la pasarela') : 'en la pasarela donde pagaste', '.')
+      : null,
     estado, h('div.fila.fin', h('button.btn', { value: 'cancelar' }, 'Cancelar'), borrar)));
   dlg.showModal();
 }
@@ -75,6 +80,7 @@ export function pintarCuenta(ranura, e) {
   const menu = h('div.cuenta-menu', { hidden: true, role: 'menu' },
     h('p.cuenta-quien', h('b', u.nombre || nombre), h('span', u.email)),
     h('a', { href: '#/ruta', role: 'menuitem' }, ico('ruta'), 'Mi ruta'),
+    h('a', { href: '#/aportes', role: 'menuitem' }, ico('gratis'), 'Mis aportes'),
     h('button', { type: 'button', role: 'menuitem', onclick: async () => { cerrar(); await cuenta.salir(); location.hash = '#/'; } }, ico('salir'), 'Salir'),
     h('button.cuenta-borrar', { type: 'button', role: 'menuitem', onclick: () => { cerrar(); confirmarBorrado(); } }, ico('cerrar'), 'Borrar mi cuenta'));
   const boton = h('button.cuenta-btn', { type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false', title: u.email }, avatar, h('span.solo-ancho', nombre));

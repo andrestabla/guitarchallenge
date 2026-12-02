@@ -4,6 +4,8 @@ import { NIVELES, LECCIONES } from '../contenido/indice.js';
 import { NOMBRE_COMPROBADOR } from './retos/index.js';
 import { texto } from './leccion.js';
 import * as P from '../progreso.js';
+import * as A from '../aportes.js';
+import { icono } from './iconos.js';
 
 const METAL = { bronce: ['#6e3f17', '#e9b37c', '#8a5326'], plata: ['#6f788c', '#f4f6fb', '#8b93a6'], oro: ['#7d5a05', '#f8dc7a', '#9b7410'], platino: ['#4f7584', '#e8f8fd', '#6d97a6'] };
 
@@ -52,12 +54,23 @@ function listaNivel(n) {
     if (!ls.length) return null;
     return h('section.bloque', h('h3', b.titulo, h('span', `${ls.filter(l => P.de(l.id)).length}/${ls.length}`)),
       h('ol', ls.map(l => {
-        const p = P.de(l.id);
-        return h('li', h('a.fila-l' + (p ? '.hecha' : '') + (l.id === sigue.id ? '.sigue' : ''), { href: `#/l/${l.id}/ensena` },
+        const p = P.de(l.id), cerrada = !A.puedeVer(l.id);
+        return h('li', h('a.fila-l' + (p ? '.hecha' : '') + (l.id === sigue.id ? '.sigue' : '') + (cerrada ? '.con-aporte' : ''), { href: `#/l/${l.id}/ensena` },
           h('span.id.num-tab', l.id), h('span.tit', l.titulo, l.insignia ? h('em', 'Insignia') : null), h('span.comp', NOMBRE_COMPROBADOR[l.reto.comprobador]),
-          h('span.min.num-tab', `${l.minutos} min`), p ? puas(p.puas) : h('span.estado', l.id === sigue.id ? 'Sigue' : '')));
+          h('span.min.num-tab', `${l.minutos} min`), p ? puas(p.puas) : cerrada ? h('span.estado.aporte', { title: 'Con aporte' }, h('span', { html: icono('candado') }), 'Aporte') : h('span.estado', l.id === sigue.id ? 'Sigue' : '')));
       })));
   }));
+}
+
+// Una línea bajo el mástil: cuántas lecciones libres quedan y cómo seguir. No aparece con aporte activo.
+function avisoAporte() {
+  const e = A.estado();
+  if (!e.cargado || e.acceso?.activo || A.puedeVer('1.11')) return null;
+  const libresHechas = LECCIONES.filter(l => A.esLibre(l.id) && P.de(l.id)).length;
+  return h('div.ancho.aviso-ruta',
+    h('p', h('b', libresHechas >= A.LIBRES ? 'Terminaste el tramo libre.' : `Llevas ${libresHechas} de ${A.LIBRES} lecciones libres.`),
+      ' Desde la 1.11 la ruta sigue con un aporte desde 2,50 USD al mes. Es un proyecto sin ánimo de lucro: tu aporte paga lo que cuesta mantenerlo.'),
+    h('a.btn', { href: '#/aportes' }, 'Ver aportes'));
 }
 
 export function vistaPortada(nSel, ctx) {
@@ -76,7 +89,8 @@ export function vistaPortada(nSel, ctx) {
           h('div', h('dt', 'Púas ganadas'), h('dd.num-tab', `${totalPuas}`, h('small', ` / ${LECCIONES.length * 3}`))),
           h('div', h('dt', 'Insignias'), h('dd.num-tab', `${insignias}`, h('small', ' / 4'))))),
       h('div.ancho', mastil()),
-      h('div.ancho.sigue-linea', h('span.pulso-mini'), h('span', 'Sigue: '), h('a', { href: `#/l/${sigue.id}/ensena` }, `${sigue.id} · ${sigue.titulo}`), h('span.nota-clara', ` · ${NIVELES[sigue.nivel - 1].insignia}`))),
+      h('div.ancho.sigue-linea', h('span.pulso-mini'), h('span', 'Sigue: '), h('a', { href: `#/l/${sigue.id}/ensena` }, `${sigue.id} · ${sigue.titulo}`), h('span.nota-clara', ` · ${NIVELES[sigue.nivel - 1].insignia}`)),
+      avisoAporte()),
     h('section.niveles.ancho', { id: 'niveles' },
       h('div.pestanas', { role: 'tablist' }, NIVELES.map(n => {
         const hechasN = n.lecciones.filter(l => P.de(l.id)).length;

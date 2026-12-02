@@ -5,6 +5,7 @@
 // Se guarda solo la mejor marca de cada lección: más púas o, con las mismas púas, mayor puntaje.
 import { sql, preparar, cuerpo, sinBD, fallo, metodoNoPermitido } from './_lib/bd.js';
 import { usuarioDeSesion, origenValido } from './_lib/sesion.js';
+import { accesoDe, esLibre, pasarelas } from './_lib/aportes.js';
 
 const LECCION = /^[1-4]\.\d{2}$/, FECHA = /^\d{4}-\d{2}-\d{2}$/, MAX_LOTE = 200;
 
@@ -61,6 +62,8 @@ export default async function handler(req, res) {
       if (!m) return res.status(400).json({ error: 'Datos no válidos' });
       marcas = [m];
     }
+    // Desde la 1.11 solo se guarda el avance con un aporte vigente
+    if (pasarelas().length && marcas.some(m => !esLibre(m.lec)) && !(await accesoDe(usuario.id)).activo) marcas = marcas.filter(m => esLibre(m.lec));
     await guardar(usuario.id, marcas);
     return res.status(200).json({ ok: true, aceptadas: marcas.length });
   } catch (e) { return fallo(res, 'progreso', e); }

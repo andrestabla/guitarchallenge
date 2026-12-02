@@ -275,3 +275,44 @@
 .legal-cuerpo ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
 .legal-fecha { font-family: var(--mono); font-size: 14px; color: var(--tinta-3); }
 .pie-legal-enlaces { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+
+/* ───────── Aportes ───────── */
+.aportes-cab > div { display: grid; gap: 14px; justify-items: start; max-width: 760px; }
+.aportes-cab h1 { max-width: 18ch; }
+.aportes-cuerpo { padding-block: clamp(32px, 5vw, 56px) clamp(48px, 7vw, 88px); display: grid; gap: 20px; }
+.aporte-selector { display: grid; gap: 20px; }
+.planes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.plan { display: grid; gap: 4px; justify-items: start; align-content: start; text-align: left; padding: 18px 18px 16px; background: var(--superficie); color: var(--tinta); border: var(--filete) solid var(--linea-2); border-radius: var(--radio); cursor: pointer; font: inherit; }
+.plan:hover { border-color: var(--tinta); }
+.plan.elegido { border-color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--tinta); background: var(--fondo-2); }
+.plan-nombre { font-weight: 700; font-size: 15px; }
+.plan-precio { font-family: var(--display); font-stretch: 75%; line-height: 1; }
+.plan-precio b { font-size: 48px; font-weight: 800; letter-spacing: -.02em; }
+.plan-precio small { font-size: 18px; font-weight: 700; }
+.plan-mes { font-size: 13px; color: var(--tinta-2); white-space: nowrap; }
+.plan-ahorro { margin-top: 6px; font-size: 13px; font-weight: 800; color: var(--acento); }
+.plan-ahorro.suave { color: var(--tinta-3); font-weight: 600; }
+.aporte-paso { display: grid; gap: 14px; justify-items: start; padding: 20px; border: var(--filete) solid var(--linea); border-radius: var(--radio); }
+.pasarelas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; width: 100%; }
+.btn.pasarela { display: grid; gap: 2px; justify-items: start; justify-content: stretch; align-content: start; text-align: left; padding: 14px 16px; height: auto; }
+.pasarela-nombre { font-weight: 800; font-size: 16px; }
+.pasarela-precio { font-size: 15px; }
+.pasarela-renueva { font-size: 13px; font-weight: 500; color: var(--tinta-2); }
+.aporte-activo { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: var(--radio); background: var(--ok-fondo); color: var(--tinta); border: var(--filete) solid var(--ok); }
+.aporte-activo .ico { color: var(--ok); width: 28px; height: 28px; }
+.aporte-activo p { margin: 0 0 4px; }
+.aviso-aporte { padding: 16px 18px; border-radius: var(--radio); background: var(--aviso-fondo); color: var(--tinta); border: var(--filete) solid var(--aviso); max-width: 70ch; }
+.aportes-incluye { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+.aportes-incluye li { border-top: var(--filete) solid var(--tinta); padding-top: 16px; display: grid; gap: 6px; align-content: start; }
+.aportes-incluye h3 { font-size: 20px; }
+.aportes-incluye p { color: var(--tinta-2); margin: 0; }
+.aportes-legal { max-width: 80ch; }
+.aviso-ruta { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 14px; padding-block: 14px; border-top: var(--filete) solid currentColor; }
+.aviso-ruta p { margin: 0; max-width: 80ch; }
+.fila-l.con-aporte .tit, .fila-l.con-aporte .id { color: var(--tinta-3); }
+.fila-l .estado.aporte { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; color: var(--tinta-3); font-weight: 700; }
+.fila-l .estado.aporte .ico { width: 16px; height: 16px; }
+@media (max-width: 860px) {
+  .planes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aportes-incluye { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}

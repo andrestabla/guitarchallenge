@@ -35,6 +35,7 @@ export const ICONOS = {
   derecha: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   izquierda: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  candado: '<rect x="5" y="10.5" width="14" height="9.5" rx="1.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle class="nota" cx="12" cy="15.2" r="1.6"/>',
   mas: '<path d="M12 5v14M5 12h14"/>',
   externo: '<path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>'
 };

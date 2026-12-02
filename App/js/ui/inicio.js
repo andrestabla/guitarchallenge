@@ -46,8 +46,8 @@ function banderaIngreso() {
       h('a.enlace-ruta', { href: '#/ruta' }, 'Ver toda mi ruta'));
   }
   return h('div.ingreso.panel',
-    h('p.ingreso-hola', 'Empieza hoy, gratis'),
-    h('p', 'Entra con tu cuenta de Google y verás tu ruta y tu progreso.'),
+    h('p.ingreso-hola', 'Empieza hoy, sin pagar'),
+    h('p', 'Entra con tu cuenta de Google: las 10 primeras lecciones son libres y tu avance queda guardado.'),
     bloqueGoogle({ ancho: 300 }),
     h('p.nota', 'Sin formularios ni contraseñas nuevas.'));
 }
@@ -59,7 +59,7 @@ export function vistaInicio() {
       h('div.ancho.portada-cab',
         h('div.portada-txt',
           h('p.firma', 'Un proyecto sin ánimo de lucro de ', h('b', 'Rico Producciones')),
-          h('h1', 'Aprende guitarra gratis, a tu ritmo, con una app que te escucha tocar.'),
+          h('h1', 'Aprende guitarra a tu ritmo, con una app que te escucha tocar.'),
           h('p.bajada', 'Para quienes aprenden por su cuenta: 128 lecciones de principiante a creativo, y una aplicación que oye tu guitarra por el micrófono y te dice qué sonó bien.')),
         banderaIngreso()),
       h('div.ancho', tablaDePedales())),
@@ -67,13 +67,14 @@ export function vistaInicio() {
     // 2. Qué es
     h('section.que-es.ancho',
       h('div.que-es-txt',
-        h('h2', 'Hecho para autodidactas. Gratis de principio a fin.'),
+        h('h2', 'Hecho para autodidactas. Empiezas sin pagar.'),
         h('p', 'Guitar Challenge nace en Rico Producciones para quien quiere tocar y no tiene profesor a mano. Cada lección te enseña algo concreto, te lo muestra sonando, te deja practicarlo y luego escucha cómo lo tocas tú.'),
-        h('p', 'No hay planes de pago, ni versiones premium, ni publicidad. Solo te pedimos entrar con Gmail para guardar tu avance.')),
+        h('p', 'Creas tu cuenta con Gmail y haces las 10 primeras lecciones sin pagar. Desde la 1.11 la ruta sigue con un aporte pequeño, desde 2,50 USD al mes, que paga servidores, videos y nuevas lecciones. Sin publicidad y sin vender tus datos.'),
+        h('p', h('a', { href: '#/aportes' }, 'Ver los aportes'))),
       h('dl.cifras-sitio',
         h('div', h('dt', 'lecciones, en cuatro niveles'), h('dd', '128')),
         h('div', h('dt', 'canciones con su cifrado'), h('dd', '59')),
-        h('div', h('dt', 'pesos, dólares o euros'), h('dd', '0')))),
+        h('div', h('dt', 'lecciones libres para empezar'), h('dd', '10')))),
 
     // 3. Cómo funciona
     h('section.como', { id: 'como' }, h('div.ancho',
@@ -106,7 +107,9 @@ export function vistaInicio() {
     h('section.preguntas.ancho', { id: 'preguntas' },
       h('h2', 'Preguntas frecuentes'),
       h('div.preguntas-lista', [
-        ['¿De verdad es gratis?', 'Sí. Guitar Challenge es un proyecto sin ánimo de lucro de Rico Producciones. No hay planes de pago ni contenido bloqueado por dinero, y no mostramos publicidad.'],
+        ['¿Cuánto cuesta?', 'Crear la cuenta y las 10 primeras lecciones no cuestan nada, igual que el cancionero, el buscador de acordes y el afinador. Desde la lección 1.11 la ruta sigue con un aporte: 5 USD al mes, 10 USD por tres meses, 18 USD por seis meses o 30 USD al año.'],
+        ['¿Por qué un aporte, si es sin ánimo de lucro?', 'Porque mantener la plataforma cuesta: servidores, base de datos, grabación de videos y nuevas lecciones. Rico Producciones no reparte ganancias; los aportes se usan para sostener y hacer crecer el proyecto. No mostramos publicidad.'],
+        ['¿Cómo pago y cómo cancelo?', 'Con tarjeta, PayPal, Mercado Pago o Wompi (PSE, Nequi y tarjetas en Colombia), según lo que esté disponible en tu país. Los planes se renuevan solos y puedes cancelar la renovación cuando quieras; conservas el acceso hasta el final del periodo pagado. Con Wompi pagas cada periodo, sin cobros automáticos.'],
         ['¿Por qué tengo que entrar con Gmail?', 'Para guardar tu ruta y tu progreso sin crear otra contraseña. El cancionero, el buscador de acordes y el afinador se usan sin cuenta.'],
         ['¿Qué datos guardan de mí?', 'Tu nombre, tu correo y tu foto de perfil de Google, y las púas que ganas en cada lección. No compartimos ni vendemos nada.'],
         ['¿El micrófono graba lo que toco?', 'No. El navegador analiza el sonido en tu propio equipo para reconocer notas, acordes y golpes. Ningún audio se guarda ni se envía.'],

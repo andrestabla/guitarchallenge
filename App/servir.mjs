@@ -96,6 +96,7 @@ async function atenderApi(req, res, url, archivo) {
   req.query = Object.fromEntries(url.searchParams);
   req.cookies = cookies(req.headers.cookie);
   const crudo = await leerCuerpo(req);
+  req.rawBody = crudo;                       // las firmas de los avisos de pago se calculan sobre el cuerpo tal cual llegó
   const tipo = String(req.headers['content-type'] || '');
   if (!crudo.length) req.body = undefined;
   else if (tipo.includes('application/json')) {
