@@ -54,7 +54,6 @@ body.en-admin .pie { display: none; }
 .adm-bloque h3, .adm-tarjeta h3 { font-size: 19px; }
 .adm-sin { padding-block: 48px 72px; display: grid; gap: 18px; max-width: 760px; }
 .adm-reclamar { padding: 24px; display: grid; gap: 14px; }
-.adm-cargando { padding: 24px 0; }
 .adm-error { padding: 16px 18px; border-radius: var(--radio); background: var(--mal-fondo); color: var(--tinta); display: grid; gap: 4px; }
 .adm-error p { margin: 0; color: var(--tinta-2); }
 .adm-aviso { margin: 0; padding: 12px 16px; border-radius: var(--radio); background: var(--aviso-fondo); color: var(--tinta); font-weight: 600; font-size: 15px; border-left: 4px solid var(--aviso); }

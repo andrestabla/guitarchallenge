@@ -194,4 +194,11 @@ svg.acorde .base { font: 700 14px var(--texto); fill: var(--tinta-2); text-ancho
 svg.acorde .punto.ok { stroke: var(--ok); stroke-width: 3; }
 svg.acorde .punto.otra { stroke: var(--mal); stroke-width: 3; }
 
+/* Loader de la marca (cargador() en js/ui/piezas.js): entra solo si la espera pasa de 300 ms */
+.cargador { display: grid; justify-items: center; align-content: center; gap: 10px; padding: 32px 16px; color: var(--tinta-2); font-size: 15px; text-align: center; animation: cargador-entra .2s ease .3s both; }
+.cargador.ya { animation-delay: 0s; }
+.cargador img { display: block; width: 56px; height: 56px; }
+.cargador.grande { min-height: min(60vh, 520px); font-size: 17px; }
+.cargador.grande img { width: 120px; height: 120px; }
+@keyframes cargador-entra { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

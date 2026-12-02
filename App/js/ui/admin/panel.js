@@ -1,5 +1,5 @@
 // Panel de administración: #/admin/<sección>. Cada sección es un módulo que se carga al entrar.
-import { h, vaciar, poner, ico, pedir, API, campo, entrada, accion, estado, decir } from './comun.js';
+import { h, vaciar, poner, ico, pedir, API, campo, entrada, accion, estado, decir, cargador } from './comun.js';
 import * as cuenta from '../../cuenta.js';
 
 export const SECCIONES = [
@@ -45,7 +45,7 @@ export async function vistaAdmin({ seccion, resto }) {
   catch (e) { return { el: h('div.ancho.adm-sin', h('h1', 'Administración'), h('p.bajada', e.message)) }; }
   if (yo.usuario.rol !== 'admin') return { el: sinPermiso(yo) };
   if (!SECCIONES.some(s => s[0] === seccion)) seccion = 'resumen';
-  const cuerpo = h('div.adm-cuerpo', h('p.nota.adm-cargando', 'Cargando…'));
+  const cuerpo = h('div.adm-cuerpo', cargador());
   const nav = h('nav.adm-nav', { 'aria-label': 'Secciones de administración' },
     h('p.adm-nav-tit', h('span', 'Administración'), h('small', yo.usuario.nombre)),
     SECCIONES.map(([k, t, i, d]) => h('a', { href: `#/admin/${k}`, 'aria-current': k === seccion ? 'page' : 'false', title: d }, ico(i), h('span', t))),

@@ -1,5 +1,5 @@
 // Piezas compartidas del panel de administración.
-import { h, vaciar } from '../piezas.js';
+import { h, vaciar, cargador } from '../piezas.js';
 import { icono } from '../iconos.js';
 import { pedir } from '../../api.js';
 
@@ -90,7 +90,8 @@ export function pestanas(lista, actual, alElegir) {
   return h('div.adm-pestanas', { role: 'tablist' }, lista.map(([k, t]) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(k === actual), onclick: () => alElegir(k) }, t)));
 }
 
-export function cargando(el, texto = 'Cargando…') { poner(el, h('p.nota.adm-cargando', texto)); }
+export function cargando(el, texto = 'Cargando…') { poner(el, cargador(texto)); }
+export { cargador };
 export function fallo(el, e) { poner(el, h('div.adm-error', h('b', 'No se pudo cargar esta sección.'), h('p', e.message || String(e)))); }
 
 // Formato sencillo de los mensajes y documentos → HTML (mismo criterio que el servidor), para vistas previas

@@ -1,6 +1,6 @@
 // Guitar Challenge · De principiante a creativo. Enrutador, barra superior, fuente de sonido y laboratorio.
 import { Sonido } from './motor/entrada.js';
-import { h, vaciar } from './ui/piezas.js';
+import { h, vaciar, cargador } from './ui/piezas.js';
 import { leccion, leccionOculta } from './contenido/indice.js';
 import * as capa from './contenido/capa.js';
 import { vistaPortada } from './ui/portada.js';
@@ -130,8 +130,17 @@ function puedeEntrar() {
 // Lección por código; quien administra también abre las ocultas (vista previa)
 const esAdmin = () => cuenta.estado().usuario?.rol === 'admin';
 const lecc = id => leccion(id) || (esAdmin() ? leccionOculta(id) : null);
+// Si una vista tarda más de 300 ms (cuenta, contenido, módulo por cargar), se muestra el loader en su lugar.
+// Cada navegación tiene su número: el temporizador de una navegación vieja no borra la vista de una nueva.
+let navegacion = 0;
 async function ir() {
-  const hash = location.hash || '#/';
+  const n = ++navegacion, hash = location.hash || '#/';
+  const espera = setTimeout(() => {
+    if (n === navegacion && hash === (location.hash || '#/') && !principal.querySelector(':scope > .cargador')) vaciar(principal).append(cargador(/^#\/(l|ruta|nivel)\b/.test(hash) ? 'Cargando tu ruta…' : 'Cargando…', { grande: true, ya: true }));
+  }, 300);
+  try { await irA(hash); } finally { clearTimeout(espera); }
+}
+async function irA(hash) {
   if (/^#\/(l|ruta|nivel)\b/.test(hash)) await capaLista;
   try { desmontar?.(); } catch {}
   desmontar = null; sonido.callar?.();

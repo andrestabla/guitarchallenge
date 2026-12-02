@@ -20,6 +20,15 @@ export function h(sel, attrs, ...hijos) {
 }
 export const vaciar = el => { while (el.firstChild) el.firstChild.remove(); return el; };
 
+// Loader de la marca: la púa con la cuerda central pulsada, siempre con texto. Por CSS aparece solo si la espera
+// pasa de 300 ms (o.ya: sin esa espera); con movimiento reducido se ve la púa quieta. o.grande: 120 px en vez de 56.
+export function cargador(texto = 'Cargando…', o = {}) {
+  const img = h('img', { src: 'img/loader/pulsada-240.webp', srcset: 'img/loader/pulsada-120.webp 120w, img/loader/pulsada-240.webp 240w',
+    sizes: o.grande ? '120px' : '56px', alt: '', width: 120, height: 120, decoding: 'async' });
+  return h(`div.cargador${o.grande ? '.grande' : ''}${o.ya ? '.ya' : ''}`, { role: 'status' },
+    h('picture', h('source', { media: '(prefers-reduced-motion: reduce)', srcset: 'img/marca/marca.svg' }), img), h('span', texto));
+}
+
 const PUA = 'M12 2.2c4.6 0 8.3 1.7 8.3 5.3 0 4.6-4.4 10.7-7 13.6a1.7 1.7 0 0 1-2.6 0c-2.6-2.9-7-9-7-13.6 0-3.6 3.7-5.3 8.3-5.3Z';
 export function puas(n, max = 3) {
   const caja = h('span.puas', { role: 'img', 'aria-label': `${n} de ${max} púas` });

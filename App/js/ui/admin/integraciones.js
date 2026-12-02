@@ -1,5 +1,5 @@
 // Integraciones: correo (SES), OpenAI, S3, YouTube y pasarelas de pago. Los secretos se guardan cifrados y nunca vuelven completos.
-import { h, vaciar, poner, pedir, API, cabecera, tarjeta, campo, entrada, selector, estado, decir, accion, fechaHora, cargando, fallo, ico, haceCuanto } from './comun.js';
+import { h, vaciar, poner, pedir, API, cabecera, tarjeta, campo, entrada, selector, estado, decir, accion, fechaHora, cargando, cargador, fallo, ico, haceCuanto } from './comun.js';
 import { NIVELES } from '../../contenido/indice.js';
 
 const PLANES = [['mes', 'Mensual'], ['trimestre', 'Tres meses'], ['semestre', 'Seis meses'], ['anual', 'Un año']];
@@ -100,7 +100,7 @@ export default async function seccion() {
         if (i.id === 'youtube' && i.activa) {
           const zona = h('div');
           const det = h('details.adm-videos', { 'data-id': 'videos', open: abiertos.has('videos') }, h('summary', 'Asignar videos del canal a las lecciones'), zona);
-          det.addEventListener('toggle', () => { if (det.open && !zona.childElementCount) { zona.append(h('p.nota', 'Cargando videos…')); videos(zona); } });
+          det.addEventListener('toggle', () => { if (det.open && !zona.childElementCount) { zona.append(cargador('Cargando videos…')); videos(zona); } });
           if (det.open) videos(zona);
           extra = det;
         }

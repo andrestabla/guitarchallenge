@@ -1,5 +1,5 @@
 // Página de aportes (#/aportes, #/aportes/listo) y aviso de lección con aporte (desde la 1.11).
-import { h, vaciar } from './piezas.js';
+import { h, vaciar, cargador } from './piezas.js';
 import { icono } from './iconos.js';
 import { bloqueGoogle } from './entrar.js';
 import * as cuenta from '../cuenta.js';
@@ -45,7 +45,7 @@ function selector() {
       el.append(h('div.aporte-paso', h('p', h('b', 'Primero entra con tu cuenta de Google.'), ' Tu aporte queda ligado a tu cuenta y a tu ruta.'), bloqueGoogle({ ancho: 300 })));
       return;
     }
-    if (!e.cargado) { el.append(h('p.nota', 'Cargando las formas de pago…')); return; }
+    if (!e.cargado) { el.append(cargador('Cargando las formas de pago…')); return; }
     if (!e.pasarelas.length) {
       el.append(h('p.aviso-aporte', 'Las formas de pago se están activando. Mientras tanto, toda la ruta sigue abierta.'));
       return;
