@@ -1,5 +1,6 @@
 // Rutas públicas del sitio (una sola función para no pasar el límite de funciones de Vercel).
 //   GET  /api/sitio?r=identidad              → identidad visual, aviso global, videos por lección, lecciones libres
+//   GET  /api/sitio?r=contenido              → capa del panel sobre las lecciones del código { v, filas }
 //   GET  /api/sitio?r=doc&t=privacidad|condiciones → versión publicada desde el panel (o null)
 //   POST /api/sitio?r=v  { ruta, ref }        → analítica propia, sin cookies (204)
 //   GET  /api/sitio?r=notificaciones          → { lista, sinLeer }         (con sesión)
@@ -11,6 +12,7 @@ import { sql, preparar, cuerpo, fallo, metodoNoPermitido } from './_lib/bd.js';
 import { usuarioDeSesion, origenValido } from './_lib/sesion.js';
 import { cargar, ajuste, firmar } from './_lib/ajustes.js';
 import { formato, avisar, procesarLote } from './_lib/correo.js';
+import { capa } from './_lib/contenido.js';
 
 export const config = { maxDuration: 60 };
 
@@ -22,6 +24,13 @@ async function identidad(req, res) {
   if (sql) { await preparar(); await cargar(); }
   const id = ajuste('identidad');
   return res.status(200).json({ ...id, videos: ajuste('videos'), libres: ajuste('planes').libres });
+}
+
+async function contenido(req, res) {
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=20, stale-while-revalidate=300');
+  if (!sql) return res.status(200).json({ v: 0, filas: [] });
+  await preparar();
+  return res.status(200).json(await capa());
 }
 
 async function documento(req, res) {
@@ -122,6 +131,7 @@ export default async function handler(req, res) {
   try {
     if (r === 'identidad') return await identidad(req, res);
     if (r === 'doc') return await documento(req, res);
+    if (r === 'contenido') return await contenido(req, res);
     if (r === 'v') return await visita(req, res);
     if (r === 'notificaciones') return await notificaciones(req, res);
     if (r === 'baja') return await baja(req, res);

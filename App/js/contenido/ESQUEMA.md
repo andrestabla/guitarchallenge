@@ -49,6 +49,7 @@ export const NIVEL = {
 | Figura | `{ t: 'fig', fig: FIGURA, pie: 'Texto opcional' }` |
 | Escuchar | `{ t: 'oir', etiqueta: 'Así suena', suena: SONIDO }` |
 | Tabla | `{ t: 'tabla', cab: ['…','…'], filas: [['…','…'], …] }` |
+| Imagen | `{ t: 'img', src: 'https://…', alt: 'Descripción', pie: 'Texto opcional' }` (https o un archivo de `/img`; desde el panel se sube a S3) |
 
 **FIGURA**: `{ acorde: 'Em' }` · `{ acordes: ['G','C','D'] }` · `{ tab: '1-0/1 1-1/1 1-3/2' }` · `{ diapason: ['6-0','6-3','5-0'], etiquetas: true }` · `{ ritmo: 'D_DU_UDU', compas: 4 }` · `{ escala: { tonica: 'A', tipo: 'pentatonica-menor', desde: 5, hasta: 8 } }` · `{ guitarra: 'partes' | 'postura' | 'mano-izquierda' | 'mano-derecha' | 'pua' | 'cejilla' | 'capo' }`
 
@@ -87,3 +88,9 @@ Cada reto declara `comprobador` y sus parámetros. Todos los retos llevan `consi
 - Velocidades realistas para cada nivel: Bronce 50 a 70 ppm, Plata 60 a 90, Oro 70 a 110, Platino libre.
 - **Repertorio**: solo melodías y canciones de dominio público (tradicionales, clásicos de compositores fallecidos hace más de 100 años) o ejercicios originales escritos para el curso. Se anota `fuente` ('Tradicional', 'Beethoven (1824)', 'Original Guitar Challenge'). **Nunca letras de canciones** ni canciones protegidas. Las progresiones de acordes genéricas (I–V–vi–IV, blues) son libres.
 - El video de cada lección: 2 a 6 minutos, un tema puntual, 3 a 5 puntos que el video muestra. `url: null` hasta que se publique.
+
+## Edición desde el panel
+
+Quien administra edita la ruta en **#/admin/contenido** sin tocar estos archivos: cambia lecciones, crea nuevas, las oculta, las elimina (con papelera), cambia el orden y los bloques de cada nivel, importa y exporta JSON (mismo formato de este esquema) y vuelve a cualquier versión anterior. Esos cambios viven en la tabla `contenido` y la app los aplica encima de estos archivos al arrancar (`js/contenido/capa.js` → `aplicarCapa` en `indice.js`). Si se borra una fila, la lección vuelve a ser la del código.
+
+Los códigos de las lecciones no cambian nunca (el avance de cada estudiante se guarda por código). Las nuevas reciben el siguiente número libre del nivel.

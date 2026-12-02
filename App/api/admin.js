@@ -11,6 +11,9 @@
 //   GET  ?r=envios&estado&lote&q&pag · GET ?r=lotes
 //   GET  ?r=documentos&t · POST ?r=documento { tipo, contenido, vigente, nota, notificar }
 //   GET  ?r=bitacora&pag
+//   GET  ?r=contenido · GET ?r=versiones&clave · POST ?r=leccion { id, nivel, origen, estado, datos, nota }
+//   POST ?r=contenido_estado { claves, estado } · POST ?r=contenido_original { clave } · POST ?r=contenido_orden { nivel, ids }
+//   POST ?r=nivel { n, datos } · POST ?r=importar { lecciones: [{ id, nivel, origen, datos }] } · POST ?r=version { id }
 import { timingSafeEqual } from 'node:crypto';
 import { sql, preparar, cuerpo, sinBD, fallo, metodoNoPermitido, anotar } from './_lib/bd.js';
 import { usuarioDeSesion, origenValido, ROLES } from './_lib/sesion.js';
@@ -18,6 +21,7 @@ import { cargar, ajuste, guardarAjuste, DEFECTOS, PERMISOS, PLAN_CLAVES, INTEGRA
 import { listarPlantillas, plantilla, PLANTILLAS, VARIABLES, renderizar, variables, sustituir, enviarCorreo, cuentaSES, crearLote, procesarLote, destinatarios, correoListo, avisar } from './_lib/correo.js';
 import { pedirAWS } from './_lib/aws.js';
 import { prepararAportes, pasarelas } from './_lib/aportes.js';
+import { limpiarLeccion, limpiarNivel, guardar as guardarContenido, ESTADOS, ID_LECCION } from './_lib/contenido.js';
 
 export const config = { maxDuration: 60 };
 
@@ -226,7 +230,8 @@ async function subir(b) {
   if (!buf.length || buf.length > 2_000_000) throw error(400, 'La imagen debe pesar menos de 2 MB');
   if (valor('S3_BUCKET') && valor('S3_ACCESS_KEY_ID') && valor('S3_SECRET_ACCESS_KEY')) {
     const ext = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/svg+xml': 'svg' }[tipo];
-    const clave = `identidad/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const carpeta = b.carpeta === 'contenido' ? 'contenido' : 'identidad';
+    const clave = `${carpeta}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
     const r = await s3('PUT', clave, buf, tipo);
     if (!r.ok) throw error(502, `S3 respondió ${r.status}`);
     return { url: urlS3(clave), almacen: 's3' };
@@ -239,6 +244,92 @@ function s3(metodo, clave, cuerpoBuf = '', tipo) {
   const region = valor('S3_REGION') || 'us-east-1';
   return pedirAWS({ metodo, url: `https://${valor('S3_BUCKET')}.s3.${region}.amazonaws.com/${clave}`, region, servicio: 's3',
     claves: { id: valor('S3_ACCESS_KEY_ID'), secreto: valor('S3_SECRET_ACCESS_KEY') }, cuerpo: cuerpoBuf, cabeceras: tipo ? { 'content-type': tipo } : {} });
+}
+
+// ---------- Contenido de la ruta ----------
+const CLAVE_L = id => `l:${id}`;
+async function filasContenido() {
+  return sql`SELECT clave, nivel, origen, estado, orden, datos, por, actualizado,
+    (SELECT nombre FROM usuarios u WHERE u.id = c.por) AS quien,
+    (SELECT count(*) FROM contenido_versiones v WHERE v.clave = c.clave)::int AS versiones
+    FROM contenido c ORDER BY nivel, orden NULLS LAST, clave`;
+}
+async function guardarLeccion(b, yo) {
+  const id = texto(b.id, 8), nivel = Number(b.nivel), origen = b.origen === 'nueva' ? 'nueva' : 'base';
+  if (!ID_LECCION.test(id) || Number(id.split('.')[0]) !== nivel) throw error(400, 'El código de la lección no es válido');
+  const estado = ESTADOS.includes(b.estado) ? b.estado : 'publicada';
+  const datos = limpiarLeccion(b.datos);
+  const [previa] = await sql`SELECT origen, orden FROM contenido WHERE clave = ${CLAVE_L(id)}`;
+  if (origen === 'nueva' && b.crear && previa) throw error(409, `Ya existe una lección ${id}. Recarga la lista.`);
+  let orden = Number.isFinite(Number(b.orden)) && b.orden !== null && b.orden !== '' ? Number(b.orden) : previa?.orden ?? null;
+  if (orden == null && origen === 'nueva') orden = 10_000 + Number(id.split('.')[1]);
+  await guardarContenido(CLAVE_L(id), { nivel, origen: previa?.origen || origen, estado, orden, datos, nota: texto(b.nota, 200) || null }, yo.id);
+  await anotar(yo.id, 'contenido.guardar', { leccion: id, estado });
+  return { id };
+}
+async function estadoContenido(b, yo) {
+  const estado = String(b.estado || ''), claves = (Array.isArray(b.claves) ? b.claves : []).map(c => texto(c, 12)).filter(c => /^l:[1-4]\.\d{2,3}$/.test(c));
+  if (!ESTADOS.includes(estado) || !claves.length) throw error(400, 'Faltan las lecciones o el estado');
+  // Las de la base que aún no tienen fila se crean sin datos: siguen usando el texto del código
+  for (const c of claves) {
+    const nivel = Number(c.slice(2).split('.')[0]);
+    await sql`INSERT INTO contenido (clave, nivel, origen, estado, por) VALUES (${c}, ${nivel}, 'base', ${estado}, ${yo.id})
+      ON CONFLICT (clave) DO UPDATE SET estado = ${estado}, por = ${yo.id}, actualizado = now()`;
+    await sql`INSERT INTO contenido_versiones (clave, estado, datos, nota, por) SELECT clave, estado, datos, ${'Cambio de estado: ' + estado}, ${yo.id} FROM contenido WHERE clave = ${c}`;
+  }
+  await anotar(yo.id, 'contenido.estado', { lecciones: claves.map(c => c.slice(2)), estado });
+}
+async function originalContenido(b, yo) {
+  const clave = texto(b.clave, 12);
+  const [f] = await sql`SELECT origen, estado FROM contenido WHERE clave = ${clave}`;
+  if (!f) return;
+  if (f.origen === 'nueva' && f.estado !== 'eliminada') throw error(400, 'Una lección nueva se elimina primero; después se puede borrar del todo');
+  await sql`DELETE FROM contenido WHERE clave = ${clave}`;
+  await sql`INSERT INTO contenido_versiones (clave, estado, datos, nota, por) VALUES (${clave}, null, null, ${f.origen === 'nueva' ? 'Borrada del todo' : 'Vuelve al original'}, ${yo.id})`;
+  await anotar(yo.id, 'contenido.original', { clave, borrada: f.origen === 'nueva' });
+}
+async function ordenContenido(b, yo) {
+  const nivel = Number(b.nivel), ids = (Array.isArray(b.ids) ? b.ids : []).map(String).filter(x => ID_LECCION.test(x) && Number(x.split('.')[0]) === nivel);
+  if (!(nivel >= 1 && nivel <= 4) || !ids.length || ids.length > 200) throw error(400, 'Falta el orden de las lecciones');
+  for (const [i, id] of ids.entries()) {
+    await sql`INSERT INTO contenido (clave, nivel, origen, estado, orden, por) VALUES (${CLAVE_L(id)}, ${nivel}, 'base', 'publicada', ${i + 1}, ${yo.id})
+      ON CONFLICT (clave) DO UPDATE SET orden = ${i + 1}, por = ${yo.id}, actualizado = now()`;
+  }
+  await anotar(yo.id, 'contenido.orden', { nivel });
+}
+async function guardarNivel(b, yo) {
+  const n = Number(b.n);
+  if (!(n >= 1 && n <= 4)) throw error(400, 'Nivel desconocido');
+  const datos = limpiarNivel(b.datos);
+  await guardarContenido(`n:${n}`, { nivel: n, origen: 'base', estado: 'publicada', datos, nota: 'Datos del nivel' }, yo.id);
+  await anotar(yo.id, 'contenido.nivel', { nivel: n });
+}
+async function importarContenido(b, yo) {
+  const lista = Array.isArray(b.lecciones) ? b.lecciones : [];
+  if (!lista.length || lista.length > 200) throw error(400, 'El archivo no trae lecciones (máximo 200 por vez)');
+  // Se valida todo antes de guardar nada
+  const listas = lista.map((x, i) => {
+    const id = texto(x?.id, 8), nivel = Number(x?.nivel);
+    if (!ID_LECCION.test(id) || Number(id.split('.')[0]) !== nivel) throw error(400, `Lección ${i + 1}: el código «${id}» no es válido`);
+    try { return { id, nivel, origen: x.origen === 'nueva' ? 'nueva' : 'base', estado: ESTADOS.includes(x.estado) ? x.estado : 'oculta', datos: limpiarLeccion(x.datos) }; }
+    catch (e) { throw error(400, `Lección ${id}: ${e.message}`); }
+  });
+  for (const x of listas) {
+    const [previa] = await sql`SELECT origen, orden FROM contenido WHERE clave = ${CLAVE_L(x.id)}`;
+    const orden = previa?.orden ?? (x.origen === 'nueva' ? 10_000 + Number(x.id.split('.')[1]) : null);
+    await guardarContenido(CLAVE_L(x.id), { nivel: x.nivel, origen: previa?.origen || x.origen, estado: x.estado, orden, datos: x.datos, nota: 'Importada' }, yo.id);
+  }
+  await anotar(yo.id, 'contenido.importar', { lecciones: listas.map(x => x.id) });
+  return { n: listas.length };
+}
+async function volverAVersion(b, yo) {
+  const id = ID(b.id);
+  const [v] = id ? await sql`SELECT clave, estado, datos FROM contenido_versiones WHERE id = ${id}::bigint` : [];
+  if (!v || !v.datos) throw error(400, 'Esa versión no se puede recuperar');
+  const [f] = await sql`SELECT nivel, origen, estado FROM contenido WHERE clave = ${v.clave}`;
+  const nivel = f?.nivel ?? Number(v.clave.slice(2).split('.')[0]);
+  await guardarContenido(v.clave, { nivel, origen: f?.origen || 'base', estado: ESTADOS.includes(b.estado) && b.estado !== 'eliminada' ? b.estado : !f || f.estado === 'eliminada' ? 'oculta' : f.estado, datos: v.datos, nota: `Recuperada la versión ${id}` }, yo.id);
+  await anotar(yo.id, 'contenido.version', { clave: v.clave, version: id });
 }
 
 // ---------- Integraciones: probar conexión ----------
@@ -433,6 +524,9 @@ export default async function handler(req, res) {
         const versiones = await sql`SELECT d.id::text, to_char(d.vigente, 'YYYY-MM-DD') AS vigente, d.nota, d.creado, u.nombre AS por, d.contenido FROM documentos d LEFT JOIN usuarios u ON u.id = d.por WHERE d.tipo = ${tipo} ORDER BY d.creado DESC LIMIT 30`;
         return ok({ tipo, versiones });
       }
+      case 'contenido': return ok({ filas: await filasContenido() });
+      case 'versiones': return ok({ versiones: await sql`SELECT v.id, v.estado, v.nota, v.creado, v.datos IS NOT NULL AS con_datos, u.nombre AS quien
+        FROM contenido_versiones v LEFT JOIN usuarios u ON u.id = v.por WHERE v.clave = ${texto(q.clave, 12)} ORDER BY v.creado DESC LIMIT 40` });
       case 'bitacora': {
         const pag = Math.max(0, Number(q.pag) || 0);
         return ok({ eventos: await sql`SELECT b.id::text, b.accion, b.detalle, b.fecha, u.nombre, u.email FROM bitacora b LEFT JOIN usuarios u ON u.id = b.usuario_id ORDER BY b.fecha DESC LIMIT 60 OFFSET ${pag * 60}` });
@@ -485,6 +579,13 @@ export default async function handler(req, res) {
       }
       case 'procesar': { const lote = ID(b.lote); if (!lote) throw error(400, 'Falta el lote'); return ok(await procesarLote(lote, 80)); }
       case 'documento': return ok(await guardarDocumento(b, yo));
+      case 'leccion': { const r = await guardarLeccion(b, yo); return ok({ ...r, filas: await filasContenido() }); }
+      case 'contenido_estado': await estadoContenido(b, yo); return ok({ filas: await filasContenido() });
+      case 'contenido_original': await originalContenido(b, yo); return ok({ filas: await filasContenido() });
+      case 'contenido_orden': await ordenContenido(b, yo); return ok({ filas: await filasContenido() });
+      case 'nivel': await guardarNivel(b, yo); return ok({ filas: await filasContenido() });
+      case 'importar': { const r = await importarContenido(b, yo); return ok({ ...r, filas: await filasContenido() }); }
+      case 'version': await volverAVersion(b, yo); return ok({ filas: await filasContenido() });
     }
     return res.status(404).json({ error: 'Ruta desconocida' });
   } catch (e) {

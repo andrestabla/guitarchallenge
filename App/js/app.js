@@ -1,7 +1,8 @@
 // Guitar Challenge · De principiante a creativo. Enrutador, barra superior, fuente de sonido y laboratorio.
 import { Sonido } from './motor/entrada.js';
 import { h, vaciar } from './ui/piezas.js';
-import { leccion } from './contenido/indice.js';
+import { leccion, leccionOculta } from './contenido/indice.js';
+import * as capa from './contenido/capa.js';
 import { vistaPortada } from './ui/portada.js';
 import { vistaLeccion, MOMENTOS } from './ui/leccion.js';
 import { vistaInicio } from './ui/inicio.js';
@@ -126,20 +127,25 @@ function puedeEntrar() {
   if (e.usuario) return true;
   return local && !e.configurado;            // en el equipo de desarrollo, sin client id, no hay puerta
 }
+// Lección por código; quien administra también abre las ocultas (vista previa)
+const esAdmin = () => cuenta.estado().usuario?.rol === 'admin';
+const lecc = id => leccion(id) || (esAdmin() ? leccionOculta(id) : null);
 async function ir() {
   const hash = location.hash || '#/';
+  if (/^#\/(l|ruta|nivel)\b/.test(hash)) await capaLista;
   try { desmontar?.(); } catch {}
   desmontar = null; sonido.callar?.();
   let v, seccion = '', m, ancla = null;
   if (PRIVADA.test(hash)) await cuenta.iniciar();
   if (PRIVADA.test(hash) && !puedeEntrar()) {
     seccion = 'ruta'; v = vistaEntrar(hash, ctx); document.title = 'Entrar · Guitar Challenge';
-  } else if ((m = /^#\/l\/([\d.]+)(?:\/(\w+))?$/.exec(hash)) && leccion(m[1]) && MOMENTOS.some(x => x[0] === (m[2] ??= 'ensena'))) {
+  } else if ((m = /^#\/l\/([\d.]+)(?:\/(\w+))?$/.exec(hash)) && lecc(m[1]) && MOMENTOS.some(x => x[0] === (m[2] ??= 'ensena'))) {
     seccion = 'ruta';
     if (!A.esLibre(m[1])) await A.cargar();
     if (hash !== (location.hash || '#/')) return;          // cambió la ruta mientras se esperaba
-    v = A.puedeVer(m[1]) ? vistaLeccion(leccion(m[1]), m[2], ctx) : vistaConAporte(leccion(m[1]));
-    document.title = `${m[1]} · ${leccion(m[1]).titulo} · Guitar Challenge`;
+    const L = lecc(m[1]);
+    v = L.oculta || A.puedeVer(m[1]) ? vistaLeccion(L, m[2], ctx) : vistaConAporte(L);
+    document.title = `${m[1]} · ${L.titulo} · Guitar Challenge`;
   } else if ((m = /^#\/(ruta|nivel\/([1-4]))$/.exec(hash))) {
     A.cargar();
     seccion = 'ruta'; v = vistaPortada(m[2] ? Number(m[2]) : null, ctx); if (m[2]) ancla = 'niveles';
@@ -201,6 +207,11 @@ A.alCambiar(e => {
   if ((/^#\/(ruta|nivel)/.test(hs) && (primera || cambio)) || (cambio && lec && !A.esLibre(lec[1]))) ir();
 });
 cargarIdentidad();
+// Contenido editado desde el panel: la copia local se aplica ya; la del servidor, en cuanto llega
+capa.aplicarGuardada();
+const capaLista = capa.cargar().then(cambio => {
+  if (cambio && /^(#\/?|#\/(preguntas|niveles-curso|como))?$/.test(location.hash)) ir();     // la portada cuenta las lecciones
+});
 if (/[?&]aporte=/.test(location.search)) A.volverDePasarela();   // deja la URL en #/aportes/listo antes de pintar
 ir();
 cuenta.iniciar();

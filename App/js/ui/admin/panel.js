@@ -5,6 +5,7 @@ import * as cuenta from '../../cuenta.js';
 export const SECCIONES = [
   ['resumen', 'Resumen', 'grafica', 'Visitas, cuentas, avance y aportes'],
   ['usuarios', 'Usuarios', 'usuarios', 'Cuentas, roles y accesos'],
+  ['contenido', 'Contenido', 'ruta', 'Niveles, bloques y lecciones de la ruta'],
   ['mensajes', 'Mensajes', 'correo', 'Plantillas, envíos y reportes'],
   ['planes', 'Planes', 'etiqueta', 'Lecciones libres y aportes'],
   ['identidad', 'Identidad', 'paleta', 'Colores, logo y textos'],

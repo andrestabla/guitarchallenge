@@ -4,7 +4,7 @@ import { icono } from './iconos.js';
 import { figura } from './figuras.js';
 import { reproducir } from './reproductor.js';
 import { montarReto, necesitaSonido, NOMBRE_COMPROBADOR } from './retos/index.js';
-import { nivel, bloqueDe, siguiente, anterior, retoPara, LECCIONES } from '../contenido/indice.js';
+import { nivel, bloqueDe, siguiente, anterior, retoPara } from '../contenido/indice.js';
 import * as P from '../progreso.js';
 import { videoDe } from '../sitio.js';
 
@@ -16,7 +16,7 @@ export function texto(tag, x) {
   return h(tag, { html: esc.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') });
 }
 
-function bloqueEnsena(b, ctx) {
+export function bloqueEnsena(b, ctx) {
   switch (b.t) {
     case 'h': return h('h2.ens-h', b.x);
     case 'p': return texto('p.ens-p', b.x);
@@ -34,6 +34,7 @@ function bloqueEnsena(b, ctx) {
       }, 'oir');
       return h('div.ens-oir', btn);
     }
+    case 'img': return /^(https:\/\/|\/img\/)/.test(b.src || '') ? h('figure.ens-fig.ens-img', h('img', { src: b.src, alt: b.alt || '', loading: 'lazy', decoding: 'async' }), b.pie ? h('figcaption', b.pie) : null) : null;
     case 'tabla': return h('div.desliza', h('table.ens-tabla', h('thead', h('tr', b.cab.map(c => h('th', c)))), h('tbody', b.filas.map(f => h('tr', f.map(c => texto('td', c)))))));
     default: return null;
   }
@@ -87,6 +88,7 @@ export function vistaLeccion(l, momento, ctx) {
 
   const ant = anterior(l.id), sig = siguiente(l.id);
   const el = h('div.vista-leccion', { 'data-metal': n.metal },
+    l.oculta ? h('p.lec-oculta', h('b', 'Vista previa'), ' Esta lección está oculta: solo la ve quien administra. ', h('a', { href: `#/admin/contenido/${l.id}` }, 'Editarla')) : null,
     h('header.lec-cabeza',
       h('div.ancho',
         h('nav.migas', { 'aria-label': 'Ubicación' }, h('a', { href: `#/nivel/${n.n}` }, `Nivel ${n.n} · `, h('span.serif', n.insignia)), h('span', '›'), h('span', b?.titulo ?? '')),
@@ -99,5 +101,4 @@ export function vistaLeccion(l, momento, ctx) {
       i < 3 ? h('a.btn.primario', { href: `#/l/${l.id}/${MOMENTOS[i + 1][0]}` }, `${MOMENTOS[i + 1][1]} →`) : sig ? h('a.btn', { href: `#/l/${sig.id}/ensena` }, `${sig.id} · ${sig.titulo} →`) : h('span')));
   return { el, desmontar: () => desmontes.forEach(f => { try { f?.(); } catch {} }) };
 }
-export const totalLecciones = LECCIONES.length;
 export { vaciar };

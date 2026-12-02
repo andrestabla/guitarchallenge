@@ -44,9 +44,15 @@ node pruebas/probar-voicings.mjs     # formas de acordes del buscador
 Hay tres roles: **estudiante** (toda cuenta nueva), **profesor** y **administración**.
 
 - `#/admin` es el panel: resumen y analítica propia sin cookies, usuarios (rol, suspensión, cortesías,
-  mensajes, notas), mensajes (plantillas con la marca, envíos a grupos y reportes de entrega), planes,
+  mensajes, notas), contenido de la ruta (ver abajo), mensajes (plantillas con la marca, envíos a grupos y reportes de entrega), planes,
   identidad (colores, logo, pie, aviso global), integraciones (Amazon SES, OpenAI, S3, YouTube Data API y
   las cuatro pasarelas), textos legales con versiones, permisos por rol y bitácora.
+- **Contenido** (`#/admin/contenido`): editar cualquier lección con vista previa en vivo, crear lecciones
+  nuevas o duplicar una, ocultar y publicar, eliminar (con papelera y restauración), cambiar el orden,
+  editar los datos y bloques de cada nivel, subir imágenes a S3, importar y exportar JSON e historial de
+  versiones de cada lección. Los archivos de `js/contenido/` no se tocan: el panel guarda una capa encima
+  (tabla `contenido`) y «Volver al original» la quita. Quien administra abre las lecciones ocultas como
+  vista previa.
 - La primera cuenta de administración se activa en `#/admin` con el código de la variable
   `CODIGO_ADMIN`. Funciona solo mientras no exista ninguna; después los roles se asignan en Usuarios.
 - `#/profesor` es la vista del profesor: clases con un código de seis letras, avance de cada estudiante

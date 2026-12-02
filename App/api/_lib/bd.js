@@ -181,6 +181,32 @@ export const preparar = () => (tablasListas ??= (async () => {
       detalle    jsonb,
       fecha      timestamptz NOT NULL DEFAULT now()
     )`;
+  // Contenido de la ruta editado desde el panel: capa sobre las lecciones del código (js/contenido).
+  //   clave 'l:1.07' (lección) o 'n:1' (datos del nivel) · origen 'base' (existe en el código) | 'nueva'
+  //   estado 'publicada' | 'oculta' | 'eliminada' · datos null = se usa la del código tal cual
+  await sql`
+    CREATE TABLE IF NOT EXISTS contenido (
+      clave       text        PRIMARY KEY,
+      nivel       int         NOT NULL,
+      origen      text        NOT NULL DEFAULT 'base',
+      estado      text        NOT NULL DEFAULT 'publicada',
+      orden       real,
+      datos       jsonb,
+      por         bigint,
+      actualizado timestamptz NOT NULL DEFAULT now()
+    )`;
+  // Cada guardado deja una versión para poder volver atrás
+  await sql`
+    CREATE TABLE IF NOT EXISTS contenido_versiones (
+      id     bigserial   PRIMARY KEY,
+      clave  text        NOT NULL,
+      estado text,
+      datos  jsonb,
+      nota   text,
+      por    bigint,
+      creado timestamptz NOT NULL DEFAULT now()
+    )`;
+  await sql`CREATE INDEX IF NOT EXISTS contenido_versiones_clave ON contenido_versiones (clave, creado DESC)`;
 })().catch(e => { tablasListas = null; throw e; }));
 
 export async function anotar(usuarioId, accion, detalle = null) {

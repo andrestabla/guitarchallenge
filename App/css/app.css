@@ -156,6 +156,9 @@ svg.mapa .tope { fill: #f2b33d; }
 .ens-tip b { font-size: 13px; }
 .ens-fig { margin: 6px 0; display: grid; gap: 8px; }
 .ens-fig figcaption { font-size: 14px; color: var(--tinta-2); }
+.ens-img img { display: block; width: 100%; max-height: 520px; object-fit: contain; border-radius: var(--radio); }
+.lec-oculta { margin: 0; padding: 10px max(5vw, 16px); background: var(--ebano); color: #fff; font-size: 14px; }
+.lec-oculta a { color: inherit; font-weight: 700; }
 .ens-oir .btn.sonando { background: var(--acento); color: var(--acento-tinta); }
 .ens-tabla { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 460px; }
 .ens-tabla th { text-align: left; font-size: 13px; color: var(--tinta-2); padding: 8px 12px 8px 0; border-bottom: 2px solid var(--tinta); white-space: nowrap; }
