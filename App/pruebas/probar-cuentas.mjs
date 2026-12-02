@@ -21,6 +21,8 @@ const auth = (await import('../api/auth/[accion].js')).default;
 const accion = a => (req, res) => { req.query = { ...req.query, accion: a }; return auth(req, res); };
 const yo = accion('yo'), salir = accion('salir'), googleProduccion = accion('google');
 const progreso = (await import('../api/progreso.js')).default;
+const admin = (await import('../api/admin.js')).default;
+const { BASE, olvidarVigencias } = await import('../api/_lib/legal.js');
 
 // Claves de prueba
 const { publicKey, privateKey } = await generateKeyPair('RS256');
@@ -64,7 +66,7 @@ function comprobar(nombre, cond, detalle) {
 }
 
 const sufijo = Math.random().toString(36).slice(2, 10);
-const SUB_A = `prueba-${sufijo}-a`, SUB_B = `prueba-${sufijo}-b`, SUB_C = `prueba-${sufijo}-c`;
+const SUB_A = `prueba-${sufijo}-a`, SUB_B = `prueba-${sufijo}-b`, SUB_C = `prueba-${sufijo}-c`, SUB_E = `prueba-${sufijo}-e`;
 const U = `prueba${sufijo}`, CORREO = `${U}@ejemplo.org`;
 const ORIGEN = { origin: 'https://www.guitarchallenge.org' };
 const pedir = (a, method, body, c, extra = {}) => llamar(accion(a), { method, body, headers: { ...ORIGEN, ...(c ? conCookie(c) : {}), ...(extra.headers || {}) }, ...extra });
@@ -324,6 +326,64 @@ try {
   comprobar('ver la foto sin sesión → 401', r.status === 401, r.status);
   r = await pedir('foto', 'DELETE', undefined, cookieC3);
   comprobar('quitar foto → 200 y sin foto', r.status === 200 && r.body.usuario.foto === null, r.body);
+
+  console.log('Políticas: aceptación y versiones');
+  const acept = async id => sql`SELECT tipo, origen, to_char(vigente, 'YYYY-MM-DD') AS v FROM aceptaciones WHERE usuario_id = ${id}::bigint ORDER BY id`;
+  let ac = await acept(idC);
+  comprobar('el registro guarda la aceptación de las dos políticas', ac.length === 2 && ac.every(a => a.origen === 'registro' && a.v === BASE.privacidad), ac);
+  r = await llamar(yo, { headers: conCookie(cookieC3) });
+  comprobar('/yo de quien se registró → politicasAlDia', r.status === 200 && r.body.usuario?.politicasAlDia === true, r.body);
+  r = await llamar(google, { method: 'POST', body: { credential: await token({ sub: SUB_E, email: 'eva.prueba@gmail.com', name: 'Eva Prueba' }) } });
+  const cookieE = cookieDe(r), idE = r.body.usuario?.id;
+  comprobar('quien entra por primera vez con Google no ha aceptado', r.status === 200 && r.body.usuario?.politicasAlDia === false, r.body);
+  r = await pedir('perfil', 'GET', undefined, cookieE);
+  comprobar('leer perfil trae el estado de las políticas', r.status === 200 && r.body.perfil?.politicas?.alDia === false && r.body.perfil.politicas.privacidad === null && r.body.perfil.politicas.vigentes?.condiciones === BASE.condiciones, r.body);
+  const PERFIL_E = { ...PERFIL, nombres: 'Eva', email: 'eva.prueba@gmail.com' };
+  r = await pedir('perfil', 'POST', PERFIL_E, cookieE);
+  comprobar('completar perfil sin aceptar las políticas → 400', r.status === 400 && /acepta/.test(r.body.error || ''), r.body);
+  comprobar('y no se guarda el perfil', (await sql`SELECT perfil_completo FROM usuarios WHERE id = ${idE}::bigint`)[0]?.perfil_completo !== true);
+  r = await pedir('perfil', 'POST', { ...PERFIL_E, acepto: true }, cookieE);
+  comprobar('completar perfil aceptando → 200 y politicasAlDia', r.status === 200 && r.body.usuario?.perfilCompleto === true && r.body.usuario.politicasAlDia === true, r.body);
+  ac = await acept(idE);
+  comprobar('se registra la aceptación del primer ingreso', ac.length === 2 && ac.every(a => a.origen === 'primer-ingreso'), ac);
+  r = await pedir('perfil', 'POST', { ...PERFIL_E, nombres: 'Eva M.' }, cookieE);
+  comprobar('ya al día: editar el perfil no pide aceptar otra vez', r.status === 200 && (await acept(idE)).length === 2, r.body);
+
+  // Una versión nueva de la política publicada desde el panel y ya vigente (BASE se corre un día atrás para poder probarlo hoy)
+  const baseAntes = { ...BASE };
+  BASE.privacidad = BASE.condiciones = (await sql`SELECT to_char(current_date - 1, 'YYYY-MM-DD') AS d`)[0].d;
+  await sql`UPDATE aceptaciones SET vigente = ${BASE.privacidad}::date WHERE usuario_id IN (${idC}::bigint, ${idE}::bigint)`;
+  const [doc] = await sql`INSERT INTO documentos (tipo, contenido, vigente, nota) VALUES ('privacidad', '<h1>Prueba</h1>', current_date, 'prueba') RETURNING id`;
+  olvidarVigencias();
+  try {
+    r = await llamar(yo, { headers: conCookie(cookieE) });
+    comprobar('versión nueva vigente → politicasAlDia false', r.status === 200 && r.body.usuario?.politicasAlDia === false, r.body);
+    r = await pedir('aceptar', 'POST', {}, cookieE);
+    comprobar('aceptar sin marcar la casilla → 400', r.status === 400, r.body);
+    r = await pedir('aceptar', 'GET', undefined, cookieE);
+    comprobar('aceptar por GET → 405', r.status === 405, r.status);
+    r = await pedir('aceptar', 'POST', { acepto: true });
+    comprobar('aceptar sin sesión → 401', r.status === 401, r.status);
+    r = await pedir('aceptar', 'POST', { acepto: true }, cookieE, { headers: { origin: 'https://evil.example.com' } });
+    comprobar('aceptar con Origin ajeno → 403', r.status === 403, r.status);
+    r = await pedir('aceptar', 'POST', { acepto: true }, cookieE);
+    comprobar('aceptar la versión nueva → 200 y al día', r.status === 200 && r.body.usuario?.politicasAlDia === true && r.body.politicas?.alDia === true && r.body.politicas.privacidad?.origen === 'actualizacion', r.body);
+
+    console.log('Reporte de aceptaciones (panel)');
+    r = await llamar(admin, { query: { r: 'aceptaciones' }, headers: conCookie(cookieE) });
+    comprobar('el reporte es solo para admin', r.status === 403 || r.status === 401, r.status);
+    await sql`UPDATE usuarios SET rol = 'admin' WHERE id = ${idE}::bigint`;
+    r = await llamar(admin, { query: { r: 'aceptaciones', q: 'prueba' }, headers: conCookie(cookieE) });
+    const fe = r.body.filas?.find(f => String(f.id) === String(idE)), fcx = r.body.filas?.find(f => String(f.id) === String(idC));
+    comprobar('reporte → Eva al día y Carla pendiente', r.status === 200 && fe?.al_dia === true && fe.p_origen === 'actualizacion' && fcx?.al_dia === false && r.body.vigentes?.privacidad > BASE.privacidad, r.body);
+    r = await llamar(admin, { query: { r: 'aceptaciones', q: 'prueba', f: 'pendiente' }, headers: conCookie(cookieE) });
+    comprobar('filtro pendientes', r.status === 200 && r.body.filas.every(f => !f.al_dia) && r.body.filas.some(f => String(f.id) === String(idC)), r.body);
+  } finally {
+    await sql`DELETE FROM documentos WHERE id = ${doc.id}`;
+    Object.assign(BASE, baseAntes);
+    olvidarVigencias();
+  }
+  await sql`DELETE FROM usuarios WHERE id = ${idE}::bigint`;
 
   console.log('Google y una cuenta con contraseña del mismo correo');
   r = await pedir('registro', 'POST', { nombres: 'Dana', apellidos: 'Prueba', email: 'dana.' + CORREO, usuario: U + 'd', clave: 'clave de dana 77', acepto: true }, null, { ip: '10.0.0.3' });

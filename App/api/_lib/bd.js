@@ -249,6 +249,17 @@ export const preparar = () => (tablasListas ??= (async () => {
       datos      text        NOT NULL,
       actualizado timestamptz NOT NULL DEFAULT now()
     )`;
+  // Aceptación de la política de privacidad y de las condiciones: una fila por documento y versión aceptada
+  await sql`
+    CREATE TABLE IF NOT EXISTS aceptaciones (
+      id         bigserial   PRIMARY KEY,
+      usuario_id bigint      NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+      tipo       text        NOT NULL,
+      vigente    date        NOT NULL,
+      origen     text        NOT NULL DEFAULT 'perfil',
+      creado     timestamptz NOT NULL DEFAULT now()
+    )`;
+  await sql`CREATE INDEX IF NOT EXISTS aceptaciones_usuario ON aceptaciones (usuario_id, tipo, vigente DESC)`;
 })().catch(e => { tablasListas = null; throw e; }));
 
 export async function anotar(usuarioId, accion, detalle = null) {

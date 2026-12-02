@@ -20,6 +20,7 @@ import { usuarioDeSesion, origenValido, ROLES } from './_lib/sesion.js';
 import { cargar, ajuste, guardarAjuste, DEFECTOS, PERMISOS, PLAN_CLAVES, INTEGRACIONES, estadoIntegraciones, guardarIntegracion, anotarPrueba, valor, SITIO } from './_lib/ajustes.js';
 import { listarPlantillas, plantilla, PLANTILLAS, VARIABLES, renderizar, variables, sustituir, enviarCorreo, cuentaSES, crearLote, procesarLote, destinatarios, correoListo, avisar } from './_lib/correo.js';
 import { pedirAWS } from './_lib/aws.js';
+import { vigencias, olvidarVigencias } from './_lib/legal.js';
 import { prepararAportes, pasarelas } from './_lib/aportes.js';
 import { limpiarLeccion, limpiarNivel, guardar as guardarContenido, ESTADOS, ID_LECCION } from './_lib/contenido.js';
 
@@ -468,6 +469,7 @@ async function guardarDocumento(b, yo) {
   if (!tipo || contenido.length < 200 || !vigente) throw error(400, 'Faltan el texto (mínimo 200 caracteres) o la fecha de vigencia');
   await sql`INSERT INTO documentos (tipo, contenido, vigente, nota, por) VALUES (${tipo}, ${contenido}, ${vigente}, ${texto(b.nota, 300) || null}, ${yo.id})`;
   await anotar(yo.id, 'documento.publicar', { tipo, vigente });
+  olvidarVigencias();            // desde su fecha de vigencia, cada cuenta debe aceptar la versión nueva
   let avisados = 0;
   if (b.notificar) {
     const p = await plantilla('documento_actualizado');
@@ -478,6 +480,41 @@ async function guardarDocumento(b, yo) {
     }
   }
   return { ok: true, avisados };
+}
+
+// Reporte de aceptaciones: quién aceptó qué versión de cada documento, y quién tiene pendiente la vigente
+async function reporteAceptaciones(q) {
+  olvidarVigencias();
+  const v = await vigencias();
+  const filtro = ['al-dia', 'pendiente'].includes(q.f) ? q.f : null;
+  const busca = texto(q.q, 80) ? `%${texto(q.q, 80).replace(/[%_\\]/g, m => '\\' + m)}%` : null;
+  const pag = Math.max(0, Math.min(1000, Number(q.pag) || 0)), tam = q.todo ? 5000 : 50;
+  const filas = await sql`
+    SELECT * FROM (
+      SELECT u.id::text, u.nombre, u.email, u.rol, u.creado, u.ultimo_ingreso,
+        p.version AS p_version, p.creado AS p_fecha, p.origen AS p_origen, c.version AS c_version, c.creado AS c_fecha, c.origen AS c_origen,
+        (coalesce(p.vigente >= ${v.privacidad}::date, false) AND coalesce(c.vigente >= ${v.condiciones}::date, false)) AS al_dia
+      FROM usuarios u
+      LEFT JOIN LATERAL (SELECT vigente, to_char(vigente, 'YYYY-MM-DD') AS version, creado, origen FROM aceptaciones a
+                         WHERE a.usuario_id = u.id AND a.tipo = 'privacidad' ORDER BY vigente DESC, creado DESC LIMIT 1) p ON true
+      LEFT JOIN LATERAL (SELECT vigente, to_char(vigente, 'YYYY-MM-DD') AS version, creado, origen FROM aceptaciones a
+                         WHERE a.usuario_id = u.id AND a.tipo = 'condiciones' ORDER BY vigente DESC, creado DESC LIMIT 1) c ON true
+      WHERE u.estado = 'activo' AND (${busca}::text IS NULL OR u.nombre ILIKE ${busca} OR u.email ILIKE ${busca})
+    ) x
+    WHERE (${filtro}::text IS NULL OR x.al_dia = (${filtro} = 'al-dia'))
+    ORDER BY x.al_dia, x.creado DESC
+    LIMIT ${tam} OFFSET ${pag * tam}`;
+  const [{ cuentas, al_dia }] = await sql`
+    SELECT count(*)::int AS cuentas, count(*) FILTER (WHERE
+      EXISTS (SELECT 1 FROM aceptaciones a WHERE a.usuario_id = u.id AND a.tipo = 'privacidad' AND a.vigente >= ${v.privacidad}::date) AND
+      EXISTS (SELECT 1 FROM aceptaciones a WHERE a.usuario_id = u.id AND a.tipo = 'condiciones' AND a.vigente >= ${v.condiciones}::date))::int AS al_dia
+    FROM usuarios u WHERE u.estado = 'activo'`;
+  const porVersion = await sql`SELECT tipo, to_char(vigente, 'YYYY-MM-DD') AS version, count(DISTINCT usuario_id)::int AS cuentas,
+      min(creado) AS primera, max(creado) AS ultima FROM aceptaciones GROUP BY tipo, vigente ORDER BY tipo, vigente DESC`;
+  const recientes = await sql`SELECT a.tipo, to_char(a.vigente, 'YYYY-MM-DD') AS version, a.origen, a.creado, u.nombre, u.email
+    FROM aceptaciones a JOIN usuarios u ON u.id = a.usuario_id ORDER BY a.creado DESC, a.id DESC LIMIT 30`;
+  return { vigentes: v, cuentas, alDia: al_dia, pendientes: cuentas - al_dia, filas, pag, tam, hayMas: filas.length === tam,
+    porVersion, recientes };
 }
 
 // ---------- Rutas ----------
@@ -524,6 +561,7 @@ export default async function handler(req, res) {
         const versiones = await sql`SELECT d.id::text, to_char(d.vigente, 'YYYY-MM-DD') AS vigente, d.nota, d.creado, u.nombre AS por, d.contenido FROM documentos d LEFT JOIN usuarios u ON u.id = d.por WHERE d.tipo = ${tipo} ORDER BY d.creado DESC LIMIT 30`;
         return ok({ tipo, versiones });
       }
+      case 'aceptaciones': return ok(await reporteAceptaciones(q));
       case 'contenido': return ok({ filas: await filasContenido() });
       case 'versiones': return ok({ versiones: await sql`SELECT v.id, v.estado, v.nota, v.creado, v.datos IS NOT NULL AS con_datos, u.nombre AS quien
         FROM contenido_versiones v LEFT JOIN usuarios u ON u.id = v.por WHERE v.clave = ${texto(q.clave, 12)} ORDER BY v.creado DESC LIMIT 40` });

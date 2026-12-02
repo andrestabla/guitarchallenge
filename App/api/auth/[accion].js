@@ -12,6 +12,7 @@
 //   POST   reenviar                                                     → vuelve a enviar el enlace para confirmar el correo
 //   GET    perfil                                                       → { perfil }
 //   POST   perfil       { nombres, apellidos, email, pais, rango_edad, genero, nivel_guitarra, intereses, usuario? }
+//   POST   aceptar      { acepto: true }                                 → acepta la versión vigente de la privacidad y las condiciones
 //   POST   clave        { actual?, nueva }                               → cambia (o crea, si entró con Google) la contraseña
 //   POST   foto         { datos: 'data:image/jpeg;base64,…' } · DELETE foto · GET foto?u=<id>
 import { sql, preparar, cuerpo, sinBD, fallo, metodoNoPermitido, anotar } from '../_lib/bd.js';
@@ -21,6 +22,7 @@ import { crearManejadorGoogle } from '../_lib/google.js';
 import { cifrarClave, claveCorrecta, crearEnlace, frenado, anotarIntento, limpiarIntentos, ipDe, TOKEN_ENLACE } from '../_lib/claves.js';
 import { limpiarNombres, limpiarCorreo, limpiarUsuario, revisarClave, limpiarPerfil, perfilDe, texto } from '../_lib/perfil.js';
 import { correoDirecto, avisar } from '../_lib/correo.js';
+import { aceptacionDe, aceptar } from '../_lib/legal.js';
 
 const google = crearManejadorGoogle();
 const error = (status, msg) => Object.assign(new Error(msg), { status });
@@ -30,6 +32,7 @@ async function usuarioCompleto(id) {
   const [u] = await sql`SELECT id, nombre, email, foto, rol, usuario, perfil_completo, email_verificado, google_sub, (clave_hash IS NOT NULL) AS clave_hash
     FROM usuarios WHERE id = ${id}`;
   await cargar();
+  u.politicas_al_dia = (await aceptacionDe(id)).alDia;
   const p = usuarioPublico(u);
   return { ...p, permisos: permisosDe(p.rol) };
 }
@@ -66,6 +69,7 @@ async function registro(req, res) {
     [u] = await sql`INSERT INTO usuarios (email, nombre, nombres, apellidos, usuario, clave_hash)
       VALUES (${email}, ${nombre}, ${nombres}, ${apellidos}, ${usuario}, ${await cifrarClave(clave)}) RETURNING id, nombre, email, usuario`;
   } catch (e) { if (e.code === '23505') throw error(409, 'Ese usuario ya existe: elige otro'); throw e; }
+  await aceptar(u.id, 'registro');
   const usuarioRes = await abrirSesion(req, res, u.id);
   await enviarVerificacion(u);
   await avisar('bienvenida', u.id, { enlace: '/#/ruta' });
@@ -152,12 +156,14 @@ async function pendiente(id) {
 async function leerPerfil(id) {
   const [f] = await sql`SELECT id, nombre, nombres, apellidos, email, usuario, foto, foto_propia, pais, rango_edad, genero, nivel_guitarra, intereses,
       perfil_completo, email_verificado, google_sub, (clave_hash IS NOT NULL) AS clave_hash FROM usuarios WHERE id = ${id}`;
-  return perfilDe({ ...f, correo_pendiente: await pendiente(id) });
+  return { ...perfilDe({ ...f, correo_pendiente: await pendiente(id) }), politicas: await aceptacionDe(id) };
 }
 
 async function guardarPerfil(req, yo) {
   const b = cuerpo(req) || {};
   const d = limpiarPerfil(b);
+  const debeAceptar = !(await aceptacionDe(yo.id)).alDia;
+  if (debeAceptar && b.acepto !== true) throw error(400, 'Para continuar, lee y acepta la política de privacidad y las condiciones del servicio');
   const [actual] = await sql`SELECT email, usuario FROM usuarios WHERE id = ${yo.id}`;
   let usuario = actual.usuario;
   if (b.usuario != null && texto(b.usuario, 40) !== '' && texto(b.usuario, 40).toLowerCase() !== (actual.usuario || '')) {
@@ -179,6 +185,7 @@ async function guardarPerfil(req, yo) {
         pais = ${d.pais}, rango_edad = ${d.rango_edad}, genero = ${d.genero}, nivel_guitarra = ${d.nivel_guitarra}, intereses = ${d.intereses},
         perfil_completo = true WHERE id = ${yo.id}`;
   } catch (e) { if (e.code === '23505') throw error(409, 'Ese usuario ya existe: elige otro'); throw e; }
+  if (debeAceptar) { await aceptar(yo.id, 'primer-ingreso'); await anotar(yo.id, 'cuenta.acepto_politicas', { origen: 'primer-ingreso' }); }
   return { perfil: await leerPerfil(yo.id), usuario: await usuarioCompleto(yo.id), correoPendiente };
 }
 
@@ -232,7 +239,7 @@ export default async function handler(req, res) {
   const accion = String(req.query?.accion || '');
   if (accion === 'google') return google(req, res);
   res.setHeader('Cache-Control', 'no-store');
-  const metodos = { yo: ['GET', 'DELETE'], salir: ['POST'], perfil: ['GET', 'POST'], foto: ['GET', 'POST', 'DELETE'], clave: ['POST'], reenviar: ['POST'] };
+  const metodos = { yo: ['GET', 'DELETE'], salir: ['POST'], perfil: ['GET', 'POST'], foto: ['GET', 'POST', 'DELETE'], clave: ['POST'], reenviar: ['POST'], aceptar: ['POST'] };
   const permitidos = metodos[accion] || (PUBLICAS.has(accion) ? ['POST'] : null);
   if (!permitidos) return res.status(404).json({ error: 'No encontrado' });
   if (!permitidos.includes(req.method)) return metodoNoPermitido(res, permitidos.join(', '));
@@ -260,6 +267,11 @@ export default async function handler(req, res) {
     let r;
     if (accion === 'perfil') r = req.method === 'GET' ? { perfil: await leerPerfil(yo.id) } : await guardarPerfil(req, yo);
     else if (accion === 'clave') r = await cambiarClave(req, res, yo);
+    else if (accion === 'aceptar') {
+      if ((cuerpo(req) || {}).acepto !== true) throw error(400, 'Marca la casilla para aceptar la política de privacidad y las condiciones');
+      if (!(await aceptacionDe(yo.id)).alDia) { await aceptar(yo.id, 'actualizacion'); await anotar(yo.id, 'cuenta.acepto_politicas', { origen: 'actualizacion' }); }
+      r = { ok: true, politicas: await aceptacionDe(yo.id), usuario: await usuarioCompleto(yo.id) };
+    }
     else if (accion === 'foto') r = req.method === 'POST' ? await subirFoto(req, yo) : await quitarFoto(yo);
     else if (accion === 'reenviar') {
       if (yo.emailVerificado) return res.status(200).json({ ok: true, yaVerificado: true });

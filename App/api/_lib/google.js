@@ -4,6 +4,7 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { sql, preparar, cuerpo, sinBD, fallo, metodoNoPermitido } from './bd.js';
 import { crearSesion, ponerCookie, origenValido, usuarioPublico, cerrarTodas } from './sesion.js';
+import { aceptacionDe } from './legal.js';
 import { avisar } from './correo.js';
 import { cargar, permisosDe } from './ajustes.js';
 
@@ -67,6 +68,7 @@ export function crearManejadorGoogle({ claves, clientId } = {}) {
           if (!otra.email_verificado) {
             // Nadie había confirmado ese correo: pudo crearla otra persona. Su contraseña y sus sesiones dejan de valer.
             await sql`UPDATE usuarios SET clave_hash = NULL, perfil_completo = false WHERE id = ${id}`;
+            await sql`DELETE FROM aceptaciones WHERE usuario_id = ${id}`;     // las políticas las acepta quien es dueño del correo
             await cerrarTodas(id);
           }
           await sql`UPDATE usuarios SET google_sub = ${p.sub}, email_verificado = true,
@@ -86,6 +88,7 @@ export function crearManejadorGoogle({ claves, clientId } = {}) {
       ponerCookie(req, res, token);
       await cargar();
       if (nuevo) await avisar('bienvenida', u.id, { enlace: '/#/ruta' });
+      u.politicas_al_dia = (await aceptacionDe(u.id)).alDia;
       const usuario = usuarioPublico(u);
       return res.status(200).json({ usuario: { ...usuario, permisos: permisosDe(usuario.rol) } });
     } catch (e) { return fallo(res, 'auth/google', e); }

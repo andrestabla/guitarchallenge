@@ -481,3 +481,13 @@ a.cnt-tit:hover { text-decoration: underline; }
   .clase-codigo-txt { font-size: 34px; }
   .adm-graf { height: 200px; }
 }
+
+/* Aceptaciones de la política y las condiciones */
+.adm-legal-celda { display: grid; gap: 2px; min-width: 0; }
+.adm-legal-celda .nota { font-size: 13px; }
+.adm-legal-estado { justify-self: start; display: inline-flex; padding: 2px 8px; border-radius: var(--radio-s); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.adm-legal-estado.al-dia { background: var(--ok-fondo); color: var(--ok); }
+.adm-legal-estado.pendiente { background: var(--aviso-fondo); color: var(--aviso); }
+.adm-tabla-legal td:first-child { min-width: 180px; }
+.adm-tabla-corta td:nth-child(2) { white-space: nowrap; }
+.adm-legal-pie { display: grid; gap: 16px; }

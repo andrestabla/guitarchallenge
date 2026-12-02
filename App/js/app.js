@@ -8,7 +8,7 @@ import { vistaLeccion, MOMENTOS } from './ui/leccion.js';
 import { vistaInicio } from './ui/inicio.js';
 import { vistaEntrar, pintarCuenta, bloqueGoogle } from './ui/entrar.js';
 import { vistaRegistro, vistaRecuperar, vistaRestablecer, vistaVerificar } from './ui/acceso.js';
-import { vistaPerfil } from './ui/perfil.js';
+import { vistaPerfil, vistaPoliticas } from './ui/perfil.js';
 import { icono } from './ui/iconos.js';
 import * as P from './progreso.js';
 import * as cuenta from './cuenta.js';
@@ -125,8 +125,8 @@ async function vistaExterna(modulo, fn, resto) {
 const PRIVADA = /^#\/(ruta|nivel|l|admin|profesor|clases|unirse|perfil)\b/;
 // Páginas de acceso: con la sesión abierta no tienen sentido y llevan a la ruta
 const ACCESO = /^#\/(entrar|crear-cuenta|recuperar)$/;
-// Primer ingreso: hasta completar el perfil, las páginas privadas muestran el formulario del perfil
-const sinPerfil = () => { const u = cuenta.estado().usuario; return !!u && !u.perfilCompleto; };
+// Primer ingreso: hasta completar el perfil y aceptar la privacidad y las condiciones vigentes, las páginas privadas muestran ese paso
+const sinPerfil = () => { const u = cuenta.estado().usuario; return !!u && (!u.perfilCompleto || !u.politicasAlDia); };
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 function puedeEntrar() {
   const e = cuenta.estado();
@@ -155,7 +155,8 @@ async function irA(hash) {
   if (PRIVADA.test(hash) && !puedeEntrar()) {
     seccion = 'ruta'; v = vistaEntrar(hash, ctx); document.title = 'Entrar · Guitar Challenge';
   } else if (PRIVADA.test(hash) && sinPerfil()) {
-    v = vistaPerfil({ primero: true, destino: hash }); document.title = 'Tu perfil · Guitar Challenge';
+    if (!cuenta.estado().usuario.perfilCompleto) { v = vistaPerfil({ primero: true, destino: hash }); document.title = 'Tu perfil · Guitar Challenge'; }
+    else { v = vistaPoliticas({ destino: hash }); document.title = 'Privacidad y condiciones · Guitar Challenge'; }
   } else if (/^#\/perfil$/.test(hash)) {
     v = vistaPerfil(); document.title = 'Mi perfil · Guitar Challenge';
   } else if ((m = /^#\/l\/([\d.]+)(?:\/(\w+))?$/.exec(hash)) && lecc(m[1]) && MOMENTOS.some(x => x[0] === (m[2] ??= 'ensena'))) {

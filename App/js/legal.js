@@ -17,3 +17,16 @@ if (tipo && art) {
     })
     .catch(() => {});
 }
+
+// Correo de contacto: el que está en la identidad del sitio (panel → Identidad)
+fetch('/api/sitio?r=identidad', { headers: { accept: 'application/json' } })
+  .then(r => (r.ok ? r.json() : null))
+  .then(d => {
+    const c = d?.contacto;
+    if (!c || !/^[^\s@<>"]+@[^\s@<>"]+$/.test(c)) return;
+    document.querySelectorAll('.dato-contacto').forEach(s => {
+      const a = document.createElement('a'); a.href = `mailto:${c}`; a.textContent = c;
+      s.replaceChildren('al correo ', a);
+    });
+  })
+  .catch(() => {});

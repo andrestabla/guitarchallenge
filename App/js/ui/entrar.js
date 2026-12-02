@@ -46,8 +46,8 @@ export function vistaEntrar(destino) {
   return { el };
 }
 
-// Confirmación para borrar la cuenta, dentro del diálogo de la app
-function confirmarBorrado() {
+// Confirmación para borrar la cuenta, dentro del diálogo de la app (el botón está al final de «Mi perfil»)
+export function confirmarBorrado() {
   const dlg = document.getElementById('dialogo');
   const estado = h('p.dlg-estado', { role: 'status' });
   const borrar = h('button.btn.peligro', { type: 'button', onclick: async () => {
@@ -90,8 +90,7 @@ export function pintarCuenta(ranura, e) {
     h('button', { type: 'button', role: 'menuitem', onclick: async ev => {
       const b = ev.currentTarget; b.disabled = true; b.lastChild.textContent = 'Saliendo…';
       await cuenta.salir(); location.replace('/');
-    } }, ico('salir'), h('span', 'Salir')),
-    h('button.cuenta-borrar', { type: 'button', role: 'menuitem', onclick: () => { cerrar(); confirmarBorrado(); } }, ico('cerrar'), 'Borrar mi cuenta'));
+    } }, ico('salir'), h('span', 'Salir')));
   const boton = h('button.cuenta-btn', { type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false', title: u.email }, avatar, h('span.solo-ancho', nombre));
   const cerrar = () => { menu.hidden = true; boton.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', fuera); };
   const fuera = ev => { if (!ranura.contains(ev.target)) cerrar(); };

@@ -2,6 +2,7 @@
 // En la base de datos solo se guarda su SHA-256, con fecha de expiración. No hace falta ningún secreto.
 import { randomBytes, createHash } from 'node:crypto';
 import { sql, preparar } from './bd.js';
+import { vigencias } from './legal.js';
 
 export const COOKIE = 'gc_sesion';
 export const DURACION_S = 60 * 24 * 60 * 60;        // 60 días
@@ -50,17 +51,22 @@ export async function crearSesion(usuarioId) {
 }
 
 export const ROLES = ['estudiante', 'profesor', 'admin'];
-// Lo que el navegador sabe del usuario. perfilCompleto: ya llenó el perfil del primer ingreso.
+// Lo que el navegador sabe del usuario. perfilCompleto: ya llenó el perfil del primer ingreso;
+// politicasAlDia: aceptó la versión vigente de la política de privacidad y de las condiciones.
 const publico = f => ({ id: String(f.id), nombre: f.nombre, email: f.email, foto: f.foto || null, rol: ROLES.includes(f.rol) ? f.rol : 'estudiante',
-  usuario: f.usuario || null, perfilCompleto: !!f.perfil_completo, emailVerificado: !!f.email_verificado, conGoogle: !!f.google_sub, conClave: !!f.clave_hash });
+  usuario: f.usuario || null, perfilCompleto: !!f.perfil_completo, emailVerificado: !!f.email_verificado, conGoogle: !!f.google_sub, conClave: !!f.clave_hash,
+  politicasAlDia: !!f.politicas_al_dia });
 
 // Usuario de la sesión de esta petición, o null. Una cuenta suspendida no tiene sesión.
 export async function usuarioDeSesion(req) {
   const token = leerCookies(req)[COOKIE];
   if (!token || !TOKEN.test(token)) return null;
   await preparar();
+  const v = await vigencias();
   const [f] = await sql`
-    SELECT u.id, u.nombre, u.email, u.foto, u.rol, u.usuario, u.perfil_completo, u.email_verificado, u.google_sub, (u.clave_hash IS NOT NULL) AS clave_hash
+    SELECT u.id, u.nombre, u.email, u.foto, u.rol, u.usuario, u.perfil_completo, u.email_verificado, u.google_sub, (u.clave_hash IS NOT NULL) AS clave_hash,
+      (EXISTS (SELECT 1 FROM aceptaciones a WHERE a.usuario_id = u.id AND a.tipo = 'privacidad' AND a.vigente >= ${v.privacidad}::date)
+       AND EXISTS (SELECT 1 FROM aceptaciones a WHERE a.usuario_id = u.id AND a.tipo = 'condiciones' AND a.vigente >= ${v.condiciones}::date)) AS politicas_al_dia
     FROM sesiones s JOIN usuarios u ON u.id = s.usuario_id
     WHERE s.token_hash = ${hash(token)} AND s.expira > now() AND u.estado = 'activo'`;
   return f ? publico(f) : null;

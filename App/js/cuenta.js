@@ -142,3 +142,4 @@ export const guardarPerfil = datos => llamar('perfil', 'POST', datos);
 export const cambiarClave = (actual, nueva) => llamar('clave', 'POST', { actual, nueva });
 export const subirFoto = datos => llamar('foto', 'POST', { datos });
 export const quitarFoto = () => llamar('foto', 'DELETE');
+export const aceptarPoliticas = () => llamar('aceptar', 'POST', { acepto: true });

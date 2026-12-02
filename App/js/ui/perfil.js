@@ -3,6 +3,7 @@
 import { h, vaciar, cargador } from './piezas.js';
 import * as cuenta from '../cuenta.js';
 import { fld, entrada, clave, alEnviar } from './acceso.js';
+import { confirmarBorrado } from './entrar.js';
 import { INTERESES, EDADES, GENEROS, NIVELES_GUITARRA, PAISES, PAISES_PRIMERO, USUARIO, CLAVE_MIN, etiqueta } from '../perfil-opciones.js';
 
 let nombrePais = c => c;
@@ -82,6 +83,50 @@ function bloqueFoto(p, alCambiar) {
   return caja;
 }
 
+// ---------- Privacidad y condiciones ----------
+const largaFecha = v => new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(v));
+const fechaCorta = v => new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(v));
+const leer = () => h('p.perfil-legal-leer',
+  h('a.btn.mini', { href: '/privacidad', target: '_blank', rel: 'noopener' }, 'Leer la política de privacidad'),
+  h('a.btn.mini', { href: '/condiciones', target: '_blank', rel: 'noopener' }, 'Leer las condiciones del servicio'));
+const ESENCIAL = [
+  ['Tus datos son para tu ruta. ', 'Guardamos tu perfil y tu avance para mostrarte tu ruta y adaptarla. No los vendemos, no los compartimos con fines comerciales y no hay publicidad.'],
+  ['El micrófono no graba. ', 'El sonido se analiza en tu equipo y nunca sale de él.'],
+  ['Las 10 primeras lecciones son libres. ', 'Desde la 1.11 la ruta sigue con un aporte; los planes se renuevan solos hasta que canceles la renovación.'],
+  ['Tú decides. ', 'Ves, corriges y borras tus datos desde «Mi perfil», cuando quieras.'],
+  ['Menores de edad, ', 'con el permiso y el acompañamiento de su madre, padre o acudiente.'],
+];
+// Para aceptar: lo esencial, los enlaces a los textos completos y la casilla
+function bloqueAceptar(pol) {
+  const casilla = h('input', { type: 'checkbox', name: 'acepto', id: 'perfil-acepto', required: true });
+  const cambio = pol && (pol.privacidad || pol.condiciones);
+  const el = h('section.perfil-legal',
+    h('h2', cambio ? 'Actualizamos la privacidad y las condiciones' : 'Privacidad y condiciones'),
+    h('p.nota', cambio
+      ? `Hay versiones nuevas: la política de privacidad del ${largaFecha(pol.vigentes.privacidad)} y las condiciones del ${largaFecha(pol.vigentes.condiciones)}. Léelas y acéptalas para seguir con tu ruta.`
+      : 'Antes de seguir, lee la política de privacidad y las condiciones del servicio. Lo esencial:'),
+    h('ul.perfil-legal-lista', ESENCIAL.map(([b, t]) => h('li', h('b', b), t))),
+    leer(),
+    h('label.casilla.perfil-legal-casilla', casilla, h('span', 'He leído y acepto la ', h('a', { href: '/privacidad', target: '_blank', rel: 'noopener' }, 'política de privacidad'),
+      ' y las ', h('a', { href: '/condiciones', target: '_blank', rel: 'noopener' }, 'condiciones del servicio'), '.')));
+  return { el, casilla };
+}
+// Para consultar en «Mi perfil»: qué versión aceptó y cuándo
+function bloqueConsultar(pol) {
+  const linea = (nombre, a) => h('li', h('b', nombre), a
+    ? ` · versión del ${largaFecha(a.version)}, aceptada el ${fechaCorta(a.fecha)}.`
+    : ' · sin aceptar todavía.');
+  return h('section.perfil-legal',
+    h('h2', 'Privacidad y condiciones'),
+    h('p.nota', 'Puedes volver a leerlas cuando quieras. Si cambian, te avisaremos y te pediremos aceptarlas de nuevo.'),
+    h('ul.perfil-legal-lista', linea('Política de privacidad', pol.privacidad), linea('Condiciones del servicio', pol.condiciones)),
+    leer());
+}
+const irA = destino => {
+  const ir = destino && !/^#\/(perfil|entrar|crear-cuenta)/.test(destino) ? destino : '#/ruta';
+  if (location.hash === ir) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = ir;
+};
+
 function formPerfil(p, { primero, destino }) {
   const nombres = entrada('nombres', { autocomplete: 'given-name', max: 80, value: p.nombres });
   const apellidos = entrada('apellidos', { autocomplete: 'family-name', max: 80, value: p.apellidos });
@@ -99,6 +144,7 @@ function formPerfil(p, { primero, destino }) {
     try { await cuenta.reenviarVerificacion(); b.replaceWith('Te enviamos el enlace: revisa tu correo.'); } catch (e) { b.replaceWith(e.message); }
   } }, 'Enviarme el enlace otra vez') : null;
 
+  const acepta = p.politicas && !p.politicas.alDia ? bloqueAceptar(p.politicas) : null;
   const boton = h('button.btn.primario.grande', { type: 'submit' }, primero ? 'Guardar y empezar' : 'Guardar cambios');
   const aviso = h('p.form-aviso', { role: 'alert' });
   const form = h('form.form-cuenta.perfil-form', { novalidate: true },
@@ -112,7 +158,7 @@ function formPerfil(p, { primero, destino }) {
     h('div.fld-par', fld('Género', lista('genero', GENEROS, p.genero, 'Elige una opción')),
       fld('Nivel con la guitarra', lista('nivel_guitarra', NIVELES_GUITARRA, p.nivel_guitarra, 'Elige tu nivel'))),
     fld('Intereses musicales', multiple('intereses', INTERESES, p.intereses, 'Elige uno o varios estilos')),
-    aviso, h('div.fila', boton));
+    acepta?.el, aviso, h('div.fila', boton));
   alEnviar(form, boton, aviso, async d => {
     const datos = { nombres: d.get('nombres'), apellidos: d.get('apellidos'), email: d.get('email'), pais: d.get('pais') || '', rango_edad: d.get('rango_edad') || '',
       genero: d.get('genero') || '', nivel_guitarra: d.get('nivel_guitarra') || '', intereses: d.getAll('intereses') };
@@ -124,12 +170,12 @@ function formPerfil(p, { primero, destino }) {
       .find(([k]) => !String(datos[k] || '').trim());
     if (falta) throw new Error(`Falta ${falta[1]}`);
     if (!datos.intereses.length) throw new Error('Elige al menos un interés musical');
-    const r = await cuenta.guardarPerfil(datos);
-    if (primero) {
-      const ir = destino && !/^#\/(perfil|entrar|crear-cuenta)/.test(destino) ? destino : '#/ruta';
-      if (location.hash === ir) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = ir;
-      return;
+    if (acepta) {
+      if (!acepta.casilla.checked) throw new Error('Para continuar, lee y acepta la política de privacidad y las condiciones del servicio');
+      datos.acepto = true;
     }
+    const r = await cuenta.guardarPerfil(datos);
+    if (primero) { irA(destino); return; }
     aviso.className = 'form-aviso bien';
     aviso.textContent = r.correoPendiente ? `Guardado. Te enviamos un enlace a ${r.correoPendiente} para confirmar el correo nuevo.` : 'Guardado.';
   }, { texto: 'Guardando…' });
@@ -154,6 +200,33 @@ function formClave(p) {
   return form;
 }
 
+// Zona para borrar la cuenta, al final de «Mi perfil»
+const bloqueBorrar = () => h('div.panel.perfil-panel.perfil-peligro',
+  h('h2', 'Borrar mi cuenta'),
+  h('p.nota', 'Se borran tu perfil, tu foto, todo tu avance (púas, lecciones e insignias), tus clases y el registro de tus aportes. No se puede deshacer. Si tu aporte se renueva solo, cancela antes la renovación: borrar la cuenta no la cancela.'),
+  h('div.fila', h('button.btn.peligro', { type: 'button', onclick: () => confirmarBorrado() }, 'Borrar mi cuenta')));
+
+// Cuando el perfil ya está completo pero cambió la versión de la privacidad o de las condiciones
+export function vistaPoliticas({ destino = '' } = {}) {
+  const cuerpo = h('div.perfil-cuerpo', cargador('Cargando…'));
+  const el = h('div.perfil',
+    h('section.perfil-banda', h('div.ancho', h('h1', 'Antes de seguir'), h('p.bajada', 'Lee y acepta la política de privacidad y las condiciones del servicio para continuar con tu ruta.'))),
+    h('div.ancho', cuerpo));
+  cuenta.leerPerfil().then(({ perfil }) => {
+    if (perfil.politicas?.alDia) { irA(destino); return; }
+    const acepta = bloqueAceptar(perfil.politicas);
+    const boton = h('button.btn.primario.grande', { type: 'submit' }, 'Aceptar y seguir');
+    const aviso = h('p.form-aviso', { role: 'alert' });
+    const form = h('form.form-cuenta.perfil-form', { novalidate: true }, acepta.el, aviso, h('div.fila', boton));
+    alEnviar(form, boton, aviso, async () => {
+      if (!acepta.casilla.checked) throw new Error('Marca la casilla para aceptar la política de privacidad y las condiciones');
+      await cuenta.aceptarPoliticas(); irA(destino);
+    }, { texto: 'Guardando…' });
+    vaciar(cuerpo).append(h('div.panel.perfil-panel', form));
+  }).catch(e => { vaciar(cuerpo).append(h('p.form-aviso.mal', { role: 'alert' }, e.message)); });
+  return { el };
+}
+
 export function vistaPerfil({ primero = false, destino = '' } = {}) {
   const cuerpo = h('div.perfil-cuerpo', cargador('Cargando tu perfil…'));
   const el = h('div.perfil',
@@ -161,13 +234,15 @@ export function vistaPerfil({ primero = false, destino = '' } = {}) {
       h('h1', primero ? 'Cuéntanos de ti' : 'Mi perfil'),
       h('p.bajada', primero
         ? 'Antes de empezar tu ruta, completa tu perfil. Con tu nivel y tus gustos te sugerimos por dónde ir. Solo la foto es opcional.'
-        : 'Tus datos, tu foto y tu contraseña.'))),
+        : 'Tus datos, tu foto, tu contraseña y las políticas que aceptaste.'))),
     h('div.ancho', cuerpo));
   cuenta.leerPerfil().then(({ perfil }) => {
     let p = perfil;
     vaciar(cuerpo).append(
       h('div.panel.perfil-panel', bloqueFoto(p, n => { p = n; }), formPerfil(p, { primero, destino })),
-      primero ? null : h('div.panel.perfil-panel', formClave(p)));
+      primero ? null : h('div.panel.perfil-panel', formClave(p)),
+      primero || !p.politicas?.alDia ? null : h('div.panel.perfil-panel', bloqueConsultar(p.politicas)),
+      primero ? null : bloqueBorrar());
   }).catch(e => { vaciar(cuerpo).append(h('p.form-aviso.mal', { role: 'alert' }, e.message)); });
   return { el };
 }

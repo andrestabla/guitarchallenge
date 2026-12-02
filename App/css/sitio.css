@@ -265,7 +265,6 @@
 }
 
 /* Borrar cuenta y páginas legales */
-.cuenta-menu .cuenta-borrar { color: var(--mal); border-top: 1px solid var(--linea); border-radius: 0 0 var(--radio-s) var(--radio-s); margin-top: 4px; }
 .btn.peligro { background: var(--mal); border-color: var(--mal); color: #fff; }
 .btn.peligro:hover { filter: brightness(.92); }
 .legal { padding-block: 48px 72px; }
@@ -383,3 +382,11 @@ select.campo option { color: var(--tinta); }
 .otras-formas { margin: 0; font-size: 15px; }
 .banda-entrar .otras-formas { color: rgba(244, 238, 230, .82); }
 .banda-entrar .otras-formas a { color: #f4eee6; }
+.perfil-legal { display: grid; gap: 12px; padding-top: 20px; border-top: 1px solid var(--linea); }
+.perfil-panel > .perfil-legal:first-child, .perfil-form > .perfil-legal:first-child { padding-top: 0; border-top: 0; }
+.perfil-legal h2 { margin: 0; font-size: 22px; }
+.perfil-legal-lista { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 16px; }
+.perfil-legal-leer { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.perfil-legal-casilla { padding: 12px 14px; border-radius: var(--radio); background: var(--fondo-2); font-weight: 600; }
+.perfil-peligro { border-color: var(--mal); }
+.perfil-peligro h2 { margin: 0; font-size: 22px; color: var(--mal); }
