@@ -129,7 +129,7 @@ export const NIVEL = {
         'Limpiar con alcohol o productos de cocina: resecan la madera y el acabado. Usa un paño seco.',
         'Esperar a que una cuerda se reviente para cambiar el juego: las cuerdas viejas no afinan bien y suenan apagadas.'
       ],
-      video: { titulo: 'Cuida tu guitarra: lo básico', minutos: 4, puntos: [
+      video: { titulo: 'Cuida tu guitarra: lo básico', minutos: 2, puntos: [
         'Dónde guardarla y dónde nunca dejarla.',
         'Limpieza de cuerdas y diapasón en un minuto.',
         'Cómo saber que tus cuerdas ya están viejas.',
