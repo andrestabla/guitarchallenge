@@ -1,4 +1,4 @@
-// Cuenta del estudiante: ingreso solo con Google. La primera vez que alguien entra, se le crea la cuenta.
+// Cuenta del estudiante: se entra con Google o con usuario y contraseña. La primera vez se llena el perfil.
 // Sin client id configurado, o sin API (servidor local en Python), la app sigue funcionando sin cuentas:
 // estado().configurado es false y nada lanza errores.
 //
@@ -8,6 +8,9 @@
 //   pintarBotonGoogle(el, opciones)  → Promise<boolean>   pinta el botón oficial de Google en el elemento
 //   salir()                          → Promise<void>
 //   borrarCuenta()                   → Promise<boolean>   borra la cuenta, sus sesiones y su avance en el servidor
+//   registrar(datos) · entrarConClave(usuario, clave) · recuperar(usuario) · restablecer(token, clave) · verificar(token)
+//   leerPerfil() · guardarPerfil(datos) · cambiarClave(actual, nueva) · subirFoto(dataURL) · quitarFoto() · reenviarVerificacion()
+//     → Promise<datos de la respuesta>; si el servidor responde con error, lanza un Error con su mensaje
 const GSI = 'https://accounts.google.com/gsi/client';
 
 let est = { usuario: null, configurado: false, listo: false, enLinea: false, error: null };
@@ -116,3 +119,26 @@ export async function borrarCuenta() {
   poner({ usuario: null, error: null });
   return true;
 }
+
+// ---------- Usuario y contraseña, perfil ----------
+async function llamar(accion, metodo = 'POST', datos) {
+  let r, d;
+  try {
+    ({ r, datos: d } = await pedirJSON(`/api/auth/${accion}`, metodo === 'GET' ? {} : {
+      method: metodo, headers: { 'content-type': 'application/json' }, body: datos === undefined ? undefined : JSON.stringify(datos) }));
+  } catch { throw new Error('Sin conexión con el servidor. Revisa tu internet e inténtalo de nuevo.'); }
+  if (!r.ok) throw Object.assign(new Error(d?.error || 'No se pudo completar. Inténtalo de nuevo.'), { status: r.status });
+  if (d?.usuario) poner({ usuario: d.usuario, enLinea: true, error: null });
+  return d || {};
+}
+export const registrar = datos => llamar('registro', 'POST', datos);
+export const entrarConClave = (usuario, clave) => llamar('entrar', 'POST', { usuario, clave });
+export const recuperar = usuario => llamar('recuperar', 'POST', { usuario });
+export const restablecer = (token, clave) => llamar('restablecer', 'POST', { token, clave });
+export const verificar = token => llamar('verificar', 'POST', { token });
+export const reenviarVerificacion = () => llamar('reenviar', 'POST');
+export const leerPerfil = () => llamar('perfil', 'GET');
+export const guardarPerfil = datos => llamar('perfil', 'POST', datos);
+export const cambiarClave = (actual, nueva) => llamar('clave', 'POST', { actual, nueva });
+export const subirFoto = datos => llamar('foto', 'POST', { datos });
+export const quitarFoto = () => llamar('foto', 'DELETE');

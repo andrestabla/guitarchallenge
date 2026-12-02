@@ -3,7 +3,7 @@
 // crearManejadorGoogle({ claves }) desde código; no hay ninguna vía por entorno ni por petición para cambiarlas.
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { sql, preparar, cuerpo, sinBD, fallo, metodoNoPermitido } from './bd.js';
-import { crearSesion, ponerCookie, origenValido, usuarioPublico } from './sesion.js';
+import { crearSesion, ponerCookie, origenValido, usuarioPublico, cerrarTodas } from './sesion.js';
 import { avisar } from './correo.js';
 import { cargar, permisosDe } from './ajustes.js';
 
@@ -48,16 +48,44 @@ export function crearManejadorGoogle({ claves, clientId } = {}) {
     try {
       await preparar();
       const email = texto(p.email, 320).toLowerCase(), nombre = texto(p.name, 200) || email.split('@')[0], foto = fotoSegura(p.picture);
-      const [u] = await sql`
-        INSERT INTO usuarios (google_sub, email, nombre, foto) VALUES (${p.sub}, ${email}, ${nombre}, ${foto})
-        ON CONFLICT (google_sub) DO UPDATE
-          SET email = EXCLUDED.email, nombre = EXCLUDED.nombre, foto = EXCLUDED.foto, ultimo_ingreso = now()
-        RETURNING id, nombre, email, foto, rol, estado, (xmax = 0) AS nuevo`;
+      let id, nuevo = false;
+      const [ya] = await sql`SELECT id FROM usuarios WHERE google_sub = ${p.sub}`;
+      if (ya) {
+        // Mientras no llene su perfil, el nombre y el correo siguen a Google; la foto, mientras no suba una propia
+        id = ya.id;
+        await sql`UPDATE usuarios SET
+            email = CASE WHEN perfil_completo THEN email ELSE ${email} END,
+            nombre = CASE WHEN perfil_completo THEN nombre ELSE ${nombre} END,
+            foto = CASE WHEN foto_propia THEN foto ELSE ${foto} END,
+            ultimo_ingreso = now()
+          WHERE id = ${id}`;
+      } else {
+        // ¿Ya hay una cuenta con usuario y contraseña con este correo? Google demuestra que el correo es suyo: se unen.
+        const [otra] = await sql`SELECT id, email_verificado FROM usuarios WHERE google_sub IS NULL AND lower(email) = ${email} ORDER BY id LIMIT 1`;
+        if (otra) {
+          id = otra.id;
+          if (!otra.email_verificado) {
+            // Nadie había confirmado ese correo: pudo crearla otra persona. Su contraseña y sus sesiones dejan de valer.
+            await sql`UPDATE usuarios SET clave_hash = NULL, perfil_completo = false WHERE id = ${id}`;
+            await cerrarTodas(id);
+          }
+          await sql`UPDATE usuarios SET google_sub = ${p.sub}, email_verificado = true,
+              foto = CASE WHEN foto_propia THEN foto ELSE ${foto} END, ultimo_ingreso = now() WHERE id = ${id}`;
+        } else {
+          const [f] = await sql`
+            INSERT INTO usuarios (google_sub, email, nombre, foto, email_verificado) VALUES (${p.sub}, ${email}, ${nombre}, ${foto}, true)
+            ON CONFLICT (google_sub) DO UPDATE SET ultimo_ingreso = now()
+            RETURNING id, (xmax = 0) AS nuevo`;
+          id = f.id; nuevo = f.nuevo;
+        }
+      }
+      const [u] = await sql`SELECT id, nombre, email, foto, rol, estado, usuario, perfil_completo, email_verificado, google_sub,
+          (clave_hash IS NOT NULL) AS clave_hash FROM usuarios WHERE id = ${id}`;
       if (u.estado !== 'activo') return res.status(403).json({ error: 'Esta cuenta está suspendida. Escríbenos si crees que es un error.' });
       const token = await crearSesion(u.id);
       ponerCookie(req, res, token);
       await cargar();
-      if (u.nuevo) await avisar('bienvenida', u.id, { enlace: '/#/ruta' });
+      if (nuevo) await avisar('bienvenida', u.id, { enlace: '/#/ruta' });
       const usuario = usuarioPublico(u);
       return res.status(200).json({ usuario: { ...usuario, permisos: permisosDe(usuario.rol) } });
     } catch (e) { return fallo(res, 'auth/google', e); }

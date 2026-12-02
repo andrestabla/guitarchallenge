@@ -6,7 +6,9 @@ import * as capa from './contenido/capa.js';
 import { vistaPortada } from './ui/portada.js';
 import { vistaLeccion, MOMENTOS } from './ui/leccion.js';
 import { vistaInicio } from './ui/inicio.js';
-import { vistaEntrar, pintarCuenta } from './ui/entrar.js';
+import { vistaEntrar, pintarCuenta, bloqueGoogle } from './ui/entrar.js';
+import { vistaRegistro, vistaRecuperar, vistaRestablecer, vistaVerificar } from './ui/acceso.js';
+import { vistaPerfil } from './ui/perfil.js';
 import { icono } from './ui/iconos.js';
 import * as P from './progreso.js';
 import * as cuenta from './cuenta.js';
@@ -104,7 +106,7 @@ function abrirLab() {
     h('label.lab-desliz', 'Latencia fijada', desliz, h('button.btn.mini', { type: 'button', onclick: () => { sonido.fijarAjuste(null); desliz.value = 0; pintar(); } }, 'Automática')),
     aviso, h('h3', 'Últimos golpes'), registro,
     h('h3', 'Tu progreso'),
-    h('p.nota', u ? `Tu avance se guarda en tu cuenta (${u.email}) y viaja contigo a cualquier equipo.` : 'Entra con tu cuenta de Google para guardar tu avance.'),
+    h('p.nota', u ? `Tu avance se guarda en tu cuenta (${u.email}) y viaja contigo a cualquier equipo.` : 'Entra a tu cuenta para guardar tu avance.'),
     h('div.fila', u ? h('button.btn.mini', { type: 'button', onclick: async () => { aviso.textContent = (await P.sincronizar()) ? 'Avance sincronizado con tu cuenta.' : 'No hubo conexión con el servidor.'; } }, 'Sincronizar ahora') : h('a.btn.mini', { href: '#/entrar' }, 'Entrar'),
       h('button.btn.mini', { type: 'button', onclick: () => { P.borrar(); aviso.textContent = 'Borrada la copia de este navegador.'; ir(); } }, 'Borrar la copia local')));
   lab.hidden = false; document.body.classList.add('con-lab');
@@ -119,8 +121,12 @@ async function vistaExterna(modulo, fn, resto) {
   try { const m = await import(modulo); return m[fn](resto, ctx); }
   catch (e) { console.error(e); return { el: h('div.ancho.vacio', h('h1', 'Muy pronto'), h('p', 'Esta sección todavía se está construyendo.')) }; }
 }
-// Lo que pide cuenta: la ruta, los niveles y las lecciones
-const PRIVADA = /^#\/(ruta|nivel|l|admin|profesor|clases|unirse)\b/;
+// Lo que pide cuenta: la ruta, los niveles, las lecciones y el perfil
+const PRIVADA = /^#\/(ruta|nivel|l|admin|profesor|clases|unirse|perfil)\b/;
+// Páginas de acceso: con la sesión abierta no tienen sentido y llevan a la ruta
+const ACCESO = /^#\/(entrar|crear-cuenta|recuperar)$/;
+// Primer ingreso: hasta completar el perfil, las páginas privadas muestran el formulario del perfil
+const sinPerfil = () => { const u = cuenta.estado().usuario; return !!u && !u.perfilCompleto; };
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 function puedeEntrar() {
   const e = cuenta.estado();
@@ -148,6 +154,10 @@ async function irA(hash) {
   if (PRIVADA.test(hash)) await cuenta.iniciar();
   if (PRIVADA.test(hash) && !puedeEntrar()) {
     seccion = 'ruta'; v = vistaEntrar(hash, ctx); document.title = 'Entrar · Guitar Challenge';
+  } else if (PRIVADA.test(hash) && sinPerfil()) {
+    v = vistaPerfil({ primero: true, destino: hash }); document.title = 'Tu perfil · Guitar Challenge';
+  } else if (/^#\/perfil$/.test(hash)) {
+    v = vistaPerfil(); document.title = 'Mi perfil · Guitar Challenge';
   } else if ((m = /^#\/l\/([\d.]+)(?:\/(\w+))?$/.exec(hash)) && lecc(m[1]) && MOMENTOS.some(x => x[0] === (m[2] ??= 'ensena'))) {
     seccion = 'ruta';
     if (!A.esLibre(m[1])) await A.cargar();
@@ -174,10 +184,17 @@ async function irA(hash) {
     seccion = 'ruta'; v = await vistaExterna('./ui/profesor.js', 'vistaClases', m[1] || ''); document.title = 'Mis clases · Guitar Challenge';
   } else if (/^#\/afinador$/.test(hash)) {
     seccion = 'afinador'; v = await vistaExterna('./ui/afinador.js', 'vistaAfinador', ''); document.title = 'Afinador · Guitar Challenge';
-  } else if (/^#\/entrar$/.test(hash)) {
+  } else if (ACCESO.test(hash)) {
     await cuenta.iniciar();
     if (cuenta.estado().usuario) { location.replace('#/ruta'); return; }
-    v = vistaEntrar('#/ruta', ctx); document.title = 'Entrar · Guitar Challenge';
+    if (hash === '#/crear-cuenta') { v = vistaRegistro(bloqueGoogle); document.title = 'Crear cuenta · Guitar Challenge'; }
+    else if (hash === '#/recuperar') { v = vistaRecuperar(); document.title = 'Recuperar la contraseña · Guitar Challenge'; }
+    else { v = vistaEntrar('#/ruta', ctx); document.title = 'Entrar · Guitar Challenge'; }
+  } else if ((m = /^#\/clave\/([A-Za-z0-9_-]{43})$/.exec(hash))) {
+    v = vistaRestablecer(m[1]); document.title = 'Contraseña nueva · Guitar Challenge';
+  } else if ((m = /^#\/verificar\/([A-Za-z0-9_-]{43})$/.exec(hash))) {
+    await cuenta.iniciar();
+    v = vistaVerificar(m[1]); document.title = 'Confirmar el correo · Guitar Challenge';
   } else {
     v = vistaInicio(ctx); document.title = 'Guitar Challenge · Aprende guitarra a tu ritmo';
     if (/^#\/(preguntas|niveles-curso|como)$/.test(hash)) ancla = hash.slice(2);
@@ -201,7 +218,7 @@ cuenta.alCambiar(e => {
   const ahora = e.usuario?.id ?? null;
   if (e.listo && ahora !== antes) {
     const entro = ahora && !antes; antes = ahora;
-    if (entro && /^#\/entrar$/.test(location.hash)) location.replace('#/ruta');
+    if (entro && ACCESO.test(location.hash)) location.replace('#/ruta');
     else if (PRIVADA.test(location.hash) || /^#\/?$/.test(location.hash || '#/')) ir();
   }
 });

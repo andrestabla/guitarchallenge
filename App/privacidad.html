@@ -34,22 +34,23 @@
 <h2>Lo que puedes usar sin cuenta</h2>
 <p>El cancionero, el buscador de acordes y el afinador funcionan sin cuenta. Mientras los usas no guardamos datos personales tuyos en nuestros servidores. Algunas preferencias, como el tema claro u oscuro o la afinación elegida, se guardan solo en tu navegador.</p>
 
-<h2>Datos que recibimos al entrar con Google</h2>
-<p>La ruta de lecciones necesita una cuenta. Solo puedes entrar con tu cuenta de Google. Cuando lo haces, Google nos envía y nosotros guardamos:</p>
+<h2>Tu cuenta</h2>
+<p>La ruta de lecciones necesita una cuenta. Puedes crearla de dos maneras:</p>
 <ul>
-<li>tu nombre,</li>
-<li>tu dirección de correo electrónico,</li>
-<li>la dirección de tu foto de perfil de Google,</li>
-<li>un identificador de tu cuenta de Google, para reconocerte cuando vuelvas.</li>
+<li><b>Con tu cuenta de Google.</b> Google nos envía tu nombre, tu correo, la dirección de tu foto de perfil y un identificador de tu cuenta de Google para reconocerte cuando vuelvas. No pedimos acceso a tu Gmail, tus contactos, tus archivos ni a ningún otro servicio de Google.</li>
+<li><b>Con tu correo, un usuario y una contraseña.</b> Guardamos tus nombres, tu correo y tu usuario. <b>Tu contraseña nunca se guarda tal cual:</b> guardamos solo una huella cifrada (scrypt con sal aleatoria) que no permite recuperarla. Te enviamos un enlace para confirmar tu correo.</li>
 </ul>
+<p>Si olvidas la contraseña, te enviamos al correo de tu cuenta un enlace que vale una hora y sirve una sola vez. De esos enlaces, y de los de confirmación de correo, guardamos solo una huella cifrada hasta que se usan o vencen. Para frenar a quien intente adivinar contraseñas, registramos durante un día los intentos fallidos de ingreso, ligados al usuario escrito y a la dirección IP de la conexión.</p>
 <p>Además registramos la fecha en que se creó tu cuenta y la de tu último ingreso.</p>
-<p>No pedimos acceso a tu Gmail, tus contactos, tus archivos ni a ningún otro servicio de Google.</p>
+
+<h2>Tu perfil</h2>
+<p>La primera vez que entras te pedimos completar tu perfil: nombres y apellidos, correo, país, rango de edad, género (con la opción «Prefiero no decirlo»), tu nivel con la guitarra y tus intereses musicales. Los usamos para saludarte, adaptar la ruta y las sugerencias a tu nivel y a tus gustos, y para saber, en conjunto y sin identificar a nadie, quién aprende con nosotros. La foto es opcional: si subes una, la guardamos reducida en nuestra base de datos y solo la ven tú y los profesores de las clases a las que te unas. Puedes cambiar o quitar cualquiera de estos datos cuando quieras desde «Mi perfil».</p>
 
 <h2>Tu avance</h2>
 <p>Guardamos las lecciones que completas, las púas y la puntuación de cada reto y la fecha en que lo lograste, para mostrarte tu ruta y tus insignias en cualquier equipo.</p>
 
 <h2>Clases con un profesor</h2>
-<p>Si te unes a la clase de un profesor con su código, ese profesor puede ver tu nombre, tu correo, tu foto y tu avance en la ruta (lecciones superadas, púas y última actividad), y enviarte mensajes. Puedes salirte de la clase cuando quieras desde «Mis clases»; desde ese momento deja de ver tu avance.</p>
+<p>Si te unes a la clase de un profesor con su código, ese profesor puede ver tu nombre, tu correo, tu foto (si la subiste) y tu avance en la ruta (lecciones superadas, púas y última actividad), y enviarte mensajes. Puedes salirte de la clase cuando quieras desde «Mis clases»; desde ese momento deja de ver tu avance.</p>
 
 <h2>Tus aportes</h2>
 <p>Las 10 primeras lecciones son libres; desde la 1.11 la ruta necesita un aporte. El pago lo procesa directamente la pasarela que elijas: Lemon Squeezy, PayPal, Mercado Pago o Wompi. <b>Nunca vemos ni guardamos los datos de tu tarjeta o de tu cuenta bancaria.</b> Para darte acceso, la pasarela nos informa y nosotros guardamos:</p>
@@ -65,11 +66,12 @@
 
 <h2>Para qué usamos tus datos</h2>
 <ul>
-<li>Identificarte cuando entras y mantener tu sesión abierta.</li>
+<li>Identificarte cuando entras, mantener tu sesión abierta y proteger tu cuenta.</li>
+<li>Adaptar la ruta a tu nivel y a tus intereses.</li>
 <li>Guardar y mostrarte tu avance.</li>
 <li>Saber si tienes un aporte vigente para abrir las lecciones desde la 1.11.</li>
 <li>Saludarte por tu nombre y mostrar tu foto en el menú de tu cuenta.</li>
-<li>Enviarte avisos dentro de la app (la campana) y correos sobre tu cuenta: la bienvenida, la confirmación o el fin de un aporte y el aviso de que está por vencer.</li>
+<li>Enviarte avisos dentro de la app (la campana) y correos sobre tu cuenta: la bienvenida, la confirmación de tu correo, los enlaces para elegir una contraseña nueva, la confirmación o el fin de un aporte y el aviso de que está por vencer.</li>
 <li>Enviarte, de vez en cuando, novedades de la ruta. Cada uno de esos correos trae un enlace para dejar de recibirlos; los correos sobre tu cuenta siguen llegando.</li>
 </ul>
 <p>No mostramos publicidad, no vendemos ni alquilamos tus datos, no los compartimos con terceros para fines comerciales y no los usamos para entrenar modelos de inteligencia artificial.</p>
@@ -90,7 +92,7 @@
 
 <h2>Quién nos ayuda a prestar el servicio</h2>
 <ul>
-<li><b>Google</b>: el ingreso con tu cuenta, las tipografías del sitio y, si una lección lo incluye, los videos de YouTube.</li>
+<li><b>Google</b>: el ingreso con tu cuenta de Google (si lo eliges), las tipografías del sitio y, si una lección lo incluye, los videos de YouTube.</li>
 <li><b>Vercel</b>: aloja el sitio y la aplicación.</li>
 <li><b>Neon</b>: aloja la base de datos donde se guardan tu cuenta, tu avance y el estado de tus aportes, en servidores de Estados Unidos.</li>
 <li><b>Amazon Web Services</b>: envía los correos (Amazon SES) y guarda las imágenes del sitio (Amazon S3), en servidores de Estados Unidos.</li>
@@ -99,14 +101,14 @@
 <p>Estos proveedores solo tratan los datos para prestar su servicio. El cancionero incluye enlaces a sitios externos de acordes; al abrirlos rigen sus propias políticas.</p>
 
 <h2>Cuánto tiempo los guardamos</h2>
-<p>Guardamos tu cuenta y tu avance mientras la tengas. Las sesiones vencen a los 60 días o cuando sales. Si borras tu cuenta, eliminamos de inmediato tu nombre, tu correo, tu foto, tus sesiones, todo tu avance, tus avisos, tu pertenencia a clases y el registro de tus aportes. Si tienes un aporte que se renueva solo, primero cancela la renovación en la pasarela; borrar la cuenta no la cancela por ti.</p>
+<p>Guardamos tu cuenta y tu avance mientras la tengas. Las sesiones vencen a los 60 días o cuando sales. Si borras tu cuenta, eliminamos de inmediato tu perfil (nombre, correo, foto, país, edad, género, nivel e intereses), tu contraseña cifrada, tus sesiones, todo tu avance, tus avisos, tu pertenencia a clases y el registro de tus aportes. Si tienes un aporte que se renueva solo, primero cancela la renovación en la pasarela; borrar la cuenta no la cancela por ti.</p>
 
 <h2>Tus derechos y cómo borrar tu cuenta</h2>
-<p>Puedes consultar tus datos en tu ruta y en el menú de tu cuenta, y puedes borrarlos cuando quieras: entra, abre el menú de tu cuenta (tu foto, arriba a la derecha) y elige <b>Borrar mi cuenta</b>. También puedes quitarle el acceso a Guitar Challenge desde la <a href="https://myaccount.google.com/connections">configuración de tu cuenta de Google</a>.</p>
+<p>Puedes consultar y corregir tus datos en <b>Mi perfil</b> y ver tu avance en tu ruta. Puedes borrarlos cuando quieras: entra, abre el menú de tu cuenta (tu foto o tu inicial, arriba a la derecha) y elige <b>Borrar mi cuenta</b>. Si entraste con Google, también puedes quitarle el acceso a Guitar Challenge desde la <a href="https://myaccount.google.com/connections">configuración de tu cuenta de Google</a>.</p>
 <p>Para cualquier pregunta sobre tus datos, escribe al correo de asistencia que aparece en la ventana de ingreso con Google.</p>
 
 <h2>Menores de edad</h2>
-<p>Guitar Challenge es apto para todas las edades. Para crear una cuenta hay que cumplir la edad mínima que Google exige para tener una cuenta propia en tu país; si eres menor, usa la app con el permiso y el acompañamiento de tus padres o tutores.</p>
+<p>Guitar Challenge es apto para todas las edades. Si eres menor de edad, crea tu cuenta y usa la app con el permiso y el acompañamiento de tu madre, padre o acudiente, que puede pedirnos en cualquier momento ver, corregir o borrar tus datos. Por eso el perfil pide un rango de edad y no tu fecha de nacimiento. Si entras con Google, además debes cumplir la edad mínima que Google exige para tener una cuenta propia en tu país.</p>
 
 <h2>Cambios</h2>
 <p>Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha. Si el cambio es importante, te lo avisaremos dentro de la app y por correo.</p>

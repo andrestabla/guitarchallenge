@@ -16,7 +16,7 @@ import { cargar, valor, ajuste, SITIO, firmar } from './ajustes.js';
 export const VARIABLES = [
   ['nombre', 'Nombre completo'], ['primer_nombre', 'Primer nombre'], ['correo', 'Correo'], ['sitio', 'Nombre del sitio'],
   ['libres', 'Lecciones libres'], ['plan', 'Plan del aporte'], ['hasta', 'Fecha de vigencia'], ['enlace', 'Enlace principal'],
-  ['clase', 'Nombre de la clase'], ['profesor', 'Nombre del profesor'], ['mensaje', 'Texto del mensaje'],
+  ['clase', 'Nombre de la clase'], ['profesor', 'Nombre del profesor'], ['mensaje', 'Texto del mensaje'], ['usuario', 'Usuario'],
 ];
 export const PLANTILLAS = {
   bienvenida: { nombre: 'Bienvenida', canal: 'ambos', cuando: 'Al crear la cuenta',
@@ -76,7 +76,45 @@ Tu aporte **{{plan}}** vence el **{{hasta}}** y no se renueva solo. Para seguir 
 Si lees esto, el correo saliente de **{{sitio}}** funciona: dominio verificado, firma DKIM y remitente propio.
 
 [[Abrir el panel|/#/admin/integraciones]]` },
+  verificar_correo: { nombre: 'Confirmar el correo', canal: 'correo', cuando: 'Al crear una cuenta con usuario y contraseña (siempre se envía)',
+    asunto: 'Confirma tu correo en {{sitio}}',
+    cuerpo: `Hola, {{primer_nombre}}:
+
+Creaste tu cuenta en {{sitio}} con el usuario **{{usuario}}**. Confirma que este correo es tuyo: así podrás recuperar tu contraseña si la olvidas.
+
+[[Confirmar mi correo|{{enlace}}]]
+
+El enlace vale 48 horas. Si no fuiste tú, ignora este correo.` },
+  recuperar_clave: { nombre: 'Recuperar la contraseña', canal: 'correo', cuando: 'Cuando alguien pide recuperar su contraseña (siempre se envía)',
+    asunto: 'Elige una contraseña nueva para {{sitio}}',
+    cuerpo: `Hola, {{primer_nombre}}:
+
+Pediste recuperar el acceso a tu cuenta (usuario **{{usuario}}**). Elige una contraseña nueva con este botón:
+
+[[Elegir mi contraseña|{{enlace}}]]
+
+El enlace vale una hora y sirve una sola vez. Si no lo pediste, ignora este correo: tu contraseña no cambia.` },
+  correo_nuevo: { nombre: 'Confirmar el correo nuevo', canal: 'correo', cuando: 'Cuando alguien cambia el correo de su perfil (siempre se envía)',
+    asunto: 'Confirma tu correo nuevo en {{sitio}}',
+    cuerpo: `Hola, {{primer_nombre}}:
+
+Pediste usar este correo en tu cuenta de {{sitio}}. Confírmalo con este botón; hasta entonces seguimos usando el anterior.
+
+[[Confirmar este correo|{{enlace}}]]
+
+El enlace vale 48 horas. Si no fuiste tú, ignora este correo.` },
 };
+
+// Plantillas de seguridad: se envían aunque estén desactivadas o la persona haya pedido no recibir correos
+export const SEGURIDAD = ['verificar_correo', 'recuperar_clave', 'correo_nuevo'];
+export async function correoDirecto(id, usuario, para, extra = {}) {
+  try {
+    await cargar();
+    const p = await plantilla(id);
+    const r = renderizar(p.asunto, p.cuerpo, variables(usuario, { usuario: usuario.usuario || usuario.email, ...extra }));
+    return await enviarCorreo({ para, asunto: r.asunto, html: r.html, texto: r.texto, plantilla: id, usuarioId: usuario.id });
+  } catch (e) { console.error('correoDirecto', id, e); return { ok: false, error: e.message }; }
+}
 
 export async function plantilla(id) {
   const [f] = await sql`SELECT * FROM plantillas WHERE id = ${id}`;

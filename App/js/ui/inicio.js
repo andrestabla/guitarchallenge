@@ -4,7 +4,7 @@ import { h } from './piezas.js';
 import { icono } from './iconos.js';
 import { NIVELES, LECCIONES } from '../contenido/indice.js';
 import { actual } from './portada.js';
-import { bloqueGoogle } from './entrar.js';
+import { bloqueGoogle, otrasFormas } from './entrar.js';
 import * as P from '../progreso.js';
 import * as cuenta from '../cuenta.js';
 
@@ -20,7 +20,7 @@ function pedal({ href, nombre, sub, acabado, vista, perillas, libre }) {
     h('span.pedal-visor', vista),
     h('span.pedal-nombre', nombre),
     h('span.pedal-sub', sub),
-    h('span.pedal-pie', h('span.led'), h('span.pisador'), h('span.pedal-libre', libre ? 'Sin cuenta' : 'Con tu Gmail')));
+    h('span.pedal-pie', h('span.led'), h('span.pisador'), h('span.pedal-libre', libre ? 'Sin cuenta' : 'Con tu cuenta')));
 }
 
 function tablaDePedales() {
@@ -47,9 +47,9 @@ function banderaIngreso() {
   }
   return h('div.ingreso.panel',
     h('p.ingreso-hola', 'Empieza hoy, sin pagar'),
-    h('p', 'Entra con tu cuenta de Google: las 10 primeras lecciones son libres y tu avance queda guardado.'),
+    h('p', 'Crea tu cuenta gratis: las 10 primeras lecciones son libres y tu avance queda guardado.'),
     bloqueGoogle({ ancho: 300 }),
-    h('p.nota', 'Sin formularios ni contraseñas nuevas.'));
+    otrasFormas());
 }
 
 export function vistaInicio() {
@@ -69,7 +69,7 @@ export function vistaInicio() {
       h('div.que-es-txt',
         h('h2', 'Hecho para autodidactas. Empiezas sin pagar.'),
         h('p', 'Guitar Challenge nace en Rico Producciones para quien quiere tocar y no tiene profesor a mano. Cada lección te enseña algo concreto, te lo muestra sonando, te deja practicarlo y luego escucha cómo lo tocas tú.'),
-        h('p', 'Creas tu cuenta con Gmail y haces las 10 primeras lecciones sin pagar. Desde la 1.11 la ruta sigue con un aporte pequeño, desde 2,50 USD al mes, que paga servidores, videos y nuevas lecciones. Sin publicidad y sin vender tus datos.'),
+        h('p', 'Creas tu cuenta (con Google o con tu correo) y haces las 10 primeras lecciones sin pagar. Desde la 1.11 la ruta sigue con un aporte pequeño, desde 2,50 USD al mes, que paga servidores, videos y nuevas lecciones. Sin publicidad y sin vender tus datos.'),
         h('p', h('a', { href: '#/aportes' }, 'Ver los aportes'))),
       h('dl.cifras-sitio',
         h('div', h('dt', 'lecciones, en cuatro niveles'), h('dd', '128')),
@@ -99,9 +99,9 @@ export function vistaInicio() {
 
     // 5. Ingreso
     h('section.banda-entrar', h('div.ancho.banda-entrar-rejilla',
-      h('div', h('h2', 'Solo necesitas tu cuenta de Gmail'),
-        h('p', 'Al entrar ves tu ruta, tus púas y tus insignias, y tu avance te sigue a cualquier equipo. Guardamos tu nombre, tu correo y tu progreso. Nada más, y nunca lo vendemos.')),
-      cuenta.estado().usuario ? h('a.btn.primario.grande', { href: '#/ruta' }, ico('ruta'), 'Ir a mi ruta') : bloqueGoogle({ ancho: 300 }))),
+      h('div', h('h2', 'Solo necesitas una cuenta gratis'),
+        h('p', 'Entra con Google en un clic o crea tu cuenta con tu correo y una contraseña. Al entrar ves tu ruta, tus púas y tus insignias, y tu avance te sigue a cualquier equipo. Nunca vendemos tus datos.')),
+      cuenta.estado().usuario ? h('a.btn.primario.grande', { href: '#/ruta' }, ico('ruta'), 'Ir a mi ruta') : h('div.google', bloqueGoogle({ ancho: 300 }), otrasFormas()))),
 
     // 6. Preguntas
     h('section.preguntas.ancho', { id: 'preguntas' },
@@ -110,8 +110,8 @@ export function vistaInicio() {
         ['¿Cuánto cuesta?', 'Crear la cuenta y las 10 primeras lecciones no cuestan nada, igual que el cancionero, el buscador de acordes y el afinador. Desde la lección 1.11 la ruta sigue con un aporte: 5 USD al mes, 10 USD por tres meses, 18 USD por seis meses o 30 USD al año.'],
         ['¿Por qué un aporte, si es sin ánimo de lucro?', 'Porque mantener la plataforma cuesta: servidores, base de datos, grabación de videos y nuevas lecciones. Rico Producciones no reparte ganancias; los aportes se usan para sostener y hacer crecer el proyecto. No mostramos publicidad.'],
         ['¿Cómo pago y cómo cancelo?', 'Con tarjeta, PayPal, Mercado Pago o Wompi (PSE, Nequi y tarjetas en Colombia), según lo que esté disponible en tu país. Los planes se renuevan solos y puedes cancelar la renovación cuando quieras; conservas el acceso hasta el final del periodo pagado. Con Wompi pagas cada periodo, sin cobros automáticos.'],
-        ['¿Por qué tengo que entrar con Gmail?', 'Para guardar tu ruta y tu progreso sin crear otra contraseña. El cancionero, el buscador de acordes y el afinador se usan sin cuenta.'],
-        ['¿Qué datos guardan de mí?', 'Tu nombre, tu correo y tu foto de perfil de Google, y las púas que ganas en cada lección. No compartimos ni vendemos nada.'],
+        ['¿Cómo creo mi cuenta?', 'Con tu cuenta de Google en un clic, o con tu correo, un usuario y una contraseña. Si olvidas la contraseña, te enviamos un enlace al correo para elegir una nueva. El cancionero, el buscador de acordes y el afinador se usan sin cuenta.'],
+        ['¿Qué datos guardan de mí?', 'Los de tu perfil: nombres, correo, país, rango de edad, género, nivel con la guitarra e intereses musicales, y tu foto si decides subirla. También las púas que ganas en cada lección. Los cambias cuando quieras desde «Mi perfil». No compartimos ni vendemos nada.'],
         ['¿El micrófono graba lo que toco?', 'No. El navegador analiza el sonido en tu propio equipo para reconocer notas, acordes y golpes. Ningún audio se guarda ni se envía.'],
         ['¿Necesito saber algo de música?', 'No. El nivel 1 empieza por las partes de la guitarra, cómo sentarte y cómo afinar. Llegarás a componer en el nivel 4.'],
         ['¿Qué guitarra necesito?', 'Cualquiera: acústica, clásica o eléctrica. Con una eléctrica sin amplificador, acerca el micrófono a las cuerdas o usa el amplificador a volumen bajo.'],

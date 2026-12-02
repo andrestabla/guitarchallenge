@@ -1,7 +1,7 @@
 // Página de aportes (#/aportes, #/aportes/listo) y aviso de lección con aporte (desde la 1.11).
 import { h, vaciar, cargador } from './piezas.js';
 import { icono } from './iconos.js';
-import { bloqueGoogle } from './entrar.js';
+import { bloqueGoogle, otrasFormas } from './entrar.js';
 import * as cuenta from '../cuenta.js';
 import * as A from '../aportes.js';
 
@@ -42,7 +42,7 @@ function selector() {
       return;
     }
     if (!u) {
-      el.append(h('div.aporte-paso', h('p', h('b', 'Primero entra con tu cuenta de Google.'), ' Tu aporte queda ligado a tu cuenta y a tu ruta.'), bloqueGoogle({ ancho: 300 })));
+      el.append(h('div.aporte-paso', h('p', h('b', 'Primero entra a tu cuenta.'), ' Tu aporte queda ligado a tu cuenta y a tu ruta.'), bloqueGoogle({ ancho: 300 }), otrasFormas()));
       return;
     }
     if (!e.cargado) { el.append(cargador('Cargando las formas de pago…')); return; }

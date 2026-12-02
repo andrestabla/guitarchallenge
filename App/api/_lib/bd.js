@@ -207,6 +207,48 @@ export const preparar = () => (tablasListas ??= (async () => {
       creado timestamptz NOT NULL DEFAULT now()
     )`;
   await sql`CREATE INDEX IF NOT EXISTS contenido_versiones_clave ON contenido_versiones (clave, creado DESC)`;
+  // Cuentas con usuario y contraseña (además de Google) y perfil del estudiante
+  await sql`ALTER TABLE usuarios ALTER COLUMN google_sub DROP NOT NULL`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS usuario text`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS clave_hash text`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS email_verificado boolean NOT NULL DEFAULT false`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS nombres text`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS apellidos text`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS pais text`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS rango_edad text`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS genero text`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS nivel_guitarra text`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS intereses text[] NOT NULL DEFAULT '{}'`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS perfil_completo boolean NOT NULL DEFAULT false`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS foto_propia boolean NOT NULL DEFAULT false`;
+  await sql`UPDATE usuarios SET email_verificado = true WHERE google_sub IS NOT NULL AND NOT email_verificado`;
+  await sql`CREATE UNIQUE INDEX IF NOT EXISTS usuarios_usuario ON usuarios (lower(usuario)) WHERE usuario IS NOT NULL`;
+  await sql`CREATE INDEX IF NOT EXISTS usuarios_email ON usuarios (lower(email))`;
+  // Enlaces de un solo uso: recuperar la contraseña, verificar el correo, confirmar un correo nuevo. Solo se guarda el SHA-256.
+  await sql`
+    CREATE TABLE IF NOT EXISTS enlaces (
+      token_hash text        PRIMARY KEY,
+      usuario_id bigint      NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+      tipo       text        NOT NULL,
+      dato       text,
+      creado     timestamptz NOT NULL DEFAULT now(),
+      expira     timestamptz NOT NULL
+    )`;
+  // Intentos fallidos de ingreso y peticiones sensibles, para frenar ataques por fuerza bruta
+  await sql`
+    CREATE TABLE IF NOT EXISTS intentos (
+      id     bigserial   PRIMARY KEY,
+      clave  text        NOT NULL,
+      creado timestamptz NOT NULL DEFAULT now()
+    )`;
+  await sql`CREATE INDEX IF NOT EXISTS intentos_clave ON intentos (clave, creado)`;
+  await sql`
+    CREATE TABLE IF NOT EXISTS fotos (
+      usuario_id bigint      PRIMARY KEY REFERENCES usuarios(id) ON DELETE CASCADE,
+      tipo       text        NOT NULL,
+      datos      text        NOT NULL,
+      actualizado timestamptz NOT NULL DEFAULT now()
+    )`;
 })().catch(e => { tablasListas = null; throw e; }));
 
 export async function anotar(usuarioId, accion, detalle = null) {

@@ -1,5 +1,6 @@
-// Pruebas de cuentas con Google, sesiones y avance contra la base de datos real (Neon).
+// Pruebas de cuentas (Google, usuario y contraseña, perfil), sesiones y avance.
 //   node --env-file=<archivo con DATABASE_URL> pruebas/probar-cuentas.mjs
+// Mejor contra una base local (PGlite) que contra la de producción.
 // Firma los ID token con un par de claves RSA generado aquí y se los pasa al manejador mediante
 // crearManejadorGoogle({ claves, clientId }); el manejador de producción sigue usando las claves de Google.
 // Los usuarios de prueba tienen google_sub «prueba-…» y se borran al terminar (con sus sesiones y su avance).
@@ -15,10 +16,11 @@ const { sql, preparar } = await import('../api/_lib/bd.js');
 const { crearManejadorGoogle } = await import('../api/_lib/google.js');
 const { hash } = await import('../api/_lib/sesion.js');
 const config = (await import('../api/config.js')).default;
-const yo = (await import('../api/auth/yo.js')).default;
-const salir = (await import('../api/auth/salir.js')).default;
+const { crearEnlace } = await import('../api/_lib/claves.js');
+const auth = (await import('../api/auth/[accion].js')).default;
+const accion = a => (req, res) => { req.query = { ...req.query, accion: a }; return auth(req, res); };
+const yo = accion('yo'), salir = accion('salir'), googleProduccion = accion('google');
 const progreso = (await import('../api/progreso.js')).default;
-const googleProduccion = (await import('../api/auth/google.js')).default;
 
 // Claves de prueba
 const { publicKey, privateKey } = await generateKeyPair('RS256');
@@ -36,7 +38,7 @@ function token(datos = {}, { clave = privateKey, kid = 'prueba-1', aud = CLIENTE
 }
 
 // Llama a un manejador con req/res mínimos al estilo de Vercel
-async function llamar(manejador, { method = 'GET', headers = {}, body, host = 'www.guitarchallenge.org', https = true } = {}) {
+async function llamar(manejador, { method = 'GET', headers = {}, body, host = 'www.guitarchallenge.org', https = true, query = {}, ip = '10.0.0.1' } = {}) {
   const cab = {};
   let fin = null;
   const res = {
@@ -45,8 +47,10 @@ async function llamar(manejador, { method = 'GET', headers = {}, body, host = 'w
     getHeader(k) { return cab[k.toLowerCase()]; },
     status(c) { this.statusCode = c; return this; },
     json(o) { fin = { status: this.statusCode, body: o, headers: cab }; return this; },
+    send(b) { fin = { status: this.statusCode, body: b, headers: cab }; return this; },
+    end() { fin = { status: this.statusCode, body: null, headers: cab }; return this; },
   };
-  const req = { method, headers: { host, ...(https ? { 'x-forwarded-proto': 'https' } : {}), ...headers }, body, query: {} };
+  const req = { method, headers: { host, ...(https ? { 'x-forwarded-proto': 'https' } : {}), ...headers }, body, query: { ...query }, socket: { remoteAddress: ip } };
   await manejador(req, res);
   return fin;
 }
@@ -60,7 +64,11 @@ function comprobar(nombre, cond, detalle) {
 }
 
 const sufijo = Math.random().toString(36).slice(2, 10);
-const SUB_A = `prueba-${sufijo}-a`, SUB_B = `prueba-${sufijo}-b`;
+const SUB_A = `prueba-${sufijo}-a`, SUB_B = `prueba-${sufijo}-b`, SUB_C = `prueba-${sufijo}-c`;
+const U = `prueba${sufijo}`, CORREO = `${U}@ejemplo.org`;
+const ORIGEN = { origin: 'https://www.guitarchallenge.org' };
+const pedir = (a, method, body, c, extra = {}) => llamar(accion(a), { method, body, headers: { ...ORIGEN, ...(c ? conCookie(c) : {}), ...(extra.headers || {}) }, ...extra });
+const PERFIL = { nombres: 'Carla', apellidos: 'Prueba Díaz', email: CORREO, pais: 'CO', rango_edad: '25-34', genero: 'femenino', nivel_guitarra: 'principiante', intereses: ['rock', 'pop'] };
 
 try {
   await preparar();
@@ -205,12 +213,136 @@ try {
   r = await llamar(salir, { method: 'POST' });
   comprobar('salir sin sesión → ok', r.status === 200, r);
 
+  console.log('Crear cuenta con usuario y contraseña');
+  const reg = { nombres: 'Carla', apellidos: 'Prueba', email: CORREO.toUpperCase(), usuario: U, clave: 'cuerdas de nylon 7', acepto: true };
+  r = await pedir('registro', 'POST', { ...reg, acepto: false });
+  comprobar('sin aceptar condiciones → 400', r.status === 400, r.body);
+  r = await pedir('registro', 'POST', { ...reg, clave: 'corta' });
+  comprobar('contraseña corta → 400', r.status === 400, r.body);
+  r = await pedir('registro', 'POST', { ...reg, clave: U + '123' });
+  comprobar('contraseña con el usuario → 400', r.status === 400, r.body);
+  r = await pedir('registro', 'POST', { ...reg, usuario: 'Ñandú!' });
+  comprobar('usuario no válido → 400', r.status === 400, r.body);
+  r = await pedir('registro', 'POST', reg, null, { headers: { origin: 'https://evil.example.com' } });
+  comprobar('registro con Origin ajeno → 403', r.status === 403, r.body);
+  r = await pedir('registro', 'POST', reg);
+  const cookieC = cookieDe(r), idC = r.body.usuario?.id;
+  comprobar('registro → 200, sesión y perfil incompleto', r.status === 200 && !!cookieC && r.body.usuario.usuario === U && r.body.usuario.email === CORREO && r.body.usuario.perfilCompleto === false && r.body.usuario.emailVerificado === false && r.body.usuario.conClave === true, r.body);
+  const [fc] = await sql`SELECT clave_hash FROM usuarios WHERE id = ${idC}::bigint`;
+  comprobar('la contraseña se guarda cifrada (scrypt)', /^scrypt\$16384\$8\$1\$[\w-]{22}\$[\w-]{86}$/.test(fc.clave_hash) && !fc.clave_hash.includes('nylon'), fc.clave_hash);
+  const [env] = await sql`SELECT count(*)::int AS n FROM envios WHERE usuario_id = ${idC}::bigint AND plantilla = 'verificar_correo'`;
+  comprobar('se intentó enviar el correo de confirmación', env.n === 1, env);
+  r = await pedir('registro', 'POST', { ...reg, email: 'otra' + CORREO });
+  comprobar('usuario repetido → 409', r.status === 409, r.body);
+  r = await pedir('registro', 'POST', { ...reg, usuario: U + 'x' });
+  comprobar('correo repetido → 409', r.status === 409, r.body);
+
+  console.log('Entrar con contraseña');
+  r = await pedir('entrar', 'POST', { usuario: U.toUpperCase(), clave: 'cuerdas de nylon 7' });
+  comprobar('usuario (sin importar mayúsculas) + clave → 200', r.status === 200 && r.body.usuario?.id === idC && !!cookieDe(r), r.body);
+  r = await pedir('entrar', 'POST', { usuario: CORREO, clave: 'cuerdas de nylon 7' });
+  comprobar('correo + clave → 200', r.status === 200 && r.body.usuario?.id === idC, r.body);
+  r = await pedir('entrar', 'POST', { usuario: U, clave: 'otra cosa 123' });
+  comprobar('clave equivocada → 401 genérico', r.status === 401 && r.body.error === 'Usuario o contraseña incorrectos', r.body);
+  r = await pedir('entrar', 'POST', { usuario: 'nadie' + U, clave: 'otra cosa 123' });
+  comprobar('usuario inexistente → el mismo 401', r.status === 401 && r.body.error === 'Usuario o contraseña incorrectos', r.body);
+  for (let i = 0; i < 8; i++) await pedir('entrar', 'POST', { usuario: U, clave: 'mala ' + i }, null, { ip: '10.0.0.9' });
+  r = await pedir('entrar', 'POST', { usuario: U, clave: 'cuerdas de nylon 7' }, null, { ip: '10.0.0.9' });
+  comprobar('tras 8 fallos el usuario queda frenado (429), aun con la clave buena', r.status === 429, r.body);
+  r = await pedir('entrar', 'POST', { usuario: 'ana.prueba@gmail.com', clave: 'cualquier clave 1' });
+  comprobar('una cuenta solo-Google no entra con contraseña', r.status === 401, r.body);
+
+  console.log('Recuperar y restablecer');
+  r = await pedir('recuperar', 'POST', { usuario: 'nadie-' + U });
+  comprobar('recuperar con usuario inexistente → 200 igual', r.status === 200 && r.body.ok === true, r.body);
+  r = await pedir('recuperar', 'POST', { usuario: CORREO });
+  const [enl] = await sql`SELECT count(*)::int AS n FROM enlaces WHERE usuario_id = ${idC}::bigint AND tipo = 'clave'`;
+  comprobar('recuperar con correo → 200 y enlace creado', r.status === 200 && enl.n === 1, { r: r.body, enl });
+  const tk = await crearEnlace(idC, 'clave', { minutos: 60 });
+  const [{ n: nEnl }] = await sql`SELECT count(*)::int AS n FROM enlaces WHERE usuario_id = ${idC}::bigint AND tipo = 'clave'`;
+  comprobar('un enlace nuevo reemplaza al anterior', nEnl === 1, nEnl);
+  r = await pedir('restablecer', 'POST', { token: tk, clave: 'corta' });
+  comprobar('restablecer con clave corta → 400 y el enlace sigue valiendo', r.status === 400, r.body);
+  r = await pedir('restablecer', 'POST', { token: tk, clave: 'trastes de plata 9' });
+  const cookieC2 = cookieDe(r);
+  comprobar('restablecer → 200, sesión nueva y correo verificado', r.status === 200 && !!cookieC2 && r.body.usuario.emailVerificado === true, r.body);
+  r = await llamar(yo, { headers: conCookie(cookieC) });
+  comprobar('las sesiones viejas se cierran', r.status === 401, r.status);
+  r = await pedir('restablecer', 'POST', { token: tk, clave: 'otra clave larga 1' });
+  comprobar('el enlace sirve una sola vez', r.status === 400, r.body);
+  r = await pedir('entrar', 'POST', { usuario: U, clave: 'trastes de plata 9' }, null, { ip: '10.0.0.2' });
+  comprobar('entra con la clave nueva (y el freno se limpió)', r.status === 200, r.body);
+  const tkV = await crearEnlace(idC, 'clave', { minutos: 60 });
+  await sql`UPDATE enlaces SET expira = now() - interval '1 minute' WHERE usuario_id = ${idC}::bigint AND tipo = 'clave'`;
+  r = await pedir('restablecer', 'POST', { token: tkV, clave: 'trastes de plata 10' });
+  comprobar('enlace vencido → 400', r.status === 400, r.body);
+  r = await pedir('restablecer', 'POST', { token: 'x'.repeat(43), clave: 'trastes de plata 10' });
+  comprobar('token inventado → 400', r.status === 400, r.body);
+
+  console.log('Perfil');
+  r = await pedir('perfil', 'GET', undefined, cookieC2);
+  comprobar('leer perfil → nombres separados y vacío lo demás', r.status === 200 && r.body.perfil.nombres === 'Carla' && r.body.perfil.pais === '' && r.body.perfil.perfilCompleto === false, r.body);
+  r = await pedir('perfil', 'POST', { ...PERFIL, pais: 'XX' }, cookieC2);
+  comprobar('país no válido → 400', r.status === 400, r.body);
+  r = await pedir('perfil', 'POST', { ...PERFIL, intereses: ['inventado'] }, cookieC2);
+  comprobar('sin intereses válidos → 400', r.status === 400, r.body);
+  r = await pedir('perfil', 'POST', { ...PERFIL, genero: '' }, cookieC2);
+  comprobar('sin género → 400', r.status === 400, r.body);
+  r = await pedir('perfil', 'POST', PERFIL, cookieC2);
+  comprobar('perfil completo → 200 y usuario con perfilCompleto', r.status === 200 && r.body.usuario?.perfilCompleto === true && r.body.usuario.nombre === 'Carla Prueba Díaz' && r.body.perfil.intereses.join() === 'rock,pop', r.body);
+  r = await pedir('perfil', 'POST', { ...PERFIL, email: 'nuevo-' + CORREO }, cookieC2);
+  comprobar('cambiar el correo sin correo saliente → 502 y no cambia', r.status === 502, r.body);
+  const [{ email: emailC }] = await sql`SELECT email FROM usuarios WHERE id = ${idC}::bigint`;
+  comprobar('el correo sigue siendo el confirmado', emailC === CORREO, emailC);
+  r = await pedir('perfil', 'POST', PERFIL);
+  comprobar('perfil sin sesión → 401', r.status === 401, r.body);
+
+  console.log('Confirmar correo nuevo');
+  const tkC = await crearEnlace(idC, 'correo', { dato: 'nuevo-' + CORREO, minutos: 60 });
+  r = await pedir('verificar', 'POST', { token: tkC });
+  comprobar('verificar enlace de correo → cambia el correo', r.status === 200 && r.body.tipo === 'correo' && r.body.email === 'nuevo-' + CORREO, r.body);
+  r = await pedir('verificar', 'POST', { token: tkC });
+  comprobar('el enlace de correo sirve una sola vez', r.status === 400, r.body);
+
+  console.log('Contraseña desde el perfil');
+  r = await pedir('clave', 'POST', { actual: 'mala', nueva: 'otra clave larga 2' }, cookieC2);
+  comprobar('clave actual equivocada → 400', r.status === 400, r.body);
+  r = await pedir('clave', 'POST', { actual: 'trastes de plata 9', nueva: 'otra clave larga 2' }, cookieC2);
+  const cookieC3 = cookieDe(r);
+  comprobar('cambiar clave → 200 y sesión renovada', r.status === 200 && !!cookieC3 && cookieC3 !== cookieC2, r.body);
+
+  console.log('Foto');
+  const jpg = 'data:image/jpeg;base64,' + Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4]).toString('base64');
+  r = await pedir('foto', 'POST', { datos: 'data:image/jpeg;base64,' + Buffer.from('<svg/>').toString('base64') }, cookieC3);
+  comprobar('archivo que no es imagen → 400', r.status === 400, r.body);
+  r = await pedir('foto', 'POST', { datos: jpg }, cookieC3);
+  const urlFoto = r.body.usuario?.foto || '';
+  comprobar('subir foto → 200 y dirección propia', r.status === 200 && urlFoto.startsWith(`/api/auth/foto?u=${idC}&v=`) && r.body.perfil.fotoPropia === true, r.body);
+  r = await llamar(accion('foto'), { query: { u: idC }, headers: conCookie(cookieC3) });
+  comprobar('ver la foto con sesión → bytes JPEG', r.status === 200 && Buffer.isBuffer(r.body) && r.body[0] === 0xff && r.headers['content-type'] === 'image/jpeg', r.status);
+  r = await llamar(accion('foto'), { query: { u: idC } });
+  comprobar('ver la foto sin sesión → 401', r.status === 401, r.status);
+  r = await pedir('foto', 'DELETE', undefined, cookieC3);
+  comprobar('quitar foto → 200 y sin foto', r.status === 200 && r.body.usuario.foto === null, r.body);
+
+  console.log('Google y una cuenta con contraseña del mismo correo');
+  r = await pedir('registro', 'POST', { nombres: 'Dana', apellidos: 'Prueba', email: 'dana.' + CORREO, usuario: U + 'd', clave: 'clave de dana 77', acepto: true }, null, { ip: '10.0.0.3' });
+  const cookieD = cookieDe(r), idD = r.body.usuario?.id;
+  r = await llamar(google, { method: 'POST', body: { credential: await token({ sub: SUB_C, email: 'dana.' + CORREO, name: 'Dana G' }) } });
+  comprobar('Google se liga a la cuenta sin confirmar del mismo correo', r.status === 200 && r.body.usuario?.id === idD && r.body.usuario.conGoogle === true && r.body.usuario.emailVerificado === true, r.body);
+  const [fd] = await sql`SELECT clave_hash FROM usuarios WHERE id = ${idD}::bigint`;
+  comprobar('y anula la contraseña puesta por quien no probó el correo', fd.clave_hash === null, fd);
+  r = await llamar(yo, { headers: conCookie(cookieD) });
+  comprobar('y cierra las sesiones abiertas con esa contraseña', r.status === 401, r.status);
+
+  await sql`DELETE FROM usuarios WHERE id IN (${idC}::bigint, ${idD}::bigint)`;
   if (antes === undefined) delete process.env.GOOGLE_CLIENT_ID; else process.env.GOOGLE_CLIENT_ID = antes;
 } catch (e) {
   mal++;
   console.error('Error inesperado:', e);
 } finally {
-  await sql`DELETE FROM usuarios WHERE google_sub LIKE 'prueba-%'`;
+  await sql`DELETE FROM usuarios WHERE google_sub LIKE 'prueba-%' OR usuario LIKE 'prueba%'`;
+  await sql`DELETE FROM intentos WHERE clave LIKE '%prueba%' OR clave LIKE '%10.0.0.%'`;
   const [{ u }] = await sql`SELECT count(*)::int AS u FROM usuarios WHERE google_sub LIKE 'prueba-%'`;
   const [{ s }] = await sql`SELECT count(*)::int AS s FROM sesiones s LEFT JOIN usuarios u ON u.id = s.usuario_id WHERE u.id IS NULL`;
   const [{ a }] = await sql`SELECT count(*)::int AS a FROM avance v LEFT JOIN usuarios u ON u.id = v.usuario_id WHERE u.id IS NULL`;

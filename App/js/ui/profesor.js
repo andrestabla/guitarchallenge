@@ -34,7 +34,7 @@ async function listaClases(caja) {
         h('div', h('b', c.nombre), h('span.nota', `Código ${c.codigo}${c.profesor && d.clases.some(x => x.profesor !== c.profesor) ? ` · ${c.profesor}` : ''}`)),
         h('div.clase-cifras', h('span', h('b', numero(c.estudiantes)), ' estudiantes'), h('span', h('b', numero(c.activos)), ' activos esta semana')),
         ico('derecha')))))
-      : h('div.clases-vacio.panel', h('p', h('b', 'Todavía no tienes clases.')), h('p.nota', 'Al crear una, recibes un código de seis letras. Tus estudiantes entran con su cuenta de Google y escriben el código, o abren el enlace de invitación.')));
+      : h('div.clases-vacio.panel', h('p', h('b', 'Todavía no tienes clases.')), h('p.nota', 'Al crear una, recibes un código de seis letras. Tus estudiantes entran a su cuenta y escriben el código, o abren el enlace de invitación.')));
 }
 
 // ---------- Profesor: detalle de una clase ----------

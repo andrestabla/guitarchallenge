@@ -7,7 +7,7 @@
 //
 // El archivo de variables nunca se sube al repositorio. El micrófono solo funciona en localhost o con HTTPS.
 import http from 'node:http';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync, readdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -54,12 +54,18 @@ const dentro = (base, r) => r === base || r.startsWith(base + path.sep);
 // Ningún segmento oculto ni de la forma _algo (en api/), ni node_modules
 const segmentosValidos = (rel, api) => rel.split('/').every(s => s && !s.startsWith('.') && !(api && s.startsWith('_')) && s !== 'node_modules');
 
-// /api/auth/yo → api/auth/yo.js (o api/auth/yo/index.js)
+// /api/config → api/config.js (o api/config/index.js); /api/auth/yo → api/auth/[accion].js con accion = 'yo'
 function rutaApi(ruta) {
   const rel = ruta.replace(/^\/api\/?/, '').replace(/\/+$/, '').replace(/\.js$/, '');
   if (!rel || !segmentosValidos(rel, true)) return null;
-  for (const c of [path.join(API, rel + '.js'), path.join(API, rel, 'index.js')]) if (dentro(API, c) && esArchivo(c)) return c;
-  return null;
+  for (const c of [path.join(API, rel + '.js'), path.join(API, rel, 'index.js')]) if (dentro(API, c) && esArchivo(c)) return { archivo: c, params: {} };
+  // Ruta dinámica al estilo de Vercel: api/auth/[accion].js atiende /api/auth/<lo que sea>
+  const partes = rel.split('/'), ultimo = partes.pop(), dir = path.join(API, ...partes);
+  if (!dentro(API, dir)) return null;
+  let nombres = [];
+  try { nombres = readdirSync(dir); } catch { return null; }
+  const din = nombres.find(n => /^\[\w+\]\.js$/.test(n));
+  return din ? { archivo: path.join(dir, din), params: { [din.slice(1, -4)]: ultimo } } : null;
 }
 
 function leerCuerpo(req, max = 1_000_000) {
@@ -91,9 +97,9 @@ function adaptar(res) {
   return res;
 }
 
-async function atenderApi(req, res, url, archivo) {
+async function atenderApi(req, res, url, { archivo, params }) {
   adaptar(res);
-  req.query = Object.fromEntries(url.searchParams);
+  req.query = { ...Object.fromEntries(url.searchParams), ...params };
   req.cookies = cookies(req.headers.cookie);
   const crudo = await leerCuerpo(req);
   req.rawBody = crudo;                       // las firmas de los avisos de pago se calculan sobre el cuerpo tal cual llegó

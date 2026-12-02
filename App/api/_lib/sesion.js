@@ -50,7 +50,9 @@ export async function crearSesion(usuarioId) {
 }
 
 export const ROLES = ['estudiante', 'profesor', 'admin'];
-const publico = f => ({ id: String(f.id), nombre: f.nombre, email: f.email, foto: f.foto || null, rol: ROLES.includes(f.rol) ? f.rol : 'estudiante' });
+// Lo que el navegador sabe del usuario. perfilCompleto: ya llenó el perfil del primer ingreso.
+const publico = f => ({ id: String(f.id), nombre: f.nombre, email: f.email, foto: f.foto || null, rol: ROLES.includes(f.rol) ? f.rol : 'estudiante',
+  usuario: f.usuario || null, perfilCompleto: !!f.perfil_completo, emailVerificado: !!f.email_verificado, conGoogle: !!f.google_sub, conClave: !!f.clave_hash });
 
 // Usuario de la sesión de esta petición, o null. Una cuenta suspendida no tiene sesión.
 export async function usuarioDeSesion(req) {
@@ -58,7 +60,8 @@ export async function usuarioDeSesion(req) {
   if (!token || !TOKEN.test(token)) return null;
   await preparar();
   const [f] = await sql`
-    SELECT u.id, u.nombre, u.email, u.foto, u.rol FROM sesiones s JOIN usuarios u ON u.id = s.usuario_id
+    SELECT u.id, u.nombre, u.email, u.foto, u.rol, u.usuario, u.perfil_completo, u.email_verificado, u.google_sub, (u.clave_hash IS NOT NULL) AS clave_hash
+    FROM sesiones s JOIN usuarios u ON u.id = s.usuario_id
     WHERE s.token_hash = ${hash(token)} AND s.expira > now() AND u.estado = 'activo'`;
   return f ? publico(f) : null;
 }
@@ -69,5 +72,8 @@ export async function cerrarSesion(req) {
   await preparar();
   await sql`DELETE FROM sesiones WHERE token_hash = ${hash(token)}`;
 }
+
+// Cierra todas las sesiones de una cuenta (al cambiar o recuperar la contraseña)
+export async function cerrarTodas(usuarioId) { await sql`DELETE FROM sesiones WHERE usuario_id = ${usuarioId}`; }
 
 export { publico as usuarioPublico };
