@@ -360,18 +360,11 @@ div.op { cursor: default; }
 .il-guia { stroke: var(--tinta-3); stroke-width: 1.4; fill: none; }
 .il-punto { fill: var(--acento); }
 .il-texto { font: 700 15px var(--texto); fill: var(--tinta); }
-.il-torso { fill: var(--linea-2); }
-.il-pierna { fill: var(--tinta-3); }
-.il-silla { fill: var(--linea-2); }
-.il-brazo { stroke: var(--tinta-3); stroke-width: 18; stroke-linecap: round; fill: none; }
-.il-dedo { stroke: #fff; stroke-width: 2; }
-.il-dedo.d1 { fill: var(--d1); } .il-dedo.d2 { fill: var(--d2); } .il-dedo.d3 { fill: var(--d3); } .il-dedo.d4 { fill: var(--d4); }
-.il-num { font: 800 14px var(--texto); fill: #fff; text-anchor: middle; }
-.il-flecha { stroke: var(--acento); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.il-flecha.suave { stroke: var(--vivo); }
-.il-pua { fill: var(--fiesta); stroke: var(--ebano); stroke-width: 3; }
-.il-dedo-pulgar { fill: color-mix(in srgb, var(--d3) 55%, transparent); }
-.il-capo { fill: var(--tinta); }
+.foto-ilus { margin: 0; display: grid; gap: 12px; max-width: 720px; }
+.foto-ilus img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio); background: var(--fondo-2); }
+.foto-ilus ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.foto-ilus li { position: relative; padding-left: 22px; font-weight: 600; color: var(--tinta); }
+.foto-ilus li::before { content: ''; position: absolute; left: 4px; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--acento); }
 
 /* Laboratorio */
 .lab { position: fixed; z-index: 30; top: 0; right: 0; bottom: 0; width: min(380px, 100vw); overflow-y: auto; background: var(--superficie); border-left: 1px solid var(--linea); box-shadow: -1.5px 0 0 var(--tinta); padding: calc(18px + env(safe-area-inset-top, 0px)) 20px 30px; display: grid; gap: 12px; align-content: start; }
