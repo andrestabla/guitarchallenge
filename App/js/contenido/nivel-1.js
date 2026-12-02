@@ -74,12 +74,12 @@ export const NIVEL = {
         'Contar los trastes desde el cuerpo: se cuentan desde la cejuela. El traste 1 es el más cercano a la pala.',
         'Creer que cejuela y puente son lo mismo: la cejuela está arriba, junto a la pala; el puente, abajo, sobre la tapa.'
       ],
-      video: { titulo: 'Las partes de la guitarra en 3 minutos', minutos: 3, puntos: [
+      video: { titulo: 'Las partes de tu guitarra', minutos: 3, puntos: [
         'Recorrido de la pala al puente, parte por parte.',
-        'Cómo se numeran las cuerdas y por qué la 1.ª queda abajo.',
         'Cómo se cuentan los trastes y dónde están los marcadores.',
+        'Cómo se numeran las cuerdas: la 1.ª es la más delgada.',
         'Clásica, acústica y eléctrica: en qué se diferencian.'
-      ], url: null }
+      ], url: 'https://youtu.be/HT38kN7eBAA' }
     },
     {
       id: '1.02',
