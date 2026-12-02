@@ -134,7 +134,7 @@ export const NIVEL = {
         'Limpieza de cuerdas y diapasón en un minuto.',
         'Cómo saber que tus cuerdas ya están viejas.',
         'Nailon o metal: qué cuerdas lleva tu guitarra.'
-      ], url: null }
+      ], url: 'https://youtu.be/7qr2e15uFW4' }
     },
     // ───────────────────────── Postura y manos ─────────────────────────
     {
