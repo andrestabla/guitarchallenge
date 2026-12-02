@@ -1,5 +1,6 @@
 // Valida los archivos de nivel contra ESQUEMA.md. Uso: node pruebas/validar-contenido.mjs [1 2 3 4]
 import { ACORDES, leerNotas, leerCompases, ESCALAS, esTonica } from '../js/dsp/notas.js';
+import { FOTOS } from '../js/contenido/fotos.js';
 
 const niveles = process.argv.slice(2).length ? process.argv.slice(2).map(Number) : [1, 2, 3, 4];
 let errores = 0, avisos = 0;
@@ -104,6 +105,19 @@ function reto(d, r) {
       if (!num(r.minimo, 1, it?.length ?? 0)) mal(d, 'minimo inválido');
       break;
     }
+    case 'senalar': {
+      const it = r.items;
+      if (!Array.isArray(it) || it.length < 4 || it.length > 12) mal(d, `debe tener 4 a 12 ítems (tiene ${it?.length})`);
+      (it || []).forEach((q, i) => {
+        const dq = `${d} #${i + 1}`, f = FOTOS[q.foto || r.foto];
+        if (!texto(q.p, 5)) mal(dq, 'ítem sin enunciado'); if (!texto(q.por, 5)) mal(dq, 'falta «por»');
+        if (!f) return mal(dq, `foto desconocida «${q.foto || r.foto}»`);
+        const metas = q.zonas || [q.zona], ids = new Set(f.zonas.flatMap(z => [z.id, z.grupo]).filter(Boolean));
+        if (!metas.length || metas.some(m => !ids.has(m))) mal(dq, `zona desconocida en «${q.foto || r.foto}»: ${metas.join(', ')}`);
+      });
+      if (!num(r.minimo, 1, it?.length ?? 0)) mal(d, 'minimo inválido');
+      break;
+    }
     default: mal(d, `comprobador desconocido «${r.comprobador}»`);
   }
 }
@@ -140,6 +154,11 @@ for (const n of niveles) {
     if (l.muestra && typeof l.muestra !== 'object') mal(d, 'muestra');
     if (!l.practica || !texto(l.practica.texto)) mal(d, 'practica sin texto');
     reto(d, l.reto);
+    if (l.practica?.ajustes?.items) {          // práctica con ítems propios: válidos y distintos de los del reto
+      reto(`${d} práctica`, { ...l.reto, ...l.practica.ajustes });
+      const del_reto = new Set((l.reto.items || []).map(q => q.p));
+      l.practica.ajustes.items.filter(q => del_reto.has(q.p)).forEach(q => mal(`${d} práctica`, `pregunta repetida en el reto: «${q.p}»`));
+    }
     comp[l.reto?.comprobador] = (comp[l.reto?.comprobador] || 0) + 1;
     if (!Array.isArray(l.errores) || l.errores.length < 2) mal(d, 'errores: 2 o más');
     const v = l.video;

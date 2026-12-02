@@ -3,12 +3,13 @@ import { montarQuiz } from './quiz.js';
 import { montarNota, montarAcorde, montarTecnica } from './altura.js';
 import { montarCancion, montarMelodia, montarCreacion } from './tiempo.js';
 import { montarUbicar } from './ubicar.js';
+import { montarSenalar } from './senalar.js';
 
-const VISTAS = { saber: montarQuiz, oido: montarQuiz, nota: montarNota, acorde: montarAcorde, tecnica: montarTecnica, pulso: montarCancion, cancion: montarCancion, melodia: montarMelodia, creacion: montarCreacion, ubicar: montarUbicar };
-export const necesitaSonido = c => !['saber', 'oido'].includes(c);
+const VISTAS = { saber: montarQuiz, oido: montarQuiz, nota: montarNota, acorde: montarAcorde, tecnica: montarTecnica, pulso: montarCancion, cancion: montarCancion, melodia: montarMelodia, creacion: montarCreacion, ubicar: montarUbicar, senalar: montarSenalar };
+export const necesitaSonido = c => !['saber', 'oido', 'senalar'].includes(c);
 export function montarReto(caja, o) {
   const v = VISTAS[o.cfg.comprobador];
   if (!v) { caja.textContent = `Comprobador desconocido: ${o.cfg.comprobador}`; return () => {}; }
   return v(caja, o);
 }
-export const NOMBRE_COMPROBADOR = { saber: 'Preguntas', oido: 'Oído', nota: 'Notas afinadas', acorde: 'Acorde limpio', pulso: 'Ritmo', cancion: 'Canción a tiempo', melodia: 'Melodía', tecnica: 'Técnica', creacion: 'Creación', ubicar: 'Toca la parte' };
+export const NOMBRE_COMPROBADOR = { saber: 'Preguntas', oido: 'Oído', nota: 'Notas afinadas', acorde: 'Acorde limpio', pulso: 'Ritmo', cancion: 'Canción a tiempo', melodia: 'Melodía', tecnica: 'Técnica', creacion: 'Creación', ubicar: 'Toca la parte', senalar: 'Toca en la foto' };

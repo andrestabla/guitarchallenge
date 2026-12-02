@@ -51,33 +51,35 @@ export const NIVEL = {
           'Todo este nivel sirve en cualquiera de las tres.'
         ] }
       ],
-      muestra: { texto: 'Mira el recorrido de la pala al puente. Después busca cada parte en tu guitarra y tócala con el dedo mientras dices su nombre.',
-        items: [{ p: 'En la 1.ª cuerda, pisa el traste 5.', ref: '1-0', meta: '1-5', por: 'Primero suena la cuerda al aire; después, pisada en el traste 5. La app compara las dos notas.' }] },
+      muestra: { texto: 'Explora la foto: toca cualquier parte de la guitarra y aparece su nombre y para qué sirve. Después busca esa misma parte en tu guitarra y tócala con el dedo.' },
       practica: {
-        texto: 'Toca en tu guitarra cada parte que se pide. Intentos sin límite; si fallas dos veces, aparece una pista. Las preguntas del reto son otras.',
-        ajustes: { minimo: 5, items: [
-          { p: 'Toca la cuerda más gruesa.', meta: '6-0', por: 'La más gruesa es la 6.ª: suena grave y queda arriba, cerca de tu cara.' },
-          { p: 'Toca la cuerda más delgada.', meta: '1-0', por: 'La más delgada es la 1.ª: suena aguda y queda abajo, cerca del piso.' },
-          { p: 'Cuenta desde la más delgada y toca la 3.ª cuerda al aire.', meta: '3-0', por: 'Desde abajo: 1.ª, 2.ª, 3.ª. Se cuenta desde la más delgada.' },
-          { p: 'Pisa la 2.ª cuerda en el traste 2.', ref: '2-0', meta: '2-2', por: 'Los trastes se cuentan desde la cejuela: el 1 es el más cercano a la pala y el 2 viene después.' },
-          { p: 'En la 3.ª cuerda, pisa el traste del segundo marcador.', ref: '3-0', meta: '3-5', por: 'Los marcadores están en los trastes 3, 5, 7, 9 y 12: el segundo es el 5.', fig: { guitarra: 'partes' } },
-          { p: 'Toca la 5.ª cuerda al aire y, mientras suena, gira un poco la parte que sirve para afinarla.', meta: '5-0', gira: true, por: 'Es la clavija: tensa o afloja la cuerda y la nota sube o baja. Regrésala hasta que suene como antes.' }
+        texto: 'Toca en la foto la parte que se pide por su nombre. Intentos sin límite; si fallas dos veces, aparece una pista. En el reto las preguntas son otras.',
+        ajustes: { minimo: 6, items: [
+          { p: 'Toca la pala.', zona: 'pala', por: 'La pala, o clavijero, es la punta de la guitarra: sostiene las clavijas.' },
+          { p: 'Toca las clavijas.', zona: 'clavijas', por: 'Las clavijas son las llaves que sobresalen a los lados de la pala.' },
+          { p: 'Toca la cejuela.', zona: 'cejuela', por: 'La cejuela es la pieza blanca entre la pala y el mástil.' },
+          { p: 'Toca el diapasón.', zona: 'mastil', por: 'El diapasón es la cara del mástil, la que tiene las barras de metal.' },
+          { p: 'Toca el traste 1.', zona: 'traste-1', por: 'El traste 1 es el espacio entre la cejuela y la primera barra de metal.' },
+          { p: 'Toca el traste 5.', zona: 'traste-5', por: 'Cuenta los espacios desde la cejuela: 1, 2, 3, 4, 5.' },
+          { p: 'Toca la boca.', zona: 'boca', por: 'La boca es el hueco redondo de la tapa.' },
+          { p: 'Toca el puente.', zona: 'puente', por: 'El puente es la pieza oscura de abajo, sobre la tapa, donde se amarran las cuerdas.' }
         ] }
       },
       reto: {
-        comprobador: 'ubicar',
-        consigna: 'Toca en tu guitarra cada parte que se pide. El micrófono comprueba la cuerda y el traste.',
-        criterio: 'Aprueba con 7 de 8 partes encontradas, con dos intentos por parte.',
+        comprobador: 'senalar',
+        foto: 'clasica',
+        consigna: 'Toca en la foto la parte que se describe. Ya no se dice su nombre: se dice para qué sirve o dónde está.',
+        criterio: 'Aprueba con 7 de 8 respuestas correctas, con un toque por pregunta.',
         minimo: 7,
         items: [
-          { p: 'Toca la cuerda que queda abajo, cerca del piso.', meta: '1-0', por: 'Con la guitarra puesta, la 1.ª, la más delgada, queda abajo.' },
-          { p: 'Toca la cuerda que queda arriba, cerca de tu cara.', meta: '6-0', por: 'La 6.ª, la más gruesa, queda arriba.' },
-          { p: 'Toca la 4.ª cuerda al aire.', meta: '4-0', por: 'Cuenta desde la más delgada: 1.ª, 2.ª, 3.ª, 4.ª.' },
-          { p: 'Toca la 2.ª cuerda al aire.', meta: '2-0', por: 'La 2.ª está justo encima de la más delgada.' },
-          { p: 'En la 1.ª cuerda, pisa el traste más cercano a la cejuela.', ref: '1-0', meta: '1-1', por: 'Es el traste 1: los trastes se cuentan desde la cejuela.' },
-          { p: 'En la 2.ª cuerda, pisa el traste del primer marcador.', ref: '2-0', meta: '2-3', por: 'El primer marcador está en el traste 3.' },
-          { p: 'En la 6.ª cuerda, pisa el traste del marcador doble.', ref: '6-0', meta: '6-12', por: 'El marcador doble está en el traste 12: ahí la cuerda suena una octava más aguda que al aire.' },
-          { p: 'Toca la 3.ª cuerda al aire y, mientras suena, gira un poco la parte con la que se afina.', meta: '3-0', gira: true, por: 'Es la clavija de esa cuerda. Regrésala hasta que suene como antes.' }
+          { p: 'Toca las piezas que giras para afinar una cuerda.', zona: 'clavijas', por: 'Son las clavijas: tensan o aflojan cada cuerda.' },
+          { p: 'Toca la pieza que guía las cuerdas y marca dónde empieza la parte que vibra.', zona: 'cejuela', por: 'Es la cejuela, entre la pala y el mástil.' },
+          { p: 'Toca la superficie que pisas con los dedos de la mano izquierda.', zona: 'mastil', por: 'Es el diapasón, la cara del mástil.' },
+          { p: 'Toca el traste donde suele ir el primer marcador.', zona: 'traste-3', por: 'El primer marcador va en el traste 3; los siguientes, en el 5, 7, 9 y 12. Esta clásica no los tiene: por eso conviene saber contar.' },
+          { p: 'Toca el traste donde la cuerda suena una octava más aguda que al aire.', zona: 'traste-12', por: 'Es el traste 12, a la mitad de la cuerda. Suele llevar un marcador doble.' },
+          { p: 'Toca el hueco por donde sale el sonido de la caja.', zona: 'boca', por: 'Es la boca, en la tapa.' },
+          { p: 'Toca la pieza que sujeta las cuerdas sobre la tapa y le pasa su vibración.', zona: 'puente', por: 'Es el puente, con su selleta. No lo confundas con la cejuela, que está arriba, junto a la pala.' },
+          { p: 'Toca la cara de la caja que vibra y amplifica el sonido.', zona: 'tapa', por: 'Es la tapa. La boca es un hueco de la tapa.' }
         ]
       },
       errores: [
@@ -118,21 +120,31 @@ export const NIVEL = {
         { t: 'tip', x: 'Corta las uñas de la mano izquierda. Si tocas con los dedos, las de la mano derecha pueden quedar un poco más largas, limadas y lisas.' },
         { t: 'oir', etiqueta: 'Así suena un Mi menor con cuerdas en buen estado', suena: { acorde: 'Em' } }
       ],
-      muestra: { texto: 'Mira la limpieza completa: paño por encima y por debajo de las cuerdas, diapasón y guardado. Toma menos de un minuto.' },
-      practica: { texto: 'Responde sin límite de intentos. Después limpia tu guitarra como en la demostración.' },
+      muestra: { texto: 'Explora las tres fotos: dónde dejar la guitarra, nailon o metal, y las partes que se limpian. Toca cualquier lugar y aparece qué es y por qué importa.' },
+      practica: {
+        texto: 'Toca en la foto lo que se pide. Intentos sin límite. Después limpia tu guitarra como en el video. En el reto las preguntas son otras.',
+        ajustes: { minimo: 5, items: [
+          { p: 'Toca la guitarra guardada en su estuche.', foto: 'lugares', zona: 'estuche', por: 'Arriba a la izquierda: la guitarra dentro de su estuche.' },
+          { p: 'Toca las guitarras puestas en un soporte.', foto: 'lugares', zona: 'soporte', por: 'Arriba a la derecha: cada guitarra de pie en su soporte.' },
+          { p: 'Toca la guitarra que quedó en el carro.', foto: 'lugares', zona: 'carro', por: 'Abajo a la derecha: en el asiento de un carro.' },
+          { p: 'Toca la guitarra de cuerdas de metal.', foto: 'guitarras', zona: 'acustica', por: 'La acústica, a la derecha: cuerdas de metal, golpeador junto a la boca y pines en el puente.' },
+          { p: 'Toca las cuerdas entre la boca y el puente: ahí pasas el paño al terminar.', foto: 'clasica', zona: 'cuerdas', por: 'El paño seco va por encima y por debajo de las cuerdas.' },
+          { p: 'Toca el diapasón: también se limpia con un paño seco.', foto: 'clasica', zona: 'mastil', por: 'El diapasón es la cara del mástil. Nada de agua, alcohol ni limpiavidrios.' }
+        ] }
+      },
       reto: {
-        comprobador: 'saber',
-        consigna: 'Responde las preguntas sobre el cuidado de la guitarra.',
+        comprobador: 'senalar',
+        consigna: 'Toca en la foto la respuesta. Tienes un toque por pregunta.',
         criterio: 'Aprueba con 6 de 7 respuestas correctas.',
         minimo: 6,
-        preguntas: [
-          { p: '¿Dónde dejas la guitarra cuando terminas de tocar?', op: ['Recostada contra la pared', 'En su funda o en un soporte', 'En la silla, junto a la ventana'], ok: 1, por: 'En la funda o en un soporte no se cae ni le da el sol.' },
-          { p: '¿Con qué limpias las cuerdas después de tocar?', op: ['Con un paño seco de algodón', 'Con alcohol y algodón', 'Con un trapo húmedo'], ok: 0, por: 'El paño seco quita el sudor sin dañar la madera ni el acabado.' },
-          { p: '¿Qué le puede pasar a la madera con el calor seco?', op: ['Suena más fuerte', 'Se afina sola', 'Se puede rajar'], ok: 2, por: 'El calor seco encoge la madera y la puede rajar o despegar el puente.' },
-          { p: 'Tus cuerdas suenan opacas y se ven oscuras. ¿Qué haces?', op: ['Las cambias', 'Las tensas más', 'Les pones aceite'], ok: 0, por: 'Las cuerdas viejas pierden brillo y afinación. Toca cambiarlas.' },
-          { p: 'Tienes una guitarra clásica. ¿Qué cuerdas le pones?', op: ['De metal', 'De nailon', 'De cualquier tipo'], ok: 1, por: 'La clásica está hecha para la tensión baja del nailon. El metal la daña.' },
-          { p: '¿Cómo llevas las uñas de la mano izquierda?', op: ['Largas y limadas', 'Como quieras', 'Cortas'], ok: 2, por: 'Con uñas cortas pisas con la punta del dedo y la nota suena limpia.' },
-          { p: '¿Dónde no conviene dejar la guitarra?', op: ['En el carro al sol', 'En su estuche', 'En un soporte en tu cuarto'], ok: 0, por: 'Un carro al sol se calienta mucho: la guitarra se desafina y se puede dañar.' }
+        items: [
+          { p: '¿Dónde corre más peligro la guitarra por el calor?', foto: 'lugares', zona: 'carro', por: 'Un carro cerrado al sol se calienta muchísimo: la madera se raja y el puente se puede despegar.' },
+          { p: 'Toca el lugar donde se puede caer y además le da el sol.', foto: 'lugares', zona: 'sol', por: 'Recostada en una silla se cae con un empujón, y el sol directo la reseca y la desafina.' },
+          { p: 'Vas a viajar con la guitarra. ¿Dónde la llevas?', foto: 'lugares', zona: 'estuche', por: 'El estuche la protege de golpes y de los cambios de temperatura y humedad.' },
+          { p: 'Toca la guitarra a la que nunca le pondrías cuerdas de metal.', foto: 'guitarras', zona: 'clasica', por: 'La clásica está hecha para la tensión baja del nailon. El metal la daña.' },
+          { p: 'Si a una clásica le pones cuerdas de metal, ¿qué pieza se puede despegar?', foto: 'clasica', zona: 'puente', por: 'El puente: la tensión del metal lo arranca de la tapa.' },
+          { p: 'Después de las cuerdas, ¿qué superficie limpias con el mismo paño?', foto: 'clasica', zona: 'mastil', por: 'El diapasón, la cara del mástil. Sin agua ni alcohol.' },
+          { p: 'Antes de un viaje largo en bodega de avión, ¿qué giras para aflojar un poco las cuerdas?', foto: 'clasica', zona: 'clavijas', por: 'Las clavijas: aflojar un poco la tensión protege el mástil y el puente.' }
         ]
       },
       errores: [

@@ -218,6 +218,24 @@ svg.mapa .tope { fill: #f2b33d; }
 div.op { cursor: default; }
 .quiz-por { font-size: 15px; color: var(--tinta-2); padding-left: 12px; border-left: 3px solid var(--aviso); }
 .quiz-por.bien { border-left-color: var(--ok); }
+/* Reto «toca en la foto» */
+.sn-foto { border-radius: 10px; overflow: hidden; background: var(--ebano); line-height: 0; }
+.sn-svg { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.sn-zona > * { stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.sn-zona.ok > * { fill: color-mix(in srgb, #2fbf7f 34%, transparent); stroke: #2fbf7f; }
+.sn-zona.mal > * { fill: color-mix(in srgb, #ff5a47 34%, transparent); stroke: #ff5a47; }
+.sn-punto { stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sn-punto.ok { fill: #1d7a52; } .sn-punto.mal { fill: #b3261e; }
+.sn-dice { font-weight: 700; min-height: 1.4em; margin: 0; }
+.sn-dice.bien { color: var(--ok); } .sn-dice.mal { color: var(--mal); }
+.sn-barra { position: sticky; bottom: max(10px, env(safe-area-inset-bottom, 0px)); z-index: 2; display: grid; gap: 2px; padding: 10px 14px; border-radius: 10px;
+  background: var(--fondo); border: 1.5px solid var(--linea-2); box-shadow: 0 6px 22px rgba(0, 0, 0, .18); }
+.sn-q { margin: 0; font-size: 14px; font-weight: 600; color: var(--tinta-2); }
+.sn-explora { min-height: 3.2em; }
+.sn-explora p { margin: 0; }
+.sn-lista summary { font-size: 14px; color: var(--tinta-2); cursor: pointer; width: fit-content; }
+.sn-ops { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sn-pestanas .btn[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); }
 /* Reto «toca la parte» */
 .ub-sim:empty { display: none; }
 .ub-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: paso; }
