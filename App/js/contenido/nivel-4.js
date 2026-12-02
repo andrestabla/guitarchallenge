@@ -59,8 +59,20 @@ export const NIVEL = {
         { t: 'oir', etiqueta: '5.ª justa: Do–Sol', suena: { intervalo: ['5-3', '4-5'] } },
         { t: 'tip', x: 'Ata cada intervalo a una melodía de dominio público. Frère Jacques empieza con una 2.ª mayor; Greensleeves, con una 3.ª menor; la Marcha nupcial de Wagner, con una 4.ª justa; My Bonnie, con una 6.ª mayor. En Estrellita, el salto de la 2.ª a la 3.ª nota es una 5.ª justa.' }
       ],
-      muestra: { texto: 'La aplicación toca cada intervalo desde Do: primero las dos notas seguidas y luego juntas. Fíjate en la forma que hacen en el mástil.' },
-      practica: { texto: 'Escucha cada intervalo, cántalo y búscalo en la guitarra antes de responder. Repite el sonido las veces que quieras.', ajustes: { minimo: 5 } },
+      muestra: { texto: 'Mira un ejemplo resuelto: escucha el intervalo, cuenta los semitonos en el mástil y compara con la respuesta.' },
+      practica: { texto: 'Escucha cada intervalo, cántalo y búscalo en la guitarra antes de responder. Repite el sonido las veces que quieras.', ajustes: {
+        minimo: 5,
+        items: [
+          { suena: { intervalo: ['5-0', '4-2'] }, p: '¿Qué intervalo hay entre estas dos notas?', op: ['4.ª justa', '5.ª justa', '6.ª mayor'], ok: 1, por: 'Siete semitonos: La–Mi. Cuerda vecina, dos trastes arriba: es la forma del power chord.' },
+          { suena: { intervalo: ['6-3', '5-2'] }, p: '¿Qué intervalo hay entre estas dos notas?', op: ['3.ª mayor', '3.ª menor', '4.ª justa'], ok: 0, por: 'Cuatro semitonos: Sol–Si. Suena luminosa, con el color del acorde mayor.' },
+          { suena: { intervalo: ['5-0', '5-3'] }, p: '¿Qué intervalo hay entre estas dos notas?', op: ['2.ª mayor', '3.ª mayor', '3.ª menor'], ok: 2, por: 'Tres semitonos en la misma cuerda: La–Do. Suena oscura, con el color del acorde menor.' },
+          { suena: { intervalo: ['6-0', '5-0'] }, p: '¿Qué intervalo hay entre estas dos notas?', op: ['5.ª justa', '4.ª justa', 'Tritono'], ok: 1, por: 'Cinco semitonos: Mi–La, dos cuerdas al aire vecinas. Suena abierta y pide moverse.' },
+          { suena: { intervalo: ['6-3', '4-5'] }, p: '¿Qué intervalo hay entre estas dos notas?', op: ['7.ª mayor', '6.ª mayor', 'Octava'], ok: 2, por: 'Doce semitonos: Sol grave y Sol agudo, dos cuerdas más arriba y dos trastes arriba. Las dos notas se funden.' },
+          { suena: { intervalo: ['5-0', '3-0'] }, p: '¿Qué intervalo hay entre estas dos notas?', op: ['7.ª menor', '6.ª mayor', 'Octava'], ok: 0, por: 'Diez semitonos: La–Sol. Es la séptima del acorde dominante, el sonido del blues.' },
+          { suena: { intervalo: ['6-3', '4-2'] }, p: '¿Qué intervalo hay entre estas dos notas?', op: ['5.ª justa', '7.ª menor', '6.ª mayor'], ok: 2, por: 'Nueve semitonos: Sol–Mi. Suena dulce y abierta, más amplia que la 5.ª.' },
+          { suena: { intervalo: ['4-0', '4-2'] }, p: '¿Qué intervalo hay entre estas dos notas?', op: ['2.ª mayor', '2.ª menor', '3.ª menor'], ok: 0, por: 'Dos semitonos en la misma cuerda: Re–Mi. Es un paso de escala, como el comienzo de Frère Jacques.' }
+        ]
+      } },
       reto: {
         comprobador: 'oido',
         consigna: 'Escucha cada par de notas y elige qué intervalo suena.',
@@ -118,8 +130,20 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'Los siete acordes de Do, en orden', suena: { progresion: ['C', 'Dm', 'Em', 'F', 'G', 'Am', 'Bm7b5', 'C'], bpm: 72, patron: 'D___D___' } },
         { t: 'tip', x: 'Regla para cualquier tonalidad mayor: I, IV y V son mayores; ii, iii y vi son menores; vii° es disminuido. Con eso armas la familia de cualquier tono sin memorizar tablas.' }
       ],
-      muestra: { texto: 'Escucha cómo cada acorde del campo armónico suena «de la familia»: ninguno choca con la escala de Do.' },
-      practica: { texto: 'Antes de responder, escribe en papel el campo armónico de Sol y de Re, y tócalo en la guitarra subiendo del I al vii°.', ajustes: { minimo: 6 } },
+      muestra: { texto: 'Mira un ejemplo resuelto: escribe la escala de Re, ubica el 2.º grado y aplica la regla de acordes mayores y menores.' },
+      practica: { texto: 'Antes de responder, escribe en papel el campo armónico de Sol y de Re, y tócalo en la guitarra subiendo del I al vii°.', ajustes: {
+        minimo: 6,
+        preguntas: [
+          { p: 'En Re mayor, ¿cuál es el ii?', op: ['Em', 'E', 'F♯m'], ok: 0, por: 'La escala es Re Mi Fa♯ Sol La Si Do♯: el 2.º grado es Mi, y el ii es menor: Em.' },
+          { p: '¿Qué tipo de acorde se forma sobre el 7.º grado de una tonalidad mayor?', op: ['Menor', 'Disminuido', 'Mayor'], ok: 1, por: 'Si-Re-Fa en Do: 3.ª menor y 5.ª disminuida. Es el vii°.' },
+          { p: 'En Sol mayor, ¿cuál es el IV?', op: ['D', 'Cm', 'C'], ok: 2, por: 'Sol La Si Do: el 4.º grado es Do, y el IV es mayor: C.' },
+          { p: 'En Mi mayor, ¿cuál es el V?', op: ['Bm', 'A', 'B'], ok: 2, por: 'Mi Fa♯ Sol♯ La Si: el 5.º grado es Si, y el V es mayor: B.' },
+          { p: '¿Cuál de estos acordes NO pertenece a Sol mayor?', op: ['Am', 'F', 'Bm'], ok: 1, por: 'F lleva Fa natural, y en Sol el 7.º grado es Fa♯. Am y Bm son el ii y el iii de Sol.' },
+          { p: 'Con séptima, ¿cómo es el I de Do?', op: ['Cmaj7', 'C7', 'Cm7'], ok: 0, por: 'Do-Mi-Sol-Si: 3.ª mayor y 7.ª mayor. El I y el IV llevan maj7.' },
+          { p: '¿Qué grados son menores en cualquier tonalidad mayor?', op: ['I, IV y V', 'ii, IV y vi', 'ii, iii y vi'], ok: 2, por: 'Sobre el 2.º, el 3.º y el 6.º grado, la 3.ª de abajo tiene tres semitonos: son acordes menores.' },
+          { p: 'En La mayor, ¿cuál es el vi?', op: ['D', 'F♯m', 'F♯'], ok: 1, por: 'La Si Do♯ Re Mi Fa♯: el 6.º grado es Fa♯, y el vi es menor: F♯m.' }
+        ]
+      } },
       reto: {
         comprobador: 'saber',
         consigna: 'Responde sobre los campos armónicos de distintas tonalidades.',
@@ -169,8 +193,20 @@ export const NIVEL = {
         ] },
         { t: 'tip', x: 'El vi y el iii comparten dos notas con el I; por eso pueden reemplazarlo. El ii comparte dos notas con el IV. Así funcionan las sustituciones.' }
       ],
-      muestra: { texto: 'Escucha la misma progresión cortada en tres puntos distintos: en tónica, en subdominante y en dominante.' },
-      practica: { texto: 'Escucha cada progresión, detente en el último acorde y canta la tónica encima antes de responder.', ajustes: { minimo: 5 } },
+      muestra: { texto: 'Mira un ejemplo resuelto: escucha la progresión hasta el último acorde, pregúntate si podría terminar ahí y compara con la respuesta.' },
+      practica: { texto: 'Escucha cada progresión, detente en el último acorde y canta la tónica encima antes de responder.', ajustes: {
+        minimo: 5,
+        items: [
+          { suena: { progresion: ['A', 'D', 'E7', 'A'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué función cumple el acorde final?', op: ['Tónica: reposo', 'Subdominante: se abre', 'Dominante: tensión'], ok: 0, por: 'E7 resuelve en A, el I de La: la frase llega a casa.' },
+          { suena: { progresion: ['D', 'Bm', 'G', 'A7'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué función cumple el acorde final?', op: ['Tónica: reposo', 'Subdominante: se abre', 'Dominante: tensión'], ok: 2, por: 'Termina en A7, el V7 de Re: la sensible (Do♯) pide subir a Re.' },
+          { suena: { progresion: ['G', 'D', 'G', 'C'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué función cumple el acorde final?', op: ['Tónica: reposo', 'Subdominante: se abre', 'Dominante: tensión'], ok: 1, por: 'C es el IV de Sol: suena abierto, pero no empuja a volver.' },
+          { suena: { progresion: ['E', 'C#m', 'B7', 'E'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué función cumple el acorde final?', op: ['Tónica: reposo', 'Subdominante: se abre', 'Dominante: tensión'], ok: 0, por: 'B7 resuelve en E, el I de Mi: reposo.' },
+          { suena: { progresion: ['C', 'F', 'Dm', 'G7'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué función cumple el acorde final?', op: ['Tónica: reposo', 'Subdominante: se abre', 'Dominante: tensión'], ok: 2, por: 'G7 es el V7 de Do: tiene la sensible (Si) y el tritono Si–Fa.' },
+          { suena: { progresion: ['D', 'Bm', 'A', 'G'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué función cumple el acorde final?', op: ['Tónica: reposo', 'Subdominante: se abre', 'Dominante: tensión'], ok: 1, por: 'G es el IV de Re: se abre y deja la frase sin cerrar.' },
+          { suena: { progresion: ['A', 'F#m', 'D', 'E7'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué función cumple el acorde final?', op: ['Tónica: reposo', 'Subdominante: se abre', 'Dominante: tensión'], ok: 2, por: 'E7 es el V7 de La: queda pidiendo volver a casa.' },
+          { suena: { progresion: ['F', 'Bb', 'C7', 'F'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué función cumple el acorde final?', op: ['Tónica: reposo', 'Subdominante: se abre', 'Dominante: tensión'], ok: 0, por: 'C7 resuelve en F, el I de Fa: la frase llega a casa.' }
+        ]
+      } },
       reto: {
         comprobador: 'oido',
         consigna: 'Escucha cada progresión y elige qué función tiene el último acorde.',
@@ -578,8 +614,20 @@ export const NIVEL = {
         ] },
         { t: 'tip', x: 'Hay una cadencia que conviene conocer aparte: la **andaluza**, Am–G–F–E. Baja por pasos hasta el V mayor de La menor. La oyes en el flamenco y en el bolero.' }
       ],
-      muestra: { texto: 'Escucha las cuatro cadencias seguidas, con los mismos acordes de partida, para comparar solo el final.' },
-      practica: { texto: 'Escucha cada ejemplo, canta la tónica encima del último acorde y decide antes de mirar las opciones.', ajustes: { minimo: 5 } },
+      muestra: { texto: 'Mira un ejemplo resuelto: escucha la frase, fíjate solo en los dos últimos acordes y compara con la respuesta.' },
+      practica: { texto: 'Escucha cada ejemplo, canta la tónica encima del último acorde y decide antes de mirar las opciones.', ajustes: {
+        minimo: 5,
+        items: [
+          { suena: { progresion: ['D', 'Em', 'A7', 'D'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué cadencia cierra la frase?', op: ['Auténtica (V–I)', 'Plagal (IV–I)', 'Rota (V–vi)', 'Semicadencia (termina en V)'], ok: 0, por: 'A7 resuelve en D: la sensible (Do♯) sube un semitono a Re. Es V–I, el punto final.' },
+          { suena: { progresion: ['D', 'Bm', 'Em', 'A'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué cadencia cierra la frase?', op: ['Auténtica (V–I)', 'Plagal (IV–I)', 'Rota (V–vi)', 'Semicadencia (termina en V)'], ok: 3, por: 'La frase se detiene en A, el V de Re: queda como una pregunta.' },
+          { suena: { progresion: ['A', 'C#m', 'D', 'A'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué cadencia cierra la frase?', op: ['Auténtica (V–I)', 'Plagal (IV–I)', 'Rota (V–vi)', 'Semicadencia (termina en V)'], ok: 1, por: 'D a A es IV–I en La: llega a casa con un cierre suave, sin sensible.' },
+          { suena: { progresion: ['D', 'G', 'A7', 'Bm'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué cadencia cierra la frase?', op: ['Auténtica (V–I)', 'Plagal (IV–I)', 'Rota (V–vi)', 'Semicadencia (termina en V)'], ok: 2, por: 'A7 prometía D y llegó Bm, el vi de Re: es la sorpresa de la cadencia rota.' },
+          { suena: { progresion: ['D', 'Bm', 'G', 'D'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué cadencia cierra la frase?', op: ['Auténtica (V–I)', 'Plagal (IV–I)', 'Rota (V–vi)', 'Semicadencia (termina en V)'], ok: 1, por: 'G a D es IV–I en Re: cierre suave, sin la tensión del V.' },
+          { suena: { progresion: ['A', 'F#m', 'E7', 'A'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué cadencia cierra la frase?', op: ['Auténtica (V–I)', 'Plagal (IV–I)', 'Rota (V–vi)', 'Semicadencia (termina en V)'], ok: 0, por: 'E7 resuelve en A, el I de La: el Sol♯ sube un semitono a La.' },
+          { suena: { progresion: ['A', 'F#m', 'Bm', 'E'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué cadencia cierra la frase?', op: ['Auténtica (V–I)', 'Plagal (IV–I)', 'Rota (V–vi)', 'Semicadencia (termina en V)'], ok: 3, por: 'Termina en E, el V de La: la frase queda abierta.' },
+          { suena: { progresion: ['A', 'D', 'E7', 'F#m'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Qué cadencia cierra la frase?', op: ['Auténtica (V–I)', 'Plagal (IV–I)', 'Rota (V–vi)', 'Semicadencia (termina en V)'], ok: 2, por: 'E7 lleva a F♯m, el vi de La, en vez de a A.' }
+        ]
+      } },
       reto: {
         comprobador: 'oido',
         consigna: 'Escucha cada progresión y elige con qué cadencia termina.',
@@ -630,8 +678,20 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'Menor natural: Am – F – G – Am', suena: { progresion: ['Am', 'F', 'G', 'Am'], bpm: 84, patron: 'D_DU_UDU' } },
         { t: 'tip', x: 'Si suena solo una escala, canta la 6.ª y la 7.ª. Una 6.ª mayor sobre tónica menor delata al dórico; una 7.ª menor sobre tónica mayor, al mixolidio.' }
       ],
-      muestra: { texto: 'Escucha los cuatro modos sobre La, uno tras otro, con el mismo rasgueo.' },
-      practica: { texto: 'Escucha, canta la tónica y el acorde vecino, y luego responde. Puedes repetir el sonido.', ajustes: { minimo: 5 } },
+      muestra: { texto: 'Mira un ejemplo resuelto: canta la tónica, escucha el acorde vecino y compara con la respuesta.' },
+      practica: { texto: 'Escucha, canta la tónica y el acorde vecino, y luego responde. Puedes repetir el sonido.', ajustes: {
+        minimo: 5,
+        items: [
+          { suena: { progresion: ['D', 'C', 'D', 'C'], bpm: 84, patron: 'D_DU_UDU' }, p: '¿Qué modo suena?', op: ['Mayor', 'Mixolidio', 'Menor natural', 'Dórico'], ok: 1, por: 'Tónica mayor (D) con un acorde mayor un tono abajo (C): el Do natural es la 7.ª menor de Re mixolidio.' },
+          { suena: { progresion: ['Em', 'A', 'Em', 'A'], bpm: 84, patron: 'D_DU_UDU' }, p: '¿Qué modo suena?', op: ['Mayor', 'Mixolidio', 'Menor natural', 'Dórico'], ok: 3, por: 'Tónica menor (Em) con IV mayor (A): el Do♯ del A es la 6.ª mayor, la nota dórica.' },
+          { suena: { progresion: ['Dm', 'Bb', 'C', 'Dm'], bpm: 84, patron: 'D_DU_UDU' }, p: '¿Qué modo suena?', op: ['Mayor', 'Mixolidio', 'Menor natural', 'Dórico'], ok: 2, por: 'Tónica menor con ♭VI (B♭) y ♭VII (C): el Si♭ marca la 6.ª menor de Re menor natural.' },
+          { suena: { progresion: ['D', 'G', 'A', 'D'], bpm: 84, patron: 'D_DU_UDU' }, p: '¿Qué modo suena?', op: ['Mayor', 'Mixolidio', 'Menor natural', 'Dórico'], ok: 0, por: 'I–IV–V–I con tónica mayor y V mayor (A), que trae la sensible Do♯: es Re mayor.' },
+          { suena: { notas: '4-0 4-2 4-3 3-0 3-2 3-4 2-1 2-3/2', bpm: 80 }, p: '¿A qué modo corresponde esta escala?', op: ['Mayor', 'Mixolidio', 'Menor natural', 'Dórico'], ok: 3, por: 'Tercera menor (Fa) y sexta mayor (Si): Re dórico.' },
+          { suena: { notas: '6-0 6-2 6-4 5-0 5-2 5-4 5-5 4-2/2', bpm: 80 }, p: '¿A qué modo corresponde esta escala?', op: ['Mayor', 'Mixolidio', 'Menor natural', 'Dórico'], ok: 1, por: 'Tercera mayor (Sol♯) y séptima menor (Re): Mi mixolidio.' },
+          { suena: { progresion: ['Bm', 'G', 'A', 'Bm'], bpm: 84, patron: 'D_DU_UDU' }, p: '¿Qué modo suena?', op: ['Mayor', 'Mixolidio', 'Menor natural', 'Dórico'], ok: 2, por: 'Bm con G (♭VI) y A (♭VII): Si menor natural.' },
+          { suena: { progresion: ['Gm', 'C', 'Gm', 'C'], bpm: 84, patron: 'D_DU_UDU' }, p: '¿Qué modo suena?', op: ['Mayor', 'Mixolidio', 'Menor natural', 'Dórico'], ok: 3, por: 'Gm con C mayor una 4.ª arriba: el Mi del C es la 6.ª dórica de Sol.' }
+        ]
+      } },
       reto: {
         comprobador: 'oido',
         consigna: 'Escucha cada progresión o escala y elige el modo.',
@@ -682,8 +742,20 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'Ejemplo: G – D – Em – C', suena: { progresion: ['G', 'D', 'Em', 'C'], bpm: 80, patron: 'D_DU_UDU' } },
         { t: 'tip', x: 'Si un acorde no está en el campo armónico, sospecha de un dominante secundario (un mayor con 7.ª donde esperabas un menor) o de un préstamo (un mayor sobre un grado bemol).' }
       ],
-      muestra: { texto: 'La demostración saca el ejemplo paso a paso: tónica, bajos, mayor o menor y cifrado final.' },
-      practica: { texto: 'Con la guitarra en la mano, busca el bajo de cada acorde mientras suena. Repite cada ejemplo las veces que necesites.', ajustes: { minimo: 5 } },
+      muestra: { texto: 'Mira un ejemplo resuelto: busca la tónica, canta los bajos, decide si cada acorde es mayor o menor y compara con el cifrado correcto.' },
+      practica: { texto: 'Con la guitarra en la mano, busca el bajo de cada acorde mientras suena. Repite cada ejemplo las veces que necesites.', ajustes: {
+        minimo: 5,
+        items: [
+          { suena: { progresion: ['C', 'G', 'Am', 'F'], bpm: 80, patron: 'D_DU_UDU' }, p: 'Está en Do mayor. ¿Qué acordes suenan?', op: ['C – F – Am – G', 'C – G – Am – F', 'C – Am – G – F'], ok: 1, por: 'La tónica es Do; el bajo hace Do–Sol–La–Fa y solo el tercer acorde es menor: I–V–vi–IV.' },
+          { suena: { progresion: ['Em', 'C', 'G', 'D'], bpm: 80, patron: 'D_DU_UDU' }, p: 'Empieza en Mi menor. ¿Qué acordes suenan?', op: ['Em – C – G – D', 'Em – Am – G – D', 'Em – C – D – G'], ok: 0, por: 'vi–IV–I–V de Sol: el bajo hace Mi–Do–Sol–Re y el segundo acorde es mayor (C).' },
+          { suena: { progresion: ['Am', 'D7', 'G', 'G'], bpm: 80, patron: 'D_DU_UDU' }, p: 'Está en Sol mayor. ¿Qué acordes suenan?', op: ['C – D7 – G – G', 'Am – B7 – Em – Em', 'Am – D7 – G – G'], ok: 2, por: 'ii–V7–I en Sol: el bajo hace La–Re–Sol y el primer acorde es menor (Am).' },
+          { suena: { progresion: ['G', 'B7', 'Em', 'C'], bpm: 80, patron: 'D_DU_UDU' }, p: 'Está en Sol mayor, con un dominante secundario. ¿Qué acordes suenan?', op: ['G – Bm – Em – C', 'G – B7 – Em – C', 'G – D – Em – C'], ok: 1, por: 'El segundo acorde tiene Re♯ y lleva a Em: es B7, el V7/vi de Sol.' },
+          { suena: { progresion: ['D', 'G', 'A7', 'D'], bpm: 80, patron: 'D_DU_UDU' }, p: 'Está en Re mayor. ¿Qué acordes suenan?', op: ['D – A7 – G – D', 'D – Em – A7 – D', 'D – G – A7 – D'], ok: 2, por: 'I–IV–V7–I en Re: el bajo hace Re–Sol–La–Re y el A7 resuelve en D.' },
+          { suena: { progresion: ['Em', 'D', 'C', 'B'], bpm: 80, patron: 'D_DU_UDU' }, p: 'Está en Mi menor. ¿Qué acordes suenan?', op: ['Em – D – C – B', 'Em – C – D – B', 'Em – Am – B – Em'], ok: 0, por: 'El bajo baja por pasos Mi–Re–Do–Si: es la cadencia andaluza en Mi menor.' },
+          { suena: { progresion: ['C', 'Bb', 'F', 'C'], bpm: 80, patron: 'D_DU_UDU' }, p: 'Está en Do mayor, con un acorde prestado. ¿Qué acordes suenan?', op: ['C – G – F – C', 'C – B♭ – F – C', 'C – Dm – F – C'], ok: 1, por: 'El segundo acorde es mayor y su bajo, Si♭, está un tono debajo de Do: es B♭, el ♭VII prestado de Do menor.' },
+          { suena: { progresion: ['D', 'Bm', 'G', 'A'], bpm: 80, patron: 'D_DU_UDU' }, p: 'En Re mayor, cuatro compases. ¿Qué acordes suenan?', op: ['D – Bm – G – A', 'D – G – Bm – A', 'D – Bm – A – G'], ok: 0, por: 'I–vi–IV–V en Re: el bajo hace Re–Si–Sol–La.' }
+        ]
+      } },
       reto: {
         comprobador: 'oido',
         consigna: 'Escucha cada progresión y elige el cifrado correcto.',
@@ -1197,8 +1269,19 @@ export const NIVEL = {
         ] },
         { t: 'tip', x: 'Contraste en tres capas: melodía (el coro más agudo), ritmo (el coro más denso) y armonía (el coro empieza en otro acorde, por ejemplo IV en vez de I).' }
       ],
-      muestra: { texto: 'Escucha el verso y el coro del ejemplo. Fíjate en que el coro arranca en C (IV) y no en G.' },
-      practica: { texto: 'Escoge una canción tradicional que conozcas y dibuja su mapa de secciones antes de responder.', ajustes: { minimo: 5 } },
+      muestra: { texto: 'Mira un ejemplo resuelto: reconoce la sección por su función y por lo que se repite o cambia en cada vuelta.' },
+      practica: { texto: 'Escoge una canción tradicional que conozcas y dibuja su mapa de secciones antes de responder.', ajustes: {
+        minimo: 5,
+        preguntas: [
+          { p: '¿Qué sección cuenta la historia y cambia las palabras en cada vuelta?', op: ['El coro', 'El verso', 'El outro'], ok: 1, por: 'El verso cuenta la historia: la música se repite y las palabras cambian. El coro, en cambio, se repite igual.' },
+          { p: '¿Para qué sirve la intro?', op: ['Para presentar el tono y el ritmo', 'Para decir la idea central', 'Para contrastar con otros acordes'], ok: 0, por: 'La intro dura de 2 a 8 compases y presenta el tono y el ritmo, a menudo con el gancho o los acordes del coro.' },
+          { p: '¿Qué esquema tiene la forma estrófica?', op: ['A A B A', 'V C V C', 'A A A'], ok: 2, por: 'La forma estrófica repite la misma música en cada estrofa: A A A, como en las coplas y los villancicos.' },
+          { p: 'Tu canción se siente repetitiva después del segundo coro. ¿Qué agregas?', op: ['Un puente con otra melodía', 'Un verso más con la misma música', 'Otra vuelta igual del coro'], ok: 0, por: 'El puente aparece una vez, con otros acordes y otra melodía: rompe la repetición antes del último coro.' },
+          { p: 'El coro llega muy de golpe después del verso. ¿Qué agregas?', op: ['Un outro de 4 compases', 'Un precoro de 4 compases', 'Una intro de 4 compases'], ok: 1, por: 'El precoro sube la tensión y prepara el coro; suele terminar en V o en IV.' },
+          { p: 'Frente al verso, ¿cómo suele ser el coro?', op: ['Más grave y menos intenso', 'Igual de alto, con otro ritmo', 'Más agudo y más intenso'], ok: 2, por: 'El coro es el punto alto de la canción: más agudo e intenso, con el gancho y el título.' },
+          { p: '¿En qué tres capas se logra el contraste entre verso y coro?', op: ['Volumen, tempo y afinación', 'Melodía, ritmo y armonía', 'Intro, puente y outro'], ok: 1, por: 'El coro contrasta por la melodía (más aguda), el ritmo (más denso) y la armonía (empieza en otro acorde, como el IV).' }
+        ]
+      } },
       reto: {
         comprobador: 'saber',
         consigna: 'Responde sobre la forma de la canción y el contraste entre secciones.',
@@ -1252,8 +1335,19 @@ export const NIVEL = {
         ] },
         { t: 'tip', x: 'Lleva una libreta o una nota en el celular para frases, imágenes y títulos que se te ocurran en el día. Cuando te sientes a escribir, ya tendrás material propio para escoger.' }
       ],
-      muestra: { texto: 'Mira cómo una misma frase cambia de sentido cuando el acento cae en el tiempo fuerte o en el débil.' },
-      practica: { texto: 'Toma tu melodía de la lección 4.23, cántala con «na» y marca las notas fuertes antes de responder.', ajustes: { minimo: 5 } },
+      muestra: { texto: 'Mira un ejemplo resuelto: separa la palabra en sílabas, busca la acentuada y ponla en el tiempo fuerte.' },
+      practica: { texto: 'Toma tu melodía de la lección 4.23, cántala con «na» y marca las notas fuertes antes de responder.', ajustes: {
+        minimo: 5,
+        preguntas: [
+          { p: 'La palabra «música» va en tres notas. ¿Qué sílaba va en el tiempo fuerte?', op: ['mú', 'si', 'ca'], ok: 0, por: 'Música es esdrújula: el acento está en «mú». Va al empezar el pulso, con dos sílabas débiles después.' },
+          { p: '¿Qué pareja de palabras rima en asonante?', op: ['luna / duda', 'luna / cuna', 'luna / lunar'], ok: 0, por: 'En «luna» y «duda» coinciden solo las vocales desde la acentuada (u–a). «Luna» y «cuna» coinciden en todas las letras: es rima consonante.' },
+          { p: 'Al cantar «ventana», la nota larga cae en «na» y se oye «ventaná». ¿Cómo lo corriges?', op: ['Alargo también la sílaba «ven»', 'Canto más fuerte la sílaba «na»', 'Muevo la nota larga a «ta»'], ok: 2, por: 'Ventana es llana: el acento está en «ta». La nota larga debe caer ahí, con «na» débil después.' },
+          { p: 'Tu verso usa una frase hecha que has oído muchas veces. ¿Qué haces?', op: ['La cambio por una imagen mía', 'Le cambio el orden a las palabras', 'La dejo: así el oyente la entiende'], ok: 0, por: 'Una frase hecha no dice nada tuyo, aunque la reordenes. Una imagen concreta de lo que viviste hace única tu obra.' },
+          { p: '¿Qué línea muestra la alegría en vez de explicarla?', op: ['Estoy feliz desde que llegaste', 'Pongo dos platos en la mesa otra vez', 'La alegría es lo mejor que existe'], ok: 1, por: 'Los dos platos son una imagen concreta: el oyente siente la compañía sin que se la expliquen.' },
+          { p: 'Con sinalefa, ¿cuántas sílabas se cantan en «una amiga»?', op: ['Tres', 'Cuatro', 'Cinco'], ok: 1, por: 'La «a» final de «una» y la inicial de «amiga» se unen al cantar: u-na-a-mi-ga se canta u-naa-mi-ga, cuatro sílabas.' },
+          { p: 'Ya tienes un título. ¿Cómo lo vuelves gancho?', op: ['Lo uso una vez en el primer verso', 'Lo guardo para el puente', 'Lo repito en el coro'], ok: 2, por: 'Repetido en el coro, el título se vuelve el gancho en palabras y el oyente lo recuerda.' }
+        ]
+      } },
       reto: {
         comprobador: 'saber',
         consigna: 'Responde sobre prosodia, rima y escritura propia.',
@@ -1566,8 +1660,19 @@ export const NIVEL = {
         ] },
         { t: 'tip', x: 'La aplicación analiza tu sonido en el dispositivo y solo guarda una grabación cuando tú decides llevarla al portafolio.' }
       ],
-      muestra: { texto: 'Mira el montaje: celular a un palmo largo del traste 12, cuarto con cortinas y una toma de prueba con el nivel ajustado.' },
-      practica: { texto: 'Haz una toma de prueba en tu cuarto siguiendo los pasos y escúchala con audífonos antes de responder.', ajustes: { minimo: 5 } },
+      muestra: { texto: 'Mira un ejemplo resuelto: una toma con graves que retumban y cómo se corrige moviendo el celular.' },
+      practica: { texto: 'Haz una toma de prueba en tu cuarto siguiendo los pasos y escúchala con audífonos antes de responder.', ajustes: {
+        minimo: 5,
+        preguntas: [
+          { p: 'Tu toma suena con graves que retumban. ¿Qué cambias?', op: ['Acerco el celular a la boca', 'Apunto el celular al traste 12 a 14', 'Subo el nivel de grabación'], ok: 1, por: 'La boca da graves retumbantes. Apuntar al traste 12 a 14, a 20 o 30 cm, equilibra el sonido.' },
+          { p: '¿Entre qué valores deben quedar los picos de tu grabación?', op: ['Entre −3 y 0 dBFS', 'Entre −40 y −30 dBFS', 'Entre −12 y −6 dBFS'], ok: 2, por: 'Entre −12 y −6 dBFS queda margen para los golpes fuertes sin saturar, y la guitarra no se pierde en el ruido.' },
+          { p: 'Antes de grabar, ¿qué haces con el ruido del cuarto?', op: ['Lo dejo y lo quito al editar', 'Apago el ventilador y la nevera', 'Toco más fuerte para taparlo'], ok: 1, por: 'El micrófono oye todo, incluso lo que tú ya no notas. Apaga lo que hace ruido y pon el celular en modo avión.' },
+          { p: '¿Por qué trabajas en WAV y no en MP3?', op: ['Porque ocupa menos espacio en el celular', 'Porque se comparte más fácil por mensaje', 'Porque guarda toda la calidad para editar'], ok: 2, por: 'El WAV no pierde calidad; el MP3 y el AAC comprimen el audio y sirven para compartir.' },
+          { p: '¿Cuántas tomas conviene grabar de cada pieza?', op: ['Tres, con metrónomo en audífonos', 'Una sola, sin metrónomo', 'Diez, con metrónomo en el parlante'], ok: 0, por: 'Con tres tomas completas, y el metrónomo en audífonos, escoges la mejor sin presión.' },
+          { p: '¿Qué nombre de archivo sigue la convención de la lección?', op: ['2026-11-20_mi-coro_toma3.wav', 'mi-coro_final_bueno.wav', 'toma3_mi-coro_nueva.wav'], ok: 0, por: 'El nombre lleva fecha, título y número de toma: así encuentras y comparas tus grabaciones.' },
+          { p: 'Además de los archivos, ¿qué escribes en la nota corta de cada pieza?', op: ['Cuánto tiempo tardaste en grabarla', 'Qué equipo usaste en cada toma', 'Qué aprendiste y qué cambiarías'], ok: 2, por: 'La nota corta de cada pieza recoge qué aprendiste y qué cambiarías: así ves cómo avanzas.' }
+        ]
+      } },
       reto: {
         comprobador: 'saber',
         consigna: 'Responde sobre grabación casera y organización del portafolio.',

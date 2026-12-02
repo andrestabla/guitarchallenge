@@ -63,6 +63,11 @@ export function aplicarCapa(capa) {
 export function retoPara(l, momento) {
   const r = { ...l.reto };
   if (momento === 'practica') Object.assign(r, l.practica?.ajustes || {});
-  if (momento === 'muestra') for (const k of ['notas', 'acordes', 'compases', 'bpm', 'items']) if (l.muestra?.[k] != null) r[k] = l.muestra[k];
+  if (momento === 'muestra') {
+    for (const k of ['notas', 'acordes', 'compases', 'bpm', 'items']) if (l.muestra?.[k] != null) r[k] = l.muestra[k];
+    // En los cuestionarios, el ejemplo resuelto sale de las preguntas de práctica: así no se adelanta una pregunta del reto
+    const k = r.comprobador === 'saber' ? 'preguntas' : r.comprobador === 'oido' ? 'items' : null;
+    if (k && l.muestra?.[k] == null && l.practica?.ajustes?.[k]) r[k] = l.practica.ajustes[k];
+  }
   return r;
 }

@@ -641,7 +641,20 @@ export const NIVEL = {
         ] },
         { t: 'oir', etiqueta: 'La frase del ejemplo', suena: { notas: '3-5/0.5 3-7/0.5 2-5/0.5 2-8/0.5 2-8/0.5 2-5/0.5 3-7/1', bpm: 70 } }
       ],
-      practica: { texto: 'Lee cada pregunta y toca el ejemplo en tu guitarra antes de responder.' },
+      practica: {
+        texto: 'Lee cada pregunta y toca el ejemplo en tu guitarra antes de responder.',
+        ajustes: {
+          preguntas: [
+            { p: 'En la 3.ª cuerda ves «7h9». ¿Cuántos golpes de púa das?', op: ['Uno: el 9 sale al golpear con el dedo', 'Dos: uno para el 7 y otro para el 9', 'Ninguno: las dos notas salen con el dedo'], ok: 0, por: 'La h es hammer-on: tocas el 7 con la púa y el 9 suena al golpear la cuerda con un dedo de la mano izquierda. Es un solo golpe de púa.' },
+            { p: 'En la 2.ª cuerda ves «8b10r8». ¿Qué haces?', op: ['Pisas el 10, estiras la cuerda y vuelves al 8', 'Tocas el 8, el 10 y el 8 con tres golpes de púa', 'Estiras la cuerda en el 8 hasta el 10 y la sueltas'], ok: 2, por: 'La b es bend y la r es soltarlo: pisas el 8, empujas hasta que suene como el 10 y devuelves la cuerda a su lugar, todo con un golpe.' },
+            { p: 'En la 1.ª cuerda ves «10\\8». ¿Qué haces?', op: ['Tocas el 10 y tiras del dedo hacia el 8', 'Tocas el 10 y deslizas el dedo hasta el 8', 'Tocas el 10 y luego el 8 con otro golpe'], ok: 1, por: 'La barra invertida es un slide hacia abajo: el dedo baja del 10 al 8 sin soltar la cuerda, con un solo golpe de púa.' },
+            { p: 'Al final de una frase ves «12~» en la 2.ª cuerda. ¿Qué haces?', op: ['Sostienes el 12 y mueves su afinación', 'Tocas el 12 como armónico natural', 'Tocas el 12 y lo apagas enseguida'], ok: 0, por: 'La línea ondulada es vibrato: mientras la nota suena, mueves la cuerda para que la afinación suba y vuelva.' },
+            { p: 'En la 5.ª cuerda ves «12» y luego «<12>». ¿Qué cambia en la segunda nota?', op: ['La pisas con más fuerza contra el traste', 'Haces un bend pequeño en el traste 12', 'Apoyas el dedo sobre el traste, sin pisar'], ok: 2, por: 'Los signos < > marcan un armónico natural: solo rozas la cuerda encima del traste 12, sin hundirla.' },
+            { p: 'Sobre unas notas de la 5.ª cuerda al aire ves «PM - - -». ¿Cómo las tocas?', op: ['Con los dedos de la izquierda rozando la cuerda', 'Con el borde de la palma derecha junto al puente', 'Con la púa, golpeando más suave que antes'], ok: 1, por: 'PM es palm mute: el borde de la palma derecha se apoya sobre las cuerdas, junto al puente, mientras dura la línea de guiones.' },
+            { p: 'En la 3.ª cuerda ves «7p5». ¿Qué haces después del golpe de púa?', op: ['Das otro golpe de púa en el traste 5', 'Deslizas el dedo del 7 hasta el 5', 'Tiras del dedo del 7 y suena el 5'], ok: 2, por: 'La p es pull-off: con el 5 ya pisado, tocas el 7 y tiras del dedo de ese traste para que suene el 5 sin otro golpe.' }
+          ]
+        }
+      },
       reto: {
         comprobador: 'saber',
         consigna: 'Responde qué técnica indica cada signo de la tablatura.',
@@ -948,7 +961,21 @@ export const NIVEL = {
           'Toca cada acorde en tu guitarra y canta la nota agregada.'
         ] }
       ],
-      practica: { texto: 'Toca tú los acordes del ejemplo y nómbralos en voz alta antes de responder.' },
+      practica: {
+        texto: 'Toca tú los acordes del ejemplo y nómbralos en voz alta antes de responder.',
+        ajustes: {
+          items: [
+            { suena: { acorde: 'Gmaj7' }, p: '¿Qué color reconoces en este acorde?', op: ['Séptima mayor (maj7)', 'Menor séptima (m7)', 'Séptima con cuarta (7sus4)'], ok: 0, por: 'Es Gmaj7: suena mayor y brillante, y la séptima mayor (Fa♯), en la 1.ª cuerda, lo vuelve suave y soñador.' },
+            { suena: { acorde: 'Dm7' }, p: '¿Qué color reconoces en este acorde?', op: ['Séptima mayor (maj7)', 'Menor séptima (m7)', 'Séptima con cuarta (7sus4)'], ok: 1, por: 'Es Dm7: suena triste pero relajado; la séptima menor (Do), en la 2.ª cuerda, suaviza el acorde menor.' },
+            { suena: { notas: '6-0+5-2+4-0+3-2+2-0+1-0/4', bpm: 70 }, p: '¿Qué color reconoces en este acorde?', op: ['Séptima mayor (maj7)', 'Menor séptima (m7)', 'Séptima con cuarta (7sus4)'], ok: 2, por: 'Es E7sus4: la cuarta (La), en la 3.ª cuerda, ocupa el lugar de la tercera, así que no suena ni mayor ni menor y pide resolver.' },
+            { suena: { acorde: 'Amaj7' }, p: '¿Qué color reconoces en este acorde?', op: ['Séptima mayor (maj7)', 'Menor séptima (m7)', 'Séptima con cuarta (7sus4)'], ok: 0, por: 'Es Amaj7: mayor, brillante y suave, con la séptima mayor (Sol♯) en la 3.ª cuerda.' },
+            { suena: { progresion: ['F#m', 'F#m7'], bpm: 70, patron: 'D_______' }, p: 'Suena Fa♯ menor y después el mismo acorde con una nota agregada. ¿Qué color tiene el segundo?', op: ['Séptima mayor (maj7)', 'Menor séptima (m7)', 'Séptima con cuarta (7sus4)'], ok: 1, por: 'El segundo es F♯m7: sigue siendo menor, y la séptima menor (Mi), en la 4.ª cuerda, lo vuelve más relajado.' },
+            { suena: { notas: '6-0+5-2+4-1+3-1+2-0+1-0/4', bpm: 70 }, p: '¿Qué color reconoces en este acorde?', op: ['Séptima mayor (maj7)', 'Menor séptima (m7)', 'Séptima con cuarta (7sus4)'], ok: 0, por: 'Es Emaj7: mayor y soñador, con la séptima mayor (Re♯) en la 4.ª cuerda, traste 1.' },
+            { suena: { notas: '4-0/1 3-2/1 2-1/1 1-3/1 4-0+3-2+2-1+1-3/3', bpm: 70 }, p: 'Primero suenan las notas del acorde y luego todas juntas. ¿Qué color tiene?', op: ['Séptima mayor (maj7)', 'Menor séptima (m7)', 'Séptima con cuarta (7sus4)'], ok: 2, por: 'Es D7sus4: la cuarta (Sol), en la 1.ª cuerda, reemplaza a la tercera; por eso el acorde no decide entre mayor y menor.' },
+            { suena: { notas: '4-0+3-2+2-1+1-3/2 4-0+3-2+2-1+1-2/2', bpm: 70 }, p: 'Escucha dos acordes seguidos. ¿Qué cambia del primero al segundo?', op: ['Se agrega una séptima mayor al acorde', 'La cuarta baja a la tercera y resuelve', 'El acorde pasa de mayor a menor'], ok: 1, por: 'D7sus4 → D7: en la 1.ª cuerda, la cuarta (Sol) baja a la tercera (Fa♯) y el acorde se asienta.' }
+          ]
+        }
+      },
       reto: {
         comprobador: 'oido',
         consigna: 'Escucha cada acorde y elige su color.',

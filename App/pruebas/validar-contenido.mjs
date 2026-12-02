@@ -154,10 +154,20 @@ for (const n of niveles) {
     if (l.muestra && typeof l.muestra !== 'object') mal(d, 'muestra');
     if (!l.practica || !texto(l.practica.texto)) mal(d, 'practica sin texto');
     reto(d, l.reto);
-    if (l.practica?.ajustes?.items) {          // práctica con ítems propios: válidos y distintos de los del reto
-      reto(`${d} práctica`, { ...l.reto, ...l.practica.ajustes });
-      const del_reto = new Set((l.reto.items || []).map(q => q.p));
-      l.practica.ajustes.items.filter(q => del_reto.has(q.p)).forEach(q => mal(`${d} práctica`, `pregunta repetida en el reto: «${q.p}»`));
+    // Práctica con preguntas propias: obligatoria en los cuestionarios, válidas y distintas de las del reto.
+    // En «oido» una pregunta se repite si coinciden el enunciado y el sonido; en los demás, el enunciado.
+    const lista = { saber: 'preguntas', oido: 'items', senalar: 'items' }[l.reto?.comprobador];
+    if (lista) {
+      const propias = l.practica?.ajustes?.[lista];
+      if (!propias) { if (lista === 'preguntas' || l.reto.comprobador === 'oido') mal(`${d} práctica`, `sin ${lista} propias: repetiría las del reto`); }
+      else {
+        reto(`${d} práctica`, { ...l.reto, ...l.practica.ajustes });
+        const clave = q => l.reto.comprobador === 'oido' ? q.p + JSON.stringify(q.suena) : q.p;
+        const del_reto = new Set((l.reto[lista] || []).map(clave));
+        propias.filter(q => del_reto.has(clave(q))).forEach(q => mal(`${d} práctica`, `pregunta repetida en el reto: «${q.p}»`));
+        const sonidos = new Set((l.reto[lista] || []).filter(q => q.suena).map(q => JSON.stringify(q.suena)));
+        if (l.reto.comprobador === 'oido') propias.filter(q => sonidos.has(JSON.stringify(q.suena))).forEach(q => ojo(`${d} práctica`, `sonido igual a uno del reto: «${q.p}»`));
+      }
     }
     comp[l.reto?.comprobador] = (comp[l.reto?.comprobador] || 0) + 1;
     if (!Array.isArray(l.errores) || l.errores.length < 2) mal(d, 'errores: 2 o más');

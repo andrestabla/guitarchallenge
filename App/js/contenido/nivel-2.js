@@ -418,7 +418,21 @@ export const NIVEL = {
         ] }
       ],
       muestra: { texto: 'Mira un ejemplo resuelto: escucha el acorde, pregúntate si suena terminado o si pide moverse, y compara con la respuesta.' },
-      practica: { texto: 'Responde las preguntas. Escucha cada acorde las veces que quieras y canta su nota más aguda antes de elegir.' },
+      practica: {
+        texto: 'Responde las preguntas. Escucha cada acorde las veces que quieras y canta su nota más aguda antes de elegir.',
+        ajustes: {
+          items: [
+            { suena: { acorde: 'G' }, p: '¿Este acorde es mayor, menor o séptima?', op: ['Mayor', 'Menor', 'Séptima'], ok: 0, por: 'Es Sol mayor: suena terminado, así que no es séptima, y tiene luz, así que es mayor.' },
+            { suena: { acorde: 'Bm' }, p: '¿Este acorde es mayor, menor o séptima?', op: ['Mayor', 'Menor', 'Séptima'], ok: 1, por: 'Es Si menor: suena terminado, pero con sombra.' },
+            { suena: { acorde: 'D7' }, p: '¿Este acorde es mayor, menor o séptima?', op: ['Mayor', 'Menor', 'Séptima'], ok: 2, por: 'Es D7: el Do de la 2.ª cuerda lo vuelve inquieto y pide ir a Sol.' },
+            { suena: { acorde: 'E' }, p: '¿Este acorde es mayor, menor o séptima?', op: ['Mayor', 'Menor', 'Séptima'], ok: 0, por: 'Es Mi mayor: estable y luminoso.' },
+            { suena: { acorde: 'F#m' }, p: '¿Este acorde es mayor, menor o séptima?', op: ['Mayor', 'Menor', 'Séptima'], ok: 1, por: 'Es Fa♯ menor: reposa, pero suena oscuro.' },
+            { suena: { acorde: 'C7' }, p: '¿Este acorde es mayor, menor o séptima?', op: ['Mayor', 'Menor', 'Séptima'], ok: 2, por: 'Es C7: el Si bemol de la 3.ª cuerda le da tensión y pide ir a Fa.' },
+            { suena: { acorde: 'Gm' }, p: '¿Este acorde es mayor, menor o séptima?', op: ['Mayor', 'Menor', 'Séptima'], ok: 1, por: 'Es Sol menor: suena terminado y melancólico.' },
+            { suena: { acorde: 'F' }, p: '¿Este acorde es mayor, menor o séptima?', op: ['Mayor', 'Menor', 'Séptima'], ok: 0, por: 'Es Fa mayor: no pide moverse y suena con luz.' }
+          ]
+        }
+      },
       reto: {
         comprobador: 'oido',
         consigna: 'Escucha cada acorde y elige si es mayor, menor o séptima.',
@@ -599,7 +613,21 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'I–V–vi–IV en Do', suena: { progresion: ['C', 'G', 'Am', 'Fmini'], bpm: 80, patron: 'D_D_D_D_' } }
       ],
       muestra: { texto: 'Mira un ejemplo resuelto: escucha la progresión y señala con la mano el compás donde aparece el V.' },
-      practica: { texto: 'Responde las preguntas. Escucha cada progresión las veces que quieras y tararea la nota grave de cada acorde antes de elegir.' },
+      practica: {
+        texto: 'Responde las preguntas. Escucha cada progresión las veces que quieras y tararea la nota grave de cada acorde antes de elegir.',
+        ajustes: {
+          items: [
+            { suena: { progresion: ['D', 'G', 'A', 'D'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Cuál de las tres progresiones suena?', op: ['I–IV–V–I', 'I–V–vi–IV', 'vi–IV–I–V'], ok: 0, por: 'D–G–A–D: empieza en casa, se aleja con calma, la pregunta llega en el 3.er compás y termina en reposo.' },
+            { suena: { progresion: ['D', 'A', 'Bm', 'G'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Cuál de las tres progresiones suena?', op: ['I–IV–V–I', 'I–V–vi–IV', 'vi–IV–I–V'], ok: 1, por: 'D–A–Bm–G: la pregunta llega en el 2.º compás y el 3.º es menor.' },
+            { suena: { progresion: ['Am', 'Fmini', 'C', 'G'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Cuál de las tres progresiones suena?', op: ['I–IV–V–I', 'I–V–vi–IV', 'vi–IV–I–V'], ok: 2, por: 'Am–F–C–G: empieza en un reposo triste, en menor, y termina en pregunta.' },
+            { suena: { progresion: ['A', 'E', 'F#m', 'D'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿En qué compás aparece el V?', op: ['1.º', '2.º', '3.º', '4.º'], ok: 1, por: 'A–E–F#m–D: el E del 2.º compás es el V, el acorde que suena a pregunta.' },
+            { suena: { progresion: ['G', 'C', 'G', 'D'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿En qué orden van los grados?', op: ['I–IV–V–I', 'I–V–IV–I', 'I–IV–I–V'], ok: 2, por: 'G–C–G–D: sale y vuelve a casa, y termina en el V, en pregunta.' },
+            { suena: { progresion: ['D', 'A7', 'G', 'D'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Cuál de los acordes pide con más fuerza volver al I?', op: ['El 2.º', 'El 3.º', 'El 4.º'], ok: 0, por: 'El 2.º es A7, el V7 de Re. El 3.º es el IV y el 4.º es la casa.' },
+            { suena: { progresion: ['E', 'B7', 'C#m', 'A'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿Cuál de las tres progresiones suena?', op: ['I–IV–V–I', 'I–V–vi–IV', 'vi–IV–I–V'], ok: 1, por: 'E–B7–C#m–A: empieza en mayor, la pregunta llega en el 2.º compás y el 3.º es menor.' },
+            { suena: { progresion: ['A', 'D', 'E7', 'A'], bpm: 80, patron: 'D_D_D_D_' }, p: '¿En qué orden van los grados?', op: ['I–IV–V–I', 'I–IV–I–V', 'I–V–IV–I'], ok: 0, por: 'A–D–E7–A: la pregunta llega en el 3.er compás y el final reposa en el I.' }
+          ]
+        }
+      },
       reto: {
         comprobador: 'oido',
         consigna: 'Escucha cada progresión y responde.',
@@ -734,7 +762,21 @@ export const NIVEL = {
         { t: 'tip', x: 'Marca el 1 con el pie y aplaude en los demás tiempos. El cuerpo cuenta mejor que la cabeza.' }
       ],
       muestra: { texto: 'Mira un ejemplo resuelto: escucha, cuenta en voz alta y fíjate en dónde vuelve el 1.' },
-      practica: { texto: 'Responde las preguntas. Escucha cada ejemplo las veces que quieras y cuenta en voz alta hasta que encuentres el 1 sin esfuerzo.' },
+      practica: {
+        texto: 'Responde las preguntas. Escucha cada ejemplo las veces que quieras y cuenta en voz alta hasta que encuentres el 1 sin esfuerzo.',
+        ajustes: {
+          items: [
+            { suena: { ritmo: 'B_R_R_', compas: 3, acorde: 'Am', bpm: 70, compases: 4 }, p: 'Cuenta desde el bajo. ¿En cuántos tiempos va la música?', op: ['En 3', 'En 4'], ok: 0, por: 'El bajo marca el 1 y le siguen dos golpes antes del siguiente bajo: UN-dos-tres. Va en 3.' },
+            { suena: { ritmo: 'B_R_R_R_', acorde: 'Em', bpm: 70, compases: 4 }, p: 'Cuenta desde el bajo. ¿En cuántos tiempos va la música?', op: ['En 3', 'En 4'], ok: 1, por: 'Después del bajo suenan tres golpes: UN-dos-tres-cuatro. Va en 4.' },
+            { suena: { progresion: ['C', 'Am', 'Fmini', 'G'], bpm: 80, patron: 'D_D_D_D_' }, p: 'Cuenta los golpes de cada acorde. ¿En cuántos tiempos va?', op: ['En 3', 'En 4'], ok: 1, por: 'Cada acorde recibe cuatro golpes antes de cambiar: va en 4.' },
+            { suena: { progresion: ['Em', 'Am', 'B7', 'Em'], bpm: 80, patron: 'D_DUDU', compas: 3 }, p: 'Cuenta los golpes de cada acorde. ¿En cuántos tiempos va?', op: ['En 3', 'En 4'], ok: 0, por: 'Es el rasgueo de vals, 1 · 2 y · 3 y: cada acorde dura tres tiempos.' },
+            { suena: { ritmo: 'B_R_R_', compas: 3, acorde: 'D', bpm: 80, compases: 3 }, p: 'Suma uno cada vez que vuelve el 1. ¿Cuántos compases hay?', op: ['2', '3', '4'], ok: 1, por: 'El bajo del 1 sonó tres veces: tres compases de 3.' },
+            { suena: { ritmo: 'B_R_R_R_', acorde: 'G', bpm: 80, compases: 3 }, p: 'Suma uno cada vez que vuelve el 1. ¿Cuántos compases hay?', op: ['3', '4', '6'], ok: 0, por: 'El bajo del 1 sonó tres veces: tres compases de 4.' },
+            { suena: { progresion: ['Am', 'Dm', 'G', 'C'], bpm: 70, patron: 'B_R_R_R_' }, p: 'Por su compás, ¿cuál de estos estilos puede ser?', op: ['Vals', 'Bolero', 'Ranchera'], ok: 1, por: 'Va en 4, con bajo y tres golpes. El bolero va en 4; el vals y la ranchera van en 3.' },
+            { suena: { progresion: ['A', 'D', 'A', 'E', 'D', 'A'], bpm: 80, patron: 'D_DUDU', compas: 3 }, p: '¿Cuántos compases sonaron y de cuántos tiempos?', op: ['6 compases de 3', '4 compases de 4', '6 compases de 4'], ok: 0, por: 'Seis acordes, uno por compás, con el rasgueo de vals de tres tiempos.' }
+          ]
+        }
+      },
       reto: {
         comprobador: 'oido',
         consigna: 'Escucha y responde cuántos tiempos tiene el compás, cuántos compases sonaron o qué estilo puede ser.',
@@ -1092,7 +1134,7 @@ export const NIVEL = {
         { t: 'h', x: 'Qué hace el capo' },
         { t: 'p', x: 'El **capo** es una pinza que aprieta todas las cuerdas en un traste. Funciona como una cejilla fija: las formas de acorde que conoces se mueven con él. Si pones el capo en el traste 2 y armas la forma de Sol, suena **La**.' },
         { t: 'fig', fig: { guitarra: 'capo' }, pie: 'El capo va justo detrás del traste, recto, sin torcer las cuerdas.' },
-        { t: 'p', x: 'Por qué importa: si una canción te queda baja o alta para cantar, el capo la sube sin aprender acordes nuevos. Y te deja tocar en tonalidades difíciles (Si bemol, Fa) con formas fáciles.' },
+        { t: 'p', x: 'Por qué importa: si una canción te queda baja para cantar, el capo la sube sin aprender acordes nuevos (si te queda alta, el capo no sirve: busca formas más graves). Y te deja tocar en tonalidades difíciles (Si bemol, Fa) con formas fáciles.' },
         { t: 'p', x: '**Cómo se calcula.** Cada traste sube **medio tono**. La serie de medios tonos es C, C#, D, D#, E, F, F#, G, G#, A, A#, B, y vuelve a C. Ten en cuenta que entre E y F, y entre B y C, no hay sostenido.' },
         { t: 'pasos', x: [
           'Toma el nombre de la forma que tocas (por ejemplo, G).',
@@ -1108,8 +1150,22 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'Forma de Sol sin capo', suena: { acorde: 'G' } },
         { t: 'tip', x: 'Después de poner el capo, revisa la afinación: a veces sube unos cents. Ajústala con el afinador.' }
       ],
-      muestra: { texto: 'Mira un ejemplo resuelto: capo en el traste 2 con la forma de Sol. Sigue el cálculo paso a paso en la serie de medios tonos.' },
-      practica: { texto: 'Responde las preguntas con la serie de medios tonos a la vista. Si tienes capo, ponlo en distintos trastes y di en voz alta qué acorde suena con la forma de Sol.' },
+      muestra: { texto: 'Mira un ejemplo resuelto: capo en el traste 4 con la forma de Sol. Sigue el cálculo paso a paso en la serie de medios tonos.' },
+      practica: {
+        texto: 'Responde las preguntas con la serie de medios tonos a la vista. Si tienes capo, ponlo en distintos trastes y di en voz alta qué acorde suena con la forma de Sol.',
+        ajustes: {
+          preguntas: [
+            { p: 'Pones el capo en el traste 4 y armas la forma de G. ¿Qué acorde suena?', op: ['A#', 'B', 'C'], ok: 1, por: 'Avanzas cuatro pasos en la serie, uno por traste: Sol → Sol♯ → La → La♯ → Si. Suena Si (B).' },
+            { p: 'Pones el capo en el traste 4 y armas la forma de Em. ¿Qué acorde suena?', op: ['G#m', 'Gm', 'G#'], ok: 0, por: 'Mi → Fa → Fa♯ → Sol → Sol♯. La forma es menor, así que suena Sol♯ menor.' },
+            { p: 'Pones el capo en el traste 1 y armas la forma de E. ¿Qué acorde suena?', op: ['E#', 'F#', 'F'], ok: 2, por: 'Entre Mi y Fa no hay sostenido: un traste lleva de Mi directo a Fa.' },
+            { p: 'Pones el capo en el traste 4 y armas la forma de D. ¿Qué acorde suena?', op: ['F', 'F#', 'G'], ok: 1, por: 'Re → Re♯ → Mi → Fa → Fa♯. Entre Mi y Fa el paso es directo.' },
+            { p: 'Una canción está en Fa y la quieres tocar con formas de Mi. ¿Dónde pones el capo?', op: ['Traste 1', 'Traste 2', 'Traste 3'], ok: 0, por: 'De Mi a Fa hay un solo medio tono, porque entre ellos no hay sostenido.' },
+            { p: 'Una canción está en Si y la quieres tocar con formas de Sol. ¿Dónde pones el capo?', op: ['Traste 2', 'Traste 3', 'Traste 4'], ok: 2, por: 'Sol → Sol♯ → La → La♯ → Si: cuatro medios tonos.' },
+            { p: 'Subes C–Am–F–G dos medios tonos. ¿Qué acordes quedan?', op: ['D–B–G–A', 'C#–A#m–F#–G#', 'D–Bm–G–A'], ok: 2, por: 'Cada acorde sube dos medios tonos y conserva su tipo: C → D, Am → Bm, F → G y G → A.' },
+            { p: 'Pasas el capo del traste 2 al 4 y sigues con la misma forma. ¿Qué pasa con el acorde?', op: ['Suena dos medios tonos más agudo', 'Suena dos medios tonos más grave', 'Suena igual, porque la forma no cambió'], ok: 0, por: 'Cada traste que sube el capo sube medio tono: dos trastes más arriba, el acorde suena dos medios tonos más agudo.' }
+          ]
+        }
+      },
       reto: {
         comprobador: 'saber',
         consigna: 'Responde las preguntas sobre capo y cambio de tono.',
@@ -1162,7 +1218,21 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'Verso suave y coro más fuerte', suena: { progresion: ['G', 'Em', 'C', 'D', 'C', 'G', 'D', 'G'], bpm: 80, patron: 'D_DU_UDU' } }
       ],
       muestra: { texto: 'Mira un ejemplo resuelto: separa el nombre del acorde de lo que va después y lee cada parte.' },
-      practica: { texto: 'Responde las preguntas. Antes, lee en voz alta la hoja de ejemplo de «Se enseña»: el nombre de cada acorde y cuántas veces se repite cada línea.' },
+      practica: {
+        texto: 'Responde las preguntas. Antes, lee en voz alta la hoja de ejemplo de «Se enseña»: el nombre de cada acorde y cuántas veces se repite cada línea.',
+        ajustes: {
+          preguntas: [
+            { p: '¿Cómo se lee «Cmaj7»?', op: ['Do séptima', 'Do menor séptima', 'Do séptima mayor'], ok: 2, por: 'C es Do y maj7 es séptima mayor. Do séptima se escribe C7 y es otro acorde.' },
+            { p: 'La hoja dice «| D | % | % | A |». ¿Qué tocas en el tercer compás?', op: ['Re', 'La', 'Silencio'], ok: 0, por: 'Cada % repite el compás anterior: el segundo y el tercer compás son Re.' },
+            { p: 'Una línea dice «| Am | F | Am | G | x2». ¿Cuántos compases tocas en total?', op: ['4', '8', '16'], ok: 1, por: 'La línea tiene cuatro compases y x2 la repite: ocho compases.' },
+            { p: 'En un compás de 4 ves «| C  G |». ¿Qué acorde suena en el tiempo 3?', op: ['Sol', 'Do', 'Do y Sol a la vez'], ok: 0, por: 'Los dos acordes se reparten el compás: Do en los tiempos 1 y 2, Sol en el 3 y el 4.' },
+            { p: 'En la hoja aparece «C/G». ¿Qué nota suena en el bajo?', op: ['Do', 'Mi', 'Sol'], ok: 2, por: 'La nota que va después de la barra es el bajo: tocas Do con Sol en el bajo.' },
+            { p: '¿Qué parte es instrumental y abre la canción?', op: ['El verso', 'La intro', 'El puente'], ok: 1, por: 'La intro es la entrada instrumental; suele usar los acordes del verso o del coro.' },
+            { p: '¿Qué parte es distinta del resto y aparece una sola vez, casi siempre antes del último coro?', op: ['El coro', 'El final', 'El puente'], ok: 2, por: 'El puente aparece una vez y rompe la repetición antes del último coro.' },
+            { p: 'Pasas del verso al coro. ¿Qué haces con la fuerza del rasgueo?', op: ['La subes', 'La bajas', 'La mantienes igual'], ok: 0, por: 'El verso se toca más suave para dejar espacio a la voz; el coro se toca más fuerte.' }
+          ]
+        }
+      },
       reto: {
         comprobador: 'saber',
         consigna: 'Responde las preguntas sobre cifrado y forma.',
