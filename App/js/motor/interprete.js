@@ -1,0 +1,106 @@
+// Intérprete: convierte el reto de una lección en una lista de eventos de sonido.
+// Lo usan la demostración («se muestra»), la guitarra simulada y las pruebas automáticas.
+// Evento: { t (s), cuerda (0 = 6.ª … 5 = 1.ª) , midi, gan, apagada?, palma?, armonico?, curva?, dur?, golpes? }
+import { leerNotas, leerCompases, notasDeAcorde, AIRE } from '../dsp/notas.js';
+
+// Medidas de tiempo de un patrón: L letras por compás
+export function medidas(cfg) {
+  const compas = cfg.compas ?? 4, L = compas === 4 ? 8 : 6;
+  const dBar = compas === 6 ? 2 * 60 / cfg.bpm : compas * 60 / cfg.bpm;
+  return { compas, L, dBar, dSlot: dBar / L, pulsosPorCompas: compas === 6 ? 2 : compas, pulso: 60 / cfg.bpm };
+}
+const cuerdasDe = k => notasDeAcorde(k).map((midi, cuerda) => (midi == null ? null : { cuerda, midi })).filter(Boolean);
+
+// Un golpe de mano derecha sobre un acorde
+export function golpe(acorde, letra, t, o = {}) {
+  const c = cuerdasDe(acorde || 'Em'), g = o.gan ?? 1;
+  switch (letra) {
+    case 'D': return c.map((n, k) => ({ t: t + k * 0.012, ...n, gan: 0.2 * g }));
+    case 'U': return c.slice(-4).reverse().map((n, k) => ({ t: t + k * 0.011, ...n, gan: 0.14 * g }));
+    case 'X': return [{ t, apagada: true, gan: 0.25 * g }];
+    case 'B': return [{ t, ...c[0], gan: 0.25 * g }];
+    case 'R': return c.slice(1).map((n, k) => ({ t: t + k * 0.015, ...n, gan: 0.17 * g }));
+    default: return [];
+  }
+}
+// Rejilla de una canción o un pulso: golpes esperados y segmentos de acorde, en segundos desde el primer tiempo
+export function rejilla(cfg) {
+  const m = medidas(cfg);
+  const barras = Array.isArray(cfg.compases) ? leerCompases(cfg.compases) : Array.from({ length: cfg.compases }, () => [null]);
+  const golpes = [], segmentos = [];
+  barras.forEach((acs, b) => {
+    const t0 = b * m.dBar;
+    acs.forEach((k, j) => segmentos.push({ b, acorde: k, desde: t0 + j * m.dBar / acs.length, hasta: t0 + (j + 1) * m.dBar / acs.length }));
+    if (!acs.length) return;
+    [...cfg.patron].forEach((letra, s) => {
+      if (letra === '_') return;
+      const t = t0 + s * m.dSlot, acorde = acs[Math.min(acs.length - 1, Math.floor(s / (m.L / acs.length)))];
+      golpes.push({ k: golpes.length, b, s, t, letra, acorde, peso: letra === 'U' ? 0.5 : 1 });
+    });
+  });
+  return { ...m, barras, golpes, segmentos, duracion: barras.length * m.dBar };
+}
+
+const ARMONICO = { 12: 12, 7: 19, 19: 19, 5: 24, 4: 28, 9: 28 };
+export const midiArmonico = (cuerda, traste) => AIRE[6 - cuerda] + (ARMONICO[traste] ?? 12);
+
+// Secuencia de notas con su tiempo (bpm null = 66 ppm para la demostración)
+export function notasConTiempo(cfg) {
+  const ns = leerNotas(cfg.notas), pulso = 60 / (cfg.bpm || 66), rep = cfg.repeticiones ?? 1, salida = [];
+  let t = 0;
+  for (let r = 0; r < rep; r++) for (const n of ns) {
+    if (!n.silencio) salida.push({ t, midis: (n.juntas || [n]).map(p => p.midi), cuerdas: (n.juntas || [n]).map(p => 6 - p.cuerda), pulsos: n.pulsos });
+    t += n.pulsos * pulso;
+  }
+  return { notas: salida, duracion: t };
+}
+
+// Partitura completa de la versión bien tocada de un reto
+export function partitura(reto, o = {}) {
+  const r = { ...reto, ...(o.ajustes || {}) }, ev = [];
+  switch (r.comprobador) {
+    case 'cancion': case 'pulso': {
+      const rj = rejilla(r);
+      rj.golpes.forEach(g => ev.push(...golpe(g.acorde || r.acorde || 'Em', g.letra, g.t + (o.desvio?.(g) ?? 0))));
+      return { eventos: ev, duracion: rj.duracion, conPulso: true };
+    }
+    case 'melodia': {
+      const { notas, duracion } = notasConTiempo(r);
+      notas.forEach(n => n.midis.forEach((m, j) => ev.push({ t: n.t, midi: m, cuerda: n.cuerdas[j], gan: 0.25 })));
+      return { eventos: ev, duracion, conPulso: true };
+    }
+    case 'nota': {
+      leerNotas(r.notas).filter(n => !n.silencio).forEach((n, k) => ev.push({ t: 0.3 + k * 1.8, midi: n.midi, cuerda: 6 - n.cuerda, gan: 0.25 }));
+      return { eventos: ev, duracion: 0.3 + ev.length * 1.8 };
+    }
+    case 'acorde': {
+      let t = 0.4;
+      const veces = Math.max(r.acordes.length, r.racha ?? 0);          // la racha pide acordes limpios seguidos
+      for (let a = 0; a < veces; a++) { const k = r.acordes[a % r.acordes.length]; for (const n of cuerdasDe(k)) { ev.push({ t, ...n, gan: 0.25 }); t += 0.75; } t += 2.7; }   // el comprobador hace una pausa de 2,5 s tras cada acorde
+      return { eventos: ev, duracion: t };
+    }
+    case 'tecnica': {
+      const [d] = leerNotas(r.desde), h = r.hasta ? leerNotas(r.hasta)[0] : null, semi = h ? h.midi - d.midi : 0, cuerda = 6 - d.cuerda;
+      const veces = (r.repeticiones ?? 3) + 1;                     // una de más, por si el último intento no cierra
+      const forma = {
+        bend: { cada: 2.4, dur: 2.2, curva: t => (t < 0.35 ? 0 : t < 0.6 ? (t - 0.35) / 0.25 * semi : semi) },
+        vibrato: { cada: 2.8, dur: 2.5, curva: t => (t < 0.3 ? 0 : 0.22 * Math.sin(2 * Math.PI * 5.5 * (t - 0.3))) },
+        ligado: { cada: 1.9, dur: 1.7, curva: t => (t < 0.45 ? 0 : semi), golpes: [0.45] },
+        slide: { cada: 1.9, dur: 1.7, curva: t => (t < 0.4 ? 0 : t < 0.55 ? (t - 0.4) / 0.15 * semi : semi) }
+      }[r.tipo];
+      for (let k = 0; k < veces; k++) {
+        if (forma) ev.push({ t: 0.3 + k * forma.cada, midi: d.midi, cuerda, gan: 0.25, curva: forma.curva, dur: forma.dur, golpes: forma.golpes });
+        else if (r.tipo === 'palm') ev.push({ t: 0.3 + k * 0.55, midi: d.midi, cuerda, gan: 0.25, palma: true });
+        else if (r.tipo === 'armonico') ev.push({ t: 0.3 + k * 2.2, midi: midiArmonico(d.cuerda, d.traste), cuerda, gan: 0.2, armonico: true });
+      }
+      const ult = ev.at(-1);
+      return { eventos: ev, duracion: (ult?.t ?? 0) + (ult?.dur ?? 1.2) };
+    }
+    case 'creacion': {
+      const acs = r.requisitos?.acordesDe?.length ? r.requisitos.acordesDe : ['G', 'C', 'D', 'Em'];
+      const cfg = { bpm: r.bpm, compas: r.compas ?? 4, patron: (r.compas ?? 4) === 4 ? 'D_DU_UDU' : 'D_DUDU', compases: Array.from({ length: r.compases }, (_, b) => acs[b % acs.length]) };
+      return { ...partitura({ ...cfg, comprobador: 'cancion' }), conPulso: true };
+    }
+    default: return { eventos: [], duracion: 0 };
+  }
+}

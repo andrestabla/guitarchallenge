@@ -1,0 +1,138 @@
+// Guitar Challenge · De principiante a creativo. Enrutador, barra superior, fuente de sonido y laboratorio.
+import { Sonido } from './motor/entrada.js';
+import { h, vaciar } from './ui/piezas.js';
+import { leccion } from './contenido/indice.js';
+import { vistaPortada } from './ui/portada.js';
+import { vistaLeccion, MOMENTOS } from './ui/leccion.js';
+import * as P from './progreso.js';
+
+const sonido = new Sonido();
+window.gc = { sonido };              // a mano en la consola, para calibrar
+const principal = document.getElementById('principal');
+const ctx = { sonido, irA: hash => { location.hash = hash; }, elegirFuente: () => abrirFuente(() => ir()) };
+
+// ---------- Tema ----------
+const raiz = document.documentElement;
+try { const t = localStorage.getItem('gc-tema'); if (t) raiz.dataset.theme = t; } catch {}
+document.getElementById('tema').addEventListener('click', () => {
+  const oscuro = raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  raiz.dataset.theme = oscuro ? 'light' : 'dark';
+  try { localStorage.setItem('gc-tema', raiz.dataset.theme); } catch {}
+});
+
+// ---------- Fuente de sonido ----------
+const pastilla = document.getElementById('fuente'), nivelBarra = document.getElementById('nivel');
+let rms = 0, escuchando = false;
+function pintarFuente() {
+  pastilla.querySelector('b').textContent = sonido.fuente === 'mic' ? 'Micrófono' : sonido.fuente === 'sim' ? 'Simulada' : 'Sin sonido';
+  pastilla.dataset.f = sonido.fuente || '';
+  if (sonido.motor && !escuchando) { escuchando = true; sonido.motor.on('nivel', n => { rms = Math.max(rms * 0.8, n.rms); }); setInterval(() => { nivelBarra.style.width = Math.min(100, Math.sqrt(rms) * 220) + '%'; }, 80); }
+}
+const dialogo = document.getElementById('dialogo');
+function abrirFuente(alListo) {
+  const estado = h('p.dlg-estado', { role: 'status' });
+  const cerrar = () => { dialogo.close(); pintarFuente(); alListo?.(); };
+  const conMic = async () => {
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) throw new Error('inseguro');
+      estado.textContent = 'Pidiendo permiso para el micrófono…';
+      await sonido.usarMicrofono();
+      estado.textContent = 'Guarda silencio un momento: estoy midiendo el ruido del lugar…';
+      const r = await sonido.calibrar(1.4);
+      const cuanto = r.rms < 0.004 ? 'bajo' : r.rms < 0.015 ? 'medio' : 'alto';
+      estado.textContent = `Listo. Ruido del lugar: ${cuanto}.${cuanto === 'alto' ? ' Busca un sitio más silencioso o acerca la guitarra al micrófono.' : ''}`;
+      setTimeout(cerrar, cuanto === 'alto' ? 2600 : 900);
+    } catch (err) {
+      estado.textContent = err.message === 'inseguro' ? 'El navegador solo abre el micrófono en una página segura (https).'
+        : err.name === 'NotAllowedError' ? 'No hay permiso para el micrófono. Actívalo en el candado de la barra de direcciones y vuelve a intentar.'
+          : err.name === 'NotFoundError' ? 'No encontré ningún micrófono conectado.' : `No pude abrir el micrófono (${err.name || err.message}).`;
+      pintarFuente();
+    }
+  };
+  const conSim = async () => { await sonido.usarSimulada(); cerrar(); };
+  vaciar(dialogo).append(h('form', { method: 'dialog' },
+    h('h2', '¿Con qué vas a sonar?'),
+    h('div.opciones',
+      h('button.opcion', { type: 'button', onclick: conMic }, h('b', 'Mi guitarra, con el micrófono'), h('span', 'La aplicación escucha tu guitarra. El sonido se analiza en este equipo: no se graba ni se envía.')),
+      h('button.opcion', { type: 'button', onclick: conSim }, h('b', 'Guitarra simulada'), h('span', 'Una guitarra virtual toca por ti, bien o con errores, para conocer los retos sin instrumento.'))),
+    estado, h('div.fila.fin', h('button.btn', { value: 'cancelar' }, 'Cerrar'))));
+  dialogo.showModal();
+}
+pastilla.addEventListener('click', () => abrirFuente(() => ir()));
+
+// ---------- Laboratorio ----------
+const lab = document.getElementById('lab');
+let labTimer = 0, labQuitar = [];
+function abrirLab() {
+  const datos = h('dl.lab-datos'), registro = h('ol.lab-registro'), aviso = h('p.lab-aviso', { role: 'status' });
+  const ult = { altura: null, ataques: 0, fuerza: 0 };
+  const fila = (k, v) => [h('dt', k), h('dd', v)];
+  const pintar = () => {
+    const m = sonido.motor;
+    datos.replaceChildren(...(!m ? fila('Motor', 'sin iniciar: elige una fuente de sonido') : [
+      fila('Fuente', sonido.fuente || 'ninguna'), fila('Muestreo', m.sr + ' Hz'),
+      fila('Ruido (RMS)', m.ruido ? m.ruido.toExponential(2) : 'sin medir'), fila('Umbral de nota', m.rmsMin.toExponential(2)), fila('Piso de golpes', m.ataques.piso.toExponential(2)),
+      fila('Latencia estimada', Math.round(sonido.latenciaEstimada * 1000) + ' ms'), fila('Latencia en uso', Math.round(sonido.latencia * 1000) + ' ms' + (sonido.ajuste != null ? ' (fijada)' : '')),
+      fila('Última nota', ult.altura?.frec ? `${ult.altura.frec.toFixed(1)} Hz · claridad ${ult.altura.claridad.toFixed(2)}` : '–'), fila('Golpes', `${ult.ataques}` + (ult.fuerza ? ` · último ${ult.fuerza.toFixed(1)}` : ''))
+    ]).flat());
+  };
+  const engancha = () => {
+    if (!sonido.motor || labQuitar.length) return;
+    labQuitar = [sonido.motor.on('altura', p => { ult.altura = p; }), sonido.motor.on('ataque', a => { ult.ataques++; ult.fuerza = a.fuerza; registro.prepend(h('li', `golpe · ${(a.cuadro / sonido.motor.sr).toFixed(2)} s · ${a.fuerza.toFixed(1)}`)); while (registro.children.length > 8) registro.lastChild.remove(); })];
+  };
+  const desliz = h('input', { type: 'range', min: 0, max: 400, step: 5, value: sonido.ajuste ?? 0, 'aria-label': 'Latencia fijada en milisegundos', oninput: ev => { sonido.fijarAjuste(Number(ev.target.value)); pintar(); } });
+  const codigo = h('code', P.codigo() ?? '–'), otro = h('input.campo', { placeholder: 'Pega aquí tu código', 'aria-label': 'Código de otro equipo' });
+  vaciar(lab).append(
+    h('div.lab-cab', h('h2', 'Laboratorio'), h('button.btn.mini', { type: 'button', onclick: cerrarLab }, 'Cerrar')),
+    h('p.nota', 'Medidas del motor para calibrarlo con tu guitarra y tu equipo.'), datos,
+    h('div.fila',
+      h('button.btn.mini', { type: 'button', onclick: async () => { if (!sonido.motor) return; aviso.textContent = 'Midiendo ruido: guarda silencio…'; const r = await sonido.calibrar(1.4); aviso.textContent = `Ruido ${r.rms.toExponential(2)}.`; } }, 'Medir ruido'),
+      h('button.btn.mini', { type: 'button', onclick: async () => { if (!sonido.motor || !sonido.fuente) { aviso.textContent = 'Primero elige una fuente de sonido.'; return; } aviso.textContent = 'Sonarán seis pitidos por el parlante…'; const s = await sonido.medirLatencia(); if (s == null) aviso.textContent = 'No oí los pitidos. Sube el volumen o acerca el micrófono al parlante.'; else if (sonido.fuente !== 'mic') aviso.textContent = `Con la guitarra simulada no hay retraso de equipo. Retraso propio del detector: ${Math.round(s * 1000)} ms.`; else { sonido.fijarAjuste(Math.round(s * 1000)); desliz.value = sonido.ajuste; aviso.textContent = `Latencia medida: ${Math.round(s * 1000)} ms. Queda fijada.`; } } }, 'Medir latencia')),
+    h('label.lab-desliz', 'Latencia fijada', desliz, h('button.btn.mini', { type: 'button', onclick: () => { sonido.fijarAjuste(null); desliz.value = 0; pintar(); } }, 'Automática')),
+    aviso, h('h3', 'Últimos golpes'), registro,
+    h('h3', 'Tu progreso'),
+    h('p.nota', P.conServidor() ? 'Se guarda en este navegador y en el servidor.' : 'Se guarda en este navegador.', ' Con este código lo recuperas en otro equipo:'), codigo,
+    h('div.fila', otro, h('button.btn.mini', { type: 'button', onclick: async () => { const c = otro.value.trim(); if (!c) return; aviso.textContent = (await P.sincronizar(c)) ? 'Progreso recuperado.' : 'No pude recuperar ese código (¿hay conexión con el servidor?).'; codigo.textContent = P.codigo(); ir(); } }, 'Recuperar')),
+    h('div.fila', h('button.btn.mini', { type: 'button', onclick: () => { P.borrar(); aviso.textContent = 'Progreso borrado en este navegador.'; ir(); } }, 'Borrar el progreso')));
+  lab.hidden = false; document.body.classList.add('con-lab');
+  labTimer = setInterval(() => { engancha(); pintar(); }, 300); engancha(); pintar();
+}
+function cerrarLab() { clearInterval(labTimer); labQuitar.forEach(q => q()); labQuitar = []; lab.hidden = true; document.body.classList.remove('con-lab'); }
+document.getElementById('abrir-lab').addEventListener('click', () => (lab.hidden ? abrirLab() : cerrarLab()));
+
+// ---------- Rutas ----------
+let desmontar = null;
+async function vistaExterna(modulo, fn, resto) {
+  try { const m = await import(modulo); return m[fn](resto, ctx); }
+  catch (e) { console.error(e); return { el: h('div.ancho.vacio', h('h1', 'Muy pronto'), h('p', 'Esta sección todavía se está construyendo.')) }; }
+}
+async function ir() {
+  const hash = location.hash || '#/';
+  try { desmontar?.(); } catch {}
+  desmontar = null; sonido.callar?.();
+  let v, seccion = 'ruta';
+  let m;
+  if ((m = /^#\/l\/([\d.]+)\/(\w+)$/.exec(hash)) && leccion(m[1]) && MOMENTOS.some(x => x[0] === m[2])) {
+    v = vistaLeccion(leccion(m[1]), m[2], ctx);
+    document.title = `${m[1]} · ${leccion(m[1]).titulo} · Guitar Challenge`;
+  } else if ((m = /^#\/acordes(\/.*)?$/.exec(hash))) {
+    seccion = 'acordes'; v = await vistaExterna('./ui/buscador.js', 'vistaAcordes', m[1] || ''); document.title = 'Buscador de acordes · Guitar Challenge';
+  } else if ((m = /^#\/cancionero(\/.*)?$/.exec(hash))) {
+    seccion = 'cancionero'; v = await vistaExterna('./ui/cancionero.js', 'vistaCancionero', m[1] || ''); document.title = 'Cancionero · Guitar Challenge';
+  } else {
+    m = /^#\/nivel\/([1-4])$/.exec(hash);
+    v = vistaPortada(m ? Number(m[1]) : null, ctx);
+    document.title = 'Guitar Challenge · De principiante a creativo';
+  }
+  vaciar(principal).append(v.el);
+  desmontar = v.desmontar || null;
+  document.querySelectorAll('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.s === seccion ? 'page' : 'false'));
+  pintarFuente();
+  if (m && /^#\/nivel/.test(hash)) document.getElementById('niveles')?.scrollIntoView({ block: 'start' });
+  else window.scrollTo(0, 0);
+  principal.focus({ preventScroll: true });
+}
+window.addEventListener('hashchange', ir);
+ir();
+P.alCambiar(() => { if (!/^#\/(l|acordes|cancionero)/.test(location.hash)) ir(); });
+P.sincronizar();

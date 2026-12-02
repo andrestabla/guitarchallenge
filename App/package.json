@@ -1,0 +1,15 @@
+{
+  "name": "guitar-challenge",
+  "private": true,
+  "type": "module",
+  "description": "Guitar Challenge · De principiante a creativo. Plataforma para aprender guitarra con validación por micrófono.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "probar": "node pruebas/probar.mjs",
+    "contenido": "node pruebas/validar-contenido.mjs",
+    "servir": "python3 servir.py 5173"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guitar Challenge · De principiante a creativo</title>
+<meta name="description" content="Aprende guitarra a tu ritmo: 128 lecciones en cuatro niveles. La aplicación escucha tu guitarra y valida cada reto. Buscador de acordes y cancionero.">
+<meta name="theme-color" content="#071c98">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/buscador.css">
+</head>
+<body>
+<header class="barra">
+  <div class="ancho">
+    <a class="marca" href="#/"><b>Guitar Challenge</b><span>Rico Producciones</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#/" data-s="ruta">Ruta</a>
+      <a href="#/acordes" data-s="acordes">Acordes</a>
+      <a href="#/cancionero" data-s="cancionero">Cancionero</a>
+    </nav>
+    <div class="barra-der">
+      <button id="fuente" class="pastilla" type="button" title="Elegir con qué vas a sonar">
+        <span class="punto"></span><b>Sin sonido</b><span class="medidor" aria-hidden="true"><i id="nivel"></i></span>
+      </button>
+      <button id="abrir-lab" class="btn mini" type="button">Lab</button>
+      <button id="tema" class="btn-tema" type="button" aria-label="Cambiar tema claro u oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-.9-.1-1.4A5.5 5.5 0 0 1 13.4 3.1 9 9 0 0 0 12 3Z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="principal" tabindex="-1"></main>
+<aside id="lab" class="lab" hidden aria-label="Laboratorio"></aside>
+<dialog id="dialogo" class="dialogo"></dialog>
+<footer class="pie">
+  <div class="ancho">
+    <p><b class="serif">Guitar Challenge</b> · Rico Producciones</p>
+    <p class="nota">Repertorio de dominio público y ejercicios originales. El cancionero muestra solo cifrado, sin letras. El sonido del micrófono se analiza en tu equipo y no se graba.</p>
+  </div>
+</footer>
+<noscript>Esta aplicación necesita JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

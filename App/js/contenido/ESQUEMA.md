@@ -1,0 +1,89 @@
+# Esquema de las lecciones de Guitar Challenge
+
+Cada nivel es un archivo `js/contenido/nivel-N.js` que exporta un objeto `NIVEL`. Las lecciones son datos: la aplicación las pinta y el motor de audio las valida sin código hecho a mano por lección.
+
+Ciclo de cada lección: **se enseña** (texto y figuras), **se muestra** (la aplicación toca el ejemplo y lo pasa por el mismo comprobador), **se practica** (el mismo comprobador sin nota y más fácil) y **se valida** (el reto, con púas). Cada lección tiene además un video corto para el canal de YouTube.
+
+## Nivel
+
+```js
+export const NIVEL = {
+  n: 1,
+  insignia: 'Cuerda de Bronce',
+  lema: 'Suena limpio',
+  descripcion: 'Una o dos frases: qué sabe hacer quien termina el nivel.',
+  semanas: 6,
+  bloques: [ { id: 'guitarra', titulo: 'Tu guitarra' }, … ],      // 6 a 9 bloques temáticos, en orden
+  lecciones: [ … ]                                                // 26 a 32 lecciones
+};
+```
+
+## Lección
+
+```js
+{
+  id: '1.07',                  // nivel.orden con dos cifras; consecutivos sin saltos
+  bloque: 'afinacion',         // id de un bloque del nivel
+  titulo: 'Afina las seis cuerdas',            // corto, en frase normal (sin mayúsculas de título)
+  objetivo: 'Afinas tu guitarra con el afinador de la aplicación.',   // segunda persona, presente, una frase
+  minutos: 15,                 // tiempo estimado de la lección completa
+  ensena: [ bloques de contenido ],            // 4 a 9 bloques
+  muestra: { texto: 'Qué mirar en la demostración.' },     // opcional: notas | acordes | compases | bpm para tocar otra cosa que el reto
+  practica: { texto: 'Consigna de práctica.', ajustes: { bpm: 50 } },   // ajustes sobrescriben parámetros del reto
+  reto: { comprobador: '…', consigna: '…', criterio: '…', …parámetros },
+  errores: [ 'Error frecuente: cómo se corrige.', … ],      // 2 a 4
+  video: { titulo: '…', minutos: 3, puntos: [ '…', '…', '…' ], url: null },
+  insignia: true               // solo en el reto final del nivel
+}
+```
+
+### Bloques de contenido de `ensena`
+
+| Bloque | Forma |
+|---|---|
+| Subtítulo | `{ t: 'h', x: 'Texto' }` |
+| Párrafo | `{ t: 'p', x: 'Texto. Se permite **negrita**.' }` |
+| Pasos | `{ t: 'pasos', x: ['Paso uno.', 'Paso dos.'] }` |
+| Lista | `{ t: 'lista', x: ['…', '…'] }` |
+| Consejo | `{ t: 'tip', x: 'Texto' }` |
+| Figura | `{ t: 'fig', fig: FIGURA, pie: 'Texto opcional' }` |
+| Escuchar | `{ t: 'oir', etiqueta: 'Así suena', suena: SONIDO }` |
+| Tabla | `{ t: 'tabla', cab: ['…','…'], filas: [['…','…'], …] }` |
+
+**FIGURA**: `{ acorde: 'Em' }` · `{ acordes: ['G','C','D'] }` · `{ tab: '1-0/1 1-1/1 1-3/2' }` · `{ diapason: ['6-0','6-3','5-0'], etiquetas: true }` · `{ ritmo: 'D_DU_UDU', compas: 4 }` · `{ escala: { tonica: 'A', tipo: 'pentatonica-menor', desde: 5, hasta: 8 } }` · `{ guitarra: 'partes' | 'postura' | 'mano-izquierda' | 'mano-derecha' | 'pua' | 'cejilla' | 'capo' }`
+
+**SONIDO**: `{ acorde: 'Em' }` · `{ notas: '…', bpm: 70 }` · `{ ritmo: 'D_DU_UDU', acorde: 'G', bpm: 80, compases: 2 }` · `{ progresion: ['C','G','Am','F'], bpm: 80, patron: 'D_D_D_D_' }` · `{ intervalo: ['5-0','5-4'] }`
+
+## Escritura de notas, acordes y ritmos
+
+- **Nota**: `cuerda-traste/pulsos`. Cuerda 1 = la más delgada (Mi agudo), 6 = la más gruesa. `2-3/1` es la 2.ª cuerda, traste 3, un pulso. `r/1` es silencio. Notas simultáneas: `6-0+3-0/2`. Trastes de 0 a 15.
+- **Acordes**: solo las claves de `ACORDES` en `js/dsp/notas.js`: C D E G A Am Em Dm Fmini E7 A7 D7 G7 C7 B7 Am7 Em7 Dm7 Cmaj7 Fmaj7 Gmaj7 Dmaj7 Amaj7 A7sus4 Asus2 Asus4 Dsus2 Dsus4 Esus4 Cadd9 C/G D/F# G/B Am/G E5 A5 D5 G5 C5 F5 F Fm F#m F#m7 G_c Gm Bb B Bm Bm7 Cm C#m Bm7b5 E9 Cmaj9 Am9 Dm9 G13 E7#9 Eb Ab Db F# F#7 A7_c E7_c D7_c. Si una lección necesita otro acorde, se anota en el informe; no se inventa la clave.
+- **Patrón de rasgueo**: una letra por subdivisión. En 4/4 son 8 letras (corcheas): `D_D_D_D_` = cuatro negras abajo, `D_DU_UDU` = el patrón clásico. En 3/4 son 6 letras, en 6/8 son 6 letras. `D` abajo, `U` arriba, `X` golpe apagado (chasquido), `_` la mano pasa sin tocar. Para arpegio o bajo con rasgueo se usa `B` (bajo del acorde) y `R` (resto del acorde): `B_R_B_R_`.
+- **Tempo**: `bpm` cuenta la negra en 4/4 y 3/4. En 6/8 cuenta la negra con puntillo: dos pulsos por compás, cada letra del patrón es una corchea (6/8 a 50 ppm = 150 corcheas por minuto).
+- **Compases de una canción**: lista con un acorde por compás: `['G','G','C','D']`. `'G+D'` = medio compás cada uno. `'%'` repite el anterior. `'-'` compás en silencio.
+
+## Comprobadores del reto
+
+Cada reto declara `comprobador` y sus parámetros. Todos los retos llevan `consigna` (qué hacer, en segunda persona) y `criterio` (cómo se aprueba, en una frase con las cifras). Las púas las calcula el motor: 1 al aprobar, 2 con margen, 3 casi perfecto.
+
+| Comprobador | Para qué | Parámetros |
+|---|---|---|
+| `saber` | Conceptos, lectura, teoría | `preguntas: [{ p, op: ['…','…','…'], ok: índice, por: 'por qué', fig?: FIGURA }]`, `minimo` (aciertos). 5 a 8 preguntas, 3 o 4 opciones de extensión parecida. |
+| `oido` | Entrenar el oído | `items: [{ suena: SONIDO, p, op, ok, por }]`, `minimo`. 5 a 8 ítems. |
+| `nota` | Notas sueltas afinadas y sostenidas | `notas: '6-0 5-0 4-0'`, `tolerancia` (cents, 15 a 30), `sostenido` (s, 0.5 a 1.5), `modo: 'secuencia'` (en orden) o `'libre'` (cualquier orden). |
+| `acorde` | Acorde limpio, cuerda por cuerda | `acordes: ['Em','Am']`, `racha` (acordes limpios seguidos, 2 a 6). |
+| `pulso` | Ritmo sin importar la nota | `bpm`, `compas` (4, 3 o 6), `patron`, `compases` (número), `tolerancia` (s, 0.08 a 0.12), `umbral` (0.75 a 0.9). |
+| `cancion` | Rasgueo con acordes a tiempo, canciones en tiempo real | `bpm`, `compas`, `patron`, `compases: ['Em','Am',…]`, `tolerancia`, `umbralRitmo` (0.75 a 0.9), `umbralAcordes` (fracción de compases con el acorde correcto, 0.7 a 0.9), `titulo?`, `fuente?`, `secciones?: [{ nombre: 'Verso', desde: 0 }]`, `cuentaAtras` (compases de cuenta, 1 por defecto). |
+| `melodia` | Punteo, escalas, arpegios, riffs, melodías | `notas: '…'`, `bpm` (null = a tu ritmo, solo cuenta el orden), `tolerancia` (s), `umbral` (fracción de notas correctas, 0.8 a 0.95), `repeticiones` (1 por defecto), `titulo?`, `fuente?`. Arpegio: escribe cada nota del arpegio en orden; las anteriores pueden seguir sonando. |
+| `tecnica` | Técnicas de mano izquierda | `tipo: 'bend' | 'vibrato' | 'ligado' | 'slide' | 'palm' | 'armonico'`, `desde: '3-7'`, `hasta: '3-9'` (destino para bend, ligado y slide), `repeticiones` (3 a 5). `palm`: notas apagadas con la palma, en `desde`. `armonico`: `desde` es la cuerda y el traste del armónico natural (5, 7 o 12). |
+| `creacion` | Componer, improvisar, crear | `bpm`, `compas`, `compases` (cuántos se graban), `requisitos: { acordesDe?: [...], minAcordes?, escala?: { tonica, tipo }, enEscala? (fracción), ritmoMin? (fracción) }`, `lista: ['Mi canción tiene …', …]` (autoevaluación que el estudiante marca). |
+
+## Reglas de contenido
+
+- Español de Colombia, tuteo, frases cortas, verbos concretos. Sin relleno ni frases de motivación vacías.
+- Todo lo que hace falta para aprender va en `ensena`: qué es, por qué importa, cómo se hace paso a paso, cómo se ve en la guitarra (figura) y cómo suena (`oir`).
+- Cada lección enseña una sola cosa nueva y su reto valida exactamente eso. La dificultad sube de forma gradual.
+- Los retos tienen que ser comprobables por el micrófono con el comprobador elegido. Si algo no se puede oír (postura, cuidado de la guitarra), el reto es `saber`.
+- Velocidades realistas para cada nivel: Bronce 50 a 70 ppm, Plata 60 a 90, Oro 70 a 110, Platino libre.
+- **Repertorio**: solo melodías y canciones de dominio público (tradicionales, clásicos de compositores fallecidos hace más de 100 años) o ejercicios originales escritos para el curso. Se anota `fuente` ('Tradicional', 'Beethoven (1824)', 'Original Guitar Challenge'). **Nunca letras de canciones** ni canciones protegidas. Las progresiones de acordes genéricas (I–V–vi–IV, blues) son libres.
+- El video de cada lección: 2 a 6 minutos, un tema puntual, 3 a 5 puntos que el video muestra. `url: null` hasta que se publique.
