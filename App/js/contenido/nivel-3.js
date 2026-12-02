@@ -82,7 +82,7 @@ export const NIVEL = {
   n: 3,
   insignia: 'Cuerda de Oro',
   lema: 'Interpreta',
-  descripcion: 'Tocas cejillas, punteas con púa a tempo y usas ligados, slides, bends, vibrato y armónicos. Interpretas piezas completas con rasgueo y punteo: ritmos latinoamericanos, un blues de 12 compases y obras clásicas de dominio público.',
+  descripcion: 'Tocas acordes con cejilla, punteas con púa a tempo y usas ligados, slides, bends, vibrato y armónicos. Interpretas piezas completas con rasgueo y punteo: ritmos latinoamericanos, un blues de 12 compases y obras clásicas de dominio público.',
   semanas: 8,
   bloques: [
     { id: 'cejilla', titulo: 'Cejilla' },
@@ -101,11 +101,11 @@ export const NIVEL = {
       id: '3.01',
       bloque: 'cejilla',
       titulo: 'La cejilla: técnica en el traste 5',
-      objetivo: 'Pisas las seis cuerdas con el índice estirado y todas suenan limpias.',
+      objetivo: 'Pisas las seis cuerdas en el traste 5 con el índice estirado y todas suenan limpias.',
       minutos: 20,
       ensena: [
         { t: 'p', x: 'La **cejilla** es pisar varias cuerdas a la vez con el dedo índice estirado. Funciona como un capo hecho con tu dedo: corre la cejuela de la guitarra hasta el traste que quieras.' },
-        { t: 'p', x: 'Importa porque abre todo el mástil. Con la cejilla, una sola forma de acorde sirve en doce tonalidades. Sin ella no hay Fa, ni Si menor, ni la mitad de las canciones.' },
+        { t: 'p', x: 'Importa porque abre todo el mástil. Con la cejilla, una sola forma de acorde sirve en doce tonalidades. Sin ella no hay Fa completo, ni Si menor, ni la mitad de las canciones.' },
         { t: 'fig', fig: { guitarra: 'cejilla' }, pie: 'El índice cruza las seis cuerdas, pegado al traste y un poco girado hacia su borde.' },
         { t: 'h', x: 'Paso a paso' },
         { t: 'pasos', x: [
@@ -113,7 +113,7 @@ export const NIVEL = {
           'Acuesta el índice sobre las seis cuerdas, justo detrás del traste, no en la mitad de la casilla.',
           'Gira el índice un poco hacia el lado del pulgar. Así pisas con el borde huesudo y no con la parte blanda.',
           'Pon el pulgar detrás del mástil, a la altura del dedo medio, y baja la muñeca.',
-          'Haz la fuerza con el peso del brazo que tira hacia atrás, no apretando el pulgar como una pinza.',
+          'Haz la fuerza con el peso del brazo, que tira hacia atrás; no aprietes el pulgar como una pinza.',
           'Toca cuerda por cuerda, de la 6.ª a la 1.ª. Si una suena opaca, mueve el índice unos milímetros y repite.'
         ] },
         { t: 'fig', fig: { diapason: ['6-5', '5-5', '4-5', '3-5', '2-5', '1-5'], etiquetas: true }, pie: 'Cejilla completa en el traste 5: La, Re, Sol, Do, Mi, La.' },
@@ -136,7 +136,7 @@ export const NIVEL = {
         'Te duele el pulgar: estás haciendo pinza. Afloja el pulgar y tira del brazo hacia atrás.',
         'Las cuerdas zumban: el índice está lejos del traste. Acércalo hasta casi tocar el metal.'
       ],
-      video: { titulo: 'Cejilla sin dolor: empieza en el traste 5', minutos: 4, puntos: ['Por qué el traste 5 es más fácil que el 1', 'El giro del índice hacia el borde', 'Pulgar y codo: fuerza con el brazo, no con la pinza', 'Cómo encontrar la cuerda que no suena'], url: null }
+      video: { titulo: 'Cejilla sin dolor: empieza en el traste 5', minutos: 4, puntos: ['Por qué el traste 5 es más fácil que el 1.', 'El giro del índice hacia el borde.', 'Pulgar y codo: fuerza con el brazo, no con la pinza.', 'Cómo encontrar la cuerda que no suena.'], url: null }
     },
     {
       id: '3.02',
@@ -158,7 +158,7 @@ export const NIVEL = {
         { t: 'h', x: 'Cómo armar el Si menor' },
         { t: 'pasos', x: [
           'Cejilla en el traste 2 desde la 5.ª cuerda. Apaga la 6.ª con la punta del índice.',
-          'Dedo 2 en la 2.ª cuerda traste 3; dedos 3 y 4 en la 4.ª y la 3.ª, traste 4.',
+          'Dedo 2 en la 2.ª cuerda, traste 3; dedos 3 y 4 en la 4.ª y la 3.ª, traste 4.',
           'La 1.ª cuerda solo la pisa el índice: revisa que suene.'
         ] },
         { t: 'oir', etiqueta: 'Fa y Si menor', suena: { progresion: ['F', 'Bm', 'F', 'Bm'], bpm: 70, patron: 'D_D_D_D_' } },
@@ -178,24 +178,24 @@ export const NIVEL = {
         'En el Si menor suena la 6.ª: apágala con la punta del índice o no la rasguees.',
         'La 1.ª cuerda queda muda: el índice está muy adentro. Sácalo hasta que la yema sobresalga del mástil.'
       ],
-      video: { titulo: 'Fa completo y Si menor: los dos acordes con cejilla que más vas a usar', minutos: 5, puntos: ['Fa como Mi mayor corrido un traste', 'Si menor como La menor corrido dos trastes', 'El orden: forma primero, cejilla después', 'Revisión cuerda por cuerda'], url: null }
+      video: { titulo: 'Fa completo y Si menor: los dos acordes con cejilla que más vas a usar', minutos: 5, puntos: ['Fa como Mi mayor corrido un traste.', 'Si menor como La menor corrido dos trastes.', 'El orden: forma primero, cejilla después.', 'Revisión cuerda por cuerda.'], url: null }
     },
     {
       id: '3.03',
       bloque: 'cejilla',
       titulo: 'Formas móviles de Mi y de La',
-      objetivo: 'Tocas acordes mayores con cejilla en forma de Mi y en forma de La en cualquier traste.',
+      objetivo: 'Tocas acordes mayores con cejilla en forma de Mi y en forma de La en distintos trastes.',
       minutos: 25,
       ensena: [
-        { t: 'p', x: 'Una **forma móvil** es un acorde sin cuerdas al aire. Lo mueves por el mástil y cambia de nombre, pero no de sonido.' },
+        { t: 'p', x: 'Una **forma móvil** es un acorde sin cuerdas al aire. Lo mueves por el mástil y cambia de nombre, pero no de color.' },
         { t: 'p', x: 'Hay dos formas básicas. La **forma de Mi** tiene la tónica en la 6.ª cuerda. La **forma de La** tiene la tónica en la 5.ª. Con las dos cubres cualquier acorde mayor en dos lugares del mástil.' },
         { t: 'tabla', cab: ['Forma', 'Tónica en', 'Traste 1', 'Traste 2', 'Traste 3'], filas: [['De Mi', '6.ª cuerda', 'Fa', 'Fa♯', 'Sol'], ['De La', '5.ª cuerda', 'Si♭', 'Si', 'Do']] },
         { t: 'fig', fig: { acordes: ['F', 'G_c', 'Bb', 'B'] }, pie: 'Fa y Sol en forma de Mi; Si♭ y Si en forma de La.' },
         { t: 'h', x: 'Cómo se hace la forma de La mayor' },
         { t: 'pasos', x: [
           'Cejilla con el índice desde la 5.ª cuerda.',
-          'Pisa la 4.ª, 3.ª y 2.ª cuerdas dos trastes más arriba. Puedes usar los dedos 2, 3 y 4, o una mini cejilla con el dedo 3.',
-          'La 1.ª cuerda la pisa el índice. Si con la mini cejilla no suena, deja la 1.ª sin tocar.',
+          'Pisa la 4.ª, la 3.ª y la 2.ª cuerda dos trastes más arriba. Puedes usar los dedos 2, 3 y 4, o una minicejilla con el dedo 3.',
+          'La 1.ª cuerda la pisa el índice. Si con la minicejilla no suena, deja la 1.ª sin tocar cuando rasgueas; en el reto tiene que sonar, así que usa tres dedos.',
           'Apaga la 6.ª con la punta del índice.'
         ] },
         { t: 'oir', etiqueta: 'Fa, Sol, Si♭ y Si: el mismo color en cuatro lugares', suena: { progresion: ['F', 'G_c', 'Bb', 'B'], bpm: 70, patron: 'D_D_D_D_' } },
@@ -213,9 +213,9 @@ export const NIVEL = {
       errores: [
         'Confundes el traste: busca la tónica en la 6.ª (forma de Mi) o en la 5.ª (forma de La) antes de armar el acorde.',
         'En la forma de La suena la 6.ª: apágala con la punta del índice.',
-        'Con mini cejilla, la 1.ª queda muda: es normal. Usa tres dedos o deja la 1.ª fuera del rasgueo.'
+        'Con minicejilla, la 1.ª queda muda: es normal. Al rasguear, déjala fuera; en el reto, que la revisa, usa tres dedos.'
       ],
-      video: { titulo: 'Dos formas, doce acordes: la cejilla móvil', minutos: 5, puntos: ['Forma de Mi: tónica en la 6.ª', 'Forma de La: tónica en la 5.ª', 'Cómo encontrar cualquier acorde mayor', 'Mini cejilla o tres dedos'], url: null }
+      video: { titulo: 'Dos formas, doce acordes: la cejilla móvil', minutos: 5, puntos: ['Forma de Mi: tónica en la 6.ª.', 'Forma de La: tónica en la 5.ª.', 'Cómo encontrar cualquier acorde mayor.', 'Minicejilla o tres dedos.'], url: null }
     },
     {
       id: '3.04',
@@ -224,10 +224,10 @@ export const NIVEL = {
       objetivo: 'Tocas acordes menores y menores séptima con cejilla en forma de Mi y de La.',
       minutos: 25,
       ensena: [
-        { t: 'p', x: 'Para pasar de mayor a menor basta mover una nota: la **tercera** baja un traste. Con cejilla eso significa levantar un dedo y dejar que la cejilla pise esa cuerda.' },
-        { t: 'tabla', cab: ['Forma', 'Mayor', 'Menor', 'Menor séptima'], filas: [['De Mi (tónica en 6.ª)', 'Sol', 'Sol menor', 'Fa♯ menor séptima'], ['De La (tónica en 5.ª)', 'Si', 'Si menor, Do menor, Do♯ menor', 'Si menor séptima']] },
+        { t: 'p', x: 'Para pasar de mayor a menor basta mover una nota: la **tercera** baja un traste. En la forma de Mi, eso significa levantar un dedo y dejar que la cejilla pise esa cuerda; en la forma de La, el dedo de la 2.ª cuerda baja un traste.' },
+        { t: 'tabla', cab: ['Forma', 'Mayor', 'Menor', 'Menor séptima'], filas: [['De Mi (tónica en la 6.ª)', 'Sol', 'Sol menor', 'Fa♯ menor séptima'], ['De La (tónica en la 5.ª)', 'Si', 'Si menor, Do menor, Do♯ menor', 'Si menor séptima']] },
         { t: 'fig', fig: { acordes: ['F#m', 'Gm', 'F#m7'] }, pie: 'Forma de Mi: en el menor la cejilla pisa la 3.ª cuerda; en el menor séptima también la 4.ª.' },
-        { t: 'fig', fig: { acordes: ['Bm', 'Cm', 'C#m', 'Bm7'] }, pie: 'Forma de La: la 2.ª cuerda baja un traste; en el menor séptima la 3.ª la pisa la cejilla.' },
+        { t: 'fig', fig: { acordes: ['Bm', 'Cm', 'C#m', 'Bm7'] }, pie: 'Forma de La: la 2.ª cuerda baja un traste; en el menor séptima, la 3.ª la pisa la cejilla.' },
         { t: 'pasos', x: [
           'Arma el mayor en forma de Mi. Levanta el dedo de la 3.ª cuerda: ya tienes el menor.',
           'Levanta además el meñique de la 4.ª: ya tienes el menor séptima.',
@@ -238,7 +238,7 @@ export const NIVEL = {
         { t: 'tip', x: 'En los menores, la cejilla hace más trabajo: la 3.ª cuerda (forma de Mi) queda bajo el pliegue del índice. Gira más el dedo.' }
       ],
       muestra: { texto: 'Mira qué dedo se levanta en cada cambio. La cejilla no se mueve.' },
-      practica: { texto: 'Toca cada pareja mayor → menor → menor séptima en el mismo traste. Revisa la cuerda que acabas de liberar.', ajustes: { racha: 3 } },
+      practica: { texto: 'Toca cada serie mayor → menor → menor séptima en el mismo traste. Revisa la cuerda que acabas de liberar.', ajustes: { racha: 3 } },
       reto: {
         comprobador: 'acorde',
         consigna: 'Toca en orden Fa♯ menor, Sol menor, Fa♯ menor séptima, Do menor, Do♯ menor y Si menor séptima, cuerda por cuerda.',
@@ -248,10 +248,10 @@ export const NIVEL = {
       },
       errores: [
         'En el menor en forma de Mi no suena la 3.ª: la cejilla no la pisa. Gira el índice hacia el borde.',
-        'En el menor séptima sigues pisando la 4.ª con el meñique: levántalo, la séptima la da la cejilla.',
+        'En el menor séptima sigues pisando la 4.ª con el meñique: levántalo; la séptima la da la cejilla.',
         'Confundes Do menor y Do♯ menor: Do menor tiene la cejilla en el traste 3; Do♯ menor, en el 4.'
       ],
-      video: { titulo: 'De mayor a menor con un solo dedo', minutos: 4, puntos: ['Dónde está la tercera en cada forma', 'Menor séptima: dejar que la cejilla trabaje', 'Seis acordes nuevos sin aprender formas nuevas'], url: null }
+      video: { titulo: 'De mayor a menor con un solo dedo', minutos: 4, puntos: ['Dónde está la tercera en cada forma.', 'Menor séptima: dejar que la cejilla trabaje.', 'Seis acordes nuevos sin aprender formas nuevas.'], url: null }
     },
 
     // ═════════════════════════ PUNTEO Y ESCALAS ═════════════════════════
@@ -295,7 +295,7 @@ export const NIVEL = {
         'Te adelantas en la 1.ª cuerda: es la más fácil y la mano corre. Cuenta en voz alta.',
         'Mueves todo el brazo: apoya la mano en el puente y mueve solo la muñeca.'
       ],
-      video: { titulo: 'Punteo alternado: la araña de cuatro dedos', minutos: 4, puntos: ['Cómo sujetar la púa', 'Abajo en el tiempo, arriba en el «y»', 'Cambiar de cuerda sin romper la alternancia', 'Subir el metrónomo de 5 en 5'], url: null }
+      video: { titulo: 'Punteo alternado: la araña de cuatro dedos', minutos: 4, puntos: ['Cómo sujetar la púa.', 'Abajo en el tiempo, arriba en el «y».', 'Cambiar de cuerda sin romper la alternancia.', 'Subir el metrónomo de 5 en 5.'], url: null }
     },
     {
       id: '3.06',
@@ -306,7 +306,7 @@ export const NIVEL = {
       ensena: [
         { t: 'p', x: 'La **escala mayor** tiene siete notas: Do, Re, Mi, Fa, Sol, La, Si en Do mayor. Su orden de distancias es tono, tono, semitono, tono, tono, tono, semitono.' },
         { t: 'p', x: 'Es la base de casi todas las melodías y de los acordes de una tonalidad. Tocarla en una **posición** quiere decir sin mover la mano: un dedo por traste.' },
-        { t: 'fig', fig: { escala: { tonica: 'G', tipo: 'mayor', desde: 2, hasta: 5 } }, pie: 'Sol mayor en la posición II: el índice cuida el traste 2 y el meñique el 5.' },
+        { t: 'fig', fig: { escala: { tonica: 'G', tipo: 'mayor', desde: 2, hasta: 5 } }, pie: 'Sol mayor en la posición II: el índice cuida el traste 2 y el meñique, el 5.' },
         { t: 'pasos', x: [
           'Pon la mano con el índice en el traste 2. El dedo 2 cae en el 3, el 3 en el 4 y el meñique en el 5.',
           'Empieza en la tónica: 6.ª cuerda, traste 3, dedo 2.',
@@ -319,7 +319,7 @@ export const NIVEL = {
         { t: 'tip', x: 'Canta los nombres mientras tocas. En pocos días reconoces dónde está cada nota de Sol mayor en el mástil.' }
       ],
       muestra: { texto: 'La mano izquierda no se desplaza. Mira cómo el meñique trabaja tanto como el índice.' },
-      practica: { texto: 'Sube y baja a 60 ppm. Cuando salga dos veces sin error, prueba a 70.', ajustes: { bpm: 60 } },
+      practica: { texto: 'Sube y baja a 60 ppm. Cuando salga dos veces sin error, prueba a 70 ppm.', ajustes: { bpm: 60 } },
       reto: {
         comprobador: 'melodia',
         consigna: 'Toca la escala de Sol mayor en la posición II, subiendo y bajando, en corcheas.',
@@ -332,17 +332,17 @@ export const NIVEL = {
         fuente: 'Original Guitar Challenge'
       },
       errores: [
-        'Tocas Fa en lugar de Fa♯: en Sol mayor el Fa siempre va sostenido (4.ª cuerda traste 4, 1.ª cuerda traste 2).',
+        'Tocas Fa en lugar de Fa♯: en Sol mayor el Fa siempre va sostenido (4.ª cuerda, traste 4; 1.ª cuerda, traste 2).',
         'Corres la mano en la 2.ª cuerda: el Re va en el traste 3 con el dedo 2, no con el índice.',
         'El meñique no suena: arquéalo y pisa con la punta, cerca del traste.'
       ],
-      video: { titulo: 'La escala mayor sin mover la mano', minutos: 4, puntos: ['Tono, tono, semitono: la receta de la escala mayor', 'Un dedo por traste en la posición II', 'Subir y bajar con punteo alternado'], url: null }
+      video: { titulo: 'La escala mayor sin mover la mano', minutos: 4, puntos: ['Tono, tono, semitono: la receta de la escala mayor.', 'Un dedo por traste en la posición II.', 'Subir y bajar con punteo alternado.'], url: null }
     },
     {
       id: '3.07',
       bloque: 'punteo',
       titulo: 'Las cinco posiciones de la pentatónica',
-      objetivo: 'Ubicas las cinco posiciones de la pentatónica de La menor y tocas la segunda a 90 ppm.',
+      objetivo: 'Tocas la posición 2 de la pentatónica de La menor, subiendo y bajando, a 90 ppm.',
       minutos: 25,
       ensena: [
         { t: 'p', x: 'La pentatónica menor de La tiene cinco notas: La, Do, Re, Mi, Sol. Ya conoces la **posición 1**, en los trastes 5 a 8. Pero esas mismas cinco notas cubren todo el mástil en **cinco posiciones** encadenadas.' },
@@ -353,10 +353,10 @@ export const NIVEL = {
         { t: 'fig', fig: { escala: { tonica: 'A', tipo: 'pentatonica-menor', desde: 12, hasta: 15 } }, pie: 'Posición 4, trastes 12 a 15: arranca en el Mi de la 6.ª cuerda, traste 12.' },
         { t: 'fig', fig: { escala: { tonica: 'A', tipo: 'pentatonica-menor', desde: 2, hasta: 5 } }, pie: 'Posición 5, trastes 2 a 5: arranca en el Sol de la 6.ª cuerda, traste 3. Se repite una octava arriba, en los trastes 14 a 17.' },
         { t: 'pasos', x: [
-          'Posición 2: dedo 2 en la 6.ª cuerda traste 8 y meñique en el 10.',
-          'En la 3.ª cuerda la forma se corre: trastes 7 y 9. En la 2.ª vuelve a 8 y 10.',
-          'Sube a la 1.ª cuerda traste 10 y baja por el mismo camino.',
-          'Para enlazar: termina la posición 1 en la 1.ª cuerda traste 8 y desliza al 10. Ya estás en la 2.'
+          'Posición 2: dedo 2 en la 6.ª cuerda, traste 8, y meñique en el 10.',
+          'En la 3.ª cuerda, la forma se corre: trastes 7 y 9. En la 2.ª vuelve a 8 y 10.',
+          'Sube hasta la 1.ª cuerda, traste 10, y baja por el mismo camino.',
+          'Para enlazar: termina la posición 1 en la 1.ª cuerda, traste 8, y desliza al 10. Ya estás en la 2.'
         ] },
         { t: 'oir', etiqueta: 'Posición 2, subida y bajada', suena: { notas: PENTA_POS2, bpm: 90 } }
       ],
@@ -378,7 +378,7 @@ export const NIVEL = {
         'Empiezas en el La del traste 5: la posición 2 arranca en el Do del traste 8.',
         'Pierdes el tiempo al bajar: la bajada suele correrse. Cuenta en voz alta.'
       ],
-      video: { titulo: 'La pentatónica en todo el mástil: cinco posiciones', minutos: 6, puntos: ['Las cinco notas que se repiten', 'Cómo se encadenan las posiciones', 'La posición 2 a fondo', 'Enlazar la 1 y la 2 con un slide'], url: null }
+      video: { titulo: 'La pentatónica en todo el mástil: cinco posiciones', minutos: 6, puntos: ['Las cinco notas que se repiten.', 'Cómo se encadenan las posiciones.', 'La posición 2 a fondo.', 'Enlazar la 1 y la 2 con un slide.'], url: null }
     },
     {
       id: '3.08',
@@ -388,9 +388,9 @@ export const NIVEL = {
       minutos: 20,
       ensena: [
         { t: 'p', x: 'La **escala de blues** es la pentatónica menor con una nota más: la **quinta disminuida**, la «nota triste» del blues. En La es el Mi♭.' },
-        { t: 'p', x: 'Esa nota de paso da el color del blues y del rock. Se usa de paso, casi nunca para terminar una frase.' },
+        { t: 'p', x: 'Esa nota da el color del blues y del rock. Se usa de paso, casi nunca para terminar una frase.' },
         { t: 'tabla', cab: ['Pentatónica de La', 'Escala de blues de La'], filas: [['La Do Re Mi Sol', 'La Do Re **Mi♭** Mi Sol']] },
-        { t: 'fig', fig: { escala: { tonica: 'A', tipo: 'blues', desde: 5, hasta: 8 } }, pie: 'Las notas nuevas: 5.ª cuerda traste 6 y 3.ª cuerda traste 8.' },
+        { t: 'fig', fig: { escala: { tonica: 'A', tipo: 'blues', desde: 5, hasta: 8 } }, pie: 'Las notas nuevas: 5.ª cuerda, traste 6, y 3.ª cuerda, traste 8.' },
         { t: 'pasos', x: [
           'Toca la posición 1 de la pentatónica, que ya conoces.',
           'En la 5.ª cuerda agrega el traste 6 con el dedo 2, entre el 5 y el 7.',
@@ -418,7 +418,7 @@ export const NIVEL = {
         'Usas el dedo 3 para el traste 6: usa el 2 y deja el 3 para el 7.',
         'Te quedas en el Mi♭ al final de una frase: es una nota de paso, resuélvela.'
       ],
-      video: { titulo: 'La escala de blues: una nota que lo cambia todo', minutos: 3, puntos: ['Pentatónica más quinta disminuida', 'Dónde está el Mi♭ en la posición 1', 'Usarla de paso, no de llegada'], url: null }
+      video: { titulo: 'La escala de blues: una nota que lo cambia todo', minutos: 3, puntos: ['Pentatónica más quinta disminuida.', 'Dónde está el Mi♭ en la posición 1.', 'Usarla de paso, no de llegada.'], url: null }
     },
 
     // ═════════════════════════ TÉCNICAS DE MANO IZQUIERDA ═════════════════════════
@@ -426,14 +426,14 @@ export const NIVEL = {
       id: '3.09',
       bloque: 'tecnicas',
       titulo: 'Ligados: hammer-on y pull-off',
-      objetivo: 'Haces sonar dos notas con un solo golpe de púa usando hammer-on y pull-off.',
+      objetivo: 'Haces un pull-off del traste 8 al 5 en la 2.ª cuerda y suenan las dos notas con un solo golpe de púa.',
       minutos: 20,
       ensena: [
         { t: 'p', x: 'Un **ligado** hace sonar una segunda nota sin volver a tocar la cuerda. El **hammer-on** (martillo) sube: golpeas la cuerda con un dedo. El **pull-off** baja: levantas el dedo tirando un poco de la cuerda.' },
         { t: 'p', x: 'Los ligados hacen que las frases suenen fluidas, como habladas. En tablatura se marcan con **h** y **p**: 2-5h8 o 2-8p5.' },
         { t: 'h', x: 'Hammer-on' },
         { t: 'pasos', x: [
-          'Pisa la 2.ª cuerda traste 5 con el índice y tócala.',
+          'Pisa la 2.ª cuerda en el traste 5 con el índice y tócala.',
           'Sin volver a tocar, deja caer el meñique con fuerza sobre el traste 8, como un martillo.',
           'Golpea con la punta y justo detrás del traste. Las dos notas deben sonar igual de fuerte.'
         ] },
@@ -463,7 +463,7 @@ export const NIVEL = {
         'Suena una cuerda vecina en el pull-off: tira menos fuerte o apaga la 1.ª cuerda con la punta del índice.',
         'Vuelves a tocar con la púa: deja quieta la mano derecha después del primer golpe.'
       ],
-      video: { titulo: 'Hammer-on y pull-off: dos notas, un golpe', minutos: 4, puntos: ['El martillo: velocidad, no fuerza', 'El pull-off es un pellizco', 'Cómo se escriben: h y p', 'Ejercicio de ligados en la 2.ª cuerda'], url: null }
+      video: { titulo: 'Hammer-on y pull-off: dos notas, un golpe', minutos: 4, puntos: ['El martillo: velocidad, no fuerza.', 'El pull-off es un pellizco.', 'Cómo se escriben: h y p.', 'Ejercicio de ligados en la 2.ª cuerda.'], url: null }
     },
     {
       id: '3.10',
@@ -475,7 +475,7 @@ export const NIVEL = {
         { t: 'p', x: 'El **slide** (deslizamiento) es mover el dedo por la cuerda sin soltarla, de un traste a otro. Suena como una voz que sube o baja.' },
         { t: 'p', x: 'Sirve para cambiar de posición sin cortar el sonido y para dar expresión. En tablatura se marca con **/** (sube) o **\\** (baja): 4-5/7.' },
         { t: 'pasos', x: [
-          'Pisa la 4.ª cuerda traste 5 con el dedo 3 y tócala.',
+          'Pisa la 4.ª cuerda en el traste 5 con el dedo 3 y tócala.',
           'Mantén la presión justa: ni tanta que frene, ni tan poca que la nota se apague.',
           'Desliza hasta el traste 7 sin soltar. Llega justo detrás del traste.',
           'Al llegar, deja de mover el dedo: la nota de llegada tiene que quedarse quieta y afinada.'
@@ -500,7 +500,7 @@ export const NIVEL = {
         'Te pasas del traste 7: mira el traste de llegada y frena antes.',
         'Suena desafinada al llegar: termina justo detrás del traste, no en la mitad de la casilla.'
       ],
-      video: { titulo: 'Slide: cómo deslizar sin perder la nota', minutos: 3, puntos: ['La presión justa', 'Mirar el traste de llegada', 'Slide para cambiar de posición'], url: null }
+      video: { titulo: 'Slide: cómo deslizar sin perder la nota', minutos: 3, puntos: ['La presión justa.', 'Mirar el traste de llegada.', 'Slide para cambiar de posición.'], url: null }
     },
     {
       id: '3.11',
@@ -517,17 +517,17 @@ export const NIVEL = {
           'Pon el dedo 3 en el traste 7 y apóyalo con los dedos 1 y 2 detrás, en la misma cuerda.',
           'Engancha el pulgar sobre el borde del mástil como palanca.',
           'Empuja la cuerda hacia arriba (hacia la 4.ª) girando la muñeca, como quien gira una perilla. Los dedos no empujan solos.',
-          'Para cuando suene igual que el traste 9 y sostén la nota.'
+          'Detente cuando suene igual que el traste 9 y sostén la nota.'
         ] },
         { t: 'oir', etiqueta: 'La nota objetivo y el bend', suena: { notas: '3-9/2 r/1 3-7/0.5 3-9/2.5', bpm: 70 } },
-        { t: 'tip', x: 'En guitarra clásica con cuerdas de nailon el bend cuesta más: haz medio tono (un traste) y ve subiendo.' }
+        { t: 'tip', x: 'En guitarra clásica, con cuerdas de nailon, el bend cuesta más: haz medio tono (un traste) y ve subiendo.' }
       ],
       muestra: { texto: 'Mira la muñeca: gira, y los tres dedos suben juntos.' },
       practica: { texto: 'Alterna: toca el traste 9, luego haz el bend desde el 7 y compara. Usa el afinador si dudas.', ajustes: { repeticiones: 3 } },
       reto: {
         comprobador: 'tecnica',
         tipo: 'bend',
-        consigna: 'Haz un bend de tono en la 3.ª cuerda desde el traste 7 hasta la altura del traste 9, y sostenlo. Cinco veces.',
+        consigna: 'Haz un bend de tono en la 3.ª cuerda desde el traste 7 hasta la altura del traste 9 y sostenlo, cinco veces.',
         criterio: 'Cinco bends que llegan a la nota Mi afinada y la sostienen.',
         desde: '3-7',
         hasta: '3-9',
@@ -538,7 +538,7 @@ export const NIVEL = {
         'Empujas solo con el dedo 3: apóyalo con el 1 y el 2 y usa la muñeca.',
         'La cuerda se escapa por debajo de los dedos: empuja hacia arriba (hacia el techo), no hacia el piso.'
       ],
-      video: { titulo: 'Bend afinado: que la guitarra cante', minutos: 5, puntos: ['Escuchar primero la nota objetivo', 'Tres dedos y la muñeca', 'El pulgar como palanca', 'Medio tono y tono'], url: null }
+      video: { titulo: 'Bend afinado: que la guitarra cante', minutos: 5, puntos: ['Escuchar primero la nota objetivo.', 'Tres dedos y la muñeca.', 'El pulgar como palanca.', 'Medio tono y tono.'], url: null }
     },
     {
       id: '3.12',
@@ -550,7 +550,7 @@ export const NIVEL = {
         { t: 'p', x: 'El **vibrato** es mover la afinación de una nota hacia arriba y hacia abajo, muchas veces y rápido. Es como el temblor de la voz de un cantante al sostener una nota.' },
         { t: 'p', x: 'Le da vida a las notas largas. Un buen vibrato es **parejo**: siempre la misma amplitud y la misma velocidad. En tablatura se marca con **~**.' },
         { t: 'pasos', x: [
-          'Pisa la 4.ª cuerda traste 7 con el dedo 3, apoyado por el 2.',
+          'Pisa la 4.ª cuerda en el traste 7 con el dedo 3, apoyado por el 2.',
           'Toca la nota y déjala sonar.',
           'Haz pequeños bends que suben y vuelven, girando la muñeca, unas cinco veces por segundo.',
           'Vuelve siempre a la afinación de partida. El vibrato sube y regresa, no se queda arriba.'
@@ -564,7 +564,7 @@ export const NIVEL = {
       reto: {
         comprobador: 'tecnica',
         tipo: 'vibrato',
-        consigna: 'Toca la 4.ª cuerda traste 7 y sostén la nota con vibrato. Cinco veces.',
+        consigna: 'Toca la 4.ª cuerda en el traste 7 y sostén la nota con vibrato, cinco veces.',
         criterio: 'Cinco notas con vibrato parejo que vuelve a la afinación de partida.',
         desde: '4-7',
         repeticiones: 5
@@ -574,17 +574,17 @@ export const NIVEL = {
         'La nota queda desafinada hacia arriba: el vibrato sube y vuelve a la nota real.',
         'Mueves el dedo sin girar la muñeca: el movimiento sale del antebrazo.'
       ],
-      video: { titulo: 'Vibrato: la firma de cada guitarrista', minutos: 3, puntos: ['Vibrato de muñeca y vibrato clásico', 'Amplitud y velocidad parejas', 'Practicarlo con metrónomo'], url: null }
+      video: { titulo: 'Vibrato: la firma de cada guitarrista', minutos: 3, puntos: ['Vibrato de muñeca y vibrato clásico.', 'Amplitud y velocidad parejas.', 'Practicarlo con metrónomo.'], url: null }
     },
     {
       id: '3.13',
       bloque: 'tecnicas',
       titulo: 'Armónicos naturales',
-      objetivo: 'Haces sonar armónicos naturales en los trastes 12, 7 y 5.',
+      objetivo: 'Haces sonar el armónico natural del traste 12 en la 3.ª cuerda.',
       minutos: 15,
       ensena: [
-        { t: 'p', x: 'Un **armónico natural** es un sonido de campana que sale al tocar la cuerda apenas rozándola en un punto exacto. No pisas la cuerda: solo la tocas encima del traste.' },
-        { t: 'p', x: 'Sirven para afinar, para adornar finales y en muchas piezas clásicas. En tablatura se marcan con **<12>** o con la sigla **Arm.**' },
+        { t: 'p', x: 'Un **armónico natural** es un sonido de campana que sale al tocar la cuerda apenas rozándola en un punto exacto. No pisas la cuerda: solo la rozas encima del traste.' },
+        { t: 'p', x: 'Sirven para afinar, para adornar finales y en muchas piezas clásicas. En tablatura se marcan con **<12>** o con la abreviatura **Arm.**' },
         { t: 'pasos', x: [
           'Pon la yema del dedo 3 sobre la 3.ª cuerda, justo encima del traste 12 (sobre el metal, no en la casilla).',
           'Solo apoya el dedo, sin hundir la cuerda.',
@@ -602,7 +602,7 @@ export const NIVEL = {
         comprobador: 'tecnica',
         tipo: 'armonico',
         consigna: 'Haz sonar el armónico natural de la 3.ª cuerda en el traste 12, cinco veces.',
-        criterio: 'Cinco armónicos claros que suenan con la nota Sol una octava arriba.',
+        criterio: 'Cinco armónicos claros con la nota Sol, una octava arriba de la cuerda al aire.',
         desde: '3-12',
         repeticiones: 5
       },
@@ -611,7 +611,7 @@ export const NIVEL = {
         'Suena apagado: el dedo está en la casilla. Ponlo justo encima del metal del traste.',
         'Se corta enseguida: levanta el dedo izquierdo apenas suene el golpe.'
       ],
-      video: { titulo: 'Armónicos naturales: el sonido de campana', minutos: 3, puntos: ['Tocar encima del traste, sin pisar', 'Trastes 12, 7 y 5', 'Levantar el dedo a tiempo'], url: null }
+      video: { titulo: 'Armónicos naturales: el sonido de campana', minutos: 3, puntos: ['Tocar encima del traste, sin pisar.', 'Trastes 12, 7 y 5.', 'Levantar el dedo a tiempo.'], url: null }
     },
     {
       id: '3.14',
@@ -648,20 +648,20 @@ export const NIVEL = {
         criterio: 'Al menos 6 de 7 respuestas correctas.',
         minimo: 6,
         preguntas: [
-          { p: 'En la 2.ª cuerda ves «5h8». ¿Qué haces?', op: ['Tocas el 5 y golpeas el 8 sin púa', 'Tocas el 5 y el 8 con dos golpes', 'Deslizas del 5 al 8'], ok: 0, por: 'La h es hammer-on: la segunda nota sale golpeando con el dedo.' },
-          { p: 'En la 3.ª cuerda ves «7b9». ¿Qué haces?', op: ['Pisas el traste 9 directamente', 'Estiras el 7 hasta que suene como el 9', 'Deslizas del 7 al 9'], ok: 1, por: 'La b es bend: pisas el 7 y empujas hasta la altura del 9.' },
+          { p: 'En la 2.ª cuerda ves «5h8». ¿Qué haces?', op: ['Tocas el 5 y golpeas el 8 con el dedo', 'Tocas el 5 y el 8 con dos golpes de púa', 'Deslizas el dedo del 5 al 8 sin soltar'], ok: 0, por: 'La h es hammer-on: la segunda nota sale golpeando con el dedo.' },
+          { p: 'En la 3.ª cuerda ves «7b9». ¿Qué haces?', op: ['Pisas directamente el 9 y tocas esa nota', 'Estiras la cuerda en el 7 hasta oír el 9', 'Deslizas el dedo del 7 al 9 sin soltar'], ok: 1, por: 'La b es bend: pisas el 7 y empujas hasta la altura del 9.' },
           { p: '¿Qué indica «5/7»?', op: ['Hammer-on del 5 al 7', 'Tocar el 5 y el 7 a la vez', 'Slide del 5 al 7 sin soltar'], ok: 2, por: 'La barra inclinada es un slide; hacia arriba si va del número menor al mayor.' },
-          { p: 'Sobre una nota larga ves «~~~». ¿Qué significa?', op: ['Vibrato', 'Tocar muy suave', 'Repetir la nota'], ok: 0, por: 'La línea ondulada es vibrato.' },
-          { p: 'En la 4.ª cuerda ves «<12>». ¿Qué haces?', op: ['Pisas el traste 12 con fuerza', 'Apoyas el dedo sobre el traste 12 sin pisar', 'Haces cejilla en el 12'], ok: 1, por: 'Los signos < > marcan un armónico natural: solo apoyas el dedo sobre el traste.' },
-          { p: 'Debajo de unas notas de la 6.ª al aire dice «PM - - -». ¿Qué haces?', op: ['Las tocas con los dedos', 'Las apagas con el borde de la palma', 'Las tocas lo más fuerte posible'], ok: 1, por: 'PM es palm mute: la palma derecha apoya sobre las cuerdas junto al puente.' },
-          { p: '¿Qué indica «8p5» en la 2.ª cuerda?', op: ['Pull-off del 8 al 5', 'Slide del 8 al 5', 'Bend del 8'], ok: 0, por: 'La p es pull-off: pisas los dos trastes, tocas y tiras del dedo de arriba.' }
+          { p: 'Sobre una nota larga ves «~~~». ¿Qué significa?', op: ['Hacer vibrato en la nota', 'Tocar la nota muy suave', 'Repetir la nota varias veces'], ok: 0, por: 'La línea ondulada es vibrato: la afinación sube y vuelve mientras la nota suena.' },
+          { p: 'En la 4.ª cuerda ves «<12>». ¿Qué haces?', op: ['Pisas el traste 12 con fuerza', 'Apoyas el dedo sobre el traste 12', 'Haces cejilla en el traste 12'], ok: 1, por: 'Los signos < > marcan un armónico natural: solo apoyas el dedo sobre el traste.' },
+          { p: 'Debajo de unas notas de la 6.ª al aire dice «PM - - -». ¿Qué haces?', op: ['Las tocas con los dedos, sin púa', 'Las apagas con el borde de la palma', 'Las tocas lo más fuerte posible'], ok: 1, por: 'PM es palm mute: la palma derecha se apoya sobre las cuerdas junto al puente.' },
+          { p: '¿Qué indica «8p5» en la 2.ª cuerda?', op: ['Pull-off del 8 al 5', 'Slide del 8 al 5', 'Hammer-on del 8 al 5'], ok: 0, por: 'La p es pull-off: pisas los dos trastes, tocas la cuerda y tiras del dedo del traste 8.' }
         ]
       },
       errores: [
         'Tocas dos veces con la púa en un ligado: h, p y / unen notas; solo hay un golpe.',
         'En un bend pisas el traste final: el número después de la b es la nota que debes alcanzar, no donde se pisa.'
       ],
-      video: { titulo: 'Cómo leer tablatura de solos', minutos: 4, puntos: ['h, p, / y b', 'Vibrato, armónicos y palm mute', 'Leer una frase completa paso a paso'], url: null }
+      video: { titulo: 'Cómo leer tablatura de solos', minutos: 4, puntos: ['h, p, / y b.', 'Vibrato, armónicos y palm mute.', 'Leer una frase completa paso a paso.'], url: null }
     },
 
     // ═════════════════════════ RIFFS Y SOLOS ═════════════════════════
@@ -669,7 +669,7 @@ export const NIVEL = {
       id: '3.15',
       bloque: 'riffs',
       titulo: 'Palm mute con púa',
-      objetivo: 'Apagas notas graves con la palma y suenan cortas y con altura, a tempo.',
+      objetivo: 'Apagas con la palma la 6.ª cuerda al aire y las notas suenan cortas y con altura.',
       minutos: 15,
       ensena: [
         { t: 'p', x: 'Ya usaste el **palm mute** para rasguear. En los riffs se usa en notas sueltas: la palma derecha descansa sobre las cuerdas, justo donde salen del puente, y la púa toca con golpes abajo.' },
@@ -690,7 +690,7 @@ export const NIVEL = {
       reto: {
         comprobador: 'tecnica',
         tipo: 'palm',
-        consigna: 'Toca la 6.ª cuerda al aire con palm mute: notas cortas, apagadas y con altura. Cinco veces.',
+        consigna: 'Toca la 6.ª cuerda al aire con palm mute, cinco veces: notas cortas, apagadas y con altura.',
         criterio: 'Cinco notas apagadas con la palma, cortas y reconocibles como Mi.',
         desde: '6-0',
         repeticiones: 5
@@ -700,13 +700,13 @@ export const NIVEL = {
         'La nota suena abierta: la palma no toca la cuerda. Apóyala un poco más.',
         'La palma se mueve con la púa: déjala fija y mueve solo la muñeca.'
       ],
-      video: { titulo: 'Palm mute en riffs: corto, pero con nota', minutos: 3, puntos: ['Dónde va la palma', 'El punto entre apagado y abierto', 'Golpes abajo en corcheas'], url: null }
+      video: { titulo: 'Palm mute en riffs: corto, pero con nota', minutos: 3, puntos: ['Dónde va la palma.', 'El punto entre apagado y abierto.', 'Golpes abajo en corcheas.'], url: null }
     },
     {
       id: '3.16',
       bloque: 'riffs',
       titulo: 'Un riff en Mi menor',
-      objetivo: 'Tocas un riff original en Mi menor con palm mute y ligados, a 90 ppm.',
+      objetivo: 'Tocas dos veces seguidas un riff original en Mi menor con palm mute y ligados, a 90 ppm.',
       minutos: 20,
       ensena: [
         { t: 'p', x: 'Un **riff** es una frase corta que se repite y sostiene una canción. Suele ir en las cuerdas graves y usar la escala de blues o la pentatónica.' },
@@ -716,7 +716,7 @@ export const NIVEL = {
         { t: 'pasos', x: [
           'Los Mi al aire van con palm mute; las otras notas, abiertas.',
           'En la 5.ª cuerda, La–Si♭–Si sube con los dedos 1 y 2: puedes ligarlas con hammer-on.',
-          'En el compás 2, Re (4.ª al aire) y Mi (4.ª traste 2) van con hammer-on.',
+          'En el compás 2, Re (4.ª al aire) y Mi (4.ª, traste 2) van con hammer-on.',
           'Repite el riff dos veces seguidas sin parar.'
         ] },
         { t: 'oir', etiqueta: 'El riff a 90 ppm', suena: { notas: RIFF_MI, bpm: 90 } },
@@ -741,7 +741,7 @@ export const NIVEL = {
         'Te atrasas en el Si largo: dura un pulso entero; cuenta «tres, cuatro» y entra al compás 2.',
         'Tocas Si♭ y Si con el mismo dedo: usa el 1 para el traste 1 y el 2 para el traste 2.'
       ],
-      video: { titulo: 'Tu primer riff con la escala de blues', minutos: 4, puntos: ['Qué es un riff', 'Escala de blues de Mi al aire', 'Palm mute en el pedal, notas abiertas arriba', 'El riff a 90 ppm'], url: null }
+      video: { titulo: 'Tu primer riff con la escala de blues', minutos: 4, puntos: ['Qué es un riff.', 'Escala de blues de Mi al aire.', 'Palm mute en el pedal, notas abiertas arriba.', 'El riff a 90 ppm.'], url: null }
     },
     {
       id: '3.17',
@@ -762,7 +762,7 @@ export const NIVEL = {
         { t: 'pasos', x: [
           'Aprende cada compás por separado, despacio.',
           'Une los compases de a dos.',
-          'Pon el metrónomo a 60 y toca la frase completa.',
+          'Pon el metrónomo a 60 ppm y toca la frase completa.',
           'Agrega el vibrato en las notas largas solo cuando las notas salgan limpias.'
         ] },
         { t: 'oir', etiqueta: 'La frase a 80 ppm', suena: { notas: FRASE_LA, bpm: 80 } },
@@ -786,7 +786,7 @@ export const NIVEL = {
         'El pull-off 1-8p5 no suena: tira de la cuerda hacia abajo con el meñique.',
         'Te apuras en el compás 3: tiene una negra en medio. Cuenta en voz alta.'
       ],
-      video: { titulo: 'Cómo se arma una frase de solo', minutos: 5, puntos: ['Pregunta y respuesta', 'Terminar en una nota del acorde', 'Ligados, slide y vibrato en contexto', 'Tocar la frase a tempo'], url: null }
+      video: { titulo: 'Cómo se arma una frase de solo', minutos: 5, puntos: ['Pregunta y respuesta.', 'Terminar en una nota del acorde.', 'Ligados, slide y vibrato en contexto.', 'Tocar la frase a tempo.'], url: null }
     },
 
     // ═════════════════════════ FINGERSTYLE ═════════════════════════
@@ -794,10 +794,10 @@ export const NIVEL = {
       id: '3.18',
       bloque: 'fingerstyle',
       titulo: 'Travis picking',
-      objetivo: 'Tocas el patrón travis con bajo alternado y dedos a contratiempo en Do, La menor y Sol.',
+      objetivo: 'Tocas el patrón Travis con bajo alternado y dedos a contratiempo en Do, La menor y Sol, a 80 ppm.',
       minutos: 25,
       ensena: [
-        { t: 'p', x: 'El **travis picking** es un estilo de fingerstyle en el que el **pulgar** toca un bajo alternado en cada pulso, como un piano, y los **dedos** tocan notas agudas entre los pulsos.' },
+        { t: 'p', x: 'El **Travis picking** es un estilo de fingerstyle en el que el **pulgar** toca un bajo alternado en cada pulso, como un piano, y los **dedos** tocan notas agudas entre los pulsos.' },
         { t: 'p', x: 'Suena como dos guitarras a la vez: bajo y acompañamiento. Es la base del folk y del country. Ya conoces el bajo alternado; ahora lo combinas con los dedos.' },
         { t: 'fig', fig: { guitarra: 'mano-derecha' }, pie: 'Pulgar (p) para las cuerdas 6, 5 y 4; índice (i) para la 3.ª; medio (m) para la 2.ª.' },
         { t: 'pasos', x: [
@@ -816,7 +816,7 @@ export const NIVEL = {
       practica: { texto: 'Toca el patrón a 60 ppm sobre Do hasta que salga solo. Luego agrega los cambios.', ajustes: { bpm: 60 } },
       reto: {
         comprobador: 'melodia',
-        consigna: 'Toca cuatro compases de travis picking: Do, La menor, Sol y Do.',
+        consigna: 'Toca cuatro compases de Travis picking: Do, La menor, Sol y Do.',
         criterio: '85 % de las notas correctas y a tiempo a 80 ppm, con ±0,08 s de margen.',
         notas: TRAVIS,
         bpm: 80,
@@ -830,7 +830,7 @@ export const NIVEL = {
         'En Do olvidas llevar el dedo 3 a la 6.ª cuerda: el tercer bajo es Sol, en el traste 3 de la 6.ª.',
         'Los dedos tocan junto con el pulgar: van en el «y», entre los pulsos.'
       ],
-      video: { titulo: 'Travis picking paso a paso', minutos: 6, puntos: ['El pulgar como un piano', 'Sumar el medio y el índice', 'Do, La menor y Sol', 'Qué hacer cuando te pierdes'], url: null }
+      video: { titulo: 'Travis picking paso a paso', minutos: 6, puntos: ['El pulgar como un piano.', 'Sumar el medio y el índice.', 'Do, La menor y Sol.', 'Qué hacer cuando te pierdes.'], url: null }
     },
     {
       id: '3.19',
@@ -871,7 +871,7 @@ export const NIVEL = {
         'El pulgar toca la cuerda equivocada: en Si menor el bajo está en la 5.ª, en Sol y Fa♯ menor en la 6.ª.',
         'Sueltas la cejilla antes de tiempo y el acorde se corta: mantenla hasta la última corchea.'
       ],
-      video: { titulo: 'Arpegios con cejilla sin cuerdas mudas', minutos: 4, puntos: ['Por qué el arpegio delata la cejilla', 'El patrón p-i-m-a-m-i en 3/4', 'Cambios entre traste 2 y traste 3'], url: null }
+      video: { titulo: 'Arpegios con cejilla sin cuerdas mudas', minutos: 4, puntos: ['Por qué el arpegio delata la cejilla.', 'El patrón p-i-m-a-m-i en 3/4.', 'Cambios entre traste 2 y traste 3.'], url: null }
     },
     {
       id: '3.20',
@@ -884,7 +884,7 @@ export const NIVEL = {
         { t: 'p', x: 'Está en 3/4 y cada pulso tiene un **tresillo**: tres notas iguales. La primera es la melodía en la 1.ª cuerda (anular); las otras dos son la 2.ª y la 3.ª al aire (medio e índice). El pulgar toca el bajo al comienzo de cada compás.' },
         { t: 'fig', fig: { tab: '6-0+1-7/0.3333 2-0/0.3333 3-0/0.3333 1-7/0.3333 2-0/0.3333 3-0/0.3333 1-7/0.3333 2-0/0.3333 3-0/0.3333' }, pie: 'Compás 1: bajo Mi y melodía Si, tres veces. Dedos a-m-i en cada pulso.' },
         { t: 'tabla', cab: ['Compás', 'Melodía (1.ª cuerda)', 'Bajo y acompañamiento'], filas: [
-          ['1', 'Si Si Si (7 7 7)', 'Mi al aire; 2.ª y 3.ª al aire'],
+          ['1', 'Si Si Si (7 7 7)', 'Mi (6.ª al aire); 2.ª y 3.ª al aire'],
           ['2', 'Si La Sol (7 5 3)', 'Igual'],
           ['3', 'Sol Fa♯ Mi (3 2 0)', 'Igual'],
           ['4', 'Mi Sol Si (0 3 7)', 'Igual'],
@@ -896,8 +896,8 @@ export const NIVEL = {
         { t: 'pasos', x: [
           'Aprende el patrón con la 1.ª al aire: a-m-i, a-m-i, a-m-i, y el pulgar en el primer tiempo.',
           'Sube la melodía por la 1.ª cuerda sin cambiar la mano derecha.',
-          'En los compases 5 y 6 la mano izquierda viaja al traste 12: usa el dedo 4 para el 12, el 2 para el 10 y el 1 para el 8.',
-          'En el 7 pon cejilla en el traste 5 y deja los dedos 3 y 4 para los trastes 7 y 8.',
+          'En los compases 5 y 6, la mano izquierda viaja al traste 12: usa el dedo 4 para el 12, el 2 para el 10 y el 1 para el 8.',
+          'En el 7, pon cejilla en el traste 5 y deja los dedos 3 y 4 para los trastes 7 y 8.',
           'Toca con el anular un poco más fuerte: la melodía tiene que sobresalir.'
         ] },
         { t: 'oir', etiqueta: 'Romance anónimo, compases 1 a 8', suena: { notas: ROMANCE, bpm: 70 } },
@@ -921,7 +921,7 @@ export const NIVEL = {
         'Te atrasas en el salto al traste 12: prepara el dedo 4 mientras suena el último tresillo del compás 4.',
         'En el compás 7 suena la 6.ª cuerda: el bajo es la 5.ª al aire (La).'
       ],
-      video: { titulo: 'Romance anónimo: los primeros ocho compases', minutos: 6, puntos: ['El tresillo a-m-i', 'Melodía con el anular', 'El salto al traste 12', 'La cejilla en V del compás 7'], url: null }
+      video: { titulo: 'Romance anónimo: los primeros ocho compases', minutos: 6, puntos: ['El tresillo a-m-i.', 'Melodía con el anular.', 'El salto al traste 12.', 'La cejilla en V del compás 7.'], url: null }
     },
 
     // ═════════════════════════ ARMONÍA EN EL MÁSTIL ═════════════════════════
@@ -962,20 +962,20 @@ export const NIVEL = {
           { suena: { acorde: 'Em7' }, p: '¿Qué color tiene este acorde?', op: ['Séptima mayor (maj7)', 'Menor séptima (m7)', 'Séptima con cuarta (7sus4)'], ok: 1, por: 'Es Em7: menor con la séptima menor.' },
           { suena: { acorde: 'Dmaj7' }, p: '¿Qué color tiene este acorde?', op: ['Séptima mayor (maj7)', 'Menor séptima (m7)', 'Séptima con cuarta (7sus4)'], ok: 0, por: 'Es Dmaj7: mayor, con la séptima mayor en la 1.ª cuerda.' },
           { suena: { acorde: 'Bm7' }, p: '¿Qué color tiene este acorde?', op: ['Séptima mayor (maj7)', 'Menor séptima (m7)', 'Séptima con cuarta (7sus4)'], ok: 1, por: 'Es Bm7, con cejilla: menor séptima.' },
-          { suena: { progresion: ['A7sus4', 'A7'], bpm: 70, patron: 'D_______' }, p: '¿Qué pasa del primer acorde al segundo?', op: ['La cuarta baja a la tercera y el acorde resuelve', 'Se agrega una séptima mayor', 'El acorde pasa de mayor a menor'], ok: 0, por: 'A7sus4 → A7: la cuarta (Re) baja a la tercera (Do♯).' }
+          { suena: { progresion: ['A7sus4', 'A7'], bpm: 70, patron: 'D_______' }, p: '¿Qué pasa del primer acorde al segundo?', op: ['La cuarta baja a la tercera y resuelve', 'Se agrega una séptima mayor al acorde', 'El acorde pasa de mayor a menor'], ok: 0, por: 'A7sus4 → A7: la cuarta (Re) baja a la tercera (Do♯).' }
         ]
       },
       errores: [
         'Confundes maj7 y m7: decide primero si el acorde es mayor o menor; la séptima solo lo suaviza.',
         'Crees que el 7sus4 es menor: no tiene tercera, por eso suena sin decidir.'
       ],
-      video: { titulo: 'Tres colores de acordes: maj7, m7 y 7sus4', minutos: 4, puntos: ['Qué nota se agrega en cada uno', 'Cómo suenan comparados con el acorde base', 'Dónde los vas a oír: bossa, bolero y baladas'], url: null }
+      video: { titulo: 'Tres colores de acordes: maj7, m7 y 7sus4', minutos: 4, puntos: ['Qué nota se agrega en cada uno.', 'Cómo suenan comparados con el acorde base.', 'Dónde los vas a oír: bossa, bolero y baladas.'], url: null }
     },
     {
       id: '3.22',
       bloque: 'armonia',
       titulo: 'Bajos cambiados y líneas descendentes',
-      objetivo: 'Acompañas una progresión con bajos cambiados que forman una línea de bajo descendente.',
+      objetivo: 'Acompañas una progresión con bajos cambiados que forman una línea de bajo descendente, a 76 ppm.',
       minutos: 25,
       ensena: [
         { t: 'p', x: 'Un **bajo cambiado** es un acorde con otra nota en el bajo. Se escribe con barra: **G/B** es Sol con Si en el bajo. El acorde no cambia; cambia la nota más grave.' },
@@ -1004,7 +1004,7 @@ export const NIVEL = {
       practica: { texto: 'Toca la progresión a 60 ppm, solo bajos en 1 y 3. Luego agrega el rasgueo.', ajustes: { bpm: 60 } },
       reto: {
         comprobador: 'cancion',
-        consigna: 'Acompaña la línea descendente Do, Sol/Si, La menor, La menor/Sol, Fa, Do/Sol, Sol séptima y Do con el patrón bajo-rasgueo.',
+        consigna: 'Acompaña dos vueltas de la línea descendente Do, Sol/Si, La menor, La menor/Sol, Fa, Do/Sol, Sol séptima y Do con el patrón bajo-rasgueo.',
         criterio: '80 % de los golpes a tiempo a 76 ppm y el acorde correcto en el 80 % de los compases.',
         bpm: 76,
         compas: 4,
@@ -1022,7 +1022,7 @@ export const NIVEL = {
         'En G/B suena la 6.ª: no la toques; el bajo está en la 5.ª.',
         'El bajo no se distingue: tócalo un poco más fuerte que el resto del acorde.'
       ],
-      video: { titulo: 'Bajos cambiados: haz que tu bajo cante', minutos: 5, puntos: ['Qué significa la barra en G/B', 'La línea Do-Si-La-Sol-Fa', 'G – D/F# – Em', 'Patrón bajo-rasgueo'], url: null }
+      video: { titulo: 'Bajos cambiados: haz que tu bajo cante', minutos: 5, puntos: ['Qué significa la barra en G/B.', 'La línea Do-Si-La-Sol-Fa.', 'G – D/F# – Em.', 'Patrón bajo-rasgueo.'], url: null }
     },
 
     // ═════════════════════════ RITMOS LATINOAMERICANOS ═════════════════════════
@@ -1034,7 +1034,7 @@ export const NIVEL = {
       minutos: 25,
       ensena: [
         { t: 'p', x: 'El **bambuco** es un ritmo de la región andina de Colombia. Se escribe en 6/8 y su encanto está en que juega entre dos acentos: a veces se siente en dos y a veces en tres.' },
-        { t: 'p', x: 'En 6/8 hay seis corcheas por compás agrupadas en dos pulsos de tres. El metrónomo marca esos dos pulsos (negra con puntillo). A 70 ppm suenan 420 corcheas por minuto.' },
+        { t: 'p', x: 'En 6/8 hay seis corcheas por compás agrupadas en dos pulsos de tres. El metrónomo marca esos dos pulsos (negra con puntillo). A 70 ppm suenan 210 corcheas por minuto.' },
         { t: 'fig', fig: { ritmo: 'B_DXDU', compas: 6 }, pie: 'Bajo, aire, abajo, apagado, abajo, arriba.' },
         { t: 'pasos', x: [
           'Corchea 1: bajo del acorde con el pulgar o la púa.',
@@ -1070,7 +1070,7 @@ export const NIVEL = {
         'El apagado suena como un rasgueo: la palma debe caer plana y frenar todas las cuerdas.',
         'Te adelantas en el cambio a Si séptima: prepara la mano en la última corchea.'
       ],
-      video: { titulo: 'Bambuco colombiano en guitarra', minutos: 5, puntos: ['El 6/8 y sus dos pulsos', 'El patrón con apagado', 'Mi menor, Si séptima y La menor', 'Sentir el balanceo'], url: null }
+      video: { titulo: 'Bambuco colombiano en guitarra', minutos: 5, puntos: ['El 6/8 y sus dos pulsos.', 'El patrón con apagado.', 'Mi menor, Si séptima y La menor.', 'Sentir el balanceo.'], url: null }
     },
     {
       id: '3.24',
@@ -1079,7 +1079,7 @@ export const NIVEL = {
       objetivo: 'Acompañas un pasillo en 3/4 con bajo en el primer tiempo y el acorde anticipado, a 100 ppm.',
       minutos: 20,
       ensena: [
-        { t: 'p', x: 'El **pasillo** es un vals rápido y nostálgico, muy querido en Colombia y Ecuador. Está en 3/4, pero no se acompaña como un vals: el acorde se **adelanta** media corchea.' },
+        { t: 'p', x: 'El **pasillo** es un vals rápido y nostálgico, muy querido en Colombia y Ecuador. Está en 3/4, pero no se acompaña como un vals: el acorde se **adelanta** una corchea.' },
         { t: 'fig', fig: { ritmo: 'B__RR_', compas: 3 }, pie: 'Bajo en 1, silencio en 2, acorde en el «y» del 2 y en el 3.' },
         { t: 'pasos', x: [
           'Tiempo 1: el bajo del acorde, con el pulgar.',
@@ -1114,16 +1114,16 @@ export const NIVEL = {
         'Los acordes suenan largos y se pegan: apágalos aflojando la mano izquierda.',
         'El bajo se pierde: tócalo con más peso que el acorde.'
       ],
-      video: { titulo: 'Pasillo: el vals que se adelanta', minutos: 4, puntos: ['Diferencia entre vals y pasillo', 'Bajo, silencio y acorde anticipado', 'Acordes cortos y elegantes'], url: null }
+      video: { titulo: 'Pasillo: el vals que se adelanta', minutos: 4, puntos: ['Diferencia entre vals y pasillo.', 'Bajo, silencio y acorde anticipado.', 'Acordes cortos y elegantes.'], url: null }
     },
     {
       id: '3.25',
       bloque: 'latinos',
       titulo: 'Bossa nova',
-      objetivo: 'Acompañas una bossa nova con bajo y acordes sincopados sobre acordes de séptima, a 90 ppm.',
+      objetivo: 'Acompañas una bossa nova con bajo y acordes sincopados sobre un ciclo de séptimas, a 90 ppm.',
       minutos: 25,
       ensena: [
-        { t: 'p', x: 'La **bossa nova** nació en Brasil a finales de los años 50. Mezcla el ritmo de la samba con la armonía del jazz. Se toca con los dedos, suave y sin acentos fuertes.' },
+        { t: 'p', x: 'La **bossa nova** nació en Brasil a finales de los años cincuenta. Mezcla el ritmo de la samba con la armonía del jazz. Se toca con los dedos, suave y sin acentos fuertes.' },
         { t: 'p', x: 'El pulgar marca el bajo en los tiempos 1 y 3, como un corazón tranquilo. Los dedos índice, medio y anular pinzan el resto del acorde **a contratiempo**: ahí está la síncopa.' },
         { t: 'fig', fig: { ritmo: 'B_R_BR_R', compas: 4 }, pie: 'Bajo en 1 y 3; acorde en 2, en el «y» del 3 y en el «y» del 4.' },
         { t: 'pasos', x: [
@@ -1135,7 +1135,7 @@ export const NIVEL = {
         ] },
         { t: 'fig', fig: { acordes: ['Am7', 'Dm7', 'G7', 'Cmaj7', 'Fmaj7', 'Bm7b5', 'E7'] } },
         { t: 'oir', etiqueta: 'Ciclo de séptimas en bossa nova', suena: { progresion: ['Am7', 'Dm7', 'G7', 'Cmaj7', 'Fmaj7', 'Bm7b5', 'E7', 'Am7'], bpm: 90, patron: 'B_R_BR_R' } },
-        { t: 'tip', x: 'La progresión sigue el ciclo de quintas: cada acorde cae una quinta. Por eso suena como una escalera que baja sola.' }
+        { t: 'tip', x: 'La progresión sigue el ciclo de quintas: cada acorde cae una quinta. Por eso suena como una escalera que baja sola. El único acorde nuevo es Bm7♭5 (Si semidisminuido): ármalo como en la figura y no toques la 1.ª ni la 6.ª cuerda.' }
       ],
       muestra: { texto: 'Mira el pulgar: nunca se apura, aunque los dedos vayan a contratiempo.' },
       practica: { texto: 'Toca el patrón sobre Am7 a 70 ppm. Cuando salga solo, recorre el ciclo.', ajustes: { bpm: 70 } },
@@ -1159,7 +1159,7 @@ export const NIVEL = {
         'El acorde del «y» del 4 llega tarde: es el más difícil; cuenta «cuatro-y».',
         'Bm7♭5 suena sucio: la 1.ª y la 6.ª no se tocan. Apágalas.'
       ],
-      video: { titulo: 'Bossa nova en guitarra: el patrón básico', minutos: 5, puntos: ['De dónde viene la bossa nova', 'Pulgar en 1 y 3', 'Los dedos a contratiempo', 'El ciclo de séptimas'], url: null }
+      video: { titulo: 'Bossa nova en guitarra: el patrón básico', minutos: 5, puntos: ['De dónde viene la bossa nova.', 'Pulgar en 1 y 3.', 'Los dedos a contratiempo.', 'El ciclo de séptimas.'], url: null }
     },
     {
       id: '3.26',
@@ -1182,7 +1182,7 @@ export const NIVEL = {
         { t: 'tip', x: 'Si menor y Fa♯ menor comparten la cejilla en el traste 2: deja el índice puesto y cambia solo la forma.' }
       ],
       muestra: { texto: 'Escucha el bajo: es lo que hace bailar el bolero. El rasgueo es el acompañante.' },
-      practica: { texto: 'Toca a 65 ppm los cambios de Si menor a Bm7 y de G a F♯m. Son los más exigentes.', ajustes: { bpm: 65 } },
+      practica: { texto: 'Toca a 65 ppm los cambios de Si menor a Si menor séptima y de Sol a Fa♯ menor. Son los más exigentes.', ajustes: { bpm: 65 } },
       reto: {
         comprobador: 'cancion',
         consigna: 'Acompaña el bolero en Si menor, dos vueltas, con el patrón bajo, abajo-arriba.',
@@ -1201,9 +1201,9 @@ export const NIVEL = {
       errores: [
         'Rasgueas fuerte: el bolero se toca suave. Usa poca púa o los dedos.',
         'El cambio de Sol a Fa♯ menor llega tarde: desde Sol abierto, prepara la cejilla en el «y» del 4.',
-        'El bajo cae en la cuerda equivocada: en Si menor y Re va en la 5.ª; en Mi menor, Sol y Fa♯ menor, en la 6.ª.'
+        'El bajo cae en la cuerda equivocada: en Si menor va en la 5.ª; en Re, en la 4.ª; en Mi menor, Sol y Fa♯ menor, en la 6.ª.'
       ],
-      video: { titulo: 'Bolero en guitarra: bajo y rasgueo', minutos: 4, puntos: ['El patrón de bolero', 'Si menor y Fa♯ menor con la misma cejilla', 'Tocar suave sin perder el tiempo'], url: null }
+      video: { titulo: 'Bolero en guitarra: bajo y rasgueo', minutos: 4, puntos: ['El patrón de bolero.', 'Si menor y Fa♯ menor con la misma cejilla.', 'Tocar suave sin perder el tiempo.'], url: null }
     },
     {
       id: '3.27',
@@ -1248,7 +1248,7 @@ export const NIVEL = {
         'El Si♭ no sale a tiempo: arma la cejilla en el traste 1 desde la 5.ª cuerda mientras tocas el último arriba de Do.',
         'Aceleras: la rumba invita a correr. Toca con metrónomo.'
       ],
-      video: { titulo: 'Rumba flamenca: el golpe y la cadencia andaluza', minutos: 5, puntos: ['Cómo se hace el golpe', 'El patrón completo', 'Re menor, Do, Si♭ y La', 'Mantener el tempo'], url: null }
+      video: { titulo: 'Rumba flamenca: el golpe y la cadencia andaluza', minutos: 5, puntos: ['Cómo se hace el golpe.', 'El patrón completo.', 'Re menor, Do, Si♭ y La.', 'Mantener el tempo.'], url: null }
     },
 
     // ═════════════════════════ BLUES ═════════════════════════
@@ -1260,7 +1260,7 @@ export const NIVEL = {
       minutos: 20,
       ensena: [
         { t: 'p', x: 'El **shuffle** es el ritmo del blues. Cada pulso se divide en dos notas desiguales: una **larga** y una **corta**, como un caballo al trote: «taa-ta, taa-ta».' },
-        { t: 'p', x: 'Técnicamente es un tresillo con las dos primeras notas unidas: la larga dura dos tercios del pulso y la corta uno. El **bajo boogie** es la línea de bajo que camina sobre ese ritmo.' },
+        { t: 'p', x: 'Técnicamente es un tresillo con las dos primeras notas unidas: la larga dura dos tercios del pulso y la corta, uno. El **bajo boogie** es la línea de bajo que camina sobre ese ritmo.' },
         { t: 'fig', fig: { tab: '5-0/0.6667 5-4/0.3333 4-2/0.6667 4-4/0.3333 4-5/0.6667 4-4/0.3333 4-2/0.6667 5-4/0.3333' }, pie: 'Boogie en La: La, Do♯, Mi, Fa♯, Sol, Fa♯, Mi, Do♯.' },
         { t: 'pasos', x: [
           'Toca la 5.ª al aire con el patrón larga-corta: di «taa-ta» en voz alta.',
@@ -1289,9 +1289,9 @@ export const NIVEL = {
       errores: [
         'Tocas corcheas parejas: el shuffle es largo-corto. Piensa en tresillos con la del medio callada.',
         'Pierdes la forma al pasar a Re: es la misma digitación una cuerda más abajo.',
-        'En Do♯ (5.ª traste 4) usas el dedo 3: usa el meñique y deja el 3 libre.'
+        'En Do♯ (5.ª cuerda, traste 4) usas el dedo 3: usa el meñique y deja el 3 libre.'
       ],
-      video: { titulo: 'Shuffle y boogie: el motor del blues', minutos: 4, puntos: ['Qué es el shuffle', 'Larga-corta: tresillo con hueco', 'La misma forma en La, Re y Mi'], url: null }
+      video: { titulo: 'Shuffle y boogie: el motor del blues', minutos: 4, puntos: ['Qué es el shuffle.', 'Larga-corta: tresillo con hueco.', 'La misma forma en La, Re y Mi.'], url: null }
     },
     {
       id: '3.29',
@@ -1337,7 +1337,7 @@ export const NIVEL = {
         'Olvidas el cambio rápido del compás 2: el blues empieza E7, A7, E7, E7.',
         'Llegas tarde a los cambios de medio compás: en los compases 11 y 12 hay un acorde cada dos tiempos.'
       ],
-      video: { titulo: 'El blues de 12 compases y el turnaround', minutos: 5, puntos: ['I, IV y V en Mi', 'El cambio rápido', 'Qué es un turnaround', 'Contar sin perderse'], url: null }
+      video: { titulo: 'El blues de 12 compases y el turnaround', minutos: 5, puntos: ['I, IV y V en Mi.', 'El cambio rápido.', 'Qué es un turnaround.', 'Contar sin perderse.'], url: null }
     },
 
     // ═════════════════════════ PIEZAS ═════════════════════════
@@ -1345,7 +1345,7 @@ export const NIVEL = {
       id: '3.30',
       bloque: 'piezas',
       titulo: 'Dinámica y expresión: la malagueña',
-      objetivo: 'Tocas la malagueña tradicional con partes suaves, partes fuertes y un silencio en su lugar.',
+      objetivo: 'Tocas la malagueña tradicional a 90 ppm con partes suaves, partes fuertes y un silencio en su lugar.',
       minutos: 25,
       ensena: [
         { t: 'p', x: 'La **dinámica** es el volumen con intención: tocar suave (**piano**), fuerte (**forte**), crecer (**crescendo**) o callar a tiempo. Es lo que convierte una secuencia de acordes en música.' },
@@ -1371,7 +1371,7 @@ export const NIVEL = {
       practica: { texto: 'Toca la cadencia cuatro veces: suave, fuerte, suave, fuerte. Luego practica el silencio.', ajustes: { bpm: 75 } },
       reto: {
         comprobador: 'cancion',
-        consigna: 'Toca la malagueña completa: cadencia suave, cadencia fuerte, un compás de silencio y la copla en crescendo. El comprobador revisa el tiempo, los acordes y que el compás de silencio quede callado; la dinámica la cuidas tú.',
+        consigna: 'Toca la malagueña completa: cadencia suave, cadencia fuerte, un compás de silencio y la copla en crescendo. La aplicación revisa el tiempo, los acordes y que el compás de silencio quede callado; la dinámica la cuidas tú.',
         criterio: '80 % de los golpes a tiempo a 90 ppm, el acorde correcto en el 80 % de los compases y silencio en el compás 9.',
         bpm: 90,
         compas: 3,
@@ -1390,7 +1390,7 @@ export const NIVEL = {
         'En el silencio la guitarra sigue sonando: apaga con la palma derecha y afloja la izquierda.',
         'La copla empieza fuerte: arranca piano para tener hacia dónde crecer.'
       ],
-      video: { titulo: 'Dinámica: suave, fuerte y silencio', minutos: 5, puntos: ['Piano, forte y crescendo en la guitarra', 'Dónde y cómo rasguear para cada volumen', 'El silencio que se cuenta', 'La malagueña completa'], url: null }
+      video: { titulo: 'Dinámica: suave, fuerte y silencio', minutos: 5, puntos: ['Piano, forte y crescendo en la guitarra.', 'Dónde y cómo rasguear para cada volumen.', 'El silencio que se cuenta.', 'La malagueña completa.'], url: null }
     },
     {
       id: '3.31',
@@ -1430,7 +1430,7 @@ export const NIVEL = {
         'Confundes Sol y Sol♯: antes de llegar a La al final de frase, es Sol♯ (3.ª traste 1).',
         'Entras en el tiempo 1: la melodía empieza con una anacrusa en el tiempo 3.'
       ],
-      video: { titulo: 'Greensleeves en guitarra: melodía paso a paso', minutos: 5, puntos: ['La anacrusa', 'El ritmo de puntillo', 'Sol natural y Sol sostenido', 'Agregar vibrato'], url: null }
+      video: { titulo: 'Greensleeves en guitarra: melodía paso a paso', minutos: 5, puntos: ['La anacrusa.', 'El ritmo de puntillo.', 'Sol natural y Sol sostenido.', 'Agregar vibrato.'], url: null }
     },
     {
       id: '3.32',
@@ -1447,7 +1447,7 @@ export const NIVEL = {
           'Repasa la forma contando en voz alta, sin guitarra.',
           'Toca una vuelta a 80 ppm. Luego dos.',
           'Sube a 90 y después a 96.',
-          'En el turnaround cambia cada dos tiempos. En el compás 24 quédate en A7 y deja sonar.'
+          'En el turnaround, cambia de acorde cada dos tiempos. En el compás 24 quédate en A7 y deja sonar.'
         ] },
         { t: 'fig', fig: { ritmo: 'D_DUD_DU', compas: 4 } },
         { t: 'oir', etiqueta: 'Blues en La, una vuelta (turnaround simplificado: un acorde por compás)', suena: { progresion: ['A7', 'D7', 'A7', 'A7', 'D7', 'D7', 'A7', 'A7', 'E7', 'D7', 'A7', 'E7'], bpm: 96, patron: 'D_DUD_DU' } },
@@ -1457,7 +1457,7 @@ export const NIVEL = {
       practica: { texto: 'Toca las dos vueltas a 80 ppm. Sube de 5 en 5 hasta 96.', ajustes: { bpm: 80, umbralRitmo: 0.75, umbralAcordes: 0.75 } },
       reto: {
         comprobador: 'cancion',
-        consigna: 'Toca dos vueltas completas del blues de 12 compases en La, con cambio rápido, turnaround y final en A7. Este reto usa el comprobador de canción porque oye a la vez lo que define un blues: que cada golpe caiga a tiempo y que en cada compás suene el acorde de la forma. El de melodía solo sigue notas sueltas y no vería los cambios.',
+        consigna: 'Toca dos vueltas completas del blues de 12 compases en La, con cambio rápido, turnaround y final en A7. La aplicación oye a la vez lo que define un blues: que cada golpe caiga a tiempo y que en cada compás suene el acorde de la forma.',
         criterio: '85 % de los golpes a tiempo a 96 ppm y el acorde correcto en el 85 % de los 24 compases.',
         bpm: 96,
         compas: 4,
@@ -1477,7 +1477,7 @@ export const NIVEL = {
         'Aceleras en la segunda vuelta: el volumen sube, el tempo no.'
       ],
       insignia: true,
-      video: { titulo: 'Reto Cuerda de Oro: un blues completo', minutos: 6, puntos: ['La forma en La', 'Turnaround y final', 'Cómo subir de 80 a 96 ppm', 'El blues completo, dos vueltas'], url: null }
+      video: { titulo: 'Reto Cuerda de Oro: un blues completo', minutos: 6, puntos: ['La forma en La.', 'Turnaround y final.', 'Cómo subir de 80 a 96 ppm.', 'El blues completo, dos vueltas.'], url: null }
     }
   ]
 };

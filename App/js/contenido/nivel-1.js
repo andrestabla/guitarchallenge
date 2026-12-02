@@ -3,7 +3,7 @@ export const NIVEL = {
   n: 1,
   insignia: 'Cuerda de Bronce',
   lema: 'Suena limpio',
-  descripcion: 'Afinas tu guitarra, te sientas bien, lees diagramas y tablatura, tocas tus primeras melodías y ocho acordes abiertos limpios. Acompañas canciones de dos y tres acordes con rasgueo hacia abajo, a tiempo con el metrónomo.',
+  descripcion: 'Afinas tu guitarra, te sientas con buena postura, lees diagramas y tablatura, tocas tus primeras melodías y ocho acordes abiertos limpios. Acompañas canciones de dos y tres acordes con rasgueo hacia abajo, a tiempo con el metrónomo.',
   semanas: 6,
   bloques: [
     { id: 'guitarra', titulo: 'Tu guitarra' },
@@ -22,27 +22,27 @@ export const NIVEL = {
       id: '1.01',
       bloque: 'guitarra',
       titulo: 'Las partes de tu guitarra',
-      objetivo: 'Nombras las partes de la guitarra y sabes para qué sirve cada una.',
+      objetivo: 'Reconoces cada parte de la guitarra por lo que hace o por dónde está.',
       minutos: 15,
       ensena: [
         { t: 'h', x: 'Por qué importa' },
-        { t: 'p', x: 'La guitarra es una caja de madera que amplifica la vibración de seis cuerdas. Saber cómo se llama cada parte te deja seguir cualquier explicación: «pisa detrás del traste», «gira la clavija», «apoya el brazo en el aro».' },
-        { t: 'fig', fig: { guitarra: 'partes' }, pie: 'Las partes de una guitarra acústica.' },
+        { t: 'p', x: 'La guitarra es una caja de madera que amplifica la vibración de seis cuerdas. Saber cómo se llama cada parte te permite seguir cualquier explicación: «pisa detrás del traste», «gira la clavija», «apoya el brazo en el aro».' },
+        { t: 'fig', fig: { guitarra: 'partes' }, pie: 'Las partes de una guitarra acústica' },
         { t: 'tabla', cab: ['Parte', 'Dónde está', 'Para qué sirve'], filas: [
-          ['Pala o clavijero', 'Arriba del todo', 'Sostiene las clavijas.'],
-          ['Clavijas', 'En la pala', 'Tensan o aflojan cada cuerda para afinarla.'],
-          ['Cejuela', 'Entre la pala y el mástil', 'Guía las cuerdas y marca dónde empieza la parte que vibra.'],
-          ['Mástil', 'La pieza larga', 'Ahí trabaja tu mano izquierda.'],
-          ['Diapasón', 'La cara del mástil', 'Es la superficie que pisas con los dedos.'],
-          ['Trastes', 'Las barras de metal del diapasón', 'Dividen el diapasón: cada traste da un sonido distinto.'],
-          ['Marcadores', 'Puntos en el diapasón o en su borde', 'Te ubican. Suelen estar en los trastes 3, 5, 7, 9 y 12.'],
-          ['Tapa y cuerpo', 'La caja', 'Amplifican la vibración de las cuerdas.'],
-          ['Boca', 'El hueco redondo de la tapa', 'Deja salir el sonido de la caja.'],
-          ['Puente y selleta', 'Abajo, sobre la tapa', 'Sujetan las cuerdas y pasan su vibración a la tapa.'],
-          ['Aros', 'Los costados de la caja', 'Unen tapa y fondo. En el aro de arriba apoyas el brazo derecho.']
+          ['Pala o clavijero', 'Arriba del todo', 'Sostiene las clavijas'],
+          ['Clavijas', 'En la pala', 'Tensan o aflojan cada cuerda para afinarla'],
+          ['Cejuela', 'Entre la pala y el mástil', 'Guía las cuerdas y marca dónde empieza la parte que vibra'],
+          ['Mástil', 'La pieza larga', 'Ahí trabaja tu mano izquierda'],
+          ['Diapasón', 'La cara del mástil', 'Es la superficie que pisas con los dedos'],
+          ['Trastes', 'Las barras de metal del diapasón', 'Dividen el diapasón: cada traste da un sonido distinto'],
+          ['Marcadores', 'Puntos en el diapasón o en su borde', 'Te ubican; suelen estar en los trastes 3, 5, 7, 9 y 12'],
+          ['Tapa y cuerpo', 'La caja', 'Amplifican la vibración de las cuerdas'],
+          ['Boca', 'El hueco redondo de la tapa', 'Deja salir el sonido de la caja'],
+          ['Puente y selleta', 'Abajo, sobre la tapa', 'Sujetan las cuerdas y pasan su vibración a la tapa'],
+          ['Aros', 'Los costados de la caja', 'Unen tapa y fondo; en el aro de arriba apoyas el brazo derecho']
         ] },
         { t: 'h', x: 'Las cuerdas tienen número' },
-        { t: 'p', x: 'La cuerda **1** es la más delgada y la más aguda. La **6** es la más gruesa y la más grave. Con la guitarra puesta, la 6.ª queda arriba, cerca de tu cara, y la 1.ª abajo, cerca del piso. Los trastes se cuentan desde la pala hacia el cuerpo: el traste 1 es el más cercano a la cejuela.' },
+        { t: 'p', x: 'La **1.ª cuerda** es la más delgada y la más aguda. La **6.ª** es la más gruesa y la más grave. Con la guitarra puesta, la 6.ª queda arriba, cerca de tu cara, y la 1.ª abajo, cerca del piso. Los trastes se cuentan desde la pala hacia el cuerpo: el traste 1 es el más cercano a la cejuela. Se llama traste tanto a la barra de metal como al espacio que hay antes de ella: «el traste 1» es el espacio entre la cejuela y la primera barra. El traste 12 queda a la mitad de la cuerda: ahí la cuerda suena una octava más aguda que al aire, es decir, la misma nota, pero más aguda. Suele llevar un marcador doble.' },
         { t: 'oir', etiqueta: 'Las seis cuerdas al aire, de la 6.ª a la 1.ª', suena: { notas: '6-0/1 5-0/1 4-0/1 3-0/1 2-0/1 1-0/2', bpm: 60 } },
         { t: 'lista', x: [
           'Guitarra clásica: cuerdas de nailon, mástil ancho, sonido suave.',
@@ -78,12 +78,12 @@ export const NIVEL = {
           { p: 'Toca el traste donde suele ir el primer marcador.', zona: 'traste-3', por: 'El primer marcador va en el traste 3; los siguientes, en el 5, 7, 9 y 12. Esta clásica no los tiene: por eso conviene saber contar.' },
           { p: 'Toca el traste donde la cuerda suena una octava más aguda que al aire.', zona: 'traste-12', por: 'Es el traste 12, a la mitad de la cuerda. Suele llevar un marcador doble.' },
           { p: 'Toca el hueco por donde sale el sonido de la caja.', zona: 'boca', por: 'Es la boca, en la tapa.' },
-          { p: 'Toca la pieza que sujeta las cuerdas sobre la tapa y le pasa su vibración.', zona: 'puente', por: 'Es el puente, con su selleta. No lo confundas con la cejuela, que está arriba, junto a la pala.' },
+          { p: 'Toca la pieza que sujeta las cuerdas y pasa su vibración a la tapa.', zona: 'puente', por: 'Es el puente, con su selleta. No lo confundas con la cejuela, que está arriba, junto a la pala.' },
           { p: 'Toca la cara de la caja que vibra y amplifica el sonido.', zona: 'tapa', por: 'Es la tapa. La boca es un hueco de la tapa.' }
         ]
       },
       errores: [
-        'Confundir la cuerda 1 con la 6: la 1 es la delgada, aunque con la guitarra puesta quede abajo.',
+        'Confundir la 1.ª cuerda con la 6.ª: la 1.ª es la delgada, aunque con la guitarra puesta quede abajo.',
         'Contar los trastes desde el cuerpo: se cuentan desde la cejuela. El traste 1 es el más cercano a la pala.',
         'Creer que cejuela y puente son lo mismo: la cejuela está arriba, junto a la pala; el puente, abajo, sobre la tapa.'
       ],
@@ -98,16 +98,16 @@ export const NIVEL = {
       id: '1.02',
       bloque: 'guitarra',
       titulo: 'Cuida tu guitarra',
-      objetivo: 'Sabes guardar, limpiar y revisar tu guitarra para que suene bien y dure.',
+      objetivo: 'Decides dónde guardar tu guitarra, qué cuerdas lleva y cómo limpiarla para que suene bien y dure.',
       minutos: 10,
       ensena: [
         { t: 'h', x: 'Por qué importa' },
         { t: 'p', x: 'La guitarra es madera y metal. La madera se hincha con la humedad y se raja con el calor seco. Las cuerdas se oxidan con el sudor. Una guitarra descuidada se desafina más, suena opaca y maltrata los dedos.' },
         { t: 'lista', x: [
           'Guárdala en su funda o estuche, o en un soporte. No la recuestes contra la pared: un empujón y se cae.',
-          'Lejos del sol directo, del carro cerrado, de la estufa y del aire acondicionado de frente.',
+          'Mantenla lejos del sol directo, de un carro cerrado, de la estufa y del aire acondicionado de frente.',
           'Lo ideal es una humedad media, de 40 % a 60 %. En clima muy húmedo o muy seco, guárdala en su estuche.',
-          'Cuando viajes, aflójale un poco la tensión solo si el viaje es largo y en bodega de avión.'
+          'Cuando viajes, afloja un poco las cuerdas solo si el viaje es largo y la guitarra va en la bodega del avión.'
         ] },
         { t: 'pasos', x: [
           'Lávate las manos antes de tocar.',
@@ -122,7 +122,7 @@ export const NIVEL = {
       ],
       muestra: { texto: 'Explora las tres fotos: dónde dejar la guitarra, nailon o metal, y las partes que se limpian. Toca cualquier lugar y aparece qué es y por qué importa.' },
       practica: {
-        texto: 'Toca en la foto lo que se pide. Intentos sin límite. Después limpia tu guitarra como en el video. En el reto las preguntas son otras.',
+        texto: 'Toca en la foto lo que se pide. Tienes intentos sin límite. Después limpia tu guitarra como en el video. En el reto las preguntas son otras.',
         ajustes: { minimo: 5, items: [
           { p: 'Toca la guitarra guardada en su estuche.', foto: 'lugares', zona: 'estuche', por: 'Arriba a la izquierda: la guitarra dentro de su estuche.' },
           { p: 'Toca las guitarras puestas en un soporte.', foto: 'lugares', zona: 'soporte', por: 'Arriba a la derecha: cada guitarra de pie en su soporte.' },
@@ -164,40 +164,40 @@ export const NIVEL = {
       id: '1.03',
       bloque: 'postura',
       titulo: 'Siéntate y sostén la guitarra',
-      objetivo: 'Te sientas con la guitarra en una postura cómoda y estable, sin tensión.',
+      objetivo: 'Identificas la postura correcta para tocar sentado y cómo corregirla cuando la guitarra no queda estable.',
       minutos: 15,
       ensena: [
         { t: 'h', x: 'Por qué importa' },
         { t: 'p', x: 'Una buena postura deja las manos libres. Si la guitarra se resbala, tus manos la sostienen en lugar de tocar. Si te encorvas, en diez minutos te duelen la espalda y la muñeca.' },
-        { t: 'fig', fig: { guitarra: 'postura' }, pie: 'Postura popular: la guitarra sobre la pierna derecha.' },
+        { t: 'fig', fig: { guitarra: 'postura' }, pie: 'Postura popular: la guitarra sobre la pierna derecha' },
         { t: 'pasos', x: [
           'Siéntate en una silla firme y sin brazos, en la mitad delantera del asiento.',
-          'Apoya los dos pies en el piso. Espalda recta, sin rigidez.',
+          'Apoya los dos pies en el piso. Mantén la espalda recta, sin rigidez.',
           'Pon la cintura de la guitarra, la curva de abajo, sobre tu pierna derecha.',
           'Pega el fondo de la guitarra a tu pecho y a tu abdomen. La tapa queda vertical.',
           'Apoya el antebrazo derecho en el borde de arriba del cuerpo. La mano cae sobre la boca.',
           'Sube un poco el mástil: la pala queda más o menos a la altura de tu hombro.',
-          'Pon el pulgar izquierdo detrás del mástil, a la altura de tu dedo medio. Hombros sueltos.'
+          'Pon el pulgar izquierdo detrás del mástil, a la altura de tu dedo medio. Deja los hombros sueltos.'
         ] },
         { t: 'tip', x: 'No acuestes la guitarra para ver el diapasón. Inclina un poco la cabeza. Si la acuestas, la muñeca izquierda se dobla y los dedos no alcanzan.' },
         { t: 'p', x: 'Prueba de estabilidad: suelta la mano izquierda. Si la guitarra se queda en su lugar, la postura está bien. Si el mástil se cae, acerca la guitarra a tu cuerpo y apoya mejor el antebrazo derecho.' },
         { t: 'p', x: 'En guitarra clásica se usa otra postura: la guitarra sobre la pierna izquierda, con ese pie sobre un banquito de unos 15 cm. Las dos sirven. En este curso usamos la popular.' },
-        { t: 'fig', fig: { guitarra: 'mano-izquierda' }, pie: 'El pulgar detrás del mástil, sin abrazarlo.' },
+        { t: 'fig', fig: { guitarra: 'mano-izquierda' }, pie: 'El pulgar detrás del mástil, sin abrazarlo' },
         { t: 'oir', etiqueta: 'Lo que vas a tocar con esta postura dentro de poco', suena: { ritmo: 'D_D_D_D_', acorde: 'Em', bpm: 60, compases: 2 } }
       ],
       muestra: { texto: 'Mira la postura de lado y de frente: pies, cintura de la guitarra, antebrazo derecho y pulgar izquierdo. Al final, la prueba de soltar la mano.' },
-      practica: { texto: 'Siéntate con tu guitarra y haz la prueba de soltar la mano izquierda. Luego responde sin límite de intentos.' },
+      practica: { texto: 'Siéntate con tu guitarra y haz la prueba de soltar la mano izquierda. Luego responde las preguntas; puedes repetirlas las veces que quieras.' },
       reto: {
         comprobador: 'saber',
         consigna: 'Mira cada situación y elige la postura correcta.',
         criterio: 'Aprueba con 5 de 6 respuestas correctas.',
         minimo: 5,
         preguntas: [
-          { p: 'En la postura popular, ¿sobre qué pierna apoyas la guitarra?', op: ['La izquierda', 'La derecha', 'Ninguna: va en el aire'], ok: 1, por: 'La cintura de la guitarra descansa sobre la pierna derecha.', fig: { guitarra: 'postura' } },
+          { p: 'En la postura popular, ¿sobre qué pierna apoyas la guitarra?', op: ['La izquierda', 'La derecha', 'Entre las dos piernas'], ok: 1, por: 'La cintura de la guitarra descansa sobre la pierna derecha.', fig: { guitarra: 'postura' } },
           { p: 'Quieres ver dónde pisas. ¿Qué haces?', op: ['Inclinas un poco la cabeza', 'Acuestas la guitarra', 'Te encorvas sobre la tapa'], ok: 0, por: 'La tapa sigue vertical; solo mueves la cabeza.' },
           { p: 'Sueltas la mano izquierda y el mástil se cae. ¿Qué corriges?', op: ['Aprietas el mástil con la mano', 'Bajas la pala a la rodilla', 'Acercas la guitarra y apoyas el brazo'], ok: 2, por: 'El peso lo llevan la pierna y el antebrazo derecho, no la mano izquierda.' },
           { p: '¿Dónde va el pulgar izquierdo?', op: ['Detrás del mástil, frente al dedo medio', 'Encima del mástil, junto a la 6.ª cuerda', 'Debajo de la pala, sosteniéndola'], ok: 0, por: 'Detrás del mástil el pulgar hace de apoyo y los dedos quedan libres.', fig: { guitarra: 'mano-izquierda' } },
-          { p: '¿Cómo es la silla ideal?', op: ['Con brazos, para apoyar los codos', 'Firme, sin brazos, en su borde', 'Un sofá bajo, para estar cómodo'], ok: 1, por: 'Sin brazos nada estorba a la guitarra, y en el borde la espalda queda recta.' },
+          { p: '¿Cómo es la silla ideal?', op: ['Con brazos, para apoyar los codos', 'Firme, sin brazos, sentado adelante', 'Un sofá bajo, para estar cómodo'], ok: 1, por: 'Sin brazos, nada estorba a la guitarra, y sentado en la mitad delantera del asiento la espalda queda recta.' },
           { p: '¿Dónde apoyas el antebrazo derecho?', op: ['Sobre las cuerdas, cerca del puente', 'En tu rodilla derecha', 'En el borde de arriba del cuerpo'], ok: 2, por: 'Así la mano cae sobre la boca y el brazo sujeta la guitarra.' }
         ]
       },
@@ -221,23 +221,23 @@ export const NIVEL = {
       minutos: 15,
       ensena: [
         { t: 'h', x: 'Qué es la púa' },
-        { t: 'p', x: 'La púa, o plumilla, es una pieza plana de plástico. Con ella el sonido sale más brillante y parejo. Para empezar usa una púa media, de 0,6 a 0,75 mm. Las muy delgadas se doblan; las muy gruesas se enredan en las cuerdas.' },
-        { t: 'fig', fig: { guitarra: 'pua' }, pie: 'La púa entre la yema del pulgar y el costado del índice.' },
+        { t: 'p', x: 'La púa, o plumilla, es una pieza plana de plástico. Con ella el sonido sale más brillante y parejo. Para empezar, usa una púa media, de 0,6 a 0,75 mm. Las muy delgadas se doblan; las muy gruesas se enredan en las cuerdas.' },
+        { t: 'fig', fig: { guitarra: 'pua' }, pie: 'La púa entre la yema del pulgar y el costado del índice' },
         { t: 'pasos', x: [
           'Dobla el índice derecho como si fueras a tocar una puerta con los nudillos.',
           'Pon la púa sobre el costado de la última falange del índice, con la punta hacia las cuerdas.',
           'Ponle encima la yema del pulgar, recto, cruzado con el índice.',
-          'Deja salir solo 2 a 3 mm de punta.',
+          'Deja salir solo de 2 a 3 mm de punta.',
           'Aprieta lo justo para que no se caiga ni gire.'
         ] },
         { t: 'p', x: 'El golpe sale de la **muñeca**, no del brazo. Imagina que sacudes una gota de agua de la punta de los dedos. Para una sola cuerda el movimiento es corto: la púa pasa la cuerda y se detiene cerca de la siguiente.' },
         { t: 'h', x: 'El clic' },
-        { t: 'p', x: 'La aplicación toca un clic parejo: el **pulso**. Tu trabajo es que cada golpe suene justo con el clic, ni antes ni después. A 60 ppm, pulsos por minuto, hay un clic por segundo.' },
-        { t: 'fig', fig: { ritmo: 'D_D_D_D_', compas: 4 }, pie: 'Un golpe hacia abajo en cada clic.' },
+        { t: 'p', x: 'La aplicación toca un clic parejo: el **pulso**. Tu trabajo es que cada golpe suene justo con el clic, ni antes ni después. A 60 ppm (pulsos por minuto) hay un clic por segundo.' },
+        { t: 'fig', fig: { ritmo: 'D_D_D_D_', compas: 4 }, pie: 'Un golpe hacia abajo en cada clic' },
         { t: 'oir', etiqueta: 'La 6.ª cuerda al aire, un golpe por clic', suena: { notas: '6-0/1 6-0/1 6-0/1 6-0/1 6-0/1 6-0/1 6-0/1 6-0/1', bpm: 60 } }
       ],
       muestra: { texto: 'Mira cómo la muñeca hace el golpe y el brazo casi no se mueve. Cada golpe cae sobre el clic.', notas: '6-0/1 6-0/1 6-0/1 6-0/1 6-0/1 6-0/1 6-0/1 6-0/1', bpm: 60 },
-      practica: { texto: 'Toca la 6.ª cuerda al aire con cada clic. Si se te escapa uno, sigue con el siguiente.', ajustes: { bpm: 50 } },
+      practica: { texto: 'Toca la 6.ª cuerda al aire con cada clic, a 50 ppm. Si se te escapa uno, continúa con el siguiente.', ajustes: { bpm: 50 } },
       reto: {
         comprobador: 'pulso',
         consigna: 'Toca la 6.ª cuerda al aire con la púa, un golpe hacia abajo en cada clic, durante 4 compases a 60 ppm.',
@@ -246,7 +246,7 @@ export const NIVEL = {
       },
       errores: [
         'Mover todo el brazo: el golpe se vuelve lento y desigual. Deja el antebrazo apoyado y mueve la muñeca.',
-        'Dejar salir mucha punta: la púa se engancha en la cuerda. Deja 2 a 3 mm.',
+        'Dejar salir mucha punta: la púa se engancha en la cuerda. Deja de 2 a 3 mm.',
         'Apretar la púa con fuerza: la mano se tensa y el golpe se atrasa. Aprieta lo justo.',
         'Adelantarse al clic: escúchalo y golpea con él, no antes.'
       ],
@@ -272,7 +272,7 @@ export const NIVEL = {
           ['m', 'Medio', '2.ª'],
           ['a', 'Anular', '1.ª']
         ] },
-        { t: 'fig', fig: { guitarra: 'mano-derecha' }, pie: 'Pulgar adelante, hacia el mástil; índice, medio y anular sobre las cuerdas delgadas.' },
+        { t: 'fig', fig: { guitarra: 'mano-derecha' }, pie: 'Pulgar adelante, hacia el mástil; índice, medio y anular sobre las cuerdas delgadas' },
         { t: 'pasos', x: [
           'Deja la mano derecha suelta, con la muñeca un poco arqueada sobre la boca.',
           'Apoya el pulgar en la 6.ª cuerda. Pulsa hacia el piso con el pulgar recto: el movimiento sale de la base del dedo.',
@@ -281,11 +281,11 @@ export const NIVEL = {
           'Cuenta en voz alta «1 y 2 y 3 y 4 y». El pulgar va en el número y el índice en la «y».'
         ] },
         { t: 'tip', x: 'El pulgar va por delante de los otros dedos, más cerca del mástil. Si se cruza con el índice, se estorban.' },
-        { t: 'fig', fig: { ritmo: 'DDDDDDDD', compas: 4 }, pie: 'Dos sonidos por clic: pulgar en el clic, índice en la «y».' },
+        { t: 'fig', fig: { ritmo: 'DDDDDDDD', compas: 4 }, pie: 'Dos sonidos por clic: pulgar en el clic, índice en la «y»' },
         { t: 'oir', etiqueta: 'Pulgar en la 6.ª, índice en la 3.ª, a 50 ppm', suena: { notas: '6-0/0.5 3-0/0.5 6-0/0.5 3-0/0.5 6-0/0.5 3-0/0.5 6-0/0.5 3-0/0.5', bpm: 50 } }
       ],
       muestra: { texto: 'Mira que la mano no se mueve: solo trabajan el pulgar y el índice. El pulgar cae con el clic.', notas: '6-0/0.5 3-0/0.5 6-0/0.5 3-0/0.5 6-0/0.5 3-0/0.5 6-0/0.5 3-0/0.5', bpm: 50 },
-      practica: { texto: 'Alterna pulgar e índice con el clic. Primero solo dos compases.', ajustes: { compases: 2 } },
+      practica: { texto: 'Alterna pulgar e índice con el clic, a 50 ppm (pulsos por minuto), durante solo dos compases.', ajustes: { compases: 2 } },
       reto: {
         comprobador: 'pulso',
         consigna: 'Con los dedos, alterna pulgar en la 6.ª cuerda e índice en la 3.ª, dos sonidos por clic, durante 4 compases a 50 ppm.',
@@ -294,7 +294,7 @@ export const NIVEL = {
       },
       errores: [
         'Jalar la cuerda hacia afuera, lejos de la tapa: suena metálico. Pulsa hacia el piso con el pulgar y hacia la palma con el índice.',
-        'Mover toda la mano en cada nota: solo se mueven los dedos; la mano queda quieta.',
+        'Mover toda la mano en cada nota: mueve solo los dedos y deja la mano quieta.',
         'Apurar el índice: suena pegado al pulgar. Debe caer justo en la mitad entre dos clics.'
       ],
       video: { titulo: 'Tocar con los dedos: pulgar e índice', minutos: 4, puntos: [
@@ -313,7 +313,7 @@ export const NIVEL = {
       minutos: 15,
       ensena: [
         { t: 'h', x: 'Qué es afinar' },
-        { t: 'p', x: 'Cada cuerda al aire debe dar una nota exacta. Más tensa, suena más aguda; más floja, más grave. Afinar es girar la clavija hasta que la cuerda da su nota. Una guitarra desafinada suena mal aunque toques perfecto.' },
+        { t: 'p', x: 'Cada cuerda al aire debe dar una nota exacta. Más tensa, suena más aguda; más floja, más grave. Afinar es girar la clavija hasta que la cuerda da su nota. Una guitarra desafinada suena mal aunque toques perfecto. El afinador mide en **cents** cuánto le falta o le sobra a la cuerda: en 0 cents, en el centro, está afinada.' },
         { t: 'tabla', cab: ['Cuerda', 'Nota', 'Cifrado'], filas: [
           ['6.ª, la más gruesa', 'Mi grave', 'E'],
           ['5.ª', 'La', 'A'],
@@ -323,15 +323,15 @@ export const NIVEL = {
           ['1.ª, la más delgada', 'Mi agudo', 'E']
         ] },
         { t: 'tip', x: 'Dilo en voz alta, de grave a agudo: Mi, La, Re, Sol, Si, Mi. Las dos cuerdas Mi suenan a dos octavas de distancia.' },
-        { t: 'fig', fig: { diapason: ['6-0', '5-0', '4-0', '3-0', '2-0', '1-0'], etiquetas: true }, pie: 'Las seis cuerdas al aire y sus notas.' },
+        { t: 'fig', fig: { diapason: ['6-0', '5-0', '4-0', '3-0', '2-0', '1-0'], etiquetas: true }, pie: 'Las seis cuerdas al aire y sus notas' },
         { t: 'h', x: 'Cómo usar el afinador' },
         { t: 'pasos', x: [
           'Busca un lugar silencioso y acerca la guitarra al micrófono.',
           'Toca solo la 6.ª cuerda, con fuerza media, y déjala sonar.',
-          'Mira el indicador. Si está a la izquierda, la cuerda está baja: tensa la clavija. Si está a la derecha, está alta: aflójala.',
+          'Mira el indicador. Si está a la izquierda, la cuerda está baja: gira la clavija para tensarla. Si está a la derecha, está alta: aflójala.',
           'Gira despacio, un cuarto de vuelta o menos, mientras la cuerda suena.',
           'Si te pasas, afloja un poco por debajo de la nota y vuelve a subir. Afinar subiendo deja la cuerda más estable.',
-          'Cuando el indicador queda en el centro, pasa a la 5.ª y luego a la 4.ª.'
+          'Cuando el indicador quede en el centro, pasa a la 5.ª y luego a la 4.ª.'
         ] },
         { t: 'tip', x: 'Antes de girar, sigue la cuerda con el dedo hasta su clavija. Así no giras la de otra cuerda y la revientas.' },
         { t: 'oir', etiqueta: 'Mi, La y Re: así deben sonar', suena: { notas: '6-0/2 5-0/2 4-0/2', bpm: 60 } }
@@ -365,14 +365,14 @@ export const NIVEL = {
       minutos: 15,
       ensena: [
         { t: 'h', x: 'Qué tan afinado es afinado' },
-        { t: 'p', x: 'Entre un traste y el siguiente hay 100 **cents**. El oído empieza a notar una desafinación alrededor de 10 a 15 cents. Por eso el reto pide ±15 cents: la cuerda queda tan afinada que nadie lo nota.' },
+        { t: 'p', x: 'Entre un traste y el siguiente hay 100 **cents**. El oído empieza a notar una desafinación a partir de unos 10 a 15 cents. Por eso el reto pide ±15 cents: la cuerda queda tan afinada que nadie nota la diferencia.' },
         { t: 'pasos', x: [
           'Afina la 6.ª, la 5.ª y la 4.ª, como en la lección anterior.',
           'Sigue con la 3.ª (Sol), la 2.ª (Si) y la 1.ª (Mi agudo). Las cuerdas delgadas cambian mucho con poco giro: gira apenas un octavo de vuelta.',
           'Vuelve a revisar las seis. Al tensar una cuerda, el mástil se dobla un poco y las otras cambian.',
           'Repite la revisión hasta que las seis queden en el centro sin tocar ninguna clavija.'
         ] },
-        { t: 'fig', fig: { diapason: ['6-0', '5-0', '4-0', '3-0', '2-0', '1-0'], etiquetas: true }, pie: 'Mi, La, Re, Sol, Si, Mi.' },
+        { t: 'fig', fig: { diapason: ['6-0', '5-0', '4-0', '3-0', '2-0', '1-0'], etiquetas: true }, pie: 'Mi, La, Re, Sol, Si, Mi' },
         { t: 'tip', x: 'Las cuerdas nuevas se estiran y se desafinan durante unos días. Afina al empezar cada sesión: es parte de tocar.' },
         { t: 'h', x: 'Sin afinador: el traste 5' },
         { t: 'p', x: 'Puedes comparar cuerdas de oído. El traste 5 de una cuerda da la misma nota que la siguiente cuerda al aire: 6.ª en el traste 5 = 5.ª al aire; 5.ª en el 5 = 4.ª; 4.ª en el 5 = 3.ª. La excepción es la 3.ª: para la 2.ª se pisa la 3.ª en el **traste 4**. Y la 2.ª en el traste 5 = 1.ª al aire.' },
@@ -384,13 +384,13 @@ export const NIVEL = {
       reto: {
         comprobador: 'nota',
         consigna: 'Afina las seis cuerdas. Luego tócalas en orden, de la 6.ª a la 1.ª, y deja sonar cada una un segundo.',
-        criterio: 'Las seis cuerdas a ±15 cents, sostenidas un segundo cada una.',
+        criterio: 'Las seis cuerdas, en orden, a ±15 cents de su nota y sonando al menos 1 s cada una.',
         notas: '6-0 5-0 4-0 3-0 2-0 1-0', tolerancia: 15, sostenido: 1, modo: 'secuencia'
       },
       errores: [
         'No revisar al final: al afinar la 1.ª, la 6.ª ya cambió. Haz siempre una segunda vuelta.',
-        'Subir una cuerda delgada a una nota más aguda de la que va: si se siente durísima, aflójala. Nunca debe estar a punto de reventar.',
-        'Girar rápido las clavijas de las cuerdas delgadas: con poco giro cambian mucho. Gira de a poquito.'
+        'Subir una cuerda delgada a una nota más aguda de la que va: si se siente muy dura, aflójala. Nunca debe estar a punto de reventar.',
+        'Girar rápido las clavijas de las cuerdas delgadas: con poco giro cambian mucho. Gira muy poco cada vez.'
       ],
       video: { titulo: 'Afina las seis cuerdas, también de oído', minutos: 5, puntos: [
         'Qué es un cent y por qué ±15 basta.',
@@ -404,16 +404,16 @@ export const NIVEL = {
       id: '1.08',
       bloque: 'lectura',
       titulo: 'Lee un diagrama de acorde',
-      objetivo: 'Lees un diagrama de acorde: qué cuerdas, qué trastes y qué dedos.',
+      objetivo: 'Lees en un diagrama de acorde qué cuerdas, trastes y dedos usar, y reconoces el nombre del acorde en cifrado.',
       minutos: 15,
       ensena: [
         { t: 'h', x: 'Qué es un acorde y qué es un diagrama' },
-        { t: 'p', x: 'Un **acorde** son varias notas que suenan juntas. El **diagrama** es un dibujo del mástil visto de frente, con la guitarra parada: te dice dónde poner cada dedo.' },
-        { t: 'fig', fig: { acorde: 'Em' }, pie: 'Mi menor (Em).' },
+        { t: 'p', x: 'Un **acorde** es un grupo de notas que suenan juntas. El **diagrama** es un dibujo del mástil visto de frente, con la guitarra parada: te dice dónde poner cada dedo.' },
+        { t: 'fig', fig: { acorde: 'Em' }, pie: 'Mi menor (Em)' },
         { t: 'lista', x: [
-          'Las 6 líneas verticales son las cuerdas. La de la izquierda es la 6.ª, la gruesa; la de la derecha, la 1.ª.',
+          'Las seis líneas verticales son las cuerdas. La de la izquierda es la 6.ª, la gruesa; la de la derecha, la 1.ª.',
           'Las líneas horizontales son los trastes. La línea gruesa de arriba es la cejuela.',
-          'Un punto es un dedo que pisa. El número dice qué dedo: 1 índice, 2 medio, 3 anular, 4 meñique.',
+          'Un punto es un dedo que pisa. El número dice qué dedo: 1 (índice), 2 (medio), 3 (anular) y 4 (meñique).',
           'Un círculo (O) arriba: esa cuerda suena al aire, sin pisar.',
           'Una X arriba: esa cuerda no se toca.'
         ] },
@@ -432,7 +432,7 @@ export const NIVEL = {
         minimo: 6,
         preguntas: [
           { p: '¿Qué cuerda no se toca en este acorde?', op: ['La 6.ª', 'La 5.ª', 'La 1.ª'], ok: 0, por: 'La X sobre la 6.ª dice que no se toca. Am empieza en la 5.ª.', fig: { acorde: 'Am' } },
-          { p: '¿Qué dedo pisa la 2.ª cuerda en el traste 1?', op: ['El 2, medio', 'El 1, índice', 'El 3, anular'], ok: 1, por: 'El número dentro del punto es el dedo: 1, el índice.', fig: { acorde: 'Am' } },
+          { p: '¿Qué dedo pisa la 2.ª cuerda en el traste 1?', op: ['El dedo 2 (medio)', 'El dedo 1 (índice)', 'El dedo 3 (anular)'], ok: 1, por: 'El número dentro del punto es el dedo: el 1 es el índice.', fig: { acorde: 'Am' } },
           { p: '¿Cuántas cuerdas suenan al aire?', op: ['Dos', 'Tres', 'Cuatro'], ok: 2, por: 'En Em suenan al aire la 6.ª, la 3.ª, la 2.ª y la 1.ª.', fig: { acorde: 'Em' } },
           { p: '¿Desde qué cuerda empiezas a tocar este acorde?', op: ['Desde la 4.ª', 'Desde la 6.ª', 'Desde la 5.ª'], ok: 0, por: 'La 6.ª y la 5.ª tienen X. Re empieza en la 4.ª al aire.', fig: { acorde: 'D' } },
           { p: '¿Qué significa «Am»?', op: ['La mayor', 'Mi menor', 'La menor'], ok: 2, por: 'A es La y la m indica menor.' },
@@ -456,18 +456,18 @@ export const NIVEL = {
       id: '1.09',
       bloque: 'lectura',
       titulo: 'Lee tablatura',
-      objetivo: 'Lees una tablatura y sabes qué cuerda y qué traste tocar en cada nota.',
+      objetivo: 'Lees en una tablatura qué cuerda y qué traste tocar en cada nota.',
       minutos: 15,
       ensena: [
         { t: 'h', x: 'Qué es la tablatura' },
         { t: 'p', x: 'La tablatura, o tab, es la forma más usada de escribir música para guitarra. No necesitas leer partitura: te dice en qué cuerda y en qué traste va cada nota.' },
-        { t: 'fig', fig: { tab: '1-0/1 1-1/1 1-3/2' }, pie: 'Mi, Fa y Sol en la 1.ª cuerda.' },
+        { t: 'fig', fig: { tab: '1-0/1 1-1/1 1-3/2' }, pie: 'Mi, Fa y Sol en la 1.ª cuerda' },
         { t: 'lista', x: [
-          'Hay 6 líneas horizontales, una por cuerda.',
+          'Hay seis líneas horizontales, una por cuerda.',
           'La línea de **arriba** es la 1.ª cuerda, la delgada. La de abajo es la 6.ª.',
-          'El número sobre una línea es el traste que pisas. 0 es cuerda al aire.',
+          'El número sobre una línea es el traste que pisas. El 0 es la cuerda al aire.',
           'Se lee de izquierda a derecha, como un texto.',
-          'Números uno encima del otro suenan juntos.'
+          'Los números escritos uno encima del otro suenan juntos.'
         ] },
         { t: 'pasos', x: [
           'Mira en qué línea está el número: esa es la cuerda.',
@@ -492,7 +492,7 @@ export const NIVEL = {
           { p: '¿Qué línea de la tab es la 6.ª cuerda?', op: ['La de arriba', 'La del medio', 'La de abajo'], ok: 2, por: 'Arriba va la 1.ª, la delgada; abajo, la 6.ª, la gruesa.' },
           { p: 'Hay dos números uno encima del otro. ¿Qué haces?', op: ['Tocas las dos cuerdas a la vez', 'Tocas primero la de arriba', 'Tocas solo la más grave'], ok: 0, por: 'Números alineados en vertical suenan juntos.', fig: { tab: '6-0+3-0/2' } },
           { p: '¿Cuántas cuerdas distintas usa esta tab?', op: ['Una', 'Dos', 'Tres'], ok: 1, por: 'Usa la 3.ª (al aire y traste 2) y la 2.ª al aire.', fig: { tab: '3-0/1 3-2/1 2-0/2' } },
-          { p: '¿Con qué dedo pisas esta nota?', op: ['Con el 1, índice', 'Con el 2, medio', 'Con el 3, anular'], ok: 2, por: 'En los primeros trastes, un dedo por traste: traste 3, dedo 3.', fig: { tab: '2-3/1' } },
+          { p: '¿Con qué dedo pisas esta nota?', op: ['Con el dedo 1 (índice)', 'Con el dedo 2 (medio)', 'Con el dedo 3 (anular)'], ok: 2, por: 'En los primeros trastes, un dedo por traste: traste 3, dedo 3.', fig: { tab: '2-3/1' } },
           { p: '¿Qué significa un 0 en la tab?', op: ['Cuerda que no se toca', 'Cuerda al aire', 'Silencio de un pulso'], ok: 1, por: 'El 0 es la cuerda sin pisar. Sí suena.' }
         ]
       },
@@ -513,12 +513,12 @@ export const NIVEL = {
       id: '1.10',
       bloque: 'notas',
       titulo: 'Pisa limpio',
-      objetivo: 'Pisas notas en las cuerdas 1.ª y 2.ª y suenan limpias, sin trastear.',
+      objetivo: 'Pisas notas en la 1.ª y la 2.ª cuerda y las haces sonar limpias durante un segundo, sin trastear.',
       minutos: 15,
       ensena: [
         { t: 'h', x: 'Por qué una nota zumba' },
-        { t: 'p', x: 'Cuando pisas una cuerda, la acortas y suena más aguda. Si pisas lejos del traste o con poca fuerza, la cuerda vibra contra el metal y zumba: eso es **trastear**. Si otro dedo roza la cuerda, la apaga. Una nota limpia suena clara y dura.' },
-        { t: 'fig', fig: { guitarra: 'mano-izquierda' }, pie: 'Dedos arqueados, punta sobre la cuerda, pulgar detrás del mástil.' },
+        { t: 'p', x: 'Cuando pisas una cuerda, la acortas y suena más aguda. Si pisas lejos del traste o con poca fuerza, la cuerda vibra contra el metal y zumba: eso es **trastear**. Si otro dedo roza la cuerda, la apaga. Una nota limpia suena clara y se sostiene.' },
+        { t: 'fig', fig: { guitarra: 'mano-izquierda' }, pie: 'Dedos arqueados, punta sobre la cuerda, pulgar detrás del mástil' },
         { t: 'pasos', x: [
           'Pon el pulgar detrás del mástil, a la altura del traste 2.',
           'Un dedo por traste: dedo 1 en el traste 1, dedo 3 en el traste 3.',
@@ -527,7 +527,7 @@ export const NIVEL = {
           'Aprieta lo justo: baja la presión hasta que zumbe y súbela un poco. Ese es el punto.',
           'Toca la nota y déjala sonar un segundo completo.'
         ] },
-        { t: 'fig', fig: { diapason: ['1-1', '1-3', '2-1', '2-3'], etiquetas: true }, pie: 'Fa y Sol en la 1.ª cuerda; Do y Re en la 2.ª.' },
+        { t: 'fig', fig: { diapason: ['1-1', '1-3', '2-1', '2-3'], etiquetas: true }, pie: 'Fa y Sol en la 1.ª cuerda; Do y Re en la 2.ª' },
         { t: 'tip', x: 'Los primeros días te van a doler las yemas. Es normal. Toca 15 minutos al día y en unas dos semanas sale el callo.' },
         { t: 'oir', etiqueta: 'Las cuatro notas, limpias y largas', suena: { notas: '1-1/2 1-3/2 2-1/2 2-3/2', bpm: 60 } }
       ],
@@ -535,7 +535,7 @@ export const NIVEL = {
       practica: { texto: 'Toca cada nota y escucha si zumba. Mueve el dedo hacia el traste hasta que suene limpia.', ajustes: { sostenido: 0.6 } },
       reto: {
         comprobador: 'nota',
-        consigna: 'Toca las seis notas en orden. Pisa, pulsa y deja sonar cada una un segundo.',
+        consigna: 'Toca en orden estas seis notas: Fa y Sol en la 1.ª cuerda, Do y Re en la 2.ª, y luego Sol (1.ª) y Do (2.ª). Pisa, pulsa y deja sonar cada una un segundo.',
         criterio: 'Las seis notas, en orden, a ±25 cents de su altura y sonando al menos 1 s cada una.',
         notas: '1-1 1-3 2-1 2-3 1-3 2-1', tolerancia: 25, sostenido: 1, modo: 'secuencia'
       },
@@ -543,7 +543,7 @@ export const NIVEL = {
         'Pisar en la mitad del espacio entre trastes: la nota zumba. Acerca la yema al traste.',
         'Pisar con el dedo plano: apaga la cuerda vecina. Arquea el dedo y pisa con la punta.',
         'Apretar de más: la nota se desafina hacia arriba y la mano se cansa. Busca la presión mínima.',
-        'Uñas largas: no te dejan pisar con la punta. Córtalas.'
+        'Tener las uñas largas: no te dejan pisar con la punta. Córtalas.'
       ],
       video: { titulo: 'Pisa limpio: notas sin zumbido', minutos: 4, puntos: [
         'Por qué una nota trastea.',
@@ -561,7 +561,7 @@ export const NIVEL = {
       ensena: [
         { t: 'h', x: 'Las notas tienen nombre' },
         { t: 'p', x: 'Las notas naturales son siete: Do, Re, Mi, Fa, Sol, La, Si. Después de Si vuelve Do, más agudo. En la guitarra, cada traste sube medio tono. Entre Mi y Fa hay solo medio tono: por eso Fa está en el traste 1. Entre Fa y Sol hay un tono: Sol está dos trastes más arriba, en el traste 3.' },
-        { t: 'fig', fig: { diapason: ['1-0', '1-1', '1-3'], etiquetas: true }, pie: 'Mi, Fa y Sol en la 1.ª cuerda.' },
+        { t: 'fig', fig: { diapason: ['1-0', '1-1', '1-3'], etiquetas: true }, pie: 'Mi, Fa y Sol en la 1.ª cuerda' },
         { t: 'tabla', cab: ['Nota', 'Cuerda', 'Traste', 'Dedo'], filas: [
           ['Mi', '1.ª', '0, al aire', '—'],
           ['Fa', '1.ª', '1', '1'],
@@ -573,7 +573,7 @@ export const NIVEL = {
           'Pisa con el dedo 3 en el traste 3: Sol. Deja el dedo 1 donde está; no estorba.',
           'Para bajar, levanta el 3 y suena Fa; levanta el 1 y suena Mi.'
         ] },
-        { t: 'fig', fig: { tab: '1-0/1 1-1/1 1-3/1 1-1/1 1-0/1 1-1/1 1-3/2 1-3/1 1-1/1 1-0/2' }, pie: 'El ejercicio del reto.' },
+        { t: 'fig', fig: { tab: '1-0/1 1-1/1 1-3/1 1-1/1 1-0/1 1-1/1 1-3/2 1-3/1 1-1/1 1-0/2' }, pie: 'El ejercicio del reto' },
         { t: 'tip', x: 'Pulsa con la púa hacia abajo y apunta solo a la 1.ª cuerda. Si suena la 2.ª, el golpe es muy largo.' },
         { t: 'oir', etiqueta: 'El ejercicio completo', suena: { notas: '1-0/1 1-1/1 1-3/1 1-1/1 1-0/1 1-1/1 1-3/2 1-3/1 1-1/1 1-0/2', bpm: 60 } }
       ],
@@ -588,7 +588,7 @@ export const NIVEL = {
       },
       errores: [
         'Levantar el dedo 1 al poner el 3: no hace falta y pierdes tiempo. Déjalo apoyado.',
-        'Pisar Sol con el dedo 2: el 3 cae en el traste 3 y la mano queda lista para todo lo que viene.',
+        'Pisar Sol con el dedo 2: usa el dedo 3, que cae en el traste 3 y deja la mano lista para lo que viene.',
         'Pulsar la 2.ª cuerda por accidente: haz el golpe corto.'
       ],
       video: { titulo: 'Tus primeras notas: Mi, Fa y Sol', minutos: 3, puntos: [
@@ -602,12 +602,12 @@ export const NIVEL = {
       id: '1.12',
       bloque: 'notas',
       titulo: 'Si, Do y Re en la 2.ª cuerda',
-      objetivo: 'Tocas Si, Do y Re en la 2.ª cuerda y pasas a la 1.ª sin cortar el sonido.',
+      objetivo: 'Tocas Si, Do y Re en la 2.ª cuerda y los enlazas, en orden, con Mi, Fa y Sol de la 1.ª.',
       minutos: 15,
       ensena: [
         { t: 'h', x: 'La 2.ª cuerda' },
         { t: 'p', x: 'La 2.ª cuerda al aire es Si. Entre Si y Do hay medio tono: Do está en el traste 1. Re está un tono más arriba, en el traste 3. La mano hace lo mismo que en la 1.ª cuerda: dedo 1 en el traste 1, dedo 3 en el traste 3.' },
-        { t: 'fig', fig: { diapason: ['2-0', '2-1', '2-3', '1-0', '1-1', '1-3'], etiquetas: true }, pie: 'Seis notas seguidas en dos cuerdas.' },
+        { t: 'fig', fig: { diapason: ['2-0', '2-1', '2-3', '1-0', '1-1', '1-3'], etiquetas: true }, pie: 'Seis notas seguidas en dos cuerdas' },
         { t: 'tabla', cab: ['Nota', 'Cuerda', 'Traste', 'Dedo'], filas: [
           ['Si', '2.ª', '0, al aire', '—'],
           ['Do', '2.ª', '1', '1'],
@@ -619,7 +619,7 @@ export const NIVEL = {
           'Levanta el dedo 3 justo cuando la púa toca la 1.ª cuerda al aire. Así no queda un hueco de silencio.',
           'La púa pasa a la otra cuerda con un movimiento pequeño de la muñeca, no del brazo.'
         ] },
-        { t: 'fig', fig: { tab: '2-0/1 2-1/1 2-3/1 1-0/1 1-1/1 1-3/2 1-3/1 1-1/1 1-0/1 2-3/1 2-1/1 2-0/2' }, pie: 'De Si a Sol y de vuelta.' },
+        { t: 'fig', fig: { tab: '2-0/1 2-1/1 2-3/1 1-0/1 1-1/1 1-3/2 1-3/1 1-1/1 1-0/1 2-3/1 2-1/1 2-0/2' }, pie: 'De Si a Sol y de vuelta' },
         { t: 'oir', etiqueta: 'El ejercicio completo', suena: { notas: '2-0/1 2-1/1 2-3/1 1-0/1 1-1/1 1-3/2 1-3/1 1-1/1 1-0/1 2-3/1 2-1/1 2-0/2', bpm: 60 } }
       ],
       muestra: { texto: 'Fíjate en el paso de Re a Mi: el dedo 3 se levanta en el mismo momento en que suena la 1.ª cuerda.' },
@@ -646,12 +646,12 @@ export const NIVEL = {
       id: '1.13',
       bloque: 'notas',
       titulo: 'Sol y La en la 3.ª cuerda',
-      objetivo: 'Tocas Sol y La en la 3.ª cuerda y recorres ocho notas seguidas, de Sol a Sol.',
+      objetivo: 'Tocas Sol y La en la 3.ª cuerda y recorres la escala de Sol a Sol, de subida y de bajada.',
       minutos: 15,
       ensena: [
         { t: 'h', x: 'La 3.ª cuerda' },
-        { t: 'p', x: 'La 3.ª cuerda al aire es Sol. La está un tono más arriba, en el traste 2: lo pisas con el dedo 2. Después de La viene Si, que es la 2.ª al aire.' },
-        { t: 'fig', fig: { diapason: ['3-0', '3-2', '2-0', '2-1', '2-3', '1-0', '1-1', '1-3'], etiquetas: true }, pie: 'Ocho notas naturales, de Sol a Sol.' },
+        { t: 'p', x: 'La 3.ª cuerda al aire es Sol. La nota La está un tono más arriba, en el traste 2: lo pisas con el dedo 2. Después de La viene Si, que es la 2.ª al aire.' },
+        { t: 'fig', fig: { diapason: ['3-0', '3-2', '2-0', '2-1', '2-3', '1-0', '1-1', '1-3'], etiquetas: true }, pie: 'Ocho notas naturales, de Sol a Sol' },
         { t: 'tabla', cab: ['Nota', 'Cuerda', 'Traste', 'Dedo'], filas: [
           ['Sol', '3.ª', '0', '—'],
           ['La', '3.ª', '2', '2'],
@@ -668,7 +668,7 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'La escala de Sol a Sol, ida y vuelta', suena: { notas: '3-0/1 3-2/1 2-0/1 2-1/1 2-3/1 1-0/1 1-1/1 1-3/2 1-1/1 1-0/1 2-3/1 2-1/1 2-0/1 3-2/1 3-0/2', bpm: 60 } }
       ],
       muestra: { texto: 'Mira la mano fija en los tres primeros trastes. Solo se levantan y bajan los dedos.' },
-      practica: { texto: 'Toca la escala a tu ritmo, primero solo subiendo y luego ida y vuelta.', ajustes: { umbral: 0.75 } },
+      practica: { texto: 'Toca la escala a tu ritmo, primero solo subiendo y luego de ida y vuelta.', ajustes: { umbral: 0.75 } },
       reto: {
         comprobador: 'melodia',
         consigna: 'Toca la escala de Sol a Sol, subiendo y bajando, a tu ritmo.',
@@ -692,12 +692,12 @@ export const NIVEL = {
       id: '1.14',
       bloque: 'notas',
       titulo: 'Tu primera melodía: «Au clair de la lune»',
-      objetivo: 'Tocas tu primera melodía completa en las cuerdas 2.ª y 3.ª.',
+      objetivo: 'Tocas completa tu primera melodía, «Au clair de la lune», en la 2.ª y la 3.ª cuerda.',
       minutos: 15,
       ensena: [
         { t: 'h', x: 'Tu primera melodía' },
         { t: 'p', x: '«Au clair de la lune» es una canción infantil francesa del siglo XVIII y es de dominio público. Usa solo tres notas: Sol (3.ª al aire), La (3.ª, traste 2) y Si (2.ª al aire).' },
-        { t: 'fig', fig: { diapason: ['3-0', '3-2', '2-0'], etiquetas: true }, pie: 'Sol, La y Si.' },
+        { t: 'fig', fig: { diapason: ['3-0', '3-2', '2-0'], etiquetas: true }, pie: 'Sol, La y Si' },
         { t: 'h', x: 'Las notas largas' },
         { t: 'p', x: 'Ahora la duración importa. Casi todas las notas duran un pulso. En la mitad de la frase, Si y La duran dos pulsos cada una. El Sol final dura cuatro. Cuenta en voz alta mientras la nota suena.' },
         { t: 'fig', fig: { tab: '3-0/1 3-0/1 3-0/1 3-2/1 2-0/2 3-2/2 3-0/1 2-0/1 3-2/1 3-2/1 3-0/4' }, pie: 'La frase. Se toca dos veces.' },
@@ -714,7 +714,7 @@ export const NIVEL = {
       practica: { texto: 'Toca la melodía a tu ritmo. Si te pierdes, vuelve al inicio de la frase.', ajustes: { umbral: 0.75 } },
       reto: {
         comprobador: 'melodia',
-        consigna: 'Toca «Au clair de la lune» completa, dos veces la frase, a tu ritmo.',
+        consigna: 'Toca «Au clair de la lune» completa (la frase dos veces), a tu ritmo.',
         criterio: '19 de 22 notas correctas y en orden (85 %).',
         notas: '3-0/1 3-0/1 3-0/1 3-2/1 2-0/2 3-2/2 3-0/1 2-0/1 3-2/1 3-2/1 3-0/4 3-0/1 3-0/1 3-0/1 3-2/1 2-0/2 3-2/2 3-0/1 2-0/1 3-2/1 3-2/1 3-0/4',
         bpm: null, umbral: 0.85, repeticiones: 1,
@@ -735,12 +735,12 @@ export const NIVEL = {
       id: '1.15',
       bloque: 'notas',
       titulo: 'Estrellita en tres cuerdas',
-      objetivo: 'Tocas una melodía completa que usa las cuerdas 1.ª, 2.ª y 3.ª.',
+      objetivo: 'Tocas completa «Estrellita», una melodía en la 1.ª, la 2.ª y la 3.ª cuerda.',
       minutos: 20,
       ensena: [
         { t: 'h', x: 'Una melodía en tres cuerdas' },
         { t: 'p', x: 'Esta melodía la conoces como «Estrellita». Su nombre original es «Ah, vous dirai-je, maman»: es francesa, se publicó en 1761 y Mozart escribió variaciones sobre ella. Es de dominio público. Usa seis notas: Sol, La, Si, Do, Re y Mi.' },
-        { t: 'fig', fig: { diapason: ['3-0', '3-2', '2-0', '2-1', '2-3', '1-0'], etiquetas: true }, pie: 'Las seis notas de la melodía.' },
+        { t: 'fig', fig: { diapason: ['3-0', '3-2', '2-0', '2-1', '2-3', '1-0'], etiquetas: true }, pie: 'Las seis notas de la melodía' },
         { t: 'tabla', cab: ['Parte', 'Notas', 'Tab'], filas: [
           ['A', 'Sol Sol Re Re Mi Mi Re · Do Do Si Si La La Sol', '3-0 3-0 2-3 2-3 1-0 1-0 2-3 · 2-1 2-1 2-0 2-0 3-2 3-2 3-0'],
           ['B, dos veces', 'Re Re Do Do Si Si La', '2-3 2-3 2-1 2-1 2-0 2-0 3-2'],
@@ -752,7 +752,7 @@ export const NIVEL = {
           'Une todo en orden: A, B, B, A.',
           'Cada nota dura un pulso, menos la última de cada grupo de siete, que dura dos.'
         ] },
-        { t: 'fig', fig: { tab: '3-0/1 3-0/1 2-3/1 2-3/1 1-0/1 1-0/1 2-3/2 2-1/1 2-1/1 2-0/1 2-0/1 3-2/1 3-2/1 3-0/2' }, pie: 'La parte A.' },
+        { t: 'fig', fig: { tab: '3-0/1 3-0/1 2-3/1 2-3/1 1-0/1 1-0/1 2-3/2 2-1/1 2-1/1 2-0/1 2-0/1 3-2/1 3-2/1 3-0/2' }, pie: 'La parte A' },
         { t: 'tip', x: 'Re (2.ª, traste 3) y Do (2.ª, traste 1) se alternan mucho. Deja el dedo 1 puesto mientras tocas Re con el 3.' },
         { t: 'oir', etiqueta: 'La melodía completa', suena: { notas: '3-0/1 3-0/1 2-3/1 2-3/1 1-0/1 1-0/1 2-3/2 2-1/1 2-1/1 2-0/1 2-0/1 3-2/1 3-2/1 3-0/2 2-3/1 2-3/1 2-1/1 2-1/1 2-0/1 2-0/1 3-2/2 2-3/1 2-3/1 2-1/1 2-1/1 2-0/1 2-0/1 3-2/2 3-0/1 3-0/1 2-3/1 2-3/1 1-0/1 1-0/1 2-3/2 2-1/1 2-1/1 2-0/1 2-0/1 3-2/1 3-2/1 3-0/2', bpm: 70 } }
       ],
@@ -783,12 +783,12 @@ export const NIVEL = {
       id: '1.16',
       bloque: 'acordes',
       titulo: 'Mi menor, tu primer acorde',
-      objetivo: 'Armas Mi menor (Em) y suenan limpias sus seis cuerdas.',
+      objetivo: 'Armas Mi menor (Em) y haces sonar limpias sus seis cuerdas, una por una.',
       minutos: 15,
       ensena: [
         { t: 'h', x: 'Tu primer acorde' },
         { t: 'p', x: 'Mi menor (Em) es el acorde más fácil de la guitarra: pisas dos cuerdas y suenan las seis. Tiene un sonido oscuro, un poco triste. Es la base del reto de insignia de este nivel.' },
-        { t: 'fig', fig: { acorde: 'Em' }, pie: 'Mi menor (Em).' },
+        { t: 'fig', fig: { acorde: 'Em' }, pie: 'Mi menor (Em)' },
         { t: 'pasos', x: [
           'Pon el dedo 2 en la 5.ª cuerda, traste 2.',
           'Pon el dedo 3 en la 4.ª cuerda, traste 2, al lado del 2.',
@@ -806,7 +806,7 @@ export const NIVEL = {
       practica: { texto: 'Arma Em y tócalo cuerda por cuerda. La aplicación te marca la cuerda que no suena.', ajustes: { racha: 1 } },
       reto: {
         comprobador: 'acorde',
-        consigna: 'Arma Em y tócalo cuerda por cuerda, de la 6.ª a la 1.ª. Suelta la mano y vuelve a armarlo.',
+        consigna: 'Arma Em y tócalo cuerda por cuerda, de la 6.ª a la 1.ª. Suelta la mano y vuelve a armarlo hasta completar tres seguidos.',
         criterio: 'Tres Em seguidos con las seis cuerdas limpias.',
         acordes: ['Em'], racha: 3
       },
@@ -825,12 +825,12 @@ export const NIVEL = {
       id: '1.17',
       bloque: 'acordes',
       titulo: 'Mi menor y La menor',
-      objetivo: 'Tocas tus dos primeros acordes con todas las cuerdas limpias.',
+      objetivo: 'Alternas Mi menor (Em) y La menor (Am) con todas sus cuerdas limpias.',
       minutos: 20,
       ensena: [
         { t: 'h', x: 'La menor' },
         { t: 'p', x: 'La menor (Am) usa tres dedos y cinco cuerdas: la 6.ª no se toca. Suena triste, como Em, pero más agudo. Em y Am juntos son la base de muchísimas canciones.' },
-        { t: 'fig', fig: { acorde: 'Am' }, pie: 'La menor (Am).' },
+        { t: 'fig', fig: { acorde: 'Am' }, pie: 'La menor (Am)' },
         { t: 'pasos', x: [
           'Dedo 1 en la 2.ª cuerda, traste 1.',
           'Dedo 2 en la 4.ª cuerda, traste 2.',
@@ -872,26 +872,26 @@ export const NIVEL = {
       id: '1.18',
       bloque: 'acordes',
       titulo: 'Mi mayor y La mayor',
-      objetivo: 'Armas Mi (E) y La (A) limpios y oyes en qué se diferencian de Em y Am.',
+      objetivo: 'Alternas Mi mayor (E) y La mayor (A) con todas sus cuerdas limpias.',
       minutos: 20,
       ensena: [
         { t: 'h', x: 'Mayor y menor' },
         { t: 'p', x: 'Un acorde mayor suena claro y luminoso; uno menor, oscuro. La diferencia está en una sola nota. Compara: Mi mayor (E) es Em con un dedo más.' },
-        { t: 'fig', fig: { acordes: ['Em', 'E'] }, pie: 'E = Em + dedo 1 en la 3.ª cuerda, traste 1.' },
+        { t: 'fig', fig: { acordes: ['Em', 'E'] }, pie: 'E = Em + dedo 1 en la 3.ª cuerda, traste 1' },
         { t: 'pasos', x: [
           'Arma Em con los dedos 2 y 3.',
           'Agrega el dedo 1 en la 3.ª cuerda, traste 1.',
           'Toca las seis cuerdas, una por una.'
         ] },
         { t: 'oir', etiqueta: 'Em y luego E: escucha cómo se aclara', suena: { progresion: ['Em', 'E'], bpm: 60, patron: 'D_______' } },
-        { t: 'fig', fig: { acorde: 'A' }, pie: 'La mayor (A): tres dedos en fila en el traste 2.' },
+        { t: 'fig', fig: { acorde: 'A' }, pie: 'La mayor (A): tres dedos en fila en el traste 2' },
         { t: 'pasos', x: [
           'Dedo 1 en la 4.ª cuerda, traste 2.',
           'Dedo 2 en la 3.ª cuerda, traste 2.',
           'Dedo 3 en la 2.ª cuerda, traste 2. Los tres quedan en fila, un poco escalonados.',
           'Toca de la 5.ª a la 1.ª. La 1.ª suena al aire: que el dedo 3 no la toque.'
         ] },
-        { t: 'tip', x: 'En La los tres dedos no caben justo detrás del traste. El dedo 3 queda un poco más lejos: aprieta un poco más con él.' },
+        { t: 'tip', x: 'En La mayor, los tres dedos no caben justo detrás del traste. El dedo 3 queda un poco más lejos: aprieta un poco más con él.' },
         { t: 'oir', etiqueta: 'E y A, un golpe cada uno', suena: { progresion: ['E', 'A', 'E', 'A'], bpm: 60, patron: 'D_______' } }
       ],
       muestra: { texto: 'Mira cómo E sale de Em agregando un dedo, y cómo los tres dedos de A se acomodan en fila.', acordes: ['E', 'A'] },
@@ -918,19 +918,19 @@ export const NIVEL = {
       id: '1.19',
       bloque: 'acordes',
       titulo: 'Re mayor y Re menor',
-      objetivo: 'Armas Re (D) y Re menor (Dm), dos acordes de cuatro cuerdas.',
+      objetivo: 'Alternas Re (D) y Re menor (Dm), dos acordes de cuatro cuerdas, y los haces sonar limpios.',
       minutos: 20,
       ensena: [
         { t: 'h', x: 'Acordes de cuatro cuerdas' },
         { t: 'p', x: 'Re (D) y Re menor (Dm) se tocan solo con las cuatro cuerdas delgadas. La 4.ª al aire es el bajo. La 6.ª y la 5.ª no se tocan: si suenan, el acorde se ensucia.' },
-        { t: 'fig', fig: { acorde: 'D' }, pie: 'Re (D).' },
+        { t: 'fig', fig: { acorde: 'D' }, pie: 'Re (D)' },
         { t: 'pasos', x: [
           'Dedo 1 en la 3.ª cuerda, traste 2.',
           'Dedo 3 en la 2.ª cuerda, traste 3.',
           'Dedo 2 en la 1.ª cuerda, traste 2.',
           'Los dedos forman un triángulo. Toca de la 4.ª a la 1.ª.'
         ] },
-        { t: 'fig', fig: { acorde: 'Dm' }, pie: 'Re menor (Dm).' },
+        { t: 'fig', fig: { acorde: 'Dm' }, pie: 'Re menor (Dm)' },
         { t: 'pasos', x: [
           'Dedo 2 en la 3.ª cuerda, traste 2.',
           'Dedo 3 en la 2.ª cuerda, traste 3.',
@@ -965,19 +965,19 @@ export const NIVEL = {
       id: '1.20',
       bloque: 'acordes',
       titulo: 'Sol y Do',
-      objetivo: 'Armas Sol (G) y Do (C), los dos acordes que más abren la mano.',
+      objetivo: 'Alternas Sol (G) y Do (C), los dos acordes que más abren la mano, y los haces sonar limpios.',
       minutos: 20,
       ensena: [
         { t: 'h', x: 'Dos acordes abiertos' },
         { t: 'p', x: 'Sol (G) suena con las seis cuerdas y es muy brillante. Do (C) usa cinco: la 6.ª no se toca. Los dos te piden abrir la mano más que los anteriores.' },
-        { t: 'fig', fig: { acorde: 'G' }, pie: 'Sol (G).' },
+        { t: 'fig', fig: { acorde: 'G' }, pie: 'Sol (G)' },
         { t: 'pasos', x: [
           'Dedo 2 en la 6.ª cuerda, traste 3.',
           'Dedo 1 en la 5.ª cuerda, traste 2.',
           'Dedo 3 en la 1.ª cuerda, traste 3.',
           'La 4.ª, la 3.ª y la 2.ª van al aire. Toca las seis.'
         ] },
-        { t: 'fig', fig: { acorde: 'C' }, pie: 'Do (C).' },
+        { t: 'fig', fig: { acorde: 'C' }, pie: 'Do (C)' },
         { t: 'pasos', x: [
           'Dedo 3 en la 5.ª cuerda, traste 3.',
           'Dedo 2 en la 4.ª cuerda, traste 2.',
@@ -985,7 +985,7 @@ export const NIVEL = {
           'La 3.ª y la 1.ª van al aire. Toca de la 5.ª a la 1.ª.'
         ] },
         { t: 'tip', x: 'En Do, el dedo 1 tiende a apagar la 1.ª cuerda. Arquéalo bien y pisa con la punta.' },
-        { t: 'p', x: 'Do se parece a La menor: los dedos 1 y 2 están en el mismo lugar. Para pasar de Am a C solo mueves el dedo 3, de la 3.ª cuerda a la 5.ª, traste 3. Y de G a C, la forma en diagonal de los dos dedos de arriba (traste 3 y traste 2) baja una cuerda.' },
+        { t: 'p', x: 'Do (C) se parece a La menor (Am): los dedos 1 y 2 están en el mismo lugar. Para pasar de Am a C, solo mueves el dedo 3, de la 3.ª cuerda a la 5.ª, traste 3. Y de G a C, la forma en diagonal de los dos dedos de arriba (traste 3 y traste 2) baja una cuerda.' },
         { t: 'oir', etiqueta: 'G y C, un golpe cada uno', suena: { progresion: ['G', 'C', 'G', 'C'], bpm: 60, patron: 'D_______' } }
       ],
       muestra: { texto: 'Mira la mano abierta en Sol y cómo la forma en diagonal baja una cuerda para formar Do.', acordes: ['G', 'C'] },
@@ -1017,9 +1017,9 @@ export const NIVEL = {
       minutos: 15,
       ensena: [
         { t: 'h', x: 'Pulso, compás y negra' },
-        { t: 'p', x: 'El **pulso** es el latido parejo de la música: lo que marcas con el pie. El **compás** agrupa pulsos. En casi toda la música popular el compás es de 4: cuentas «1, 2, 3, 4» y vuelves a empezar. Un golpe en cada pulso es una **negra**.' },
-        { t: 'p', x: 'El **metrónomo** da el pulso con un clic. Se mide en ppm, pulsos por minuto: 60 ppm es un clic por segundo. Tocar con metrónomo te enseña a no acelerar ni frenar.' },
-        { t: 'fig', fig: { ritmo: 'D_D_D_D_', compas: 4 }, pie: 'Cuatro negras hacia abajo: un golpe en cada tiempo.' },
+        { t: 'p', x: 'El **pulso** es el latido parejo de la música: lo que marcas con el pie. El **compás** agrupa pulsos. En casi toda la música popular, el compás es de 4: cuentas «1, 2, 3, 4» y vuelves a empezar. Un golpe en cada pulso es una **negra**.' },
+        { t: 'p', x: 'El **metrónomo** da el pulso con un clic. La velocidad se mide en ppm, pulsos por minuto: 60 ppm es un clic por segundo. Tocar con metrónomo te enseña a no acelerar ni frenar.' },
+        { t: 'fig', fig: { ritmo: 'D_D_D_D_', compas: 4 }, pie: 'Cuatro negras hacia abajo: un golpe en cada tiempo' },
         { t: 'h', x: 'El rasgueo hacia abajo' },
         { t: 'pasos', x: [
           'Arma Em.',
@@ -1073,7 +1073,7 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'El ejercicio a 60 ppm', suena: { progresion: ['G', 'C', 'G', 'D', 'G', 'C', 'D', 'G'], bpm: 60, patron: 'D_______' } }
       ],
       muestra: { texto: 'Mira cuándo se levantan los dedos: en el tiempo 4, no antes. El golpe siguiente cae justo con el clic.' },
-      practica: { texto: 'Toca el ejercicio a 50 ppm. Si un cambio no sale, practícalo solo diez veces y vuelve.', ajustes: { bpm: 50 } },
+      practica: { texto: 'Toca el ejercicio a 50 ppm (pulsos por minuto). Si un cambio no sale, practícalo solo diez veces y vuelve.', ajustes: { bpm: 50 } },
       reto: {
         comprobador: 'cancion',
         consigna: 'Toca los 8 compases con un golpe abajo en el 1 de cada compás, a 60 ppm.',
@@ -1104,7 +1104,7 @@ export const NIVEL = {
       ensena: [
         { t: 'h', x: 'Ahora sin margen' },
         { t: 'p', x: 'En el ejercicio anterior tenías tres tiempos para cambiar. Ahora rasgueas los cuatro tiempos. El cambio ocurre entre el golpe 4 y el siguiente 1: tienes un solo pulso.' },
-        { t: 'fig', fig: { ritmo: 'D_D_D_D_', compas: 4 }, pie: 'Cuatro negras abajo en cada compás.' },
+        { t: 'fig', fig: { ritmo: 'D_D_D_D_', compas: 4 }, pie: 'Cuatro negras abajo en cada compás' },
         { t: 'fig', fig: { acordes: ['Am', 'Dm', 'E'] } },
         { t: 'pasos', x: [
           'Toca los golpes 1, 2 y 3 con el acorde puesto.',
@@ -1114,11 +1114,11 @@ export const NIVEL = {
           'Si no llegas, rasguea igual en el 1: el pulso no se detiene.'
         ] },
         { t: 'p', x: 'La menor, Re menor y Mi forman otra familia, en tono menor. La menor es la casa y Mi pide volver a ella. Escucha cómo Mi crea tensión y La menor la resuelve.' },
-        { t: 'tip', x: 'De Am a E la forma es la misma, una cuerda más arriba: dedo 1 a la 3.ª, dedos 2 y 3 a la 5.ª y a la 4.ª. Muévela como un bloque.' },
+        { t: 'tip', x: 'De Am a E, la forma es la misma, una cuerda más arriba: dedo 1 a la 3.ª, dedos 2 y 3 a la 5.ª y a la 4.ª. Muévela como un bloque.' },
         { t: 'oir', etiqueta: 'El ejercicio a 60 ppm', suena: { progresion: ['Am', 'Dm', 'Am', 'E', 'Am', 'Dm', 'E', 'Am'], bpm: 60, patron: 'D_D_D_D_' } }
       ],
       muestra: { texto: 'Mira el golpe 4: los dedos se sueltan apenas suena y llegan al acorde nuevo para el 1.' },
-      practica: { texto: 'Toca el ejercicio a 50 ppm. Practica aparte el cambio Am → E, que es el más largo.', ajustes: { bpm: 50 } },
+      practica: { texto: 'Toca el ejercicio a 50 ppm (pulsos por minuto). Practica aparte el cambio Am → E, que es el más largo.', ajustes: { bpm: 50 } },
       reto: {
         comprobador: 'cancion',
         consigna: 'Rasguea los 8 compases con cuatro golpes abajo por compás, a 60 ppm.',
@@ -1149,7 +1149,7 @@ export const NIVEL = {
       ensena: [
         { t: 'h', x: 'Qué es una corchea' },
         { t: 'p', x: 'Si partes cada pulso en dos, tienes **corcheas**: ocho golpes por compás. Se cuentan «1 y 2 y 3 y 4 y». El número cae con el clic; la «y», justo en la mitad. Ya lo hiciste con los dedos en la lección 1.05; ahora va con rasgueo.' },
-        { t: 'fig', fig: { ritmo: 'DDDDDDDD', compas: 4 }, pie: 'Ocho corcheas hacia abajo.' },
+        { t: 'fig', fig: { ritmo: 'DDDDDDDD', compas: 4 }, pie: 'Ocho corcheas hacia abajo' },
         { t: 'tabla', cab: ['Figura', 'Golpes por compás', 'Se cuenta'], filas: [
           ['Negra', '4', '1, 2, 3, 4'],
           ['Corchea', '8', '1 y 2 y 3 y 4 y']
@@ -1158,7 +1158,7 @@ export const NIVEL = {
           'Arma La mayor (A).',
           'Cuenta en voz alta «1 y 2 y 3 y 4 y» con el clic.',
           'Golpea hacia abajo en cada número y en cada «y».',
-          'La mano sube rápido por fuera de las cuerdas después de cada golpe. Muñeca suelta.',
+          'La mano sube rápido por fuera de las cuerdas después de cada golpe. Mantén la muñeca suelta.',
           'Si te cansas, golpea más suave y con menos recorrido: no hace falta pasar por las seis cuerdas cada vez.'
         ] },
         { t: 'tip', x: 'Con los golpes solo hacia abajo, la mano trabaja el doble. En el nivel 2 aprenderás a usar la subida para la «y». Por ahora, todo abajo y parejo.' },
@@ -1166,10 +1166,10 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'Compara: A en negras', suena: { ritmo: 'D_D_D_D_', acorde: 'A', bpm: 60, compases: 2 } }
       ],
       muestra: { texto: 'Mira el recorrido corto de la mano y escucha que todos los golpes suenan igual de fuertes.', acordes: ['A'], bpm: 60 },
-      practica: { texto: 'Rasguea A en corcheas a 50 ppm. Cuenta en voz alta.', ajustes: { bpm: 50 } },
+      practica: { texto: 'Rasguea A en corcheas a 50 ppm (pulsos por minuto). Cuenta en voz alta.', ajustes: { bpm: 50 } },
       reto: {
         comprobador: 'pulso',
-        consigna: 'Rasguea La (A) con ocho golpes abajo por compás, a 60 ppm, durante 4 compases.',
+        consigna: 'Rasguea La mayor (A) con ocho golpes abajo por compás, a 60 ppm, durante 4 compases.',
         criterio: 'El 80 % de los 32 golpes a tiempo (±0,1 s).',
         bpm: 60, compas: 4, patron: 'DDDDDDDD', compases: 4, tolerancia: 0.1, umbral: 0.8
       },
@@ -1207,7 +1207,7 @@ export const NIVEL = {
         { t: 'tip', x: 'Dos notas pueden ser iguales en cuerdas distintas: el traste 5 de la 6.ª suena igual que la 5.ª al aire. Así afinaste de oído en la lección 1.07.' }
       ],
       muestra: { texto: 'Escucha los ejemplos y mira cómo la mano se mueve hacia las cuerdas delgadas cuando la melodía sube.' },
-      practica: { texto: 'Escucha cada ejemplo las veces que quieras y responde sin límite.' },
+      practica: { texto: 'Escucha cada ejemplo las veces que quieras antes de responder. Puedes repetir la práctica cuantas veces quieras.' },
       reto: {
         comprobador: 'oido',
         consigna: 'Escucha cada ejemplo y elige la respuesta.',
@@ -1247,8 +1247,8 @@ export const NIVEL = {
         { t: 'p', x: 'Ya tocaste parejas que solo cambian una nota: Em y E, D y Dm. El acorde **mayor** suena claro y abierto. El **menor**, oscuro y serio. No es una regla de emociones: es un color que el oído aprende a reconocer.' },
         { t: 'oir', etiqueta: 'Mayor y luego menor: E → Em', suena: { progresion: ['E', 'Em'], bpm: 60, patron: 'D_______' } },
         { t: 'oir', etiqueta: 'Menor y luego mayor: Am → A', suena: { progresion: ['Am', 'A'], bpm: 60, patron: 'D_______' } },
-        { t: 'p', x: 'La nota que cambia se llama **tercera**. En E es Sol sostenido (3.ª cuerda, traste 1); en Em es Sol (3.ª al aire). Medio tono cambia todo el color.' },
-        { t: 'fig', fig: { acordes: ['E', 'Em'] }, pie: 'La única diferencia: el dedo 1 en la 3.ª cuerda.' },
+        { t: 'p', x: 'La nota que cambia se llama **tercera**. En E es Sol sostenido (3.ª cuerda, traste 1); en Em es Sol (3.ª al aire). Ese medio tono cambia todo el color.' },
+        { t: 'fig', fig: { acordes: ['E', 'Em'] }, pie: 'La única diferencia: el dedo 1 en la 3.ª cuerda' },
         { t: 'pasos', x: [
           'Escucha el acorde completo.',
           'Tararea la nota que más se destaca.',
@@ -1265,12 +1265,12 @@ export const NIVEL = {
         criterio: 'Aprueba con 6 de 8 respuestas correctas.',
         minimo: 6,
         items: [
-          { suena: { acorde: 'E' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 0, por: 'Es Mi mayor (E): claro y abierto.' },
-          { suena: { acorde: 'Am' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 1, por: 'Es La menor (Am): oscuro.' },
-          { suena: { acorde: 'D' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 0, por: 'Es Re mayor (D).' },
-          { suena: { acorde: 'Em' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 1, por: 'Es Mi menor (Em).' },
-          { suena: { acorde: 'Dm' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 1, por: 'Es Re menor (Dm).' },
-          { suena: { acorde: 'G' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 0, por: 'Es Sol mayor (G): muy brillante.' },
+          { suena: { acorde: 'E' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 0, por: 'Es Mi mayor (E): suena claro y abierto.' },
+          { suena: { acorde: 'Am' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 1, por: 'Es La menor (Am): suena oscuro.' },
+          { suena: { acorde: 'D' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 0, por: 'Es Re mayor (D): suena claro.' },
+          { suena: { acorde: 'Em' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 1, por: 'Es Mi menor (Em): suena oscuro.' },
+          { suena: { acorde: 'Dm' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 1, por: 'Es Re menor (Dm): suena oscuro, como Em.' },
+          { suena: { acorde: 'G' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 0, por: 'Es Sol mayor (G): suena claro y muy brillante.' },
           { suena: { progresion: ['A', 'Am'], bpm: 60, patron: 'D_______' }, p: 'Suenan dos acordes. ¿Qué pasó?', op: ['De mayor a menor', 'De menor a mayor', 'Los dos son iguales'], ok: 0, por: 'La mayor y luego La menor: el color se oscurece.' },
           { suena: { progresion: ['Dm', 'D'], bpm: 60, patron: 'D_______' }, p: 'Suenan dos acordes. ¿Qué pasó?', op: ['De mayor a menor', 'De menor a mayor', 'Los dos son iguales'], ok: 1, por: 'Re menor y luego Re mayor: el color se aclara.' }
         ]
@@ -1350,8 +1350,8 @@ export const NIVEL = {
       ensena: [
         { t: 'h', x: 'Una melodía a tiempo' },
         { t: 'p', x: 'Hasta ahora tocabas las melodías a tu ritmo. Ahora cada nota cae en su pulso, con el metrónomo. La «Oda a la alegría» es el tema de la Novena Sinfonía de Beethoven, de 1824. Es de dominio público y usa cinco notas: Do, Re, Mi, Fa y Sol.' },
-        { t: 'fig', fig: { diapason: ['2-1', '2-3', '1-0', '1-1', '1-3'], etiquetas: true }, pie: 'Do y Re en la 2.ª cuerda; Mi, Fa y Sol en la 1.ª.' },
-        { t: 'fig', fig: { tab: '1-0/1 1-0/1 1-1/1 1-3/1 1-3/1 1-1/1 1-0/1 2-3/1 2-1/1 2-1/1 2-3/1 1-0/1 1-0/1.5 2-3/0.5 2-3/2' }, pie: 'La primera frase.' },
+        { t: 'fig', fig: { diapason: ['2-1', '2-3', '1-0', '1-1', '1-3'], etiquetas: true }, pie: 'Do y Re en la 2.ª cuerda; Mi, Fa y Sol en la 1.ª' },
+        { t: 'fig', fig: { tab: '1-0/1 1-0/1 1-1/1 1-3/1 1-3/1 1-1/1 1-0/1 2-3/1 2-1/1 2-1/1 2-3/1 1-0/1 1-0/1.5 2-3/0.5 2-3/2' }, pie: 'La primera frase' },
         { t: 'p', x: 'Casi todas las notas duran un pulso. Al final de cada frase hay un ritmo distinto: una nota de pulso y medio, una de medio pulso y una de dos pulsos. Cuenta «1, 2 y, 3, 4»: la primera nota suena en el 1 y dura hasta la «y» del 2; la corta cae en esa «y»; la larga ocupa el 3 y el 4.' },
         { t: 'tabla', cab: ['Frase', 'Notas', 'Tab'], filas: [
           ['1', 'Mi Mi Fa Sol · Sol Fa Mi Re · Do Do Re Mi · Mi Re Re', '1-0 1-0 1-1 1-3 · 1-3 1-1 1-0 2-3 · 2-1 2-1 2-3 1-0 · 1-0 2-3 2-3'],
@@ -1359,7 +1359,7 @@ export const NIVEL = {
         ] },
         { t: 'pasos', x: [
           'Toca la melodía a tu ritmo hasta saberla sin mirar.',
-          'Pon el metrónomo a 50 ppm y toca una nota por clic.',
+          'Pon el metrónomo a 50 ppm (pulsos por minuto) y toca una nota por clic.',
           'Practica solo el final de cada frase, contando en voz alta.',
           'Sube a 60 ppm y toca las dos frases seguidas.'
         ] },
@@ -1377,7 +1377,7 @@ export const NIVEL = {
         titulo: 'Oda a la alegría', fuente: 'Beethoven (1824)'
       },
       errores: [
-        'Tocar el final de la frase con notas iguales: la primera dura pulso y medio y la segunda medio. Cuenta «2 y».',
+        'Tocar el final de la frase con notas iguales: la primera dura pulso y medio, y la segunda, medio. Cuenta «2 y».',
         'Acelerar en las partes fáciles: escucha el clic en cada nota.',
         'Confundir Re y Do en la 2.ª cuerda: Re es el traste 3; Do, el traste 1.'
       ],
@@ -1406,10 +1406,10 @@ export const NIVEL = {
         { t: 'pasos', x: [
           'Practica el cambio Dm → C sin ritmo, diez veces.',
           'Fíjate: cada dedo se queda en su mismo traste y solo cambia de cuerda. El dedo 3 es el que más viaja, de la 2.ª a la 5.ª.',
-          'Toca la tabla con negras a 54 ppm.',
+          'Toca la tabla con negras a 54 ppm (pulsos por minuto).',
           'Cuando salga, sube a 64 ppm con la pista.'
         ] },
-        { t: 'tip', x: 'Ojo con el bajo: Dm empieza en la 4.ª cuerda y C en la 5.ª. Ajusta dónde arranca la púa.' },
+        { t: 'tip', x: 'Atención al bajo: Dm empieza en la 4.ª cuerda y C en la 5.ª. Ajusta dónde arranca la púa.' },
         { t: 'oir', etiqueta: 'La canción completa a 64 ppm', suena: { progresion: ['Dm', 'Dm', 'C', 'C', 'Dm', 'Dm', 'C', 'Dm', 'Dm', 'Dm', 'C', 'C', 'Dm', 'Dm', 'C', 'Dm'], bpm: 64, patron: 'D_D_D_D_' } }
       ],
       muestra: { texto: 'Mira cómo cada dedo cambia de cuerda sin moverse de su traste. El pulso nunca se detiene.' },
@@ -1453,7 +1453,7 @@ export const NIVEL = {
         { t: 'p', x: 'Fíjate en el compás 8 de cada parte: Re vuelve a Sol. Ese regreso cierra la frase, y tu oído ya lo espera. Si te pierdes, busca ese regreso para volver a entrar.' },
         { t: 'pasos', x: [
           'Practica los cambios por separado: G → D, D → G, G → C y C → G.',
-          'Toca la estrofa con negras a 56 ppm.',
+          'Toca la estrofa con negras a 56 ppm (pulsos por minuto).',
           'Toca el coro. Empieza en C: prepara ese cambio desde el compás 8 de la estrofa.',
           'Une estrofa y coro a 66 ppm con la pista.'
         ] },
@@ -1500,10 +1500,10 @@ export const NIVEL = {
           ['9 a 12', 'A · A · D · D'],
           ['13 a 16', 'A · E · A · A']
         ] },
-        { t: 'p', x: 'A → D y A → E son los cambios clave. El de A a E es el más largo: la mano pasa de las cuerdas del medio a las gruesas. En los compases 13 y 14 los cambios llegan seguidos: A, E, A.' },
+        { t: 'p', x: 'A → D y A → E son los cambios clave. El de A a E es el más largo: la mano pasa de las cuerdas del medio a las gruesas. En los compases 13, 14 y 15 los cambios llegan seguidos: A, E, A.' },
         { t: 'pasos', x: [
           'Practica cada cambio sin ritmo: A → E, E → A, A → D y D → A.',
-          'Toca la canción en negras a 60 ppm.',
+          'Toca la canción en negras a 60 ppm (pulsos por minuto).',
           'Pasa a corcheas a 50 ppm.',
           'Sube a 60 ppm. Si en el último golpe del compás no llegas, suelta los dedos y rasguea igual: el pulso no se detiene.'
         ] },
@@ -1523,7 +1523,7 @@ export const NIVEL = {
       },
       errores: [
         'Cansarse en los cuatro primeros compases: golpe corto y suave, con la muñeca suelta.',
-        'Perder el cambio A → E → A de los compases 13 y 14: practícalo aparte, solo esos dos compases.',
+        'Perder el cambio A → E → A de los compases 13 a 15: practícalo aparte, solo esos tres compases.',
         'Tocar la 5.ª y la 6.ª cuerda en D: apunta a las cuatro cuerdas delgadas.'
       ],
       video: { titulo: 'When the Saints en corcheas', minutos: 5, puntos: [
@@ -1537,18 +1537,18 @@ export const NIVEL = {
       id: '1.32',
       bloque: 'canciones',
       titulo: 'Reto de insignia: dos acordes en pulso',
-      objetivo: 'Acompañas con Mi menor y La menor sin perder el pulso.',
+      objetivo: 'Alternas Mi menor y La menor durante ocho compases, a tiempo con el metrónomo.',
       minutos: 20,
       ensena: [
         { t: 'h', x: 'El reto de la Cuerda de Bronce' },
         { t: 'p', x: 'Este reto cierra el nivel. Junta lo esencial: dos acordes limpios, cambios a tiempo y un rasgueo parejo con el metrónomo. Si lo apruebas, ganas la insignia **Cuerda de Bronce**.' },
         { t: 'fig', fig: { acordes: ['Em', 'Am'] } },
-        { t: 'fig', fig: { ritmo: 'D_D_D_D_', compas: 4 }, pie: 'Cuatro golpes abajo en cada compás.' },
+        { t: 'fig', fig: { ritmo: 'D_D_D_D_', compas: 4 }, pie: 'Cuatro golpes abajo en cada compás' },
         { t: 'tabla', cab: ['Compás', '1', '2', '3', '4', '5', '6', '7', '8'], filas: [['Acorde', 'Em', 'Am', 'Em', 'Am', 'Em', 'Am', 'Em', 'Am']] },
         { t: 'pasos', x: [
           'Afina las seis cuerdas.',
           'Revisa Em y Am cuerda por cuerda.',
-          'Toca el ejercicio a 50 ppm hasta que salga dos veces seguidas sin parar.',
+          'Toca el ejercicio a 50 ppm (pulsos por minuto) hasta que salga dos veces seguidas sin parar.',
           'Sube a 60 ppm. Cuenta en voz alta y marca el pulso con el pie.',
           'Si fallas un cambio, no pares: un golpe a tiempo vale más que un acorde perfecto tarde.'
         ] },
@@ -1560,7 +1560,7 @@ export const NIVEL = {
       reto: {
         comprobador: 'cancion',
         consigna: 'Toca Em y Am, un compás cada uno, con cuatro golpes abajo por compás a 60 ppm durante 8 compases.',
-        criterio: 'Ocho compases a 60 ppm, cuatro golpes abajo por compás: 80 % de los golpes a tiempo y el acorde correcto en 6 de 8 compases.',
+        criterio: 'Ocho compases a 60 ppm, cuatro golpes abajo por compás: 80 % de los golpes a tiempo (±0,1 s) y el acorde correcto en 6 de 8 compases.',
         bpm: 60, compas: 4, patron: 'D_D_D_D_',
         compases: ['Em', 'Am', 'Em', 'Am', 'Em', 'Am', 'Em', 'Am'],
         tolerancia: 0.1, umbralRitmo: 0.8, umbralAcordes: 0.75,
