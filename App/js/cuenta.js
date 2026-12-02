@@ -7,6 +7,7 @@
 //   alCambiar(fn)                    → función para dejar de escuchar; fn(estado) en cada cambio
 //   pintarBotonGoogle(el, opciones)  → Promise<boolean>   pinta el botón oficial de Google en el elemento
 //   salir()                          → Promise<void>
+//   borrarCuenta()                   → Promise<boolean>   borra la cuenta, sus sesiones y su avance en el servidor
 const GSI = 'https://accounts.google.com/gsi/client';
 
 let est = { usuario: null, configurado: false, listo: false, enLinea: false, error: null };
@@ -104,4 +105,14 @@ export async function salir() {
   try { await pedirJSON('/api/auth/salir', { method: 'POST' }); } catch {}
   try { window.google?.accounts?.id?.disableAutoSelect(); } catch {}
   poner({ usuario: null, error: null });
+}
+
+export async function borrarCuenta() {
+  try {
+    const { r } = await pedirJSON('/api/auth/yo', { method: 'DELETE' });
+    if (!r.ok) return false;
+  } catch { return false; }
+  try { window.google?.accounts?.id?.disableAutoSelect(); } catch {}
+  poner({ usuario: null, error: null });
+  return true;
 }

@@ -263,3 +263,15 @@
   .af-lectura { gap: 14px; }
   .af-datos { min-width: 0; }
 }
+
+/* Borrar cuenta y páginas legales */
+.cuenta-menu .cuenta-borrar { color: var(--mal); border-top: 1px solid var(--linea); border-radius: 0 0 var(--radio-s) var(--radio-s); margin-top: 4px; }
+.btn.peligro { background: var(--mal); border-color: var(--mal); color: #fff; }
+.btn.peligro:hover { filter: brightness(.92); }
+.legal { padding-block: 48px 72px; }
+.legal-cuerpo { max-width: 72ch; display: grid; gap: 14px; }
+.legal-cuerpo h1 { margin-bottom: 4px; }
+.legal-cuerpo h2 { font-size: 26px; margin-top: 22px; }
+.legal-cuerpo ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.legal-fecha { font-family: var(--mono); font-size: 14px; color: var(--tinta-3); }
+.pie-legal-enlaces { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }

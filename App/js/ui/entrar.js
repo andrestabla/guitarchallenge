@@ -2,6 +2,7 @@
 import { h, vaciar } from './piezas.js';
 import { icono } from './iconos.js';
 import * as cuenta from '../cuenta.js';
+import * as P from '../progreso.js';
 
 const ico = (n, o) => h('span.ico-caja', { html: icono(n, o) });
 
@@ -43,6 +44,23 @@ export function vistaEntrar(destino) {
   return { el };
 }
 
+// Confirmación para borrar la cuenta, dentro del diálogo de la app
+function confirmarBorrado() {
+  const dlg = document.getElementById('dialogo');
+  const estado = h('p.dlg-estado', { role: 'status' });
+  const borrar = h('button.btn.peligro', { type: 'button', onclick: async () => {
+    borrar.disabled = true; estado.textContent = 'Borrando tu cuenta…';
+    const ok = await cuenta.borrarCuenta();
+    if (!ok) { borrar.disabled = false; estado.textContent = 'No se pudo borrar la cuenta. Inténtalo de nuevo en un momento.'; return; }
+    P.borrar(); dlg.close(); location.hash = '#/';
+  } }, 'Sí, borrar mi cuenta');
+  vaciar(dlg).append(h('form', { method: 'dialog' },
+    h('h2', '¿Borrar tu cuenta?'),
+    h('p', 'Se borran tu nombre, tu correo, tu foto y todo tu avance: púas, lecciones e insignias. No se puede deshacer. Si vuelves a entrar con Google, empezarás de cero.'),
+    estado, h('div.fila.fin', h('button.btn', { value: 'cancelar' }, 'Cancelar'), borrar)));
+  dlg.showModal();
+}
+
 // Botón de cuenta de la barra superior
 let menuAbierto = null;
 export function pintarCuenta(ranura, e) {
@@ -57,7 +75,8 @@ export function pintarCuenta(ranura, e) {
   const menu = h('div.cuenta-menu', { hidden: true, role: 'menu' },
     h('p.cuenta-quien', h('b', u.nombre || nombre), h('span', u.email)),
     h('a', { href: '#/ruta', role: 'menuitem' }, ico('ruta'), 'Mi ruta'),
-    h('button', { type: 'button', role: 'menuitem', onclick: async () => { cerrar(); await cuenta.salir(); location.hash = '#/'; } }, ico('salir'), 'Salir'));
+    h('button', { type: 'button', role: 'menuitem', onclick: async () => { cerrar(); await cuenta.salir(); location.hash = '#/'; } }, ico('salir'), 'Salir'),
+    h('button.cuenta-borrar', { type: 'button', role: 'menuitem', onclick: () => { cerrar(); confirmarBorrado(); } }, ico('cerrar'), 'Borrar mi cuenta'));
   const boton = h('button.cuenta-btn', { type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false', title: u.email }, avatar, h('span.solo-ancho', nombre));
   const cerrar = () => { menu.hidden = true; boton.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', fuera); };
   const fuera = ev => { if (!ranura.contains(ev.target)) cerrar(); };
