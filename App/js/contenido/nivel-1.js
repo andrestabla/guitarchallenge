@@ -259,12 +259,12 @@ export const NIVEL = {
         'Apretar la púa con fuerza: la mano se tensa y el golpe se atrasa. Aprieta lo justo.',
         'Adelantarse al clic: escúchalo y golpea con él, no antes.'
       ],
-      video: { titulo: 'Cómo agarrar la púa', minutos: 3, puntos: [
+      video: { titulo: 'La púa y la mano derecha', minutos: 3, puntos: [
         'Qué púa comprar para empezar.',
         'El agarre entre pulgar e índice, paso a paso.',
         'El golpe desde la muñeca.',
-        'Tocar con el clic a 60 ppm.'
-      ], url: null }
+        'Tocar con el clic a 60 ppm: cómo suena bien y cómo suena adelantado.'
+      ], url: 'https://youtu.be/e4QuIyl6ags' }
     },
     {
       id: '1.05',
