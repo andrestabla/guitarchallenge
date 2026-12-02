@@ -128,5 +128,5 @@ const ILUS = {
     ${etiqueta(400, 140, 410, 70, 'Mástil y diapasón')}
     ${etiqueta(560, 188, 560, 270, 'Boca', 'middle')}
     ${etiqueta(645, 130, 650, 40, 'Puente')}
-    ${etiqueta(700, 210, 720, 270, 'Caja', 'end')}` }
+    ${etiqueta(610, 218, 700, 270, 'Caja', 'end')}` }
 };
