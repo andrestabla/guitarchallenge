@@ -11,19 +11,27 @@
 // o se consulta a la pasarela con nuestras credenciales (PayPal, Mercado Pago, Wompi).
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { sql } from './bd.js';
+import { cargar, valor, ajuste, tieneAjuste, SITIO as sitioUrl, PLAN_CLAVES } from './ajustes.js';
+import { avisar } from './correo.js';
 
-export const LIBRES = 10;
-// Las libres son la 1.01 a la 1.10 (el orden de la ruta)
-export const esLibre = id => /^1\.(0[1-9]|10)$/.test(String(id));
-export const PLANES = {
-  mes:       { meses: 1,  usd: 5,  nombre: 'Mensual' },
-  trimestre: { meses: 3,  usd: 10, nombre: 'Tres meses' },
-  semestre:  { meses: 6,  usd: 18, nombre: 'Seis meses' },
-  anual:     { meses: 12, usd: 30, nombre: 'Un año' },
-};
-const ORDEN = Object.keys(PLANES);
-const SITIO = (process.env.SITIO_URL || 'https://www.guitarchallenge.org').replace(/\/+$/, '');
-const env = k => (process.env[k] || '').trim();
+// Los planes, las lecciones libres y los precios locales se editan en el panel (ajuste «planes»).
+// Las credenciales de las pasarelas vienen del panel (cifradas) o, si no están allí, de las variables de entorno.
+export let LIBRES = 10;
+export let PLANES = structuredClone(ajuste('planes').planes);
+// Las libres son las primeras LIBRES del nivel 1 (1.01 a 1.10 por omisión)
+export const esLibre = id => { const m = /^1\.(\d{2})$/.exec(String(id)); return !!m && Number(m[1]) >= 1 && Number(m[1]) <= LIBRES; };
+const ORDEN = PLAN_CLAVES;
+export async function prepararAportes() {
+  await cargar();
+  const p = ajuste('planes');
+  LIBRES = Math.max(0, Math.min(30, Math.round(Number(p.libres) || 0)));
+  PLANES = p.planes;
+  SITIO = sitioUrl();
+  return { libres: LIBRES, planes: PLANES };
+}
+const planActivo = k => !!PLANES[k] && PLANES[k].activo !== false;
+let SITIO = sitioUrl();
+const env = k => valor(k);
 
 // «mes=https://…,trimestre=…» → { mes: '…', trimestre: '…' }
 function mapa(valor) {
@@ -34,11 +42,12 @@ function mapa(valor) {
   }
   return out;
 }
-// Precios en moneda local para Mercado Pago y Wompi: PRECIOS_LOCALES="20000,40000,72000,120000" (mes, 3, 6, 12)
+// Precios en moneda local para Mercado Pago y Wompi: los del panel; si nunca se guardaron, PRECIOS_LOCALES del entorno
 function preciosLocales() {
-  const v = env('PRECIOS_LOCALES').split(',').map(x => Number(x.trim())).filter(x => x > 0);
-  const base = v.length === 4 ? v : [20000, 40000, 72000, 120000];
-  return Object.fromEntries(ORDEN.map((k, i) => [k, base[i]]));
+  const v = (process.env.PRECIOS_LOCALES || '').split(',').map(x => Number(x.trim())).filter(x => x > 0);
+  if (!tieneAjuste('planes') && v.length === 4) return Object.fromEntries(ORDEN.map((k, i) => [k, v[i]]));
+  const p = ajuste('planes').locales;
+  return Object.fromEntries(ORDEN.map(k => [k, Number(p?.[k]) > 0 ? Number(p[k]) : 20000]));
 }
 const MONEDA_MP = () => env('MP_MONEDA') || 'COP';
 
@@ -71,12 +80,17 @@ export async function accesoDe(usuarioId) {
 }
 
 async function guardar({ usuarioId, pasarela, externo, plan, estado, hasta, renueva, gestion }) {
+  const [antes] = await sql`SELECT estado, renueva FROM aportes WHERE pasarela = ${pasarela} AND externo = ${String(externo)}`;
   await sql`
     INSERT INTO aportes (usuario_id, pasarela, externo, plan, estado, hasta, renueva, gestion)
     VALUES (${usuarioId}::bigint, ${pasarela}, ${String(externo)}, ${plan}, ${estado}, ${hasta}, ${!!renueva}, ${gestion || null})
     ON CONFLICT (pasarela, externo) DO UPDATE
       SET estado = EXCLUDED.estado, hasta = EXCLUDED.hasta, renueva = EXCLUDED.renueva, plan = EXCLUDED.plan,
           gestion = COALESCE(EXCLUDED.gestion, aportes.gestion), actualizado = now()`;
+  // Mensajes: aporte nuevo confirmado, o renovación cancelada (sigue vigente hasta «hasta»)
+  const vars = { plan: PLANES[plan]?.nombre || plan, hasta, enlace: '/#/aportes' };
+  if (estado === 'activo' && antes?.estado !== 'activo') await avisar('aporte_confirmado', usuarioId, vars);
+  else if (estado === 'cancelado' && antes?.estado === 'activo') await avisar('aporte_cancelado', usuarioId, vars);
 }
 const existeUsuario = async id => /^\d+$/.test(String(id)) && (await sql`SELECT 1 FROM usuarios WHERE id = ${id}::bigint`).length > 0;
 const sumarMeses = (desde, meses) => { const d = new Date(desde); d.setMonth(d.getMonth() + meses); return d.toISOString(); };
@@ -84,7 +98,7 @@ const planPorMeses = m => ORDEN.find(k => PLANES[k].meses === Number(m)) || null
 
 // ---------- Iniciar un aporte: devuelve la URL a la que se lleva a la persona ----------
 export async function iniciar(pasarela, plan, usuario) {
-  if (!PLANES[plan]) throw Object.assign(new Error('Plan no válido'), { status: 400 });
+  if (!planActivo(plan)) throw Object.assign(new Error('Plan no válido'), { status: 400 });
   if (!pasarelas().some(p => p.id === pasarela)) throw Object.assign(new Error('Pasarela no disponible'), { status: 400 });
   const volver = `${SITIO}/?aporte=${pasarela}`;
   if (pasarela === 'lemonsqueezy') return lsIniciar(plan, usuario);

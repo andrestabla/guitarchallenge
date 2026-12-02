@@ -68,7 +68,7 @@ function avisoAporte() {
   if (!e.cargado || e.acceso?.activo || A.puedeVer('1.11')) return null;
   const libresHechas = LECCIONES.filter(l => A.esLibre(l.id) && P.de(l.id)).length;
   return h('div.ancho.aviso-ruta',
-    h('p', h('b', libresHechas >= A.LIBRES ? 'Terminaste el tramo libre.' : `Llevas ${libresHechas} de ${A.LIBRES} lecciones libres.`),
+    h('p', h('b', libresHechas >= A.estado().libres ? 'Terminaste el tramo libre.' : `Llevas ${libresHechas} de ${A.estado().libres} lecciones libres.`),
       ' Desde la 1.11 la ruta sigue con un aporte desde 2,50 USD al mes. Es un proyecto sin ánimo de lucro: tu aporte paga lo que cuesta mantenerlo.'),
     h('a.btn', { href: '#/aportes' }, 'Ver aportes'));
 }

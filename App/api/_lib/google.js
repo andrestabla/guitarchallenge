@@ -4,6 +4,8 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { sql, preparar, cuerpo, sinBD, fallo, metodoNoPermitido } from './bd.js';
 import { crearSesion, ponerCookie, origenValido, usuarioPublico } from './sesion.js';
+import { avisar } from './correo.js';
+import { cargar, permisosDe } from './ajustes.js';
 
 const EMISORES = ['accounts.google.com', 'https://accounts.google.com'];
 let clavesGoogle = null;
@@ -50,10 +52,14 @@ export function crearManejadorGoogle({ claves, clientId } = {}) {
         INSERT INTO usuarios (google_sub, email, nombre, foto) VALUES (${p.sub}, ${email}, ${nombre}, ${foto})
         ON CONFLICT (google_sub) DO UPDATE
           SET email = EXCLUDED.email, nombre = EXCLUDED.nombre, foto = EXCLUDED.foto, ultimo_ingreso = now()
-        RETURNING id, nombre, email, foto`;
+        RETURNING id, nombre, email, foto, rol, estado, (xmax = 0) AS nuevo`;
+      if (u.estado !== 'activo') return res.status(403).json({ error: 'Esta cuenta está suspendida. Escríbenos si crees que es un error.' });
       const token = await crearSesion(u.id);
       ponerCookie(req, res, token);
-      return res.status(200).json({ usuario: usuarioPublico(u) });
+      await cargar();
+      if (u.nuevo) await avisar('bienvenida', u.id, { enlace: '/#/ruta' });
+      const usuario = usuarioPublico(u);
+      return res.status(200).json({ usuario: { ...usuario, permisos: permisosDe(usuario.rol) } });
     } catch (e) { return fallo(res, 'auth/google', e); }
   };
 }

@@ -11,6 +11,7 @@ import * as P from './progreso.js';
 import * as cuenta from './cuenta.js';
 import * as A from './aportes.js';
 import { vistaAportes, vistaConAporte } from './ui/aportes.js';
+import { cargarIdentidad, registrarVisita } from './sitio.js';
 
 const sonido = new Sonido();
 window.gc = { sonido };              // a mano en la consola, para calibrar
@@ -118,7 +119,7 @@ async function vistaExterna(modulo, fn, resto) {
   catch (e) { console.error(e); return { el: h('div.ancho.vacio', h('h1', 'Muy pronto'), h('p', 'Esta sección todavía se está construyendo.')) }; }
 }
 // Lo que pide cuenta: la ruta, los niveles y las lecciones
-const PRIVADA = /^#\/(ruta|nivel|l)\b/;
+const PRIVADA = /^#\/(ruta|nivel|l|admin|profesor|clases|unirse)\b/;
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 function puedeEntrar() {
   const e = cuenta.estado();
@@ -150,6 +151,12 @@ async function ir() {
   } else if ((m = /^#\/aportes(\/listo)?$/.exec(hash))) {
     await cuenta.iniciar();
     seccion = 'aportes'; v = vistaAportes(m[1] || ''); document.title = 'Aportes · Guitar Challenge';
+  } else if ((m = /^#\/admin(?:\/([\w-]+))?(\/.*)?$/.exec(hash))) {
+    seccion = 'admin'; v = await vistaExterna('./ui/admin/panel.js', 'vistaAdmin', { seccion: m[1] || 'resumen', resto: m[2] || '' }); document.title = 'Administración · Guitar Challenge';
+  } else if ((m = /^#\/profesor(?:\/clase\/(\d+))?$/.exec(hash))) {
+    seccion = 'profesor'; v = await vistaExterna('./ui/profesor.js', 'vistaProfesor', m[1] || ''); document.title = 'Mis clases · Guitar Challenge';
+  } else if ((m = /^#\/(?:clases|unirse(?:\/([A-Za-z0-9]{4,12}))?)$/.exec(hash))) {
+    seccion = 'ruta'; v = await vistaExterna('./ui/profesor.js', 'vistaClases', m[1] || ''); document.title = 'Mis clases · Guitar Challenge';
   } else if (/^#\/afinador$/.test(hash)) {
     seccion = 'afinador'; v = await vistaExterna('./ui/afinador.js', 'vistaAfinador', ''); document.title = 'Afinador · Guitar Challenge';
   } else if (/^#\/entrar$/.test(hash)) {
@@ -160,8 +167,11 @@ async function ir() {
     v = vistaInicio(ctx); document.title = 'Guitar Challenge · Aprende guitarra a tu ritmo';
     if (/^#\/(preguntas|niveles-curso|como)$/.test(hash)) ancla = hash.slice(2);
   }
+  if (hash !== (location.hash || '#/')) return;          // cambió la ruta mientras se cargaba la vista
   vaciar(principal).append(v.el);
   desmontar = v.desmontar || null;
+  document.body.classList.toggle('en-admin', seccion === 'admin');
+  registrarVisita(hash);
   document.querySelectorAll('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.s === seccion ? 'page' : 'false'));
   pintarFuente();
   if (ancla) document.getElementById(ancla)?.scrollIntoView({ block: 'start' });
@@ -190,6 +200,7 @@ A.alCambiar(e => {
   const hs = location.hash, lec = /^#\/l\/([\d.]+)/.exec(hs);
   if ((/^#\/(ruta|nivel)/.test(hs) && (primera || cambio)) || (cambio && lec && !A.esLibre(lec[1]))) ir();
 });
+cargarIdentidad();
 if (/[?&]aporte=/.test(location.search)) A.volverDePasarela();   // deja la URL en #/aportes/listo antes de pintar
 ir();
 cuenta.iniciar();

@@ -1,7 +1,7 @@
 // Avisos de las pasarelas (webhooks): POST /api/aportes/aviso?pasarela=lemonsqueezy|paypal|mercadopago|wompi
 // Lemon Squeezy firma el cuerpo; con las demás se consulta a la pasarela antes de dar acceso.
 import { sql, preparar, sinBD, fallo } from '../_lib/bd.js';
-import { aviso } from '../_lib/aportes.js';
+import { aviso, prepararAportes } from '../_lib/aportes.js';
 
 export const config = { api: { bodyParser: false } };     // la firma se calcula sobre el cuerpo tal cual llegó
 
@@ -25,7 +25,7 @@ export default async function handler(req, res) {
   const pasarela = String(req.query?.pasarela || '');
   if (!['lemonsqueezy', 'paypal', 'mercadopago', 'wompi'].includes(pasarela)) return res.status(404).json({ error: 'Pasarela desconocida' });
   try {
-    await preparar();
+    await preparar(); await prepararAportes();
     const ok = await aviso(pasarela, req, req.method === 'POST' ? await cuerpoCrudo(req) : Buffer.from(''));
     return ok ? res.status(200).json({ ok: true }) : res.status(400).json({ error: 'Aviso no válido' });
   } catch (e) { return fallo(res, `aviso ${pasarela}`, e); }

@@ -7,7 +7,8 @@
 import * as cuenta from './cuenta.js';
 
 export const LIBRES = 10;
-export const esLibre = id => /^1\.(0[1-9]|10)$/.test(String(id));
+let libres = LIBRES;
+export const esLibre = id => { const m = /^1\.(\d{2})$/.exec(String(id)); return !!m && Number(m[1]) >= 1 && Number(m[1]) <= libres; };
 
 let est = { cargado: false, libres: LIBRES, planes: null, pasarelas: [], acceso: null };
 let pedido = null, de = undefined;
@@ -19,6 +20,8 @@ export const alCambiar = fn => { oyentes.add(fn); return () => oyentes.delete(fn
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 export function puedeVer(id) {
   if (esLibre(id) || est.acceso?.activo) return true;
+  const u = cuenta.estado().usuario;
+  if (u && (u.rol === 'admin' || (u.rol === 'profesor' && u.permisos?.ruta_completa))) return true;
   if (est.cargado && !est.pasarelas.length) return true;   // mientras no haya ninguna forma de pago activa, la ruta sigue abierta
   return local && !cuenta.estado().configurado;      // en el equipo de desarrollo, sin cuentas, todo abierto
 }
@@ -30,7 +33,7 @@ export function cargar(forzar = false) {
   return (pedido = (async () => {
     try {
       const r = await fetch('/api/aportes', { credentials: 'same-origin', headers: { accept: 'application/json' } });
-      if (r.ok) { const d = await r.json(); poner({ cargado: true, libres: d.libres ?? LIBRES, planes: d.planes, pasarelas: d.pasarelas || [], acceso: d.acceso }); }
+      if (r.ok) { const d = await r.json(); libres = Number.isInteger(d.libres) ? d.libres : LIBRES; poner({ cargado: true, libres: d.libres ?? LIBRES, planes: d.planes, pasarelas: d.pasarelas || [], acceso: d.acceso }); }
       else poner({ cargado: true });
     } catch { poner({ cargado: true }); }
     return est;

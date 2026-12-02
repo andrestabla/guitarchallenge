@@ -4,6 +4,7 @@ import { icono } from './iconos.js';
 import * as cuenta from '../cuenta.js';
 import * as P from '../progreso.js';
 import * as A from '../aportes.js';
+import { notis } from '../sitio.js';
 
 const ico = (n, o) => h('span.ico-caja', { html: icono(n, o) });
 
@@ -78,9 +79,12 @@ export function pintarCuenta(ranura, e) {
   const u = e.usuario, nombre = (u.nombre || u.email || '').split(' ')[0];
   const avatar = u.foto ? h('img', { src: u.foto, alt: '', width: 28, height: 28, referrerpolicy: 'no-referrer' }) : h('span.inicial', nombre.slice(0, 1).toUpperCase());
   const menu = h('div.cuenta-menu', { hidden: true, role: 'menu' },
-    h('p.cuenta-quien', h('b', u.nombre || nombre), h('span', u.email)),
+    h('p.cuenta-quien', h('b', u.nombre || nombre), h('span', u.email), u.rol !== 'estudiante' ? h('span.chip.cuenta-rol', u.rol === 'admin' ? 'Administración' : 'Profesor') : null),
     h('a', { href: '#/ruta', role: 'menuitem' }, ico('ruta'), 'Mi ruta'),
     h('a', { href: '#/aportes', role: 'menuitem' }, ico('gratis'), 'Mis aportes'),
+    u.rol === 'admin' || u.rol === 'profesor' ? h('a', { href: '#/profesor', role: 'menuitem' }, ico('clases'), 'Mis clases')
+      : h('a', { href: '#/clases', role: 'menuitem' }, ico('clases'), 'Mis clases'),
+    u.rol === 'admin' ? h('a.cuenta-admin', { href: '#/admin', role: 'menuitem' }, ico('panel'), 'Administración') : null,
     h('button', { type: 'button', role: 'menuitem', onclick: async () => { cerrar(); await cuenta.salir(); location.hash = '#/'; } }, ico('salir'), 'Salir'),
     h('button.cuenta-borrar', { type: 'button', role: 'menuitem', onclick: () => { cerrar(); confirmarBorrado(); } }, ico('cerrar'), 'Borrar mi cuenta'));
   const boton = h('button.cuenta-btn', { type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false', title: u.email }, avatar, h('span.solo-ancho', nombre));
@@ -92,5 +96,37 @@ export function pintarCuenta(ranura, e) {
     setTimeout(() => document.addEventListener('click', fuera));
   });
   menu.addEventListener('click', ev => { if (ev.target.closest('a')) cerrar(); });
-  ranura.append(boton, menu);
+  ranura.append(campana(), boton, menu);
+}
+
+// Campana de notificaciones
+let quitarCampana = null;
+function campana() {
+  quitarCampana?.();
+  const contador = h('span.campana-n', { hidden: true });
+  const lista = h('div.campana-lista');
+  const panel = h('div.campana-panel', { hidden: true, role: 'dialog', 'aria-label': 'Notificaciones' },
+    h('div.campana-cab', h('b', 'Notificaciones'), h('button.btn.mini.suave', { type: 'button', onclick: () => notis.leer('todas') }, 'Marcar todo como leído')), lista);
+  const boton = h('button.btn-tema.campana-btn', { type: 'button', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-label': 'Notificaciones', title: 'Notificaciones' }, ico('campana'), contador);
+  const fecha = d => { const s = (Date.now() - new Date(d)) / 1000; return s < 3600 ? `hace ${Math.max(1, Math.round(s / 60))} min` : s < 86400 ? `hace ${Math.round(s / 3600)} h` : new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short' }).format(new Date(d)); };
+  const pintar = e => {
+    contador.hidden = !e.sinLeer; contador.textContent = e.sinLeer > 9 ? '9+' : String(e.sinLeer);
+    boton.setAttribute('aria-label', e.sinLeer ? `Notificaciones, ${e.sinLeer} sin leer` : 'Notificaciones');
+    vaciar(lista).append(...(e.lista.length ? e.lista.map(n => {
+      const enlace = n.enlace ? n.enlace.replace(/^\/(?=#)/, '') : null;
+      return h(enlace ? 'a.campana-item' : 'div.campana-item', { href: enlace, class: n.leida ? '' : 'nueva', onclick: () => { if (!n.leida) notis.leer([n.id]); if (enlace) cerrar(); } },
+        h('b', n.titulo), n.cuerpo ? h('span.campana-txt', n.cuerpo.length > 220 ? n.cuerpo.slice(0, 220) + '…' : n.cuerpo) : null,
+        h('span.campana-meta', [n.de, fecha(n.creada)].filter(Boolean).join(' · ')));
+    }) : [h('p.nota.campana-vacia', 'No tienes notificaciones. Aquí verás los mensajes de tus profesores y de Guitar Challenge.')]));
+  };
+  const cerrar = () => { panel.hidden = true; boton.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', fuera); };
+  const fuera = ev => { if (!panel.contains(ev.target) && !boton.contains(ev.target)) cerrar(); };
+  boton.addEventListener('click', () => {
+    if (!panel.hidden) return cerrar();
+    menuAbierto?.(); panel.hidden = false; boton.setAttribute('aria-expanded', 'true'); notis.cargar();
+    setTimeout(() => document.addEventListener('click', fuera));
+  });
+  pintar(notis.estado());
+  quitarCampana = notis.alCambiar(pintar);
+  return h('span.campana', boton, panel);
 }

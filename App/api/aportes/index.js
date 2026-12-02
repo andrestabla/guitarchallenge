@@ -4,18 +4,25 @@
 //   POST /api/aportes { accion: 'confirmar', pasarela, id } → { acceso }   al volver de la pasarela
 import { sql, preparar, cuerpo, sinBD, fallo, metodoNoPermitido } from '../_lib/bd.js';
 import { usuarioDeSesion, origenValido } from '../_lib/sesion.js';
-import { LIBRES, PLANES, pasarelas, accesoDe, iniciar, confirmar } from '../_lib/aportes.js';
+import { pasarelas, accesoDe, iniciar, confirmar, prepararAportes } from '../_lib/aportes.js';
+import { verTodaLaRuta } from '../_lib/ajustes.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'GET' && req.method !== 'POST') return metodoNoPermitido(res, 'GET, POST');
   if (req.method === 'POST' && !origenValido(req)) return res.status(403).json({ error: 'Origen no permitido' });
-  const base = { libres: LIBRES, planes: PLANES, pasarelas: pasarelas() };
-  if (!sql) return req.method === 'GET' ? res.status(200).json({ ...base, acceso: null }) : sinBD(res);
+  if (!sql) return req.method === 'GET' ? res.status(200).json({ libres: 10, planes: {}, pasarelas: [], acceso: null }) : sinBD(res);
   try {
     await preparar();
+    const p = await prepararAportes();
+    const planes = Object.fromEntries(Object.entries(p.planes).filter(([, x]) => x.activo !== false));
+    const base = { libres: p.libres, planes, pasarelas: pasarelas() };
     const usuario = await usuarioDeSesion(req);
-    if (req.method === 'GET') return res.status(200).json({ ...base, acceso: usuario ? await accesoDe(usuario.id) : null });
+    if (req.method === 'GET') {
+      const acceso = usuario ? await accesoDe(usuario.id) : null;
+      if (acceso && !acceso.activo && verTodaLaRuta(usuario)) Object.assign(acceso, { activo: true, equipo: true });
+      return res.status(200).json({ ...base, acceso });
+    }
     if (!usuario) return res.status(401).json({ error: 'Entra con Google para hacer tu aporte' });
     const b = cuerpo(req) || {};
     if (b.accion === 'iniciar') {

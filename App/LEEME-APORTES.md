@@ -9,12 +9,20 @@ Las lecciones 1.01 a 1.10 son libres. Desde la 1.11 se necesita un aporte vigent
 | Seis meses  | 18 USD | `semestre`    |
 | Un año      | 30 USD | `anual`       |
 
-Cada pasarela aparece en `#/aportes` **solo cuando sus variables están puestas en Vercel**
-(proyecto `guitarchallenge`, entornos Production y Preview). Mientras no haya ninguna, la página dice
-«Las formas de pago se están activando» y **toda la ruta sigue abierta**: el bloqueo desde la 1.11
-empieza solo cuando hay al menos una forma de pago activa.
+**Lo más sencillo: configurarlas desde el panel.** Entra a `#/admin/integraciones` con una cuenta de
+administración, pega las credenciales de cada pasarela, guarda y pulsa «Probar conexión». Los secretos
+se guardan cifrados (AES-256-GCM con `CLAVE_CIFRADO`) y se aplican en menos de un minuto, sin volver a
+desplegar. Ahí mismo está la dirección de avisos (webhook) de cada pasarela, con botón para copiarla.
+Los valores en USD y en pesos, el nombre de cada plan, cuáles se ofrecen y cuántas lecciones son
+libres se cambian en `#/admin/planes`.
 
-Después de poner o cambiar variables hay que volver a desplegar (Vercel → Deployments → Redeploy).
+También sirven las variables de entorno de Vercel (proyecto `guitarchallenge`, entornos Production y
+Preview): lo guardado en el panel tiene prioridad, y si el panel está vacío se usa la variable. Con
+variables hay que volver a desplegar después de cambiarlas.
+
+Cada pasarela aparece en `#/aportes` **solo cuando está configurada**. Mientras no haya ninguna, la
+página dice «Las formas de pago se están activando» y **toda la ruta sigue abierta**: el bloqueo desde
+la 1.11 empieza solo cuando hay al menos una forma de pago activa.
 
 El acceso nunca se decide con lo que diga el navegador: o el aviso llega firmado (Lemon Squeezy) o el
 servidor consulta la pasarela con nuestras credenciales (PayPal, Mercado Pago, Wompi).

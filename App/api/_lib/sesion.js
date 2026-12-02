@@ -49,16 +49,17 @@ export async function crearSesion(usuarioId) {
   return token;
 }
 
-const publico = f => ({ id: String(f.id), nombre: f.nombre, email: f.email, foto: f.foto || null });
+export const ROLES = ['estudiante', 'profesor', 'admin'];
+const publico = f => ({ id: String(f.id), nombre: f.nombre, email: f.email, foto: f.foto || null, rol: ROLES.includes(f.rol) ? f.rol : 'estudiante' });
 
-// Usuario de la sesión de esta petición, o null
+// Usuario de la sesión de esta petición, o null. Una cuenta suspendida no tiene sesión.
 export async function usuarioDeSesion(req) {
   const token = leerCookies(req)[COOKIE];
   if (!token || !TOKEN.test(token)) return null;
   await preparar();
   const [f] = await sql`
-    SELECT u.id, u.nombre, u.email, u.foto FROM sesiones s JOIN usuarios u ON u.id = s.usuario_id
-    WHERE s.token_hash = ${hash(token)} AND s.expira > now()`;
+    SELECT u.id, u.nombre, u.email, u.foto, u.rol FROM sesiones s JOIN usuarios u ON u.id = s.usuario_id
+    WHERE s.token_hash = ${hash(token)} AND s.expira > now() AND u.estado = 'activo'`;
   return f ? publico(f) : null;
 }
 

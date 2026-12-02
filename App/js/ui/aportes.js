@@ -7,8 +7,10 @@ import * as A from '../aportes.js';
 
 const ico = (n, o) => h('span.ico-caja', { html: icono(n, o) });
 const ORDEN = ['mes', 'trimestre', 'semestre', 'anual'];
-const PLANES = { mes: { meses: 1, usd: 5, nombre: 'Mensual' }, trimestre: { meses: 3, usd: 10, nombre: 'Tres meses' },
+const BASE = { mes: { meses: 1, usd: 5, nombre: 'Mensual' }, trimestre: { meses: 3, usd: 10, nombre: 'Tres meses' },
   semestre: { meses: 6, usd: 18, nombre: 'Seis meses' }, anual: { meses: 12, usd: 30, nombre: 'Un año' } };
+// Los planes vienen del servidor (editables en el panel); BASE es solo para pintar antes de que respondan
+const planes = () => A.estado().planes || BASE;
 const CADA = { mes: 'cada mes', trimestre: 'cada tres meses', semestre: 'cada seis meses', anual: 'cada año' };
 
 const dinero = (n, moneda) => moneda === 'USD'
@@ -17,7 +19,7 @@ const dinero = (n, moneda) => moneda === 'USD'
 const fecha = iso => new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
 
 function tarjetaPlan(k, elegido, alElegir) {
-  const p = PLANES[k], porMes = p.usd / p.meses, ahorro = Math.round((1 - porMes / 5) * 100);
+  const P = planes(), p = P[k], base = (P.mes || BASE.mes).usd, porMes = p.usd / p.meses, ahorro = Math.round((1 - porMes / base) * 100);
   return h('button.plan' + (k === elegido ? '.elegido' : ''), { type: 'button', 'aria-pressed': String(k === elegido), onclick: () => alElegir(k) },
     h('span.plan-nombre', p.nombre),
     h('span.plan-precio', h('b', `${p.usd}`), h('small', ' USD')),
@@ -32,7 +34,9 @@ function selector() {
   const pintar = () => {
     const e = A.estado(), u = cuenta.estado().usuario;
     vaciar(el);
-    el.append(h('div.planes', { role: 'group', 'aria-label': 'Planes de aporte' }, ORDEN.map(k => tarjetaPlan(k, plan, x => { plan = x; pintar(); }))));
+    const visibles = ORDEN.filter(k => planes()[k]);
+    if (!visibles.includes(plan)) plan = visibles.at(-1) || 'anual';
+    el.append(h('div.planes', { role: 'group', 'aria-label': 'Planes de aporte' }, visibles.map(k => tarjetaPlan(k, plan, x => { plan = x; pintar(); }))));
     if (e.acceso?.activo) {
       el.append(estadoActivo(e.acceso));
       return;
@@ -48,7 +52,7 @@ function selector() {
     }
     const estadoTxt = h('p.nota', { role: 'status' });
     el.append(h('div.aporte-paso',
-      h('p', h('b', `Aporte ${PLANES[plan].nombre.toLowerCase()}.`), ' Elige cómo pagar:'),
+      h('p', h('b', `Aporte ${planes()[plan].nombre.toLowerCase()}.`), ' Elige cómo pagar:'),
       h('div.pasarelas', e.pasarelas.map(p => h('button.btn.pasarela', { type: 'button', disabled: ocupado, onclick: async () => {
         ocupado = true; estadoTxt.textContent = `Abriendo ${p.nombre}…`;
         try { await A.iniciar(p.id, plan); }
@@ -67,6 +71,8 @@ function selector() {
 }
 
 function estadoActivo(a) {
+  if (a.equipo) return h('div.aporte-activo', ico('check'), h('div', h('p', h('b', 'Tienes toda la ruta abierta.'), ' Como parte del equipo de Guitar Challenge no necesitas aportar.')));
+  if (a.pasarela === 'cortesia') return h('div.aporte-activo', ico('check'), h('div', h('p', h('b', 'Tienes acceso de cortesía.'), ' Toda la ruta está abierta para ti.'), a.hasta ? h('p.nota', `Vigente hasta el ${fecha(a.hasta)}.`) : null));
   return h('div.aporte-activo',
     ico('check'),
     h('div',

@@ -51,7 +51,142 @@ export const preparar = () => (tablasListas ??= (async () => {
       UNIQUE (pasarela, externo)
     )`;
   await sql`CREATE INDEX IF NOT EXISTS aportes_usuario ON aportes (usuario_id)`;
+
+  // ---------- Roles y administración ----------
+  // rol: estudiante | profesor | admin · estado: activo | suspendido · correos: acepta mensajes masivos
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS rol text NOT NULL DEFAULT 'estudiante'`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS estado text NOT NULL DEFAULT 'activo'`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS correos boolean NOT NULL DEFAULT true`;
+  await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS notas text`;
+  await sql`ALTER TABLE aportes ADD COLUMN IF NOT EXISTS aviso_vence timestamptz`;
+  // Ajustes del sitio (identidad, planes, permisos, videos…) como JSON por clave
+  await sql`
+    CREATE TABLE IF NOT EXISTS ajustes (
+      clave       text        PRIMARY KEY,
+      valor       jsonb       NOT NULL,
+      actualizado timestamptz NOT NULL DEFAULT now(),
+      por         bigint
+    )`;
+  // Integraciones: valores públicos en claro y secretos cifrados con AES-256-GCM (CLAVE_CIFRADO)
+  await sql`
+    CREATE TABLE IF NOT EXISTS integraciones (
+      id          text        PRIMARY KEY,
+      publicos    jsonb       NOT NULL DEFAULT '{}',
+      secretos    text,
+      probado     timestamptz,
+      resultado   text,
+      ok          boolean,
+      actualizado timestamptz NOT NULL DEFAULT now()
+    )`;
+  // Plantillas de mensajes (correo y notificación en la app)
+  await sql`
+    CREATE TABLE IF NOT EXISTS plantillas (
+      id          text        PRIMARY KEY,
+      nombre      text        NOT NULL,
+      asunto      text        NOT NULL,
+      cuerpo      text        NOT NULL,
+      canal       text        NOT NULL DEFAULT 'ambos',
+      activa      boolean     NOT NULL DEFAULT true,
+      sistema     boolean     NOT NULL DEFAULT false,
+      actualizado timestamptz NOT NULL DEFAULT now()
+    )`;
+  // Lotes (envíos masivos) y cada envío de correo con su estado según los avisos de SES
+  await sql`
+    CREATE TABLE IF NOT EXISTS lotes (
+      id        bigserial   PRIMARY KEY,
+      asunto    text        NOT NULL,
+      plantilla text,
+      segmento  jsonb       NOT NULL DEFAULT '{}',
+      cuerpo    text        NOT NULL DEFAULT '',
+      canal     text        NOT NULL DEFAULT 'correo',
+      total     integer     NOT NULL DEFAULT 0,
+      por       bigint,
+      creado    timestamptz NOT NULL DEFAULT now()
+    )`;
+  await sql`
+    CREATE TABLE IF NOT EXISTS envios (
+      id          bigserial   PRIMARY KEY,
+      lote_id     bigint      REFERENCES lotes(id) ON DELETE SET NULL,
+      plantilla   text,
+      usuario_id  bigint      REFERENCES usuarios(id) ON DELETE SET NULL,
+      destino     text        NOT NULL,
+      asunto      text        NOT NULL,
+      estado      text        NOT NULL DEFAULT 'en_cola',
+      mensaje_id  text,
+      detalle     text,
+      creado      timestamptz NOT NULL DEFAULT now(),
+      actualizado timestamptz NOT NULL DEFAULT now()
+    )`;
+  await sql`CREATE INDEX IF NOT EXISTS envios_mensaje ON envios (mensaje_id)`;
+  await sql`CREATE INDEX IF NOT EXISTS envios_creado ON envios (creado DESC)`;
+  // Notificaciones dentro de la app
+  await sql`
+    CREATE TABLE IF NOT EXISTS notificaciones (
+      id         bigserial   PRIMARY KEY,
+      usuario_id bigint      NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+      titulo     text        NOT NULL,
+      cuerpo     text        NOT NULL DEFAULT '',
+      enlace     text,
+      de         text,
+      leida      timestamptz,
+      creada     timestamptz NOT NULL DEFAULT now()
+    )`;
+  await sql`CREATE INDEX IF NOT EXISTS notificaciones_usuario ON notificaciones (usuario_id, creada DESC)`;
+  // Clases de profesores
+  await sql`
+    CREATE TABLE IF NOT EXISTS clases (
+      id          bigserial   PRIMARY KEY,
+      profesor_id bigint      NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+      nombre      text        NOT NULL,
+      codigo      text        NOT NULL UNIQUE,
+      creada      timestamptz NOT NULL DEFAULT now()
+    )`;
+  await sql`
+    CREATE TABLE IF NOT EXISTS clase_miembros (
+      clase_id   bigint      NOT NULL REFERENCES clases(id) ON DELETE CASCADE,
+      usuario_id bigint      NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+      unida      timestamptz NOT NULL DEFAULT now(),
+      PRIMARY KEY (clase_id, usuario_id)
+    )`;
+  // Analítica propia, sin cookies: visitante = hash diario e irreversible de IP + navegador
+  await sql`
+    CREATE TABLE IF NOT EXISTS visitas (
+      id         bigserial   PRIMARY KEY,
+      fecha      timestamptz NOT NULL DEFAULT now(),
+      ruta       text        NOT NULL,
+      visitante  text        NOT NULL,
+      usuario_id bigint      REFERENCES usuarios(id) ON DELETE SET NULL,
+      referente  text,
+      dispositivo text,
+      pais       text
+    )`;
+  await sql`CREATE INDEX IF NOT EXISTS visitas_fecha ON visitas (fecha)`;
+  // Política de privacidad y condiciones: versiones publicadas
+  await sql`
+    CREATE TABLE IF NOT EXISTS documentos (
+      id        bigserial   PRIMARY KEY,
+      tipo      text        NOT NULL,
+      contenido text        NOT NULL,
+      vigente   date        NOT NULL,
+      nota      text,
+      por       bigint,
+      creado    timestamptz NOT NULL DEFAULT now()
+    )`;
+  // Bitácora de acciones de administración
+  await sql`
+    CREATE TABLE IF NOT EXISTS bitacora (
+      id         bigserial   PRIMARY KEY,
+      usuario_id bigint,
+      accion     text        NOT NULL,
+      detalle    jsonb,
+      fecha      timestamptz NOT NULL DEFAULT now()
+    )`;
 })().catch(e => { tablasListas = null; throw e; }));
+
+export async function anotar(usuarioId, accion, detalle = null) {
+  try { await sql`INSERT INTO bitacora (usuario_id, accion, detalle) VALUES (${usuarioId ?? null}, ${accion}, ${detalle ? JSON.stringify(detalle) : null}::jsonb)`; }
+  catch (e) { console.error('bitacora', e); }
+}
 
 // Cuerpo JSON de la petición (Vercel ya lo entrega parseado si llega como application/json)
 export function cuerpo(req) {

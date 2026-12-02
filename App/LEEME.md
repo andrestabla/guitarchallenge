@@ -38,3 +38,24 @@ node pruebas/probar-voicings.mjs     # formas de acordes del buscador
   - Los patrones de rasgueo no tienen swing.
   - No se validan acentos ni volumen.
   - El comprobador de canción no tiene en cuenta la cejilla.
+
+## Roles y panel de administración
+
+Hay tres roles: **estudiante** (toda cuenta nueva), **profesor** y **administración**.
+
+- `#/admin` es el panel: resumen y analítica propia sin cookies, usuarios (rol, suspensión, cortesías,
+  mensajes, notas), mensajes (plantillas con la marca, envíos a grupos y reportes de entrega), planes,
+  identidad (colores, logo, pie, aviso global), integraciones (Amazon SES, OpenAI, S3, YouTube Data API y
+  las cuatro pasarelas), textos legales con versiones, permisos por rol y bitácora.
+- La primera cuenta de administración se activa en `#/admin` con el código de la variable
+  `CODIGO_ADMIN`. Funciona solo mientras no exista ninguna; después los roles se asignan en Usuarios.
+- `#/profesor` es la vista del profesor: clases con un código de seis letras, avance de cada estudiante
+  y mensajes a la clase. Los estudiantes se unen en `#/clases` o con el enlace `#/unirse/CÓDIGO`.
+
+Variables del servidor para esto: `CLAVE_CIFRADO` (32 bytes en base64; cifra los secretos del panel y
+firma los enlaces para darse de baja), `CODIGO_ADMIN` y `CRON_SECRET` (protege la tarea diaria
+`/api/sitio?r=tarea`, que avisa de aportes por vencer y termina los envíos pendientes).
+
+El correo sale por Amazon SES desde `guitarchallenge.org` (DKIM y MAIL FROM `correo.guitarchallenge.org`).
+Las entregas, rebotes y quejas llegan por SNS a `/api/correo/eventos` y alimentan los reportes.
+

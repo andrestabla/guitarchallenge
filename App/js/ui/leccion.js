@@ -6,6 +6,7 @@ import { reproducir } from './reproductor.js';
 import { montarReto, necesitaSonido, NOMBRE_COMPROBADOR } from './retos/index.js';
 import { nivel, bloqueDe, siguiente, anterior, retoPara, LECCIONES } from '../contenido/indice.js';
 import * as P from '../progreso.js';
+import { videoDe } from '../sitio.js';
 
 export const MOMENTOS = [['ensena', 'Se enseña'], ['muestra', 'Se muestra'], ['practica', 'Se practica'], ['valida', 'Se valida']];
 
@@ -38,9 +39,10 @@ function bloqueEnsena(b, ctx) {
   }
 }
 
-function tarjetaVideo(v) {
+function tarjetaVideo(v, lec) {
   if (!v) return null;
-  const id = v.url && (/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/.exec(v.url) || [])[1];
+  // El video asignado desde el panel (Integraciones → YouTube) manda sobre el del contenido
+  const id = videoDe(lec) || (v.url && (/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/.exec(v.url) || [])[1]);
   return h('section.video.panel',
     id ? h('div.video-marco', h('iframe', { src: `https://www.youtube-nocookie.com/embed/${id}`, title: v.titulo, allow: 'accelerometer; encrypted-media; picture-in-picture', allowfullscreen: true, loading: 'lazy' }))
       : h('div.video-pendiente', { html: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="M20 18v12l10-6z"/></svg>' }, h('span', 'Video en preparación')),
@@ -80,7 +82,7 @@ export function vistaLeccion(l, momento, ctx) {
         } }));
     }
   }
-  if (momento === 'ensena' || momento === 'muestra') lateral.append(tarjetaVideo(l.video));
+  if (momento === 'ensena' || momento === 'muestra') lateral.append(tarjetaVideo(l.video, l.id));
   lateral.append(h('section.errores.panel', h('h3', 'Errores frecuentes'), h('ul', l.errores.map(e => texto('li', e)))));
 
   const ant = anterior(l.id), sig = siguiente(l.id);
