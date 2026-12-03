@@ -4,7 +4,11 @@
 //   await capa()                         → { v, filas }   (lo que lee la app al arrancar)
 //   limpiarLeccion(d) / limpiarNivel(d)  → datos validados o error 400
 //   await guardar(clave, { nivel, origen, estado, orden, datos, nota }, por)
+//
+// De una lección o un nivel del código se guarda solo lo que el panel cambió (campo por campo, ver soloCambios):
+// así los campos que no se tocaron siguen recibiendo las mejoras del código. Las lecciones nuevas se guardan enteras.
 import { sql } from './bd.js';
+import { BASE } from '../../js/contenido/indice.js';
 
 const error = (status, msg) => Object.assign(new Error(msg), { status });
 export const ESTADOS = ['publicada', 'oculta', 'eliminada'];
@@ -76,7 +80,9 @@ export function limpiarLeccion(d) {
     const minimo = Number(r.minimo);
     if (!(Number.isInteger(minimo) && minimo >= 1 && minimo <= items.length)) throw error(400, `El mínimo de aciertos va de 1 a ${items.length}`);
   }
-  const v = d.video && typeof d.video === 'object' ? d.video : null;
+  let v = d.video && typeof d.video === 'object' ? d.video : null;
+  // Una ficha de video vacía (sin dirección, título ni puntos) es lo mismo que no tener video
+  if (v && !v.url && !String(v.titulo || '').trim() && !(Array.isArray(v.puntos) && v.puntos.some(x => String(x || '').trim()))) v = null;
   const url = v?.url ? txt(v.url, 300, 'la dirección del video') : '';
   if (url && !/^https:\/\/(www\.)?(youtube\.com|youtu\.be|youtube-nocookie\.com)\//.test(url)) throw error(400, 'El video debe ser una dirección de YouTube');
   return {
@@ -110,6 +116,31 @@ export function limpiarNivel(d) {
   return { insignia: txt(d.insignia, 60, 'la insignia', true), lema: txt(d.lema, 80, 'el lema', true), descripcion: txt(d.descripcion, 600, 'la descripción', true), semanas, bloques };
 }
 
+// JSON con las claves ordenadas: dos objetos iguales dan el mismo texto aunque sus claves vengan en otro orden
+const canon = v => JSON.stringify(v ?? null, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(c => [c, x[c]])) : x));
+function original(clave) {
+  if (/^l:/.test(clave)) {
+    const l = BASE.flatMap(n => n.lecciones).find(x => x.id === clave.slice(2));
+    if (!l) return null;
+    const { id, ...d } = l;
+    try { return limpiarLeccion(d); } catch { return d; }
+  }
+  if (/^n:[1-4]$/.test(clave)) {
+    const { insignia, lema, descripcion, semanas, bloques } = BASE[Number(clave.slice(2)) - 1];
+    try { return limpiarNivel({ insignia, lema, descripcion, semanas, bloques }); } catch { return { insignia, lema, descripcion, semanas, bloques }; }
+  }
+  return null;
+}
+// De una lección o un nivel del código, deja solo los campos distintos del original (null si no cambió nada).
+// Un campo que el original tiene y los datos no traen se guarda como null, para que la capa lo quite.
+export function soloCambios(clave, datos) {
+  const o = datos && original(clave);
+  if (!o) return datos;
+  const out = {};
+  for (const k of new Set([...Object.keys(o), ...Object.keys(datos)])) if (canon(datos[k]) !== canon(o[k])) out[k] = datos[k] ?? null;
+  return Object.keys(out).length ? out : null;
+}
+
 export async function capa() {
   const filas = await sql`SELECT clave, nivel, origen, estado, orden, datos, extract(epoch FROM actualizado)::float AS t FROM contenido`;
   return {
@@ -120,6 +151,7 @@ export async function capa() {
 
 export async function guardar(clave, { nivel, origen = 'base', estado = 'publicada', orden = null, datos = null, nota = null }, por) {
   if (!ESTADOS.includes(estado)) throw error(400, 'Estado desconocido');
+  if (origen === 'base') datos = soloCambios(clave, datos);
   await sql`INSERT INTO contenido (clave, nivel, origen, estado, orden, datos, por, actualizado)
     VALUES (${clave}, ${nivel}, ${origen}, ${estado}, ${orden}, ${datos ? JSON.stringify(datos) : null}::jsonb, ${por}, now())
     ON CONFLICT (clave) DO UPDATE SET nivel = EXCLUDED.nivel, estado = EXCLUDED.estado, orden = coalesce(EXCLUDED.orden, contenido.orden),

@@ -54,6 +54,9 @@ const leerArchivo = (f, comoTexto) => new Promise((ok, mal) => { const r = new F
 let filas = [];
 const niveles = () => BASE.map(b => armarNivel(b, filas));
 const filaDe = clave => filas.find(f => f.clave === clave);
+// Campos de una lección del código que el panel cambió (el resto sigue al código)
+const CAMPO = { titulo: 'título', objetivo: 'objetivo', minutos: 'minutos', bloque: 'bloque', ensena: 'Se enseña', muestra: 'Se muestra', practica: 'Se practica', reto: 'reto', errores: 'errores frecuentes', video: 'video', insignia: 'insignia' };
+const camposEditados = id => { const d = filaDe(`l:${id}`)?.datos; const k = d ? Object.keys(d).map(x => CAMPO[x] || x) : []; return k.length ? ` (${k.join(', ')})` : ''; };
 async function traer() { filas = (await pedir(API('contenido'))).filas; }
 async function tras(r) { if (r?.filas) filas = r.filas; await capa.cargar({ fresca: true }); return r; }
 function siguienteId(n, extra = new Set()) {
@@ -508,7 +511,7 @@ function editorLeccion({ id, nivel: nNueva, desde }) {
     salida);
 
   const el = h('div',
-    cabecera(esNueva ? `Nueva lección ${lid}` : `Lección ${lid}`, esNueva ? `Nivel ${n} · ${nv.insignia}. Entra oculta: publícala cuando esté lista.` : `Nivel ${n} · ${nv.insignia}${actual.origen === 'nueva' ? ' · lección nueva' : actual.editada ? ' · editada desde el panel' : ' · texto original del código'}${libre ? ' · libre' : ''}`,
+    cabecera(esNueva ? `Nueva lección ${lid}` : `Lección ${lid}`, esNueva ? `Nivel ${n} · ${nv.insignia}. Entra oculta: publícala cuando esté lista.` : `Nivel ${n} · ${nv.insignia}${actual.origen === 'nueva' ? ' · lección nueva' : actual.editada ? ` · editada desde el panel${camposEditados(lid)}` : ' · texto original del código'}${libre ? ' · libre' : ''}`,
       h('a.btn', { href: `#/admin/contenido/n/${n}` }, ico('izquierda'), 'Volver a la lista')),
     actual?.estado === 'eliminada' ? h('p.adm-aviso', 'Esta lección está en la papelera. Si la guardas, vuelve a su nivel (oculta o publicada, según marques).') : null,
     h('div.cnt-editor',
