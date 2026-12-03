@@ -306,12 +306,12 @@ export const NIVEL = {
         'Mover toda la mano en cada nota: mueve solo los dedos y deja la mano quieta.',
         'Apurar el índice: suena pegado al pulgar. Debe caer justo en la mitad entre dos clics.'
       ],
-      video: { titulo: 'Tocar con los dedos: pulgar e índice', minutos: 4, puntos: [
+      video: { titulo: 'Tocar con los dedos: pulgar e índice', minutos: 3, puntos: [
         'Los nombres p, i, m, a y qué cuerdas toca cada dedo.',
         'El pulgar hacia el piso y el índice hacia la palma.',
         'Contar «1 y 2 y» para alternar a tiempo.',
         'Errores comunes: mano que se mueve y dedos que se cruzan.'
-      ], url: null }
+      ], url: 'https://youtu.be/dL1c3e4pCDs' }
     },
     // ───────────────────────── Afinación ─────────────────────────
     {
