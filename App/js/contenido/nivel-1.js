@@ -359,12 +359,12 @@ export const NIVEL = {
         'Dejar sonar otras cuerdas mientras afinas: el afinador se confunde. Apágalas con la palma.',
         'Afinar con ruido alrededor: busca silencio o acerca más la guitarra al micrófono.'
       ],
-      video: { titulo: 'Afina tu guitarra: las tres cuerdas graves', minutos: 4, puntos: [
+      video: { titulo: 'Afina tu guitarra: las tres cuerdas graves', minutos: 2, puntos: [
         'Los nombres de las seis cuerdas.',
         'Qué clavija mueve cada cuerda y hacia dónde girar.',
         'Cómo leer el afinador: baja, alta, afinada.',
         'Por qué se afina subiendo hacia la nota.'
-      ], url: null }
+      ], url: 'https://youtu.be/J_en-F-HrbE' }
     },
     {
       id: '1.07',
