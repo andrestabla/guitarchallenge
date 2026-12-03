@@ -104,7 +104,7 @@ export function montarUbicar(caja, { cfg, momento, sonido, alResultado }) {
       lineas: [practica ? 'Cuando las encuentres sin pistas, ve al reto: allí las preguntas son otras.' : `Se necesitan ${minimo} partes encontradas.`,
         !practica && !aprobado ? 'Vuelve a «Se practica» y repite.' : null],
       acciones: [h('button.btn', { type: 'button', onclick: () => { i = 0; aciertos = 0; pintar(); } }, 'Repetir')] }));
-    if (!practica) alResultado?.({ aprobado, puas: n, puntaje: aciertos / total });
+    alResultado?.({ aprobado, puas: n, puntaje: aciertos / total });     // en la práctica cuenta como ronda terminada
   };
 
   // Arranque: el primer ítem empieza a escuchar al pulsar

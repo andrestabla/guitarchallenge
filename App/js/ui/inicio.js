@@ -3,7 +3,7 @@
 import { h } from './piezas.js';
 import { icono } from './iconos.js';
 import { NIVELES, LECCIONES } from '../contenido/indice.js';
-import { actual } from './portada.js';
+import { actual, enlace } from './portada.js';
 import { bloqueGoogle, otrasFormas } from './entrar.js';
 import * as P from '../progreso.js';
 import * as cuenta from '../cuenta.js';
@@ -38,11 +38,11 @@ function tablaDePedales() {
 function banderaIngreso() {
   const u = cuenta.estado().usuario;
   if (u) {
-    const sigue = actual(), hechas = LECCIONES.filter(l => P.de(l.id)).length;
+    const sigue = actual(), hechas = LECCIONES.filter(l => P.superada(l.id)).length;
     return h('div.ingreso.panel',
       h('p.ingreso-hola', `Hola, ${(u.nombre || '').split(' ')[0] || 'de nuevo'}.`),
       h('p', hechas ? `Llevas ${hechas} de ${LECCIONES.length} lecciones. Sigue la ${sigue.id}: ${sigue.titulo}.` : 'Tu ruta empieza en la lección 1.01.'),
-      h('a.btn.primario.grande', { href: `#/l/${sigue.id}/ensena` }, ico('derecha'), hechas ? `Seguir en la ${sigue.id}` : 'Empezar la 1.01'),
+      h('a.btn.primario.grande', { href: enlace(sigue) }, ico('derecha'), hechas || P.de(sigue.id) ? `Seguir en la ${sigue.id}` : 'Empezar la 1.01'),
       h('a.enlace-ruta', { href: '#/ruta' }, 'Ver toda mi ruta'));
   }
   return h('div.ingreso.panel',

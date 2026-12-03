@@ -9,7 +9,10 @@ import { icono } from './iconos.js';
 
 const METAL = { bronce: ['#6e3f17', '#e9b37c', '#8a5326'], plata: ['#6f788c', '#f4f6fb', '#8b93a6'], oro: ['#7d5a05', '#f8dc7a', '#9b7410'], platino: ['#4f7584', '#e8f8fd', '#6d97a6'] };
 
-export const actual = () => LECCIONES.find(l => !P.de(l.id)) ?? LECCIONES.at(-1);
+// La lección que sigue: la primera que no está superada al 100 %
+export const actual = () => LECCIONES.find(l => !P.superada(l.id)) ?? LECCIONES.at(-1);
+// Enlace a una lección: a la primera parte que le falta (o a «Se enseña» si está completa o sin empezar)
+export const enlace = l => `#/l/${l.id}/${P.faltan(l.id)[0] ?? 'ensena'}`;
 
 // El mástil: 4 cuerdas (niveles) × 32 trastes (lecciones)
 function mastil() {
@@ -29,13 +32,14 @@ function mastil() {
     if (f === 12 || f === 24) s += `<circle cx="${cx}" cy="102" r="6" class="nacar"/><circle cx="${cx}" cy="222" r="6" class="nacar"/>`;
   }
   NIVELES.forEach((n, i) => {
-    const y = ys[i], hechas = n.lecciones.filter(l => P.de(l.id)).length;
+    const y = ys[i], hechas = n.lecciones.filter(l => P.superada(l.id)).length;
     s += `<text x="16" y="${y - 6}" class="m-nivel">${n.n} · ${n.insignia}</text><text x="16" y="${y + 14}" class="m-cuenta">${hechas} de ${n.lecciones.length}</text>`;
     s += `<rect x="${x0 - 12}" y="${y - 2.5 - i * 0.4}" width="${x1 - x0 + 12}" height="${5 + i * 0.8}" rx="2.5" fill="url(#m-${n.metal})" class="cuerda-m"/>`;
     n.lecciones.forEach((l, j) => {
-      const cx = x0 + (j + 0.5) * dx, p = P.de(l.id), es = l.id === sigue.id;
+      const cx = x0 + (j + 0.5) * dx, p = P.superada(l.id), pct = P.porcentaje(l.id), es = l.id === sigue.id;
       const cl = p ? 'hecha' : es ? 'sigue' : 'pendiente';
-      s += `<a href="#/l/${l.id}/ensena" class="traste-l ${cl}" aria-label="${l.id} ${l.titulo.replace(/"/g, '')}${p ? ', superada' : ''}"><title>${l.id} · ${l.titulo.replace(/</g, '')}</title>`;
+      const estado = p ? ', superada' : pct ? `, ${pct} % hecho` : '';
+      s += `<a href="${enlace(l)}" class="traste-l ${cl}" aria-label="${l.id} ${l.titulo.replace(/"/g, '')}${estado}"><title>${l.id} · ${l.titulo.replace(/</g, '')}${estado ? ' ·' + estado.slice(1) : ''}</title>`;
       s += `<rect x="${cx - dx / 2 + 1}" y="${y - 22}" width="${dx - 2}" height="44" class="zona"/>`;
       if (es) s += `<circle cx="${cx}" cy="${y}" r="15" class="pulso"/>`;
       s += `<circle cx="${cx}" cy="${y}" r="${p ? 9 : es ? 10 : 4.5}" class="incrus"${p ? ` fill="url(#m-${n.metal})"` : ''}/>`;
@@ -52,12 +56,13 @@ function listaNivel(n) {
   return h('div.lista-nivel', n.bloques.map(b => {
     const ls = n.lecciones.filter(l => l.bloque === b.id);
     if (!ls.length) return null;
-    return h('section.bloque', h('h3', b.titulo, h('span', `${ls.filter(l => P.de(l.id)).length}/${ls.length}`)),
+    return h('section.bloque', h('h3', b.titulo, h('span', `${ls.filter(l => P.superada(l.id)).length}/${ls.length}`)),
       h('ol', ls.map(l => {
-        const p = P.de(l.id), cerrada = !A.puedeVer(l.id);
-        return h('li', h('a.fila-l' + (p ? '.hecha' : '') + (l.id === sigue.id ? '.sigue' : '') + (cerrada ? '.con-aporte' : ''), { href: `#/l/${l.id}/ensena` },
+        const p = P.superada(l.id) ? P.de(l.id) : null, pct = P.porcentaje(l.id), cerrada = !A.puedeVer(l.id);
+        return h('li', h('a.fila-l' + (p ? '.hecha' : '') + (l.id === sigue.id ? '.sigue' : '') + (cerrada ? '.con-aporte' : ''), { href: enlace(l) },
           h('span.id.num-tab', l.id), h('span.tit', l.titulo, l.insignia ? h('em', 'Insignia') : null), h('span.comp', NOMBRE_COMPROBADOR[l.reto.comprobador]),
-          h('span.min.num-tab', `${l.minutos} min`), p ? puas(p.puas) : cerrada ? h('span.estado.aporte', { title: 'Con aporte' }, h('span', { html: icono('candado') }), 'Aporte') : h('span.estado', l.id === sigue.id ? 'Sigue' : '')));
+          h('span.min.num-tab', `${l.minutos} min`), p ? puas(p.puas) : cerrada ? h('span.estado.aporte', { title: 'Con aporte' }, h('span', { html: icono('candado') }), 'Aporte')
+            : h('span.estado', { title: pct ? `${P.PARTES.length - P.faltan(l.id).length} de ${P.PARTES.length} partes hechas` : null }, pct ? `${pct} %` : l.id === sigue.id ? 'Sigue' : '')));
       })));
   }));
 }
@@ -66,7 +71,7 @@ function listaNivel(n) {
 function avisoAporte() {
   const e = A.estado();
   if (!e.cargado || e.acceso?.activo || A.puedeVer('1.11')) return null;
-  const libresHechas = LECCIONES.filter(l => A.esLibre(l.id) && P.de(l.id)).length;
+  const libresHechas = LECCIONES.filter(l => A.esLibre(l.id) && P.superada(l.id)).length;
   return h('div.ancho.aviso-ruta',
     h('p', h('b', libresHechas >= A.estado().libres ? 'Terminaste el tramo libre.' : `Llevas ${libresHechas} de ${A.estado().libres} lecciones libres.`),
       ' Desde la 1.11 la ruta sigue con un aporte desde 2,50 USD al mes. Es un proyecto sin ánimo de lucro: tu aporte paga lo que cuesta mantenerlo.'),
@@ -75,25 +80,25 @@ function avisoAporte() {
 
 export function vistaPortada(nSel, ctx) {
   const sigue = actual(), nivelSel = NIVELES[(nSel || NIVELES.find(n => n.lecciones.some(l => l.id === sigue.id))?.n || 1) - 1];
-  const hechas = LECCIONES.filter(l => P.de(l.id)).length, totalPuas = LECCIONES.reduce((s, l) => s + (P.de(l.id)?.puas || 0), 0);
-  const insignias = NIVELES.filter(n => n.lecciones.every(l => P.de(l.id))).length;
+  const hechas = LECCIONES.filter(l => P.superada(l.id)).length, totalPuas = LECCIONES.reduce((s, l) => s + (P.superada(l.id) ? P.de(l.id).puas : 0), 0);
+  const insignias = NIVELES.filter(n => n.lecciones.every(l => P.superada(l.id))).length;
   const el = h('div.portada',
     h('section.heroe',
       h('div.ancho.heroe-rejilla',
         h('div.heroe-txt',
           h('h1', 'Tu ruta, de principiante a creativo'),
           h('p.bajada', `${LECCIONES.length} lecciones en cuatro niveles. Cada una se enseña, se muestra, se practica y se valida: la aplicación escucha tu guitarra y te dice qué sonó bien.`),
-          h('div.fila', h('a.btn.primario.grande', { href: `#/l/${sigue.id}/ensena` }, hechas ? `Continuar: ${sigue.id}` : 'Empezar por la 1.01'), h('a.btn.claro', { href: '#/cancionero' }, 'Abrir el cancionero'))),
+          h('div.fila', h('a.btn.primario.grande', { href: enlace(sigue) }, hechas || P.de(sigue.id) ? `Continuar: ${sigue.id}` : 'Empezar por la 1.01'), h('a.btn.claro', { href: '#/cancionero' }, 'Abrir el cancionero'))),
         h('dl.cifras',
           h('div', h('dt', 'Lecciones superadas'), h('dd.num-tab', `${hechas}`, h('small', ` / ${LECCIONES.length}`))),
           h('div', h('dt', 'Púas ganadas'), h('dd.num-tab', `${totalPuas}`, h('small', ` / ${LECCIONES.length * 3}`))),
           h('div', h('dt', 'Insignias'), h('dd.num-tab', `${insignias}`, h('small', ' / 4'))))),
       h('div.ancho', mastil()),
-      h('div.ancho.sigue-linea', h('span.pulso-mini'), h('span', 'Sigue: '), h('a', { href: `#/l/${sigue.id}/ensena` }, `${sigue.id} · ${sigue.titulo}`), h('span.nota-clara', ` · ${NIVELES[sigue.nivel - 1].insignia}`)),
+      h('div.ancho.sigue-linea', h('span.pulso-mini'), h('span', 'Sigue: '), h('a', { href: enlace(sigue) }, `${sigue.id} · ${sigue.titulo}`), h('span.nota-clara', ` · ${NIVELES[sigue.nivel - 1].insignia}`)),
       avisoAporte()),
     h('section.niveles.ancho', { id: 'niveles' },
       h('div.pestanas', { role: 'tablist' }, NIVELES.map(n => {
-        const hechasN = n.lecciones.filter(l => P.de(l.id)).length;
+        const hechasN = n.lecciones.filter(l => P.superada(l.id)).length;
         return h('a.pestana' + (n === nivelSel ? '.activa' : ''), { href: `#/nivel/${n.n}`, role: 'tab', 'aria-selected': String(n === nivelSel), 'data-metal': n.metal },
           h('i.metal'), h('span.sobre', `Nivel ${n.n}`), h('b.serif', n.insignia), h('span.lema', n.lema), h('span.avance', h('i', { style: `width:${hechasN / n.lecciones.length * 100}%` })));
       })),

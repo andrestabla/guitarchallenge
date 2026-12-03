@@ -201,6 +201,62 @@ try {
   r = await llamar(progreso, { host: 'localhost:5173', https: false, headers: conCookie(cookieB) });
   comprobar('otra cuenta no ve el avance ajeno', r.status === 200 && Object.keys(r.body.lecciones).length === 0, r.body);
 
+  console.log('Partes de la lección y superada al 100 %');
+  const postB = body => post(cookieB, body);
+  const leerB = async () => (await llamar(progreso, { headers: conCookie(cookieB) })).body.lecciones;
+  const filaB = async lec => (await sql`SELECT puas, pasos, intentos, practica, superada_en FROM avance WHERE usuario_id = ${idB}::bigint AND leccion = ${lec}`)[0];
+  r = await postB({ leccion: '1.04', pasos: { ensena: '2026-11-20' } });
+  l = await leerB();
+  comprobar('abrir «Se enseña» se guarda sin púas', r.status === 200 && l['1.04']?.pasos?.ensena === '2026-11-20' && l['1.04'].puas === null && l['1.04'].superada === false, l['1.04']);
+  await postB({ leccion: '1.04', pasos: { muestra: '2026-11-20', practica: '2026-11-21' }, intentos: 2, practica: 0.5 });
+  l = await leerB();
+  comprobar('las partes se suman y la práctica sin validar no supera', l['1.04']?.pasos?.ensena && l['1.04'].pasos.muestra && l['1.04'].pasos.practica && l['1.04'].intentos === 2 && l['1.04'].superada === false, l['1.04']);
+  comprobar('sin superada_en en la base', (await filaB('1.04')).superada_en === null, await filaB('1.04'));
+  await postB({ leccion: '1.04', intentos: 1, practica: 0.3 });
+  l = await leerB();
+  comprobar('práctica: se quedan el máximo de intentos y el mejor puntaje', l['1.04']?.intentos === 2 && l['1.04'].practica === 0.5, l['1.04']);
+  await postB({ leccion: '1.04', puas: 2, puntaje: 0.8, fecha: '2026-11-22' });
+  l = await leerB();
+  comprobar('con las cuatro partes → superada', l['1.04']?.superada === true && l['1.04'].puas === 2, l['1.04']);
+  const sup = (await filaB('1.04')).superada_en;
+  comprobar('superada_en queda fijada', !!sup, sup);
+  await postB({ leccion: '1.04', puas: 3, puntaje: 1 });
+  comprobar('mejorar la marca no cambia superada_en', String((await filaB('1.04')).superada_en) === String(sup) && (await filaB('1.04')).puas === 3, await filaB('1.04'));
+  await postB({ leccion: '1.05', puas: 3, puntaje: 1 });
+  l = await leerB();
+  comprobar('aprobar el reto sin las otras partes no supera', l['1.05']?.puas === 3 && l['1.05'].superada === false, l['1.05']);
+  await postB({ lecciones: { '1.05': { pasos: { ensena: '2026-11-25', muestra: '2026-11-25' } } } });
+  comprobar('falta la práctica → sigue sin superar', (await leerB())['1.05']?.superada === false, (await leerB())['1.05']);
+  await postB({ lecciones: { '1.05': { pasos: { practica: '2026-11-26' } } } });
+  comprobar('con la práctica → superada', (await leerB())['1.05']?.superada === true, (await leerB())['1.05']);
+  await postB({ leccion: '1.04', pasos: { ensena: '2026-01-01', video: '2026-11-23' } });
+  l = await leerB();
+  comprobar('una parte ya hecha conserva su fecha; el video se suma', l['1.04']?.pasos?.ensena === '2026-11-20' && l['1.04'].pasos.video === '2026-11-23', l['1.04']?.pasos);
+  const [{ act: act1 }] = await sql`SELECT actualizado::text AS act FROM avance WHERE usuario_id = ${idB}::bigint AND leccion = '1.04'`;
+  await postB({ lecciones: { '1.04': (await leerB())['1.04'] } });
+  const [{ act: act2 }] = await sql`SELECT actualizado::text AS act FROM avance WHERE usuario_id = ${idB}::bigint AND leccion = '1.04'`;
+  comprobar('reenviar lo mismo no toca «actualizado»', act1 === act2, { act1, act2 });
+  r = await postB({ leccion: '1.101', pasos: { ensena: '2026-11-27' } });
+  comprobar('lección nueva del panel (1.101) → se guarda', r.status === 200 && (await leerB())['1.101']?.pasos?.ensena === '2026-11-27', r.body);
+  r = await postB({ leccion: '1.06', pasos: { otra: '2026-11-27' } });
+  comprobar('paso desconocido → 400', r.status === 400, r);
+
+  console.log('Lecciones con aporte');
+  const pasarelaAntes = [process.env.WOMPI_LLAVE_PUBLICA, process.env.WOMPI_SECRETO_INTEGRIDAD];
+  process.env.WOMPI_LLAVE_PUBLICA = 'pub_prueba'; process.env.WOMPI_SECRETO_INTEGRIDAD = 'secreto_prueba';
+  try {
+    r = await postB({ lecciones: { '2.10': { pasos: { ensena: '2026-11-28' } }, '1.07': { pasos: { ensena: '2026-11-28' } } } });
+    l = await leerB();
+    comprobar('sin aporte: la lección libre se guarda y la de pago no', r.body.aceptadas === 1 && l['1.07'] && !l['2.10'], { r: r.body, l: Object.keys(l) });
+    await sql`INSERT INTO aportes (usuario_id, pasarela, externo, plan, estado, hasta) VALUES (${idB}::bigint, 'cortesia', ${'prueba-' + sufijo}, 'anual', 'activo', now() + interval '30 days')`;
+    r = await postB({ lecciones: { '4.20': { pasos: { ensena: '2026-11-28', muestra: '2026-11-28', practica: '2026-11-28' }, puas: 1, puntaje: 0.6 } } });
+    l = await leerB();
+    comprobar('con aporte: una lección de pago fuera de orden se guarda y se supera', r.body.aceptadas === 1 && l['4.20']?.superada === true, l['4.20']);
+  } finally {
+    if (pasarelaAntes[0] === undefined) delete process.env.WOMPI_LLAVE_PUBLICA; else process.env.WOMPI_LLAVE_PUBLICA = pasarelaAntes[0];
+    if (pasarelaAntes[1] === undefined) delete process.env.WOMPI_SECRETO_INTEGRIDAD; else process.env.WOMPI_SECRETO_INTEGRIDAD = pasarelaAntes[1];
+  }
+
   console.log('Salir');
   r = await llamar(salir, { method: 'POST', headers: { ...conCookie(cookieA), origin: 'https://evil.example.com' } });
   comprobar('salir con Origin ajeno → 403', r.status === 403, r);

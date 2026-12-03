@@ -96,13 +96,13 @@ export default async function handler(req, res) {
         SELECT u.id::text, u.nombre, u.email, u.foto, m.unida,
           coalesce(av.n, 0)::int AS lecciones, coalesce(av.puas, 0)::int AS puas, av.ultima, av.ultima_leccion
         FROM clase_miembros m JOIN usuarios u ON u.id = m.usuario_id
-        LEFT JOIN LATERAL (SELECT count(*) AS n, sum(puas) AS puas, max(actualizado) AS ultima,
+        LEFT JOIN LATERAL (SELECT count(*) FILTER (WHERE a.superada_en IS NOT NULL) AS n, sum(a.puas) FILTER (WHERE a.superada_en IS NOT NULL) AS puas, max(a.actualizado) AS ultima,
             (SELECT leccion FROM avance x WHERE x.usuario_id = u.id ORDER BY x.leccion DESC LIMIT 1) AS ultima_leccion
           FROM avance a WHERE a.usuario_id = u.id) av ON ${verAvance}
         WHERE m.clase_id = ${c.id} ORDER BY u.nombre`;
       let detalle = {};
       if (verAvance && estudiantes.length) {
-        const filas = await sql`SELECT usuario_id::text AS u, leccion, puas FROM avance WHERE usuario_id = ANY(${estudiantes.map(e => e.id)}::bigint[])`;
+        const filas = await sql`SELECT usuario_id::text AS u, leccion, puas FROM avance WHERE usuario_id = ANY(${estudiantes.map(e => e.id)}::bigint[]) AND superada_en IS NOT NULL`;
         for (const f of filas) (detalle[f.u] ??= {})[f.leccion] = f.puas;
       }
       return ok({ clase: { id: String(c.id), nombre: c.nombre, codigo: c.codigo, profesor: c.profesor, creada: c.creada }, estudiantes, detalle, verAvance });

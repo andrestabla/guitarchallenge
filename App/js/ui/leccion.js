@@ -40,21 +40,70 @@ export function bloqueEnsena(b, ctx) {
   }
 }
 
-function tarjetaVideo(v, lec) {
+// Avisa cuando el video empieza a sonar, con los mensajes del reproductor de YouTube (enablejsapi=1)
+function seguirVideo(iframe, alVer, alSalir) {
+  let visto = false, conectado = false, intervalo = 0;
+  const mandar = d => { try { iframe.contentWindow?.postMessage(JSON.stringify(d), '*'); } catch {} };
+  const escuchar = () => { mandar({ event: 'listening', id: 1, channel: 'widget' }); mandar({ event: 'command', func: 'addEventListener', args: ['onStateChange'], id: 1, channel: 'widget' }); };
+  const alMensaje = ev => {
+    if (visto || ev.source !== iframe.contentWindow || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(ev.origin)) return;
+    if (!conectado) { conectado = true; clearInterval(intervalo); escuchar(); }
+    let d; try { d = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data; } catch { return; }
+    const estado = d?.event === 'onStateChange' ? d.info : d?.event === 'infoDelivery' ? d.info?.playerState : undefined;
+    if (estado === 1 || estado === 0) { visto = true; alVer(); }        // 1: reproduciendo · 0: terminado
+  };
+  window.addEventListener('message', alMensaje);
+  // Como la API oficial: se insiste hasta que el reproductor conteste (tarda en estar listo tras «load»)
+  iframe.addEventListener('load', () => {
+    clearInterval(intervalo); conectado = false;
+    let n = 0; escuchar();
+    intervalo = setInterval(() => { if (conectado || ++n > 40) clearInterval(intervalo); else escuchar(); }, 500);
+  });
+  alSalir(() => { clearInterval(intervalo); window.removeEventListener('message', alMensaje); });
+}
+
+function tarjetaVideo(v, lec, c) {
   if (!v) return null;
   // El video asignado desde el panel (Integraciones → YouTube) manda sobre el del contenido
   const id = videoDe(lec) || (v.url && (/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/.exec(v.url) || [])[1]);
+  let marco = null;
+  if (id) {
+    const iframe = h('iframe', { src: `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&origin=${encodeURIComponent(location.origin)}`, title: v.titulo, allow: 'accelerometer; encrypted-media; picture-in-picture', allowfullscreen: true, loading: 'lazy' });
+    if (c.registrar) seguirVideo(iframe, () => P.marcarPaso(lec, 'video'), c.alSalir);
+    marco = h('div.video-marco', iframe);
+  }
   return h('section.video.panel',
-    id ? h('div.video-marco', h('iframe', { src: `https://www.youtube-nocookie.com/embed/${id}`, title: v.titulo, allow: 'accelerometer; encrypted-media; picture-in-picture', allowfullscreen: true, loading: 'lazy' }))
+    id ? marco
       : h('div.video-pendiente', { html: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="M20 18v12l10-6z"/></svg>' }, h('span', 'Video en preparación')),
     h('div.video-txt', h('p.sobre', `Canal de YouTube · ${v.minutos} min`), h('h3', v.titulo), h('ul', v.puntos.map(p => h('li', p)))));
 }
 
+const NOMBRE_PARTE = Object.fromEntries(MOMENTOS);
+
+// Tras aprobar el reto: lección superada (con las cuatro partes) o lo que falta para superarla
+function panelSiguiente(l, n) {
+  const sig = siguiente(l.id), faltan = P.faltan(l.id);
+  if (faltan.length) {
+    return h('div.siguiente.panel',
+      h('div', h('p.sobre', 'Reto aprobado'), h('h3', 'Para superar la lección te falta:'),
+        h('div.fila.faltan', faltan.map(k => h('a.btn', { href: `#/l/${l.id}/${k}` }, NOMBRE_PARTE[k])))),
+      h('p.nota', 'Tus púas quedan guardadas. La lección cuenta como superada cuando completes todas sus partes.'));
+  }
+  const completo = l.insignia && n.lecciones.every(x => P.superada(x.id));
+  return h('div.siguiente.panel' + (l.insignia ? '.insignia-ganada' : ''),
+    l.insignia ? h('div', h('p.sobre', completo ? 'Insignia ganada' : 'Reto de insignia superado'), h('h3.serif', n.insignia),
+      h('p', completo ? `Completaste las ${n.lecciones.length} lecciones del nivel ${n.n}.` : 'Para la insignia completa te faltan lecciones de este nivel.')) : h('div', h('p.sobre', 'Lección superada'), h('h3', sig ? `Sigue: ${sig.titulo}` : 'Terminaste el recorrido')),
+    sig ? h('a.btn.primario', { href: `#/l/${sig.id}/ensena` }, 'Siguiente lección') : h('a.btn.primario', { href: '#/' }, 'Volver al mapa'));
+}
+
 export function vistaLeccion(l, momento, ctx) {
-  const n = nivel(l.nivel), b = bloqueDe(l), i = MOMENTOS.findIndex(m => m[0] === momento), hecho = P.de(l.id);
+  const n = nivel(l.nivel), b = bloqueDe(l), i = MOMENTOS.findIndex(m => m[0] === momento);
   const desmontes = [];
-  const c = { ...ctx, alSalir: f => desmontes.push(f) };
+  // El avance se registra en las lecciones publicadas (no en la vista previa de una oculta)
+  const c = { ...ctx, alSalir: f => desmontes.push(f), registrar: !l.oculta };
   const principal = h('div.lec-principal'), lateral = h('aside.lec-lateral');
+  // Abrir «Se enseña» o «Se muestra» las da por hechas; «Se practica» pide un intento y «Se valida», aprobar el reto
+  if (c.registrar && (momento === 'ensena' || momento === 'muestra')) P.marcarPaso(l.id, momento);
 
   if (momento === 'ensena') {
     principal.append(h('article.ensena', l.ensena.map(x => bloqueEnsena(x, c))));
@@ -70,21 +119,36 @@ export function vistaLeccion(l, momento, ctx) {
         h('p', 'Para practicar y validar, la aplicación tiene que oír una guitarra: la tuya, con el micrófono, o la guitarra simulada para probar.'),
         h('div.fila', h('button.btn.primario', { type: 'button', onclick: () => ctx.elegirFuente() }, 'Elegir fuente de sonido'))));
     } else {
+      // Un intento de práctica: cualquier toque dentro del reto (empezar, responder, tocar la foto), salvo el selector de la guitarra simulada
+      if (c.registrar && momento === 'practica') caja.addEventListener('click', ev => { if (!ev.target.closest?.('.sim-sel')) P.marcarPaso(l.id, 'practica'); });
       desmontes.push(montarReto(caja, { cfg, momento, sonido: ctx.sonido, leccion: l,
         alResultado: r => {
+          if (!c.registrar) return;
+          if (momento === 'practica') { P.registrarPractica(l.id, r); return; }
           if (momento !== 'valida' || !r.aprobado) return;
           P.registrar(l.id, r);
-          const sig = siguiente(l.id);
-          const completo = l.insignia && n.lecciones.every(x => P.de(x.id) || x.id === l.id);
-          caja.append(h('div.siguiente.panel' + (l.insignia ? '.insignia-ganada' : ''),
-            l.insignia ? h('div', h('p.sobre', completo ? 'Insignia ganada' : 'Reto de insignia superado'), h('h3.serif', n.insignia),
-              h('p', completo ? `Completaste las ${n.lecciones.length} lecciones del nivel ${n.n}.` : 'Para la insignia completa te faltan lecciones de este nivel.')) : h('div', h('p.sobre', 'Lección superada'), h('h3', sig ? `Sigue: ${sig.titulo}` : 'Terminaste el recorrido')),
-            sig ? h('a.btn.primario', { href: `#/l/${sig.id}/ensena` }, 'Siguiente lección') : h('a.btn.primario', { href: '#/' }, 'Volver al mapa')));
+          caja.querySelector(':scope > .siguiente')?.remove();
+          caja.append(panelSiguiente(l, n));
         } }));
     }
   }
-  if (momento === 'ensena' || momento === 'muestra') lateral.append(tarjetaVideo(l.video, l.id));
+  if (momento === 'ensena' || momento === 'muestra') lateral.append(tarjetaVideo(l.video, l.id, c));
   lateral.append(h('section.errores.panel', h('h3', 'Errores frecuentes'), h('ul', l.errores.map(e => texto('li', e)))));
+
+  // Estado de la lección y barra de momentos: se repintan cuando cambia el progreso (práctica, reto, video)
+  const estadoChip = h('span.lec-estado');
+  const nav = h('nav.momentos', { 'aria-label': 'Momentos de la lección' });
+  const pintarEstado = () => {
+    const m = P.de(l.id), sup = P.superada(l.id), pct = P.porcentaje(l.id);
+    estadoChip.replaceChildren(sup ? h('span.chip', puas(m.puas), 'superada') : pct ? h('span.chip', { title: `Te falta: ${P.faltan(l.id).map(k => NOMBRE_PARTE[k]).join(', ')}` }, `${pct} % de la lección`) : '');
+    nav.replaceChildren(...MOMENTOS.map(([k, t]) => {
+      const hecha = P.parteHecha(l.id, k);
+      return h('a' + (k === momento ? '.aqui' : '') + (hecha ? '.hecho' : ''), { href: `#/l/${l.id}/${k}`, 'aria-current': k === momento ? 'step' : null, title: hecha ? `${t}: hecho` : null },
+        h('i', { html: icono(k) }), h('span', t), hecha ? h('span.visualmente-oculto', ' (hecho)') : null);
+    }));
+  };
+  pintarEstado();
+  desmontes.push(P.alCambiar((_, id) => { if (id == null || id === l.id) pintarEstado(); }));
 
   const ant = anterior(l.id), sig = siguiente(l.id);
   const el = h('div.vista-leccion', { 'data-metal': n.metal },
@@ -93,8 +157,8 @@ export function vistaLeccion(l, momento, ctx) {
       h('div.ancho',
         h('nav.migas', { 'aria-label': 'Ubicación' }, h('a', { href: `#/nivel/${n.n}` }, `Nivel ${n.n} · `, h('span.serif', n.insignia)), h('span', '›'), h('span', b?.titulo ?? '')),
         h('div.lec-titulo', h('span.lec-id.num-tab', l.id), h('div', h('h1', l.titulo), texto('p.objetivo', l.objetivo))),
-        h('div.fila.lec-datos', h('span.chip', `${l.minutos} min`), h('span.chip', NOMBRE_COMPROBADOR[l.reto.comprobador]), l.insignia ? h('span.chip.vivo', 'Reto de insignia') : null, hecho ? h('span.chip', puas(hecho.puas), 'superada') : null),
-        h('nav.momentos', { 'aria-label': 'Momentos de la lección' }, MOMENTOS.map(([k, t], j) => h('a' + (k === momento ? '.aqui' : j < i ? '.visto' : ''), { href: `#/l/${l.id}/${k}`, 'aria-current': k === momento ? 'step' : null }, h('i', { html: icono(k) }), h('span', t)))))),
+        h('div.fila.lec-datos', h('span.chip', `${l.minutos} min`), h('span.chip', NOMBRE_COMPROBADOR[l.reto.comprobador]), l.insignia ? h('span.chip.vivo', 'Reto de insignia') : null, estadoChip),
+        nav)),
     h('div.ancho.lec-cuerpo', principal, lateral),
     h('footer.ancho.lec-pie',
       i > 0 ? h('a.btn', { href: `#/l/${l.id}/${MOMENTOS[i - 1][0]}` }, `← ${MOMENTOS[i - 1][1]}`) : ant ? h('a.btn', { href: `#/l/${ant.id}/ensena` }, `← ${ant.id}`) : h('span'),

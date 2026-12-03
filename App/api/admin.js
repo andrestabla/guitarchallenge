@@ -42,7 +42,7 @@ async function analitica(q) {
     v AS (SELECT (fecha AT TIME ZONE ${zona})::date AS dia, count(*)::int AS vistas, count(DISTINCT visitante)::int AS visitantes
           FROM visitas WHERE fecha > now() - make_interval(days => ${dias + 1}::int) GROUP BY 1),
     c AS (SELECT (creado AT TIME ZONE ${zona})::date AS dia, count(*)::int AS n FROM usuarios WHERE creado > now() - make_interval(days => ${dias + 1}::int) GROUP BY 1),
-    s AS (SELECT (actualizado AT TIME ZONE ${zona})::date AS dia, count(*)::int AS n FROM avance WHERE actualizado > now() - make_interval(days => ${dias + 1}::int) GROUP BY 1),
+    s AS (SELECT (superada_en AT TIME ZONE ${zona})::date AS dia, count(*)::int AS n FROM avance WHERE superada_en > now() - make_interval(days => ${dias + 1}::int) GROUP BY 1),
     p AS (SELECT (creado AT TIME ZONE ${zona})::date AS dia, count(*)::int AS n FROM aportes WHERE pasarela <> 'cortesia' AND creado > now() - make_interval(days => ${dias + 1}::int) GROUP BY 1)
     SELECT to_char(d.dia, 'YYYY-MM-DD') AS dia, coalesce(v.vistas, 0) AS vistas, coalesce(v.visitantes, 0) AS visitantes,
            coalesce(c.n, 0) AS cuentas, coalesce(s.n, 0) AS superadas, coalesce(p.n, 0) AS aportes
@@ -57,8 +57,8 @@ async function analitica(q) {
     (SELECT count(*) FROM usuarios WHERE creado <= now() - ${per}::interval AND creado > now() - ${per2}::interval)::int AS cuentas_ant,
     (SELECT count(DISTINCT usuario_id) FROM avance WHERE actualizado > now() - ${per}::interval)::int AS activos,
     (SELECT count(DISTINCT usuario_id) FROM avance WHERE actualizado <= now() - ${per}::interval AND actualizado > now() - ${per2}::interval)::int AS activos_ant,
-    (SELECT count(*) FROM avance WHERE actualizado > now() - ${per}::interval)::int AS superadas,
-    (SELECT count(*) FROM avance WHERE actualizado <= now() - ${per}::interval AND actualizado > now() - ${per2}::interval)::int AS superadas_ant,
+    (SELECT count(*) FROM avance WHERE superada_en > now() - ${per}::interval)::int AS superadas,
+    (SELECT count(*) FROM avance WHERE superada_en <= now() - ${per}::interval AND superada_en > now() - ${per2}::interval)::int AS superadas_ant,
     (SELECT count(*) FROM usuarios)::int AS cuentas_total`;
   const nuevos = await sql`SELECT plan, creado > now() - ${per}::interval AS actual FROM aportes WHERE pasarela <> 'cortesia' AND creado > now() - ${per2}::interval`;
   const planes = ajuste('planes').planes, usd = k => Number(planes[k]?.usd) || 0;
@@ -73,10 +73,10 @@ async function analitica(q) {
   const [embudo] = await sql`SELECT
     (SELECT count(*) FROM usuarios)::int AS cuentas,
     (SELECT count(DISTINCT usuario_id) FROM avance)::int AS empezaron,
-    (SELECT count(DISTINCT usuario_id) FROM avance WHERE leccion = ${ultimaLibre})::int AS libres,
+    (SELECT count(DISTINCT usuario_id) FROM avance WHERE leccion = ${ultimaLibre} AND superada_en IS NOT NULL)::int AS libres,
     (SELECT count(DISTINCT usuario_id) FROM aportes WHERE pasarela <> 'cortesia')::int AS aportaron,
     (SELECT count(DISTINCT usuario_id) FROM aportes WHERE pasarela <> 'cortesia' AND estado IN ('activo','cancelado') AND (hasta IS NULL OR hasta > now()))::int AS vigentes`;
-  const lecciones = await sql`SELECT leccion AS k, count(*)::int AS n, round(avg(puas)::numeric, 2)::float AS puas FROM avance GROUP BY leccion`;
+  const lecciones = await sql`SELECT leccion AS k, count(*)::int AS n, round(avg(puas)::numeric, 2)::float AS puas FROM avance WHERE superada_en IS NOT NULL GROUP BY leccion`;
   const vigentes = await sql`SELECT plan, pasarela, count(*)::int AS n FROM aportes WHERE estado IN ('activo','cancelado') AND (hasta IS NULL OR hasta > now()) GROUP BY 1, 2`;
   const roles = await sql`SELECT rol AS k, count(*)::int AS n FROM usuarios GROUP BY rol`;
   const correo = await sql`SELECT estado AS k, count(*)::int AS n FROM envios WHERE creado > now() - ${per}::interval GROUP BY estado`;
@@ -94,7 +94,7 @@ async function listaUsuarios(q) {
       coalesce(av.n, 0)::int AS lecciones, coalesce(av.puas, 0)::int AS puas, av.ultima AS actividad,
       ap.plan, ap.pasarela, ap.hasta, count(*) OVER ()::int AS total
     FROM usuarios u
-    LEFT JOIN LATERAL (SELECT count(*) AS n, sum(puas) AS puas, max(actualizado) AS ultima FROM avance a WHERE a.usuario_id = u.id) av ON true
+    LEFT JOIN LATERAL (SELECT count(*) FILTER (WHERE superada_en IS NOT NULL) AS n, sum(puas) FILTER (WHERE superada_en IS NOT NULL) AS puas, max(actualizado) AS ultima FROM avance a WHERE a.usuario_id = u.id) av ON true
     LEFT JOIN LATERAL (SELECT plan, pasarela, hasta FROM aportes p WHERE p.usuario_id = u.id AND p.estado IN ('activo','cancelado')
                        AND (p.hasta IS NULL OR p.hasta > now()) ORDER BY p.hasta DESC NULLS FIRST LIMIT 1) ap ON true
     WHERE (${busca}::text IS NULL OR u.nombre ILIKE ${busca} OR u.email ILIKE ${busca})
@@ -110,7 +110,7 @@ async function detalleUsuario(id) {
   const [u] = await sql`SELECT id, nombre, email, foto, rol, estado, correos, notas, creado, ultimo_ingreso FROM usuarios WHERE id = ${id}::bigint`;
   if (!u) throw error(404, 'No existe esa cuenta');
   const [avance, aportes, clases, envios, ensena] = await Promise.all([
-    sql`SELECT leccion, puas, puntaje, to_char(fecha, 'YYYY-MM-DD') AS fecha FROM avance WHERE usuario_id = ${id}::bigint ORDER BY leccion`,
+    sql`SELECT leccion, puas, puntaje, to_char(fecha, 'YYYY-MM-DD') AS fecha FROM avance WHERE usuario_id = ${id}::bigint AND superada_en IS NOT NULL ORDER BY leccion`,
     sql`SELECT id, pasarela, plan, estado, hasta, renueva, creado FROM aportes WHERE usuario_id = ${id}::bigint ORDER BY creado DESC`,
     sql`SELECT c.id, c.nombre, p.nombre AS profesor FROM clase_miembros m JOIN clases c ON c.id = m.clase_id JOIN usuarios p ON p.id = c.profesor_id WHERE m.usuario_id = ${id}::bigint`,
     sql`SELECT id, asunto, estado, detalle, creado FROM envios WHERE usuario_id = ${id}::bigint ORDER BY creado DESC LIMIT 15`,

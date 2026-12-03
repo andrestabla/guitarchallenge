@@ -59,6 +59,18 @@ export const preparar = () => (tablasListas ??= (async () => {
   await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS correos boolean NOT NULL DEFAULT true`;
   await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS notas text`;
   await sql`ALTER TABLE aportes ADD COLUMN IF NOT EXISTS aviso_vence timestamptz`;
+  // ---------- Avance por partes (js/progreso-reglas.js) ----------
+  // pasos: { ensena, muestra, practica, video } con la fecha de la primera vez · intentos y practica: rondas de práctica
+  // y su mejor puntaje · puas nulo: el reto aún no se aprueba · superada_en: cuando la lección quedó al 100 %
+  await sql`ALTER TABLE avance ADD COLUMN IF NOT EXISTS pasos jsonb NOT NULL DEFAULT '{}'::jsonb`;
+  await sql`ALTER TABLE avance ADD COLUMN IF NOT EXISTS intentos integer NOT NULL DEFAULT 0`;
+  await sql`ALTER TABLE avance ADD COLUMN IF NOT EXISTS practica real`;
+  await sql`ALTER TABLE avance ADD COLUMN IF NOT EXISTS superada_en timestamptz`;
+  await sql`
+    DO $$ BEGIN
+      IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'avance' AND column_name = 'puas' AND is_nullable = 'NO')
+      THEN ALTER TABLE avance ALTER COLUMN puas DROP NOT NULL; END IF;
+    END $$`;
   // Ajustes del sitio (identidad, planes, permisos, videos…) como JSON por clave
   await sql`
     CREATE TABLE IF NOT EXISTS ajustes (

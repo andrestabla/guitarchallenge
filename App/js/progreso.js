@@ -1,42 +1,78 @@
-// Progreso del estudiante. Siempre hay una copia en este navegador (localStorage).
-// Con sesión de Google, el progreso pertenece a la cuenta y se guarda también en el servidor:
+// Progreso del estudiante, lección por lección. Siempre hay una copia en este navegador (localStorage).
+// Con sesión, el progreso pertenece a la cuenta y se guarda también en el servidor:
+//   - cada avance (abrir una parte, practicar, aprobar el reto) se envía al momento; si falla, queda pendiente
+//     y se reintenta (al volver la conexión, al cabo de unos segundos y al recargar);
 //   - al entrar, el avance hecho sin sesión en este navegador se une a la cuenta y luego se trae el de la cuenta;
 //   - al salir, la copia local de la cuenta se borra de este navegador (sigue guardada en la cuenta).
-// Sin sesión, o sin API, funciona solo con localStorage, como antes.
+// Sin sesión, o sin API, funciona solo con localStorage.
+// Qué cuenta como parte hecha y cuándo una lección está superada: js/progreso-reglas.js.
 import * as cuenta from './cuenta.js';
+import * as R from './progreso-reglas.js';
 
-const CLAVE = 'gc-progreso', CLAVE_DUENO = 'gc-progreso-dueno', LOTE = 200;
-const leerLocal = () => { try { const p = JSON.parse(localStorage.getItem(CLAVE)); return p && typeof p === 'object' && !Array.isArray(p) ? p : {}; } catch { return {}; } };
+const CLAVE = 'gc-progreso', CLAVE_DUENO = 'gc-progreso-dueno', CLAVE_PEND = 'gc-progreso-pendiente', LOTE = 200;
+const leerJSON = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? def; } catch { return def; } };
+function leerLocal() {
+  const p = leerJSON(CLAVE, {}), out = {};
+  if (p && typeof p === 'object' && !Array.isArray(p)) for (const [id, d] of Object.entries(p)) { const m = R.normalizar(d); if (m) out[id] = m; }
+  return out;
+}
 const guardarLocal = p => { try { localStorage.setItem(CLAVE, JSON.stringify(p)); } catch {} };
 const leerDueno = () => { try { return localStorage.getItem(CLAVE_DUENO); } catch { return null; } };
 const ponerDueno = id => { try { id ? localStorage.setItem(CLAVE_DUENO, id) : localStorage.removeItem(CLAVE_DUENO); } catch {} };
+const leerPend = () => { const v = leerJSON(CLAVE_PEND, []); return new Set(Array.isArray(v) ? v.filter(x => typeof x === 'string') : []); };
+const guardarPend = () => { try { pendientes.size ? localStorage.setItem(CLAVE_PEND, JSON.stringify([...pendientes])) : localStorage.removeItem(CLAVE_PEND); } catch {} };
 
 let progreso = leerLocal(), remoto = null;      // remoto: true si la última operación con el servidor salió bien
+const pendientes = leerPend();                  // lecciones con cambios que el servidor todavía no confirmó
 const oyentes = new Set();
-const avisar = () => oyentes.forEach(f => f(progreso));
-const mejor = (a, b) => (a?.puas || 0) > (b?.puas || 0) || ((a?.puas || 0) === (b?.puas || 0) && (a?.puntaje || 0) > (b?.puntaje || 0));
+const avisar = id => oyentes.forEach(f => { try { f(progreso, id); } catch (e) { console.error(e); } });
 
 export const leer = () => progreso;
 export const de = id => progreso[id] || null;
+export const superada = id => R.superada(progreso[id]);
+export const porcentaje = id => R.porcentaje(progreso[id]);
+export const faltan = id => R.faltan(progreso[id]);
+export const parteHecha = (id, parte) => R.parteHecha(progreso[id], parte);
+export const PARTES = R.PARTES;
 export const alCambiar = f => { oyentes.add(f); return () => oyentes.delete(f); };
 export const usuario = () => cuenta.estado().usuario;
 export const conServidor = () => !!usuario() && remoto === true;
-export const codigo = () => null;               // ya no hay códigos anónimos: el progreso viaja con la cuenta de Google
+export const codigo = () => null;               // ya no hay códigos anónimos: el progreso viaja con la cuenta
 
-export function registrar(id, r) {
-  const ant = progreso[id];
-  if (ant && (ant.puas || 0) >= (r.puas || 0)) return false;
-  progreso = { ...progreso, [id]: { puas: r.puas, puntaje: Math.round((r.puntaje ?? 1) * 100) / 100, fecha: new Date().toISOString().slice(0, 10) } };
-  guardarLocal(progreso); avisar();
-  enviar({ leccion: id, ...progreso[id] });
+// Une `cambio` con la marca de la lección. Devuelve true si algo cambió.
+function actualizar(id, cambio) {
+  if (!R.ID_LECCION.test(String(id))) return false;
+  const ant = progreso[id] || null, nueva = R.fusionar(ant, cambio);
+  if (!nueva || (ant && JSON.stringify(nueva) === JSON.stringify(ant))) return false;
+  progreso = { ...progreso, [id]: nueva };
+  guardarLocal(progreso);
+  pendientes.add(id); guardarPend();
+  avisar(id);
+  programarEnvio();
   return true;
 }
-// Borra la copia de este navegador. Con sesión, lo guardado en la cuenta vuelve en la próxima sincronización.
-export function borrar() { progreso = {}; guardarLocal(progreso); avisar(); }
 
-async function pedir(metodo, cuerpo) {
+// Resultado aprobado del reto de «Se valida» (r: { puas, puntaje })
+export function registrar(id, r) {
+  if (!r || ![1, 2, 3].includes(Number(r.puas))) return false;
+  return actualizar(id, { puas: Number(r.puas), puntaje: r.puntaje ?? 1, fecha: R.hoy() });
+}
+// Una parte vista o hecha: 'ensena' | 'muestra' | 'practica' | 'video'
+export function marcarPaso(id, paso) {
+  if (!R.PASOS.includes(paso) || progreso[id]?.pasos?.[paso]) return false;
+  return actualizar(id, { pasos: { [paso]: R.hoy() } });
+}
+// Una ronda de práctica terminada (r: { puntaje } opcional). Cuenta como parte «practica» hecha.
+export function registrarPractica(id, r) {
+  const m = progreso[id];
+  return actualizar(id, { pasos: { practica: R.hoy() }, intentos: (m?.intentos || 0) + 1, practica: r?.puntaje ?? null });
+}
+// Borra la copia de este navegador. Con sesión, lo guardado en la cuenta vuelve en la próxima sincronización.
+export function borrar() { progreso = {}; guardarLocal(progreso); pendientes.clear(); guardarPend(); avisar(null); }
+
+async function pedir(metodo, cuerpo, keepalive = false) {
   const r = await fetch('/api/progreso', {
-    method: metodo, credentials: 'same-origin',
+    method: metodo, credentials: 'same-origin', keepalive,
     headers: cuerpo ? { 'content-type': 'application/json', accept: 'application/json' } : { accept: 'application/json' },
     body: cuerpo ? JSON.stringify(cuerpo) : undefined,
   });
@@ -44,15 +80,45 @@ async function pedir(metodo, cuerpo) {
   return r;
 }
 
-async function enviar(dato) {
-  if (!usuario()) return;
-  try { remoto = (await pedir('POST', dato)).ok; } catch { remoto = false; }
+// Envía las lecciones pendientes (agrupadas). Con keepalive sirve también al cerrar la pestaña.
+let temporizador = 0, reintento = 0, enviando = null;
+function programarEnvio(ms = 400) { clearTimeout(temporizador); temporizador = setTimeout(() => { enviarPendientes(); }, ms); }
+async function enviarPendientes(keepalive = false) {
+  clearTimeout(temporizador);
+  if (!usuario() || actual !== usuario().id || !pendientes.size) return;
+  if (enviando && !keepalive) { await enviando; if (!pendientes.size) return; }
+  const ids = [...pendientes].filter(id => progreso[id]).slice(0, LOTE);
+  for (const id of [...pendientes]) if (!progreso[id]) pendientes.delete(id);
+  if (!ids.length) { guardarPend(); return; }
+  const enviado = Object.fromEntries(ids.map(id => [id, progreso[id]]));
+  const t = (async () => {
+    try {
+      const r = await pedir('POST', { lecciones: enviado }, keepalive);
+      remoto = r.ok;
+      if (r.ok) {
+        // Solo se quitan de pendientes las que no cambiaron mientras se enviaban
+        for (const id of ids) if (progreso[id] === enviado[id]) pendientes.delete(id);
+        guardarPend(); reintento = 0;
+        if (pendientes.size) programarEnvio(50);
+      } else if (r.status !== 401 && r.status < 500 && r.status !== 429) {
+        for (const id of ids) pendientes.delete(id);         // datos rechazados: no tiene sentido reintentarlos
+        guardarPend();
+      } else throw new Error(String(r.status));
+    } catch { remoto = false; reintento = Math.min(6, reintento + 1); programarEnvio(2000 * 2 ** reintento); }
+  })();
+  enviando = t;
+  try { await t; } finally { if (enviando === t) enviando = null; }
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('online', () => { reintento = 0; enviarPendientes(); });
+  window.addEventListener('pagehide', () => { if (pendientes.size) enviarPendientes(true); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && pendientes.size) enviarPendientes(true); });
 }
 
-// Une el progreso local con la cuenta `id` y deja en local lo que tiene la cuenta
+// Une el progreso local con la cuenta `id` y deja en local la unión de los dos
 async function unir(id) {
   const dueno = leerDueno();
-  if (dueno && dueno !== id) { progreso = {}; guardarLocal(progreso); ponerDueno(id); avisar(); }   // era de otra cuenta
+  if (dueno && dueno !== id) { progreso = {}; guardarLocal(progreso); pendientes.clear(); guardarPend(); ponerDueno(id); avisar(null); }   // era de otra cuenta
   try {
     const entradas = Object.entries(progreso);
     for (let i = 0; i < entradas.length; i += LOTE) {
@@ -60,14 +126,21 @@ async function unir(id) {
       if (!r.ok) { remoto = false; return false; }
       if (actual !== id) return false;
     }
+    const enviado = progreso;
     const r = await pedir('GET');
     if (!r.ok) { remoto = false; return false; }
     const { lecciones = {} } = await r.json();
     if (actual !== id) return false;
-    const nuevo = { ...lecciones };
-    for (const [lec, d] of Object.entries(progreso)) if (mejor(d, nuevo[lec])) nuevo[lec] = d;
+    const nuevo = {};
+    for (const [lec, d] of Object.entries(lecciones)) { const m = R.normalizar(d); if (m) nuevo[lec] = m; }
+    for (const [lec, d] of Object.entries(progreso)) {
+      nuevo[lec] = R.fusionar(nuevo[lec], d);
+      if (d !== enviado[lec] && R.aporta(lecciones[lec], d)) pendientes.add(lec);     // cambió mientras se sincronizaba
+    }
+    for (const lec of Object.keys(enviado)) if (enviado[lec] === progreso[lec]) pendientes.delete(lec);
     progreso = nuevo; remoto = true;
-    guardarLocal(progreso); ponerDueno(id); avisar();
+    guardarLocal(progreso); guardarPend(); ponerDueno(id); avisar(null);
+    if (pendientes.size) programarEnvio();
     return true;
   } catch { remoto = false; return false; }
 }
@@ -82,7 +155,7 @@ function alinear(e, forzar = false) {
   if (!id) {
     remoto = null;
     // Al salir, o si el servidor dice que la sesión ya no vale, la copia de la cuenta no se queda en este navegador
-    if (leerDueno() && (previo || e.enLinea)) { progreso = {}; guardarLocal(progreso); ponerDueno(null); avisar(); }
+    if (leerDueno() && (previo || e.enLinea)) { progreso = {}; guardarLocal(progreso); pendientes.clear(); guardarPend(); ponerDueno(null); avisar(null); }
     return null;
   }
   const t = (tarea = unir(id).finally(() => { if (tarea === t) tarea = null; }));

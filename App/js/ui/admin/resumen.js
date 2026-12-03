@@ -148,7 +148,7 @@ export default async function seccion() {
         cifra('Páginas vistas', numero(t.vistas), cambio(t.vistas, t.vistas_ant)),
         cifra('Cuentas nuevas', numero(t.cuentas), cambio(t.cuentas, t.cuentas_ant), `${numero(t.cuentas_total)} en total`),
         cifra('Estudiantes activos', numero(t.activos), cambio(t.activos, t.activos_ant), 'superaron algún reto'),
-        cifra('Retos superados', numero(t.superadas), cambio(t.superadas, t.superadas_ant)),
+        cifra('Lecciones superadas', numero(t.superadas), cambio(t.superadas, t.superadas_ant)),
         cifra('Aportes nuevos', numero(t.aportes), cambio(t.aportes, t.aportes_ant), `≈ ${dinero(t.ingresos)} USD estimados`)),
       h('div.adm-rejilla-2',
         tarjeta('Visitantes por día', serieDiaria(d.serie, 'visitantes', { nombre: 'Visitantes' })),
