@@ -401,12 +401,12 @@ export const NIVEL = {
         'Subir una cuerda delgada a una nota más aguda de la que va: si se siente muy dura, aflójala. Nunca debe estar a punto de reventar.',
         'Girar rápido las clavijas de las cuerdas delgadas: con poco giro cambian mucho. Gira muy poco cada vez.'
       ],
-      video: { titulo: 'Afina las seis cuerdas, también de oído', minutos: 5, puntos: [
+      video: { titulo: 'Afina las seis cuerdas, también de oído', minutos: 3, puntos: [
         'Qué es un cent y por qué ±15 basta.',
         'Afinar las cuerdas delgadas sin pasarse.',
         'La segunda vuelta de revisión.',
         'Afinar de oído con el traste 5 y la excepción del traste 4.'
-      ], url: null }
+      ], url: 'https://youtu.be/fIKshDVDU08' }
     },
     // ───────────────────────── Leer música para guitarra ─────────────────────────
     {
