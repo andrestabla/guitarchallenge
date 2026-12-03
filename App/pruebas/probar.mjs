@@ -11,6 +11,9 @@ import { ComprobadorTecnica } from '../js/comprobadores/tecnica.js';
 import { ComprobadorCreacion } from '../js/comprobadores/creacion.js';
 import { partitura } from '../js/motor/interprete.js';
 import { tocar, rasgueo, alimentar } from './sim.mjs';
+import { consejoLejos } from '../js/ui/afinador.js';
+import { escribirWav, leerWav } from '../js/dsp/wav.js';
+import { repetirToma } from './tomas.mjs';
 
 let fallas = 0, total = 0;
 const ok = (cond, texto) => { total++; if (!cond) fallas++; console.log((cond ? '  ✓ ' : '  ✗ ') + texto); };
@@ -256,5 +259,37 @@ for (const sr of process.argv.includes('--rapido') ? [48000] : [48000, 44100]) {
     ok(!r(e).aprobado, `la mitad de las notas fuera de la escala → no aprueba: ${fmt(e)}`);
   }
 }
+titulo('10. Afinador: qué hacer cuando la cuerda suena lejos de su nota');
+{
+  const baja = consejoLejos(37.02, 40, 0);         // C♯2 en la 6.ª (E2), como en la captura
+  ok(/muy baja/.test(baja) && /Tensa la 6\.ª cuerda/.test(baja) && /unos 3 trastes por debajo de E/.test(baja) && !/Fíjala/.test(baja), `C♯ en la 6.ª fija → «${baja}»`);
+  const alta = consejoLejos(47.1, 45, 1, true);    // B2 en la 5.ª (A2), modo automático
+  ok(/muy alta/.test(alta) && /Afloja la 5\.ª cuerda/.test(alta) && /unos 2 trastes por encima de A/.test(alta) && /Fíjala abajo/.test(alta), `B en la 5.ª, automático → «${alta}»`);
+  ok(/unos 2 trastes por debajo de E\. Tensa la 1\.ª cuerda/.test(consejoLejos(62.4, 64, 5)), '1,6 semitonos abajo en la 1.ª se redondea a 2 trastes');
+  const octava = consejoLejos(52.1, 40, 0);
+  ok(/armónico/.test(octava) && !/Afloja/.test(octava), `una octava arriba es un armónico, no se manda aflojar → «${octava}»`);
+}
+
+titulo('11. Tomas de calibración: WAV con datos de la app, ida y vuelta');
+{
+  const sr = 48000, t0 = 1.5;
+  const reto = { comprobador: 'cancion', bpm: 80, compas: 4, patron: 'D_DU_UDU', compases: ['G', 'C', 'D', 'G'], tolerancia: 0.09, umbralRitmo: 0.8, umbralAcordes: 0.75, latencia: 0 };
+  const toma = (etiqueta, sube) => {
+    const p = partitura(reto), ev = p.eventos.map(e => ({ ...e, t: e.t + t0, midi: e.midi != null ? e.midi + sube : e.midi }));
+    const y = tocar(ev, sr, t0 + p.duracion + 1);
+    const meta = { version: 1, etiqueta, sr, marcas: [
+      { tipo: 'motor', cuadro: 0, rmsMin: 0.002, ruido: 0, piso: 2e-7, latencia: 0 },
+      { tipo: 'leccion', cuadro: 0, id: '1.15', momento: 'valida' },
+      { tipo: 'reto', cuadro: Math.round(0.5 * sr), comprobador: 'cancion', cfg: reto, cuadro0: Math.round(t0 * sr) },
+      { tipo: 'resultado', cuadro: y.length, id: '1.15', momento: 'valida', aprobado: etiqueta === 'bien', puas: 3, puntaje: 1 }] };
+    const leida = leerWav(escribirWav(y, sr, meta));
+    return { leida, r: repetirToma(leida) };
+  };
+  const bien = toma('bien', 0), mal = toma('errores', 2);
+  ok(bien.leida.sr === sr && bien.leida.meta.marcas.length === 4 && bien.leida.meta.etiqueta === 'bien', 'el WAV guarda el audio y los datos de la toma');
+  ok(bien.r.retos.length === 1 && bien.r.retos[0].hoy?.aprobado && !bien.r.retos[0].dudoso && bien.r.retos[0].leccion?.id === '1.15', `toma «bien» repetida → aprueba (${bien.r.golpes} golpes)`);
+  ok(mal.r.retos[0].hoy && !mal.r.retos[0].hoy.aprobado && !mal.r.retos[0].dudoso, 'toma «errores» (todo un tono arriba) repetida → no aprueba');
+}
+
 console.log(`\n${total - fallas} de ${total} comprobaciones pasaron.`);
 process.exit(fallas ? 1 : 0);

@@ -6,11 +6,11 @@ import { tocar } from '../reproductor.js';
 import { nombreNota } from '../../dsp/notas.js';
 import { ComprobadorUbicar, pasosDe, lugar, nombreCuerda } from '../../comprobadores/ubicar.js';
 import { puasDe, margenSobre } from '../../comprobadores/comun.js';
-import { tarjeta, botonEmpezar, textoInicio, selectorSimulada, simulada } from './comun.js';
+import { tarjeta, botonEmpezar, textoInicio, simulada } from './comun.js';
 
 const INTENTOS = 2;
 
-// Qué toca la guitarra simulada para un ítem: bien, con un error (traste o cuerda vecina) o nada
+// Qué toca la aplicación para un ítem (demostración y modo de prueba): bien, con un error (traste o cuerda vecina) o nada
 function partituraSim(item, k, modo) {
   const pasos = pasosDe(item), ev = [];
   // con errores: los ítems impares fallan una vez y luego aciertan; uno de cada cuatro falla dos veces
@@ -110,6 +110,6 @@ export function montarUbicar(caja, { cfg, momento, sonido, alResultado }) {
   // Arranque: el primer ítem empieza a escuchar al pulsar
   const inicio = h('div.reto-vivo', h('div.reto-controles', h('div.fila', botonEmpezar(textoInicio(momento), () => { if (empezado) return; empezado = true; inicio.remove(); pintar(); }))),
     h('p.nota', 'Ten la guitarra puesta. No hace falta que esté afinada: la cuerda se reconoce por cómo suena y el traste se mide contra la cuerda al aire.'));
-  caja.append(h('div.ub-sim', selectorSimulada(sonido)), inicio, raiz);
+  caja.append(inicio, raiz);
   return parar;
 }

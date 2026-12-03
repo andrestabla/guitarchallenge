@@ -124,13 +124,15 @@ export function vistaLeccion(l, momento, ctx) {
     principal.append(caja);
     if (momento !== 'muestra' && necesitaSonido(cfg.comprobador) && !ctx.sonido.fuente) {
       caja.append(h('div.puerta.panel', h('h3', '¿Con qué vas a sonar?'),
-        h('p', 'Para practicar y validar, la aplicación tiene que oír una guitarra: la tuya, con el micrófono, o la guitarra simulada para probar.'),
+        h('p', 'Para practicar y validar, la aplicación tiene que oír una guitarra: la tuya, con el micrófono.'),
         h('div.fila', h('button.btn.primario', { type: 'button', onclick: () => ctx.elegirFuente() }, 'Elegir fuente de sonido'))));
     } else {
-      // Un intento de práctica: cualquier toque dentro del reto (empezar, responder, tocar la foto), salvo el selector de la guitarra simulada
-      if (c.registrar && momento === 'practica') caja.addEventListener('click', ev => { if (!ev.target.closest?.('.sim-sel')) P.marcarPaso(l.id, 'practica'); });
+      // Un intento de práctica: cualquier toque dentro del reto (empezar, responder, tocar la foto)
+      if (c.registrar && momento === 'practica') caja.addEventListener('click', () => P.marcarPaso(l.id, 'practica'));
+      ctx.sonido.marcar?.({ tipo: 'leccion', id: l.id, momento });     // solo queda si hay una toma de calibración en curso
       desmontes.push(montarReto(caja, { cfg, momento, sonido: ctx.sonido, leccion: l,
         alResultado: r => {
+          ctx.sonido.marcar?.({ tipo: 'resultado', id: l.id, momento, aprobado: r.aprobado, puas: r.puas, puntaje: r.puntaje });
           if (!c.registrar) return;
           if (momento === 'practica') { P.registrarPractica(l.id, r); return; }
           if (momento !== 'valida' || !r.aprobado) return;

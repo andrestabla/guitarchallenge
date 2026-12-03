@@ -5,14 +5,14 @@ import { ACORDES, ORDINAL, nombreNota, leerNotas, frecAMidi } from '../../dsp/no
 import { ComprobadorNota } from '../../comprobadores/nota.js';
 import { ComprobadorAcorde } from '../../comprobadores/acorde.js';
 import { ComprobadorTecnica } from '../../comprobadores/tecnica.js';
-import { arrancar, tarjeta, botonEmpezar, textoInicio, selectorSimulada } from './comun.js';
+import { arrancar, tarjeta, botonEmpezar, textoInicio } from './comun.js';
 
 // Esqueleto común: controles, lectura en vivo, resultado
 function esqueleto(caja, sonido, momento, alEmpezar) {
   const vivo = h('div.lectura'), estado = h('p.estado-vivo', { role: 'status', 'aria-live': 'polite' }), final = h('div.final');
   const btn = botonEmpezar(textoInicio(momento), () => alEmpezar());
   const parar = h('button.btn', { type: 'button', hidden: true }, 'Detener');
-  caja.append(h('div.reto-vivo', h('div.reto-controles', h('div.fila', btn, parar), selectorSimulada(sonido)), vivo, estado, final));
+  caja.append(h('div.reto-vivo', h('div.reto-controles', h('div.fila', btn, parar)), vivo, estado, final));
   return { vivo, estado, final, btn, parar };
 }
 

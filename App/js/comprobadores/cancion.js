@@ -23,6 +23,7 @@ export class ComprobadorCancion {
   }
   // cuadro0: cuadro en que cae el primer tiempo del primer compás
   iniciar(cuadro0) {
+    this.m.emitir('reto', { comprobador: 'cancion', cfg: this.cfg, cuadro0 });
     const sr = this.m.sr, c = this.cfg;
     this.t0 = cuadro0; this.tol = c.tolerancia ?? 0.1; this.lat = c.latencia ?? 0;
     this.quitar = this.m.on('ataque', a => this.alAtaque(a));

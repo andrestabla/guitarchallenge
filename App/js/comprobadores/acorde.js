@@ -12,6 +12,7 @@ export class ComprobadorAcorde {
     this.pos = 0; this.vistos = [];
   }
   iniciar() {
+    this.m.emitir('reto', { comprobador: 'acorde', cfg: this.cfg, cuadro0: this.m.fin });
     this.preparar(this.m.fin + 0.3 * this.m.sr);
     this.quitar = this.m.on('ataque', a => this.alAtaque(a));
     this.alCambiar(this.e);

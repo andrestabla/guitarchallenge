@@ -14,6 +14,7 @@ export class ComprobadorMelodia {
     this.ataques = new Ataques();
   }
   iniciar(cuadro0) {
+    this.m.emitir('reto', { comprobador: 'melodia', cfg: this.cfg, cuadro0: cuadro0 ?? this.m.fin });
     const sr = this.m.sr;
     this.t0 = cuadro0 ?? this.m.fin; this.tol = this.cfg.tolerancia ?? 0.12; this.lat = this.cfg.latencia ?? 0;
     this.quitar = this.m.on('ataque', a => this.alAtaque(a));

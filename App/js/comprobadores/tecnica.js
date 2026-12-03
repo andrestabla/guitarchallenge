@@ -17,6 +17,7 @@ export class ComprobadorTecnica {
     this.intento = null;
   }
   iniciar() {
+    this.m.emitir('reto', { comprobador: 'tecnica', cfg: this.cfg, cuadro0: this.m.fin });
     const m = this.m, sr = m.sr;
     this.saltoPrevio = m.saltoAltura; m.saltoAltura = 1024;
     this.quitar = [

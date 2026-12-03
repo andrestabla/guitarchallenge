@@ -15,9 +15,18 @@ import * as cuenta from './cuenta.js';
 import * as A from './aportes.js';
 import { vistaAportes, vistaConAporte } from './ui/aportes.js';
 import { cargarIdentidad, registrarVisita } from './sitio.js';
+import { simulada } from './ui/retos/comun.js';
+import { escribirWav } from './dsp/wav.js';
 
 const sonido = new Sonido();
 window.gc = { sonido };              // a mano en la consola, para calibrar
+// Modo de prueba, solo para QA y desde la consola: la aplicación toca los retos por ti.
+// No aparece en la interfaz y ningún estudiante lo puede elegir. gc.qa.simular('bien' | 'errores' | 'no'), gc.qa.salir()
+window.gc.qa = {
+  async simular(modo = 'bien') { simulada.modo = modo; await sonido.usarSimulada(); pintarFuente(); ir(); return `modo de prueba: ${modo}`; },
+  modo(m) { simulada.modo = m; return m; },
+  salir() { sonido.soltar(); pintarFuente(); ir(); return 'sin sonido'; }
+};
 const principal = document.getElementById('principal');
 const ctx = { sonido, irA: hash => { location.hash = hash; }, elegirFuente: () => abrirFuente(() => ir()) };
 
@@ -39,7 +48,7 @@ document.getElementById('tema').addEventListener('click', () => {
 const pastilla = document.getElementById('fuente'), nivelBarra = document.getElementById('nivel');
 let rms = 0, escuchando = false;
 function pintarFuente() {
-  pastilla.querySelector('b').textContent = sonido.fuente === 'mic' ? 'Micrófono' : sonido.fuente === 'sim' ? 'Simulada' : 'Sin sonido';
+  pastilla.querySelector('b').textContent = (sonido.fuente === 'mic' ? 'Micrófono' : sonido.fuente === 'sim' ? 'Prueba' : 'Sin sonido') + (sonido.grabando ? ' · grabando' : '');
   pastilla.dataset.f = sonido.fuente || '';
   if (sonido.motor && !escuchando) { escuchando = true; sonido.motor.on('nivel', n => { rms = Math.max(rms * 0.8, n.rms); }); setInterval(() => { nivelBarra.style.width = Math.min(100, Math.sqrt(rms) * 220) + '%'; }, 80); }
 }
@@ -64,12 +73,10 @@ function abrirFuente(alListo) {
       pintarFuente();
     }
   };
-  const conSim = async () => { await sonido.usarSimulada(); cerrar(); };
   vaciar(dialogo).append(h('form', { method: 'dialog' },
     h('h2', '¿Con qué vas a sonar?'),
     h('div.opciones',
-      h('button.opcion', { type: 'button', onclick: conMic }, h('b', 'Mi guitarra, con el micrófono'), h('span', 'La aplicación escucha tu guitarra. El sonido se analiza en este equipo: no se graba ni se envía.')),
-      h('button.opcion', { type: 'button', onclick: conSim }, h('b', 'Guitarra simulada'), h('span', 'Una guitarra virtual toca por ti, bien o con errores, para conocer los retos sin instrumento.'))),
+      h('button.opcion', { type: 'button', onclick: conMic }, h('b', 'Mi guitarra, con el micrófono'), h('span', 'La aplicación escucha tu guitarra. El sonido se analiza en este equipo: no se graba ni se envía.'))),
     estado, h('div.fila.fin', h('button.btn', { value: 'cancelar' }, 'Cerrar'))));
   dialogo.showModal();
 }
@@ -96,21 +103,48 @@ function abrirLab() {
     labQuitar = [sonido.motor.on('altura', p => { ult.altura = p; }), sonido.motor.on('ataque', a => { ult.ataques++; ult.fuerza = a.fuerza; registro.prepend(h('li', `golpe · ${(a.cuadro / sonido.motor.sr).toFixed(2)} s · ${a.fuerza.toFixed(1)}`)); while (registro.children.length > 8) registro.lastChild.remove(); })];
   };
   const desliz = h('input', { type: 'range', min: 0, max: 400, step: 5, value: sonido.ajuste ?? 0, 'aria-label': 'Latencia fijada en milisegundos', oninput: ev => { sonido.fijarAjuste(Number(ev.target.value)); pintar(); } });
+  // Tomas de calibración: graba lo que oye el motor mientras haces retos con tu guitarra y lo descarga en este equipo
+  const tomas = h('section.lab-tomas'), tomaEstado = h('p.nota', { role: 'status' });
+  const pintarTomas = () => {
+    const botones = !sonido.grabando
+      ? [h('button.btn.mini', { type: 'button', onclick: () => {
+          if (sonido.fuente !== 'mic') { tomaEstado.textContent = 'Primero elige «Mi guitarra, con el micrófono».'; return; }
+          sonido.grabar(); tomaEstado.textContent = 'Grabando. Ve a un reto y tócalo; vuelve aquí para guardar.'; pintarFuente(); pintarTomas();
+        } }, 'Grabar una toma')]
+      : [['bien', 'Guardar: toqué bien'], ['errores', 'Guardar: toqué con errores']].map(([etiqueta, t]) => h('button.btn.mini', { type: 'button', onclick: () => guardarToma(etiqueta) }, t))
+        .concat(h('button.btn.mini', { type: 'button', onclick: () => { sonido.terminarToma(); tomaEstado.textContent = 'Toma descartada.'; pintarFuente(); pintarTomas(); } }, 'Descartar'));
+    tomas.replaceChildren(h('h3', 'Tomas para calibrar'),
+      h('p.nota', 'Graba lo que oye el motor mientras haces retos con tu guitarra. La toma se descarga en este equipo como archivo .wav, con el reto y el resultado adentro, y no se envía a ningún lado. Sirve para medir dónde falla el reconocimiento.'),
+      h('div.fila', botones), tomaEstado);
+  };
+  const guardarToma = etiqueta => {
+    const t = sonido.terminarToma({ etiqueta });
+    pintarFuente(); pintarTomas();
+    if (!t) { tomaEstado.textContent = 'La toma quedó vacía.'; return; }
+    const lec = t.meta.marcas.find(k => k.tipo === 'leccion' || k.tipo === 'resultado'), fecha = t.meta.desde.slice(0, 16).replace(/[-:]/g, '').replace('T', '-');
+    const nombre = ['toma', lec?.id, lec?.momento, etiqueta, fecha].filter(Boolean).join('-') + '.wav';
+    const url = URL.createObjectURL(new Blob([escribirWav(t.muestras, t.sr, t.meta)], { type: 'audio/wav' }));
+    const a = h('a', { href: url, download: nombre }); document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    tomaEstado.textContent = `Guardada ${nombre} (${Math.round(t.muestras.length / t.sr)} s${t.meta.lleno ? ', llegó al tope de 10 minutos' : ''}).`;
+  };
+  pintarTomas();
   const u = P.usuario();
   vaciar(lab).append(
     h('div.lab-cab', h('h2', 'Laboratorio'), h('button.btn.mini', { type: 'button', onclick: cerrarLab }, 'Cerrar')),
     h('p.nota', 'Medidas del motor para calibrarlo con tu guitarra y tu equipo.'), datos,
     h('div.fila',
       h('button.btn.mini', { type: 'button', onclick: async () => { if (!sonido.motor) return; aviso.textContent = 'Midiendo ruido: guarda silencio…'; const r = await sonido.calibrar(1.4); aviso.textContent = `Ruido ${r.rms.toExponential(2)}.`; } }, 'Medir ruido'),
-      h('button.btn.mini', { type: 'button', onclick: async () => { if (!sonido.motor || !sonido.fuente) { aviso.textContent = 'Primero elige una fuente de sonido.'; return; } aviso.textContent = 'Sonarán seis pitidos por el parlante…'; const s = await sonido.medirLatencia(); if (s == null) aviso.textContent = 'No oí los pitidos. Sube el volumen o acerca el micrófono al parlante.'; else if (sonido.fuente !== 'mic') aviso.textContent = `Con la guitarra simulada no hay retraso de equipo. Retraso propio del detector: ${Math.round(s * 1000)} ms.`; else { sonido.fijarAjuste(Math.round(s * 1000)); desliz.value = sonido.ajuste; aviso.textContent = `Latencia medida: ${Math.round(s * 1000)} ms. Queda fijada.`; } } }, 'Medir latencia')),
+      h('button.btn.mini', { type: 'button', onclick: async () => { if (!sonido.motor || !sonido.fuente) { aviso.textContent = 'Primero elige una fuente de sonido.'; return; } aviso.textContent = 'Sonarán seis pitidos por el parlante…'; const s = await sonido.medirLatencia(); if (s == null) aviso.textContent = 'No oí los pitidos. Sube el volumen o acerca el micrófono al parlante.'; else if (sonido.fuente !== 'mic') aviso.textContent = `En el modo de prueba no hay retraso de equipo. Retraso propio del detector: ${Math.round(s * 1000)} ms.`; else { sonido.fijarAjuste(Math.round(s * 1000)); desliz.value = sonido.ajuste; aviso.textContent = `Latencia medida: ${Math.round(s * 1000)} ms. Queda fijada.`; } } }, 'Medir latencia')),
     h('label.lab-desliz', 'Latencia fijada', desliz, h('button.btn.mini', { type: 'button', onclick: () => { sonido.fijarAjuste(null); desliz.value = 0; pintar(); } }, 'Automática')),
     aviso, h('h3', 'Últimos golpes'), registro,
+    tomas,
     h('h3', 'Tu progreso'),
     h('p.nota', u ? `Tu avance se guarda en tu cuenta (${u.email}) y viaja contigo a cualquier equipo.` : 'Entra a tu cuenta para guardar tu avance.'),
     h('div.fila', u ? h('button.btn.mini', { type: 'button', onclick: async () => { aviso.textContent = (await P.sincronizar()) ? 'Avance sincronizado con tu cuenta.' : 'No hubo conexión con el servidor.'; } }, 'Sincronizar ahora') : h('a.btn.mini', { href: '#/entrar' }, 'Entrar'),
       h('button.btn.mini', { type: 'button', onclick: () => { P.borrar(); aviso.textContent = 'Borrada la copia de este navegador.'; ir(); } }, 'Borrar la copia local')));
   lab.hidden = false; document.body.classList.add('con-lab');
-  labTimer = setInterval(() => { engancha(); pintar(); }, 300); engancha(); pintar();
+  labTimer = setInterval(() => { engancha(); pintar(); if (sonido.grabando) tomaEstado.textContent = `Grabando: ${Math.round(sonido.segundosGrabados)} s. Ve a un reto y tócalo; vuelve aquí para guardar.`; }, 300); engancha(); pintar();
 }
 function cerrarLab() { clearInterval(labTimer); labQuitar.forEach(q => q()); labQuitar = []; lab.hidden = true; document.body.classList.remove('con-lab'); }
 document.getElementById('abrir-lab').addEventListener('click', () => (lab.hidden ? abrirLab() : cerrarLab()));

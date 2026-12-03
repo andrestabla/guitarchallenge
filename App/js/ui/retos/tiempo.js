@@ -7,7 +7,7 @@ import { ComprobadorCancion } from '../../comprobadores/cancion.js';
 import { ComprobadorMelodia } from '../../comprobadores/melodia.js';
 import { ComprobadorCreacion } from '../../comprobadores/creacion.js';
 import { tablatura } from '../figuras.js';
-import { arrancar, tarjeta, botonEmpezar, textoInicio, selectorSimulada, pct, ms } from './comun.js';
+import { arrancar, tarjeta, botonEmpezar, textoInicio, pct, ms } from './comun.js';
 
 const ICONO = { D: '↓', U: '↑', X: '✕', B: 'B', R: 'R', _: '' };
 const CUENTA = { 4: ['1', 'y', '2', 'y', '3', 'y', '4', 'y'], 3: ['1', 'y', '2', 'y', '3', 'y'], 6: ['1', '2', '3', '4', '5', '6'] };
@@ -18,7 +18,7 @@ function esqueleto(caja, sonido, momento, cfg, alEmpezar) {
   const parar = h('button.btn', { type: 'button', hidden: true }, 'Detener');
   const datos = cfg.bpm ? h('div.fila.datos-tiempo', h('span.chip', `${cfg.bpm} ppm`), h('span.chip', cfg.compas === 6 ? '6/8' : `${cfg.compas ?? 4}/4`), cfg.patron ? h('span.chip', cfg.patron.replaceAll('_', '·')) : null, cfg.fuente ? h('span.chip', cfg.fuente) : null) : null;
   const cuenta = h('div.cuenta-atras', { hidden: true });
-  caja.append(h('div.reto-vivo', h('div.reto-controles', h('div.fila', btn, parar), datos, selectorSimulada(sonido)), h('div.escenario', vivo, cuenta), estado, final));
+  caja.append(h('div.reto-vivo', h('div.reto-controles', h('div.fila', btn, parar), datos), h('div.escenario', vivo, cuenta), estado, final));
   return { vivo, estado, final, btn, parar, cuenta };
 }
 // Cuenta atrás grande mientras t < 0

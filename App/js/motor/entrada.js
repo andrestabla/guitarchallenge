@@ -1,14 +1,16 @@
-// Conecta el navegador con el motor: micrófono o guitarra simulada, sonidos de referencia y metrónomo.
+// Conecta el navegador con el motor: el micrófono, la demostración de «Se muestra», sonidos de referencia y metrónomo.
+// La fuente «sim» (la aplicación toca por ti) es solo el modo de prueba de QA, desde la consola (gc.qa en app.js).
 // El reloj es el del AudioContext: cuadro = currentTime × sampleRate, igual para el metrónomo y para lo que se oye.
 import { Motor } from './nucleo.js';
 import { cuerdaPulsada, cuerdaApagada } from '../dsp/sintesis.js';
 import { midiAFrec, notasDeAcorde } from '../dsp/notas.js';
 
 const esperar = ms => new Promise(r => setTimeout(r, ms));
+const MAX_TOMA = 600;   // segundos: tope de una toma de calibración (unos 115 MB en memoria a 48 kHz)
 
 export class Sonido {
   constructor() {
-    this.fuente = null;            // 'mic' | 'sim'
+    this.fuente = null;            // 'mic' | 'sim' (modo de prueba de QA)
     this.enDemo = false;
     this.simAToma = false; this.micAToma = false;
     this.voces = {}; this.cache = new Map(); this.vivas = new Set();
@@ -24,7 +26,7 @@ export class Sonido {
       this.toma = new AudioWorkletNode(c, 'derivacion');
       this.toma.port.onmessage = e => this.motor.empujar(e.data.muestras, e.data.cuadro);
       const mudo = c.createGain(); mudo.gain.value = 0; this.toma.connect(mudo); mudo.connect(c.destination);
-      this.busSim = c.createGain(); this.busSim.connect(c.destination);     // guitarra simulada: se oye y entra al motor
+      this.busSim = c.createGain(); this.busSim.connect(c.destination);     // lo que toca la aplicación (demostración, modo de prueba): se oye y entra al motor
       this.busRef = c.createGain(); this.busRef.connect(c.destination);     // referencia y metrónomo: solo se oyen
     }
     if (this.ctx.state === 'suspended') await this.ctx.resume();
@@ -71,6 +73,39 @@ export class Sonido {
   // Segundos entre que suena el clic y que el motor recibe un golpe dado justo encima
   get latencia() { return this.enDemo || this.fuente !== 'mic' ? 0 : this.ajuste != null ? this.ajuste / 1000 : this.latenciaEstimada; }
   fijarAjuste(ms) { this.ajuste = ms; if (ms == null) localStorage.removeItem('gc-latencia'); else localStorage.setItem('gc-latencia', String(Math.round(ms))); }
+
+  // ── Tomas de calibración (solo desde el Lab y a pedido) ──
+  // Guarda en memoria lo que entra al motor y, al terminar, lo entrega para descargarlo como .wav en este
+  // equipo. Nunca se envía. Las marcas dicen qué reto corría, desde qué cuadro y qué resultado dio la app,
+  // para repetir la toma con pruebas/medir-tomas.mjs. Tope: MAX_TOMA segundos.
+  get grabando() { return !!this.toma_; }
+  grabar() {
+    if (!this.motor || this.toma_) return false;
+    const m = this.motor, g = this.toma_ = { trozos: [], muestras: 0, marcas: [], lleno: false, desde: new Date().toISOString() };
+    g.quitar = [
+      m.on('muestras', ({ x, inicio }) => {
+        if (g.muestras >= MAX_TOMA * m.sr) { g.lleno = true; return; }
+        g.trozos.push({ inicio, x: x.slice() }); g.muestras += x.length;
+      }),
+      m.on('reto', d => this.marcar({ tipo: 'reto', ...d }))
+    ];
+    this.marcar({ tipo: 'motor', fuente: this.fuente, rmsMin: m.rmsMin, ruido: m.ruido, piso: m.ataques.piso, latencia: this.latencia });
+    return true;
+  }
+  marcar(dato) { const g = this.toma_; if (g) g.marcas.push({ cuadro: this.motor.fin, ...dato }); }
+  get segundosGrabados() { return this.toma_ ? this.toma_.muestras / this.motor.sr : 0; }
+  // Termina la toma. Devuelve { sr, muestras, meta } con los cuadros de las marcas contados desde el inicio de la toma.
+  terminarToma(extra = {}) {
+    const g = this.toma_; if (!g) return null;
+    g.quitar.forEach(q => q()); this.toma_ = null;
+    if (!g.trozos.length) return null;
+    const ini = g.trozos[0].inicio, fin = g.trozos.at(-1).inicio + g.trozos.at(-1).x.length;
+    const muestras = new Float32Array(fin - ini);
+    for (const t of g.trozos) muestras.set(t.x, t.inicio - ini);
+    const rel = c => (typeof c === 'number' ? c - ini : c);
+    const marcas = g.marcas.map(k => ({ ...k, cuadro: rel(k.cuadro), ...(k.cuadro0 != null ? { cuadro0: rel(k.cuadro0) } : {}) }));
+    return { sr: this.motor.sr, muestras, meta: { version: 1, desde: g.desde, sr: this.motor.sr, lleno: g.lleno, navegador: navigator.userAgent, ...extra, marcas } };
+  }
 
   // Mide el ruido del lugar y ajusta los umbrales del motor
   calibrar(seg = 1.2) {

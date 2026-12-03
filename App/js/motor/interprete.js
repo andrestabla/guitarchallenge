@@ -1,5 +1,5 @@
 // Intérprete: convierte el reto de una lección en una lista de eventos de sonido.
-// Lo usan la demostración («se muestra»), la guitarra simulada y las pruebas automáticas.
+// Lo usan la demostración («se muestra»), el modo de prueba de QA y las pruebas automáticas.
 // Evento: { t (s), cuerda (0 = 6.ª … 5 = 1.ª) , midi, gan, apagada?, palma?, armonico?, curva?, dur?, golpes? }
 import { leerNotas, leerCompases, notasDeAcorde, AIRE } from '../dsp/notas.js';
 

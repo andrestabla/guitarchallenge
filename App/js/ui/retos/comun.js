@@ -1,11 +1,12 @@
-// Piezas comunes de las vistas de reto: arranque con cuenta atrás, guitarra simulada, tarjeta de resultado.
+// Piezas comunes de las vistas de reto: arranque con cuenta atrás, modo de prueba, tarjeta de resultado.
 import { h, puas } from '../piezas.js';
 import { icono } from '../iconos.js';
 import { partitura, medidas } from '../../motor/interprete.js';
 import { tocar } from '../reproductor.js';
 import { azar } from '../../dsp/sintesis.js';
 
-// Cómo toca la guitarra simulada cuando la fuente es «sim»: 'bien' | 'errores' | 'no'
+// Modo de prueba (solo QA, desde la consola con gc.qa; no está en la interfaz): cómo toca la aplicación
+// los retos cuando la fuente es «sim»: 'bien' | 'errores' | 'no'
 export const simulada = { modo: 'bien' };
 
 // Versión con errores de una partitura: golpes tarde, notas equivocadas, golpes que faltan
@@ -22,18 +23,7 @@ export function conErrores(part, semilla = Date.now() % 1000) {
   return { ...part, eventos: ev };
 }
 
-// Selector de la guitarra simulada (solo cuando es la fuente)
-export function selectorSimulada(sonido) {
-  if (sonido.fuente !== 'sim') return null;
-  const opciones = [['bien', 'Toca bien'], ['errores', 'Toca con errores'], ['no', 'No toca']];
-  const fila = h('div.sim-sel', { role: 'radiogroup', 'aria-label': 'Guitarra simulada' },
-    h('span.sobre', 'Guitarra simulada'),
-    opciones.map(([v, t]) => h('button.chip' + (simulada.modo === v ? '.vivo' : ''), { type: 'button', role: 'radio', 'aria-checked': String(simulada.modo === v),
-      onclick: ev => { simulada.modo = v; fila.querySelectorAll('button').forEach(b => { const si = b === ev.currentTarget; b.classList.toggle('vivo', si); b.setAttribute('aria-checked', String(si)); }); } }, t)));
-  return fila;
-}
-
-// Arranca un reto con tiempo: cuenta atrás con metrónomo, partitura simulada si toca, y devuelve el cuadro del primer tiempo.
+// Arranca un reto con tiempo: cuenta atrás con metrónomo, la partitura si toca la aplicación (demostración o modo de prueba), y devuelve el cuadro del primer tiempo.
 // o: { momento, cfg, conMetronomo, cuenta, alFin }
 export async function arrancar(sonido, reto, o = {}) {
   await sonido.preparar();

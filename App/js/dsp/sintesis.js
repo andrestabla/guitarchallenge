@@ -1,5 +1,5 @@
 // Cuerda pulsada sintética, con afinación exacta. Sirve para los sonidos de referencia,
-// para la guitarra simulada y para las pruebas automáticas del motor.
+// para la demostración, el modo de prueba de QA y las pruebas automáticas del motor.
 export function azar(semilla) {
   let a = semilla >>> 0;
   return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };

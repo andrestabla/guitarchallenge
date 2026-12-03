@@ -18,7 +18,9 @@ El micrófono solo funciona en `localhost` o con HTTPS. Sin servidor de base de 
 
 «Lab» muestra lo que oye el motor: la última nota en hercios, los golpes detectados y los umbrales en uso. También trae el código para recuperar el progreso en otro equipo.
 
-La «Guitarra simulada» es una herramienta de prueba. Toca bien, con errores o no toca, para revisar los retos sin instrumento.
+«Tomas para calibrar», en el Lab, graba lo que oye el motor mientras haces un reto y lo descarga en el equipo como .wav, con el reto, los cuadros y el resultado de la app adentro. Solo graba cuando se pide ahí, y la toma no se envía a ningún lado: en el uso normal el sonido sigue sin grabarse. `node pruebas/medir-tomas.mjs <carpeta>` repite las tomas con el motor de hoy y marca los falsos rechazos y las falsas aprobaciones.
+
+Los estudiantes solo suenan con el micrófono. Para QA hay un **modo de prueba** oculto, que no aparece en la interfaz: en la consola del navegador, `gc.qa.simular('bien')` (o `'errores'`, `'no'`) hace que la aplicación toque los retos por ti; `gc.qa.modo('errores')` cambia el modo y `gc.qa.salir()` lo apaga.
 
 ## Pruebas
 
@@ -27,12 +29,13 @@ node pruebas/probar.mjs              # motor y comprobadores con guitarra sintet
 node pruebas/probar.mjs --rapido     # solo 48 kHz
 node pruebas/validar-contenido.mjs 1 # contenido del nivel 1 (también 2, 3 y 4)
 node pruebas/probar-voicings.mjs     # formas de acordes del buscador
+node pruebas/medir-tomas.mjs <carpeta> # tomas de guitarra real grabadas en el Lab
 ```
 
 ## Qué está comprobado y qué no
 
 - El motor pasa el banco de pruebas con guitarra sintetizada.
-- Los retos se recorrieron en el navegador con la guitarra simulada.
+- Los retos se recorrieron en el navegador con el modo de prueba de QA (la aplicación toca por ti).
 - Todavía no se ha probado con una guitarra real ni con el micrófono. Los umbrales de `js/comprobadores/` son valores de partida que habrá que calibrar.
 - Límites conocidos:
   - Los patrones de rasgueo no tienen swing.

@@ -1,4 +1,4 @@
-// Afinador cromático, público y sin cuenta. Escucha por el micrófono (o la guitarra simulada) con el mismo
+// Afinador cromático, público y sin cuenta. Escucha por el micrófono con el mismo
 // detector de altura (YIN) de las lecciones. Modo automático: busca la cuerda más cercana; o fija una cuerda.
 import { h } from './piezas.js';
 import { icono } from './iconos.js';
@@ -17,6 +17,22 @@ const AFINACIONES = [
 const ORD = ['6.ª', '5.ª', '4.ª', '3.ª', '2.ª', '1.ª'];
 const TOL = 5;                // cents: «afinada»
 const SOSTENER = 0.8;         // segundos en punto para dar la cuerda por afinada
+const LEJOS = 1.5;            // semitonos: más allá se habla de trastes, no de cents
+
+// Consejo cuando la cuerda suena lejos de su nota (más de LEJOS semitonos). Da por hecho que es la cuerda
+// correcta y dice qué hacer: tensar o aflojar, y cuánto, en trastes (un traste = medio tono).
+// Una octava justa por encima suele ser un armónico que oyó el detector, no la cuerda desafinada.
+// midiReal: altura oída (con decimales); objetivo: MIDI de la cuerda; i: 0 = 6.ª … 5 = 1.ª; auto: modo automático.
+export function consejoLejos(midiReal, objetivo, i, auto = false) {
+  const d = midiReal - objetivo, n = Math.round(Math.abs(d)), oida = cifradoNota(Math.round(midiReal)), meta = cifradoNota(objetivo);
+  const cuerda = `la ${ORD[i]} cuerda`, otra = auto ? ' ¿Es otra cuerda? Fíjala abajo.' : '';
+  if (d > 0 && n % 12 === 0 && Math.abs(d - n) < 0.5)
+    return `Suena ${oida}, la nota de ${cuerda} pero ${n === 12 ? 'una octava' : n === 24 ? 'dos octavas' : 'varias octavas'} más aguda: el afinador captó un armónico. Tócala más suave, con la yema, y déjala sonar.`;
+  const trastes = `${n === 1 ? 'un traste' : `unos ${n} trastes`}`;
+  return d < 0
+    ? `Está muy baja: suena ${oida}, ${trastes} por debajo de ${meta}. Tensa ${cuerda}: gira la clavija despacio y mira cómo la nota sube hasta ${meta}.${otra}`
+    : `Está muy alta: suena ${oida}, ${trastes} por encima de ${meta}. Afloja ${cuerda} hasta quedar por debajo de ${meta} y vuelve a subir despacio hasta la nota.${otra}`;
+}
 
 export function vistaAfinador(_, ctx) {
   const { sonido } = ctx;
@@ -60,14 +76,18 @@ export function vistaAfinador(_, ctx) {
     // Cuerda objetivo: la fijada o la más cercana de la afinación
     let i = fija;
     if (i == null) { let mejor = Infinity; afin[2].forEach((m, k) => { const d = Math.abs(midiReal - m); if (d < mejor) { mejor = d; i = k; } }); }
-    const objetivo = afin[2][i], lejos = Math.abs(midiReal - objetivo) > 1.5;
+    const objetivo = afin[2][i], lejos = Math.abs(midiReal - objetivo) > LEJOS;
     // Si está muy lejos de la cuerda, se muestra la nota cromática más cercana
     const midiNota = lejos ? Math.round(midiReal) : objetivo;
     const cents = (midiReal - midiNota) * 100;
     notaEl.textContent = cifradoNota(midiNota); octEl.textContent = String(Math.floor(midiNota / 12) - 1);
-    centsEl.textContent = `${cents > 0.5 ? '+' : cents < -0.5 ? '−' : ''}${Math.abs(Math.round(cents))} cents`;
+    // Lejos, los cents se medirían contra la nota oída y la aguja quedaría al centro: va pegada al lado
+    // hacia el que está la cuerda, y la lectura dice cuántos trastes faltan.
+    const trastes = Math.round(midiReal - objetivo);
+    centsEl.textContent = lejos ? `${Math.abs(trastes)} ${Math.abs(trastes) === 1 ? 'traste' : 'trastes'} ${trastes < 0 ? 'abajo' : 'arriba'}`
+      : `${cents > 0.5 ? '+' : cents < -0.5 ? '−' : ''}${Math.abs(Math.round(cents))} cents`;
     hzEl.textContent = `${frec.toFixed(1).replace('.', ',')} Hz · ${nombreNota(midiNota)}`;
-    const ang = Math.max(-52, Math.min(52, cents / 50 * 50));
+    const ang = lejos ? (midiReal < objetivo ? -52 : 52) : Math.max(-52, Math.min(52, cents / 50 * 50));
     dial.querySelector('.af-aguja').style.transform = `rotate(${ang}deg)`;
     const bien = !lejos && Math.abs(cents) <= TOL;
     panel.classList.toggle('en-punto', bien);
@@ -76,7 +96,7 @@ export function vistaAfinador(_, ctx) {
     enPunto = bien ? enPunto + dt : Math.max(0, enPunto - dt * 2);
     sostener.firstChild.style.width = `${Math.min(1, enPunto / SOSTENER) * 100}%`;
     if (enPunto >= SOSTENER && !hechas.has(i)) { hechas.add(i); pintarCuerdas(); }
-    consejo.textContent = lejos ? `Suena ${cifradoNota(midiNota)}, lejos de la ${ORD[i]} cuerda (${cifradoNota(objetivo)}). Revisa que sea la cuerda correcta.`
+    consejo.textContent = lejos ? consejoLejos(midiReal, objetivo, i, fija == null)
       : bien ? (hechas.size === 6 ? 'Las seis cuerdas quedaron afinadas.' : `${ORD[i]} cuerda afinada. Sigue con otra.`)
         : cents < 0 ? `Está baja: tensa la ${ORD[i]} cuerda poco a poco.` : `Está alta: afloja la ${ORD[i]} cuerda y vuelve a subir hasta la nota.`;
   }
@@ -94,11 +114,7 @@ export function vistaAfinador(_, ctx) {
     });
   }
   const fuenteTxt = h('span');
-  const pintarFuente = () => { fuenteTxt.parentNode && (fuenteTxt.parentNode.dataset.f = sonido.fuente || ''); fuenteTxt.textContent = sonido.fuente === 'mic' ? 'Escuchando el micrófono' : sonido.fuente === 'sim' ? 'Guitarra simulada' : 'Sin sonido'; simular.hidden = sonido.fuente !== 'sim'; };
-  const simular = h('button.btn.mini', { type: 'button', hidden: true, onclick: () => {
-    const i = fija ?? Math.floor(Math.random() * 6), c = Math.round((Math.random() - 0.5) * 60);
-    sonido.nota(afin[2][i], { sim: true, cents: c + 1200 * Math.log2(ref / 440), cuerda: i });
-  } }, 'Simular una cuerda');
+  const pintarFuente = () => { fuenteTxt.parentNode && (fuenteTxt.parentNode.dataset.f = sonido.fuente || ''); fuenteTxt.textContent = sonido.fuente === 'mic' ? 'Escuchando el micrófono' : sonido.fuente === 'sim' ? 'Modo de prueba' : 'Sin sonido'; };
   const empezar = h('button.btn.primario.grande', { type: 'button', onclick: () => ctx.elegirFuente() }, ico('microfono'), 'Afinar con el micrófono');
   const sel = h('select.campo', { id: 'af-afinacion', onchange: ev => { afin = AFINACIONES.find(a => a[0] === ev.target.value); hechas.clear(); guardar(); pintarCuerdas(); } },
     AFINACIONES.map(a => h('option', { value: a[0], selected: a === afin }, a[1])));
@@ -119,7 +135,7 @@ export function vistaAfinador(_, ctx) {
         h('div.af-lectura', h('span.af-nota-caja', notaEl, octEl), h('div.af-datos', centsEl, hzEl)),
         sostener),
       h('div.af-lado',
-        h('div.af-empezar', empezar, simular),
+        h('div.af-empezar', empezar),
         consejo,
         h('div.af-ajustes.panel',
           h('label', { for: 'af-afinacion' }, 'Afinación'), sel,
@@ -132,7 +148,7 @@ export function vistaAfinador(_, ctx) {
           h('li', 'Pulsa una cuerda al aire y déjala sonar. Si la aguja va a la izquierda, la cuerda está baja.'),
           h('li', 'Gira la clavija despacio. Es mejor llegar a la nota desde abajo: la cuerda se queda en su sitio.'),
           h('li', 'Cuando la barra verde se llena, esa cuerda quedó afinada. Repasa todas al final: al tensar una, las otras se mueven un poco.'))),
-        h('div', h('h3', '¿La aguja salta?'), h('p', 'Toca más suave y con la yema, lejos de otros ruidos. Si la cuerda está muy lejos de la nota, el afinador te muestra la nota que oye para que sepas hacia dónde girar.')),
+        h('div', h('h3', '¿La aguja salta?'), h('p', 'Toca más suave y con la yema, lejos de otros ruidos. Si la cuerda está muy lejos de la nota, el afinador te dice qué nota oye, si hay que tensar o aflojar y cuántos trastes faltan.')),
         h('div', h('h3', 'Sin cuenta, sin grabar'), h('p', 'El afinador es libre. El sonido se analiza en tu equipo y no se guarda. Si quieres aprender a afinar de oído, está en la lección 1.07 de tu ruta.')))));
   pintarCuerdas(); pintarFuente();
   const vigia = setInterval(() => { pintarFuente(); escuchar(); empezar.hidden = !!sonido.fuente; }, 300);

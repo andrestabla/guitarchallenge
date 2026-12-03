@@ -1,5 +1,6 @@
 // Núcleo del motor: recibe el sonido por trozos, guarda los últimos segundos y avisa de
 // ataques, alturas y nivel. No toca el navegador, así que también corre en las pruebas.
+// Los comprobadores emiten además 'reto' al empezar ({ comprobador, cfg | item, cuadro0 }): lo usan las tomas de calibración.
 import { DetectorDeAtaques } from '../dsp/ataque.js';
 import { yin } from '../dsp/yin.js';
 import { espectro } from '../dsp/fft.js';

@@ -85,7 +85,7 @@ export function vistaInicio() {
           ['practica', 'Se practica', 'Más lento y sin presión. Ves en vivo cada golpe, cada nota y cada acorde.'],
           ['valida', 'Se valida', 'El reto: la app escucha tu guitarra y te da de una a tres púas.']]
           .map(([i, t, d], k) => h('li', h('span.como-traste', `${k + 1}`), ico(i, { clase: 'l' }), h('h3', t), h('p', d)))),
-      h('p.nota.como-nota', ico('microfono', { clase: 's' }), 'El sonido se analiza en tu equipo y no se graba. Si no tienes la guitarra a mano, una guitarra simulada toca por ti.'))),
+      h('p.nota.como-nota', ico('microfono', { clase: 's' }), 'El sonido se analiza en tu equipo y no se graba.'))),
 
     // 4. Niveles: sobres de cuerdas
     h('section.niveles-curso.ancho', { id: 'niveles-curso' },

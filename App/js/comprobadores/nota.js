@@ -10,6 +10,7 @@ export class ComprobadorNota {
     this.e = { idx: 0, cents: null, lejos: null, sosten: 0, hechas: cfg.objetivos.map(() => null), tiempo: 0, terminado: false, resultado: null };
   }
   iniciar() {
+    this.m.emitir('reto', { comprobador: 'nota', cfg: this.cfg, cuadro0: this.m.fin });
     this.t0 = this.m.fin; this.ultimaValida = -1e12; this.reiniciarSosten();
     this.quitar = this.m.on('altura', p => this.alAltura(p));
     this.alCambiar(this.e);

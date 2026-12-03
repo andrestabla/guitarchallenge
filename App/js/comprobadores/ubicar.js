@@ -23,10 +23,11 @@ export function pasosDe(item) {
 export class ComprobadorUbicar {
   // alIntento({ paso, ok, sono, texto }) se llama con cada nota firme que se evalúa; alCambiar(estado) con la lectura en vivo
   constructor(motor, item, { alIntento, alCambiar } = {}) {
-    this.m = motor; this.pasos = pasosDe(item); this.alIntento = alIntento || (() => {}); this.alCambiar = alCambiar || (() => {});
+    this.m = motor; this.item = item; this.pasos = pasosDe(item); this.alIntento = alIntento || (() => {}); this.alCambiar = alCambiar || (() => {});
     this.e = { paso: 0, frec: null, terminado: false };
   }
   iniciar() {
+    this.m.emitir('reto', { comprobador: 'ubicar', item: this.item, cuadro0: this.m.fin });
     this.atacado = false; this.reiniciar();
     this.quitar = [this.m.on('altura', p => this.alAltura(p)), this.m.on('ataque', () => { this.atacado = true; this.reiniciar(); })];
     this.alCambiar(this.e);

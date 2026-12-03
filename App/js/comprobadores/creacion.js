@@ -21,6 +21,7 @@ export class ComprobadorCreacion {
     this.trozos = []; this.grabados = 0;
   }
   iniciar(cuadro0) {
+    this.m.emitir('reto', { comprobador: 'creacion', cfg: this.cfg, cuadro0: cuadro0 ?? this.m.fin });
     const m = this.m, sr = m.sr, md = this.md;
     this.t0 = cuadro0 ?? m.fin; this.lat = this.cfg.latencia ?? 0;
     const desde = this.t0 + this.lat * sr, hasta = desde + this.cfg.compases * md.dBar * sr;

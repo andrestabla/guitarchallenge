@@ -184,9 +184,6 @@ svg.mapa .tope { fill: #f2b33d; }
 .puerta { padding: 24px; display: grid; gap: 12px; }
 .reto-vivo { display: grid; gap: 18px; }
 .reto-controles { display: grid; gap: 12px; }
-.sim-sel { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.sim-sel .chip { border: 1.5px solid transparent; cursor: pointer; }
-.sim-sel .chip.vivo { border-color: var(--vivo); }
 .estado-vivo { min-height: 1.6em; font-size: 17px; font-weight: 700; }
 .estado-vivo.bien { color: var(--ok); }
 .escenario { position: relative; }
@@ -242,7 +239,6 @@ div.op { cursor: default; }
 .sn-ops { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .sn-pestanas .btn[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); }
 /* Reto «toca la parte» */
-.ub-sim:empty { display: none; }
 .ub-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: paso; }
 .ub-pasos li { counter-increment: paso; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 14px; border-radius: 8px; border: 1.5px solid var(--linea); font-weight: 600; }
 .ub-pasos li::before { content: counter(paso); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 13px var(--mono, monospace); background: var(--linea); }
