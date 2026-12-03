@@ -53,7 +53,7 @@ export const NIVEL = {
 
 **FIGURA**: `{ acorde: 'Em' }` · `{ acordes: ['G','C','D'] }` · `{ tab: '1-0/1 1-1/1 1-3/2' }` · `{ diapason: ['6-0','6-3','5-0'], etiquetas: true }` · `{ ritmo: 'D_DU_UDU', compas: 4 }` · `{ escala: { tonica: 'A', tipo: 'pentatonica-menor', desde: 5, hasta: 8 } }` · `{ guitarra: 'partes' | 'postura' | 'mano-izquierda' | 'mano-derecha' | 'pua' | 'cejilla' | 'capo' }`
 
-**SONIDO**: `{ acorde: 'Em' }` · `{ notas: '…', bpm: 70 }` · `{ ritmo: 'D_DU_UDU', acorde: 'G', bpm: 80, compases: 2 }` · `{ progresion: ['C','G','Am','F'], bpm: 80, patron: 'D_D_D_D_' }` · `{ intervalo: ['5-0','5-4'] }`
+**SONIDO** (con `ritmo` o `patron`, el bloque `oir` lo toca con el metrónomo debajo y el 1 acentuado; los ítems de `oido` y `saber`, sin metrónomo): `{ acorde: 'Em' }` · `{ notas: '…', bpm: 70 }` · `{ ritmo: 'D_DU_UDU', acorde: 'G', bpm: 80, compases: 2 }` · `{ progresion: ['C','G','Am','F'], bpm: 80, patron: 'D_D_D_D_' }` · `{ intervalo: ['5-0','5-4'] }`
 
 ## Escritura de notas, acordes y ritmos
 
@@ -72,7 +72,7 @@ Cada reto declara `comprobador` y sus parámetros. Todos los retos llevan `consi
 | `saber` | Conceptos, lectura, teoría | `preguntas: [{ p, op: ['…','…','…'], ok: índice, por: 'por qué', fig?: FIGURA }]`, `minimo` (aciertos). 5 a 8 preguntas, 3 o 4 opciones de extensión parecida. |
 | `ubicar` | Tocar en la guitarra la parte por la que se pregunta (cuerdas, trastes, marcadores, clavijas) | `items: [{ p, meta: '1-0', ref?: '1-0', gira?: true, por, fig? }]`, `minimo`. 4 a 10 ítems. Sin `ref`, `meta` es una cuerda al aire y se reconoce por su registro. Con `ref` (la misma cuerda al aire o en otro traste), el traste de `meta` se mide contra `ref`, así que no exige guitarra afinada. `gira: true`: tocar `meta` al aire y girar su clavija mientras suena. La práctica usa sus propios ítems en `practica.ajustes.items`, distintos de los del reto. |
 | `senalar` | Tocar en la pantalla, sobre una foto real, la parte por la que se pregunta | `items: [{ p, foto, zona \| zonas: [...], por }]`, `minimo`. 4 a 12 ítems. Las fotos y sus zonas están en `js/contenido/fotos.js` (`clasica`: pala, clavijas, cejuela, mastil, traste-1 a traste-12, boca, tapa, cuerdas, puente, selleta; `lugares`: estuche, soporte, sol, carro; `guitarras`: clasica, acustica). Una zona acepta también su grupo: `zona: 'mastil'` vale con cualquier traste. Práctica con intentos sin límite; reto con un toque por pregunta. La muestra deja explorar las fotos del reto. La práctica usa sus propios ítems en `practica.ajustes.items`, con preguntas distintas de las del reto. |
-| `oido` | Entrenar el oído | `items: [{ suena: SONIDO, p, op, ok, por }]`, `minimo`. 5 a 8 ítems. |
+| `oido` | Entrenar el oído | `items: [{ suena: SONIDO, p, op, ok, por }]`, `minimo`. 5 a 8 ítems. El sonido de los ítems (reto, práctica y ejemplo resuelto) suena **sin metrónomo**, para que el clic del 1 no dé la respuesta. |
 | `nota` | Notas sueltas afinadas y sostenidas | `notas: '6-0 5-0 4-0'`, `tolerancia` (cents, 15 a 30), `sostenido` (s, 0.5 a 1.5), `modo: 'secuencia'` (en orden) o `'libre'` (cualquier orden). |
 | `acorde` | Acorde limpio, cuerda por cuerda | `acordes: ['Em','Am']`, `racha` (acordes limpios seguidos, 2 a 6). |
 | `pulso` | Ritmo sin importar la nota | `bpm`, `compas` (4, 3 o 6), `patron`, `compases` (número), `tolerancia` (s, 0.08 a 0.12), `umbral` (0.75 a 0.9). |

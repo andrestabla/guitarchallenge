@@ -1,4 +1,6 @@
 // Retos «saber» y «oido»: preguntas de opción múltiple, una a la vez, con la explicación al responder.
+// El sonido de cada ítem (también el del ejemplo resuelto) va sin metrónomo: en un reto de oído el clic
+// acentuado del 1 delataría el compás y la cuenta de compases. Los «Así suena» de «Se enseña» sí lo llevan.
 import { h, vaciar, botonSonido } from '../piezas.js';
 import { figura } from '../figuras.js';
 import { reproducir } from '../reproductor.js';
@@ -10,7 +12,7 @@ export function montarQuiz(caja, { cfg, momento, sonido, alResultado }) {
   const minimo = Math.min(total, cfg.minimo ?? Math.ceil(total * 0.8));
   let i = 0, aciertos = 0, toque = null;
   const raiz = h('div.quiz');
-  const oir = async son => { toque?.parar(); toque = await reproducir(sonido, son); };
+  const oir = async son => { toque?.parar(); toque = await reproducir(sonido, son, null, { metronomo: false }); };
 
   if (momento === 'muestra') {
     // Una pregunta resuelta como ejemplo

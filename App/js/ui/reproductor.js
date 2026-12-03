@@ -80,8 +80,10 @@ export function tiempoDeSonido(son) {
   return { bpm: son.bpm ?? 80, compas: son.compas ?? (patron.length === 8 ? 4 : 3) };
 }
 // Reproduce un SONIDO. Devuelve { parar }
-export async function reproducir(s, son, alFin) {
+// Con ritmo o patrón suena el metrónomo debajo (1 acentuado), salvo con o.metronomo === false:
+// los ítems de los retos de oído lo apagan para que el clic no dé la respuesta (compás, 1, compases).
+export async function reproducir(s, son, alFin, o = {}) {
   await s.preparar();
-  const part = partituraDeSonido(son), tiempo = tiempoDeSonido(son);
+  const part = partituraDeSonido(son), tiempo = o.metronomo === false ? null : tiempoDeSonido(son);
   return tocar(s, part, s.ahora + 0.15, { metronomo: tiempo, alFin });
 }
