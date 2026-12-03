@@ -469,7 +469,7 @@ export const NIVEL = {
         'Puntos y números: qué dedo va dónde.',
         'O y X: cuerdas al aire y cuerdas que no suenan.',
         'El cifrado: C, D, E, F, G, A, B y la m de menor.'
-      ], url: null }
+      ], url: 'https://youtu.be/uCj7P-eSEu4' }
     },
     {
       id: '1.09',
