@@ -3,17 +3,39 @@
 //   POST /api/progreso  { leccion, puas?, puntaje?, fecha?, pasos?, intentos?, practica? }  → { ok: true, aceptadas }
 //   POST /api/progreso  { lecciones: { "1.01": {...}, ... } }                               → { ok: true, aceptadas }   (hasta 200)
 // Nada se pierde: las partes (pasos) se suman, la validación se queda con la mejor marca (más púas o, con las mismas,
-// mayor puntaje) y la práctica con el máximo. Una lección queda superada (superada_en) cuando tiene las cuatro partes:
-// la definición está en js/progreso-reglas.js y es la misma que usa el navegador.
+// mayor puntaje) y la práctica con el máximo. Una lección está superada (superada_en) cuando tiene todas sus partes,
+// el video incluido si la lección lo tiene: la definición está en js/progreso-reglas.js y es la misma del navegador.
+// superada_en se recalcula al guardar y al leer, así sigue la regla aunque cambie (por ejemplo, al publicar un video).
 import { sql, preparar, cuerpo, sinBD, fallo, metodoNoPermitido } from './_lib/bd.js';
 import { usuarioDeSesion, origenValido } from './_lib/sesion.js';
 import { accesoDe, esLibre, pasarelas, prepararAportes } from './_lib/aportes.js';
-import { verTodaLaRuta } from './_lib/ajustes.js';
-import { normalizar, ID_LECCION, PARTES } from '../js/progreso-reglas.js';
+import { verTodaLaRuta, ajuste } from './_lib/ajustes.js';
+import { normalizar, ID_LECCION, PARTES, idVideo } from '../js/progreso-reglas.js';
+import { BASE } from '../js/contenido/indice.js';
 
 const MAX_LOTE = 200;
 // Las partes que se guardan en «pasos»; la cuarta, «valida», es tener púas
 const PASOS_PARA_SUPERAR = PARTES.filter(p => p !== 'valida');
+
+// Lecciones con video publicado, con la misma regla que la tarjeta de video de la lección:
+// la lección tiene ficha de video (contenido o capa del panel) y un video de YouTube (asignado en el panel o en la ficha)
+const FICHAS = new Map(BASE.flatMap(n => n.lecciones.map(l => [l.id, l.video || null])));
+async function leccionesConVideo() {
+  const fichas = new Map(FICHAS);
+  const capa = await sql`SELECT substr(clave, 3) AS id, datos->'video' AS video FROM contenido WHERE clave LIKE 'l:%' AND datos ? 'video'`;
+  for (const f of capa) fichas.set(f.id, (typeof f.video === 'string' ? JSON.parse(f.video) : f.video) || null);
+  const asignados = ajuste('videos') || {};
+  return [...fichas].filter(([id, v]) => v && (asignados[id] || idVideo(v.url))).map(([id]) => id);
+}
+
+// Pone superada_en donde la lección cumple la regla y lo quita donde ya no la cumple (lecciones: null = todas)
+async function recalcular(usuarioId, lecciones = null) {
+  const conVideo = await leccionesConVideo();
+  await sql`
+    UPDATE avance SET superada_en = CASE WHEN superada_en IS NULL THEN now() END
+    WHERE usuario_id = ${usuarioId}::bigint AND (${lecciones}::text[] IS NULL OR leccion = ANY(${lecciones}::text[]))
+      AND (superada_en IS NULL) = (puas IS NOT NULL AND pasos ?& ${PASOS_PARA_SUPERAR}::text[] AND (pasos ? 'video' OR NOT (leccion = ANY(${conVideo}::text[]))))`;
+}
 
 // Normaliza una marca; devuelve null si no es válida
 function marca(leccion, d) {
@@ -43,11 +65,7 @@ async function guardar(usuarioId, marcas) {
        OR NOT (a.pasos ?& ARRAY(SELECT jsonb_object_keys(EXCLUDED.pasos)))
        OR EXCLUDED.intentos > a.intentos
        OR EXCLUDED.practica > coalesce(a.practica, -1)`;
-  // Superada: la primera vez que la lección tiene las cuatro partes
-  await sql`
-    UPDATE avance SET superada_en = now()
-    WHERE usuario_id = ${usuarioId}::bigint AND leccion = ANY(${marcas.map(m => m.lec)}::text[])
-      AND superada_en IS NULL AND puas IS NOT NULL AND pasos ?& ${PASOS_PARA_SUPERAR}::text[]`;
+  await recalcular(usuarioId, marcas.map(m => m.lec));
 }
 
 export default async function handler(req, res) {
@@ -61,6 +79,7 @@ export default async function handler(req, res) {
     if (!usuario) return res.status(401).json({ error: 'Inicia sesión para guardar tu progreso' });
 
     if (req.method === 'GET') {
+      await recalcular(usuario.id);
       const filas = await sql`
         SELECT leccion, puas, puntaje, to_char(fecha, 'YYYY-MM-DD') AS fecha, pasos, intentos, practica, superada_en IS NOT NULL AS superada
         FROM avance WHERE usuario_id = ${usuario.id}::bigint`;

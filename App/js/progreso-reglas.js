@@ -1,22 +1,28 @@
 // Reglas del progreso de una lección. Las usan el navegador (js/progreso.js) y la API (api/progreso.js):
 // una sola definición de «superada».
 //
-// Una lección tiene cuatro partes y se supera solo cuando están las cuatro (100 %):
+// Una lección se supera solo cuando tiene todas sus partes (100 %):
 //   ensena    abrir «Se enseña»
 //   muestra   abrir «Se muestra»
+//   video     reproducir el video de la lección (solo en las lecciones que tienen video publicado)
 //   practica  hacer al menos un intento de práctica (abrirla no basta)
 //   valida    aprobar el reto de «Se valida» (queda la mejor marca: puas 1 a 3)
-// El video se registra (pasos.video) pero no cuenta: hay lecciones sin video publicado.
+// Las funciones que juzgan una marca reciben conVideo: si la lección tiene video, verlo es obligatorio.
 //
 // Marca de una lección:
 //   { puas, puntaje, fecha,                 mejor validación aprobada (null si aún no)
 //     pasos: { ensena, muestra, practica, video },   fecha (AAAA-MM-DD) de la primera vez
 //     intentos, practica }                   rondas de práctica terminadas y mejor puntaje de práctica (0 a 1)
 
-export const PARTES = ['ensena', 'muestra', 'practica', 'valida'];
+export const PARTES = ['ensena', 'muestra', 'practica', 'valida'];          // las cuatro de toda lección
+export const PARTES_CON_VIDEO = ['ensena', 'muestra', 'video', 'practica', 'valida'];
+export const partesDe = conVideo => (conVideo ? PARTES_CON_VIDEO : PARTES);
 export const PASOS = ['ensena', 'muestra', 'practica', 'video'];
 export const ID_LECCION = /^[1-4]\.\d{2,3}$/;
 const FECHA = /^\d{4}-\d{2}-\d{2}$/;
+
+// Id de YouTube de una dirección (watch, youtu.be, embed, shorts) o null
+export const idVideo = url => (/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/.exec(String(url || '')) || [])[1] || null;
 
 export const hoy = () => new Date().toISOString().slice(0, 10);
 const fecha = f => (typeof f === 'string' && FECHA.test(f) && !Number.isNaN(Date.parse(f)) ? f : null);
@@ -58,7 +64,7 @@ export function fusionar(a, b) {
 export const aporta = (a, b) => JSON.stringify(fusionar(a, b)) !== JSON.stringify(normalizar(a));
 
 export const parteHecha = (m, parte) => !!m && (parte === 'valida' ? !!m.puas : !!m.pasos?.[parte]);
-export const partesHechas = m => PARTES.filter(k => parteHecha(m, k));
-export const faltan = m => PARTES.filter(k => !parteHecha(m, k));
-export const porcentaje = m => Math.round((partesHechas(m).length / PARTES.length) * 100);
-export const superada = m => PARTES.every(k => parteHecha(m, k));
+export const partesHechas = (m, conVideo = false) => partesDe(conVideo).filter(k => parteHecha(m, k));
+export const faltan = (m, conVideo = false) => partesDe(conVideo).filter(k => !parteHecha(m, k));
+export const porcentaje = (m, conVideo = false) => Math.round((partesHechas(m, conVideo).length / partesDe(conVideo).length) * 100);
+export const superada = (m, conVideo = false) => partesDe(conVideo).every(k => parteHecha(m, k));

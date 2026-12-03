@@ -12,7 +12,8 @@ const METAL = { bronce: ['#6e3f17', '#e9b37c', '#8a5326'], plata: ['#6f788c', '#
 // La lección que sigue: la primera que no está superada al 100 %
 export const actual = () => LECCIONES.find(l => !P.superada(l.id)) ?? LECCIONES.at(-1);
 // Enlace a una lección: a la primera parte que le falta (o a «Se enseña» si está completa o sin empezar)
-export const enlace = l => `#/l/${l.id}/${P.faltan(l.id)[0] ?? 'ensena'}`;
+// (el video está en «Se enseña» y en «Se muestra»)
+export const enlace = l => { const k = P.faltan(l.id)[0]; return `#/l/${l.id}/${!k || k === 'video' ? 'ensena' : k}`; };
 
 // El mástil: 4 cuerdas (niveles) × 32 trastes (lecciones)
 function mastil() {
@@ -62,7 +63,7 @@ function listaNivel(n) {
         return h('li', h('a.fila-l' + (p ? '.hecha' : '') + (l.id === sigue.id ? '.sigue' : '') + (cerrada ? '.con-aporte' : ''), { href: enlace(l) },
           h('span.id.num-tab', l.id), h('span.tit', l.titulo, l.insignia ? h('em', 'Insignia') : null), h('span.comp', NOMBRE_COMPROBADOR[l.reto.comprobador]),
           h('span.min.num-tab', `${l.minutos} min`), p ? puas(p.puas) : cerrada ? h('span.estado.aporte', { title: 'Con aporte' }, h('span', { html: icono('candado') }), 'Aporte')
-            : h('span.estado', { title: pct ? `${P.PARTES.length - P.faltan(l.id).length} de ${P.PARTES.length} partes hechas` : null }, pct ? `${pct} %` : l.id === sigue.id ? 'Sigue' : '')));
+            : h('span.estado', { title: pct ? `${P.partes(l.id).length - P.faltan(l.id).length} de ${P.partes(l.id).length} partes hechas` : null }, pct ? `${pct} %` : l.id === sigue.id ? 'Sigue' : '')));
       })));
   }));
 }

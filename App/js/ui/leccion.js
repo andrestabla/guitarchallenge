@@ -7,6 +7,7 @@ import { montarReto, necesitaSonido, NOMBRE_COMPROBADOR } from './retos/index.js
 import { nivel, bloqueDe, siguiente, anterior, retoPara } from '../contenido/indice.js';
 import * as P from '../progreso.js';
 import { videoDe } from '../sitio.js';
+import { idVideo } from '../progreso-reglas.js';
 
 export const MOMENTOS = [['ensena', 'Se enseña'], ['muestra', 'Se muestra'], ['practica', 'Se practica'], ['valida', 'Se valida']];
 
@@ -65,20 +66,27 @@ function seguirVideo(iframe, alVer, alSalir) {
 function tarjetaVideo(v, lec, c) {
   if (!v) return null;
   // El video asignado desde el panel (Integraciones → YouTube) manda sobre el del contenido
-  const id = videoDe(lec) || (v.url && (/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/.exec(v.url) || [])[1]);
+  const id = videoDe(lec) || idVideo(v.url);          // misma regla que P.tieneVideo
   let marco = null;
   if (id) {
     const iframe = h('iframe', { src: `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&origin=${encodeURIComponent(location.origin)}`, title: v.titulo, allow: 'accelerometer; encrypted-media; picture-in-picture', allowfullscreen: true, loading: 'lazy' });
     if (c.registrar) seguirVideo(iframe, () => P.marcarPaso(lec, 'video'), c.alSalir);
     marco = h('div.video-marco', iframe);
   }
+  // Si la lección tiene video, verlo es parte de superarla: se dice aquí y se marca al reproducirlo
+  const estado = id && c.registrar ? h('p.video-estado') : null;
+  if (estado) {
+    const pintar = () => { const v = P.parteHecha(lec, 'video'); estado.classList.toggle('hecho', v); estado.textContent = v ? 'Video visto ✓' : 'Ver el video cuenta para superar la lección.'; };
+    pintar(); c.alSalir(P.alCambiar((_, x) => { if (x == null || x === lec) pintar(); }));
+  }
   return h('section.video.panel',
     id ? marco
       : h('div.video-pendiente', { html: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="M20 18v12l10-6z"/></svg>' }, h('span', 'Video en preparación')),
-    h('div.video-txt', h('p.sobre', `Canal de YouTube · ${v.minutos} min`), h('h3', v.titulo), h('ul', v.puntos.map(p => h('li', p)))));
+    h('div.video-txt', h('p.sobre', `Canal de YouTube · ${v.minutos} min`), estado, h('h3', v.titulo), h('ul', v.puntos.map(p => h('li', p)))));
 }
 
-const NOMBRE_PARTE = Object.fromEntries(MOMENTOS);
+const NOMBRE_PARTE = { ...Object.fromEntries(MOMENTOS), video: 'Ver el video' };
+const MOMENTO_DE = k => (k === 'video' ? 'ensena' : k);      // el video está en «Se enseña» (y en «Se muestra»)
 
 // Tras aprobar el reto: lección superada (con las cuatro partes) o lo que falta para superarla
 function panelSiguiente(l, n) {
@@ -86,7 +94,7 @@ function panelSiguiente(l, n) {
   if (faltan.length) {
     return h('div.siguiente.panel',
       h('div', h('p.sobre', 'Reto aprobado'), h('h3', 'Para superar la lección te falta:'),
-        h('div.fila.faltan', faltan.map(k => h('a.btn', { href: `#/l/${l.id}/${k}` }, NOMBRE_PARTE[k])))),
+        h('div.fila.faltan', faltan.map(k => h('a.btn', { href: `#/l/${l.id}/${MOMENTO_DE(k)}` }, NOMBRE_PARTE[k])))),
       h('p.nota', 'Tus púas quedan guardadas. La lección cuenta como superada cuando completes todas sus partes.'));
   }
   const completo = l.insignia && n.lecciones.every(x => P.superada(x.id));

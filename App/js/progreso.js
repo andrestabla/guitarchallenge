@@ -8,6 +8,8 @@
 // Qué cuenta como parte hecha y cuándo una lección está superada: js/progreso-reglas.js.
 import * as cuenta from './cuenta.js';
 import * as R from './progreso-reglas.js';
+import { leccion } from './contenido/indice.js';
+import { videoDe, alIdentidad } from './sitio.js';
 
 const CLAVE = 'gc-progreso', CLAVE_DUENO = 'gc-progreso-dueno', CLAVE_PEND = 'gc-progreso-pendiente', LOTE = 200;
 const leerJSON = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? def; } catch { return def; } };
@@ -29,11 +31,14 @@ const avisar = id => oyentes.forEach(f => { try { f(progreso, id); } catch (e) {
 
 export const leer = () => progreso;
 export const de = id => progreso[id] || null;
-export const superada = id => R.superada(progreso[id]);
-export const porcentaje = id => R.porcentaje(progreso[id]);
-export const faltan = id => R.faltan(progreso[id]);
+// ¿Tiene la lección un video publicado? (el asignado en el panel o el del contenido). Si lo tiene, verlo cuenta.
+// (Igual que la tarjeta de video de la lección: sin ficha de video en el contenido no se muestra ninguno.)
+export const tieneVideo = id => { const v = leccion(id)?.video; return !!v && !!(videoDe(id) || R.idVideo(v.url)); };
+export const partes = id => R.partesDe(tieneVideo(id));
+export const superada = id => R.superada(progreso[id], tieneVideo(id));
+export const porcentaje = id => R.porcentaje(progreso[id], tieneVideo(id));
+export const faltan = id => R.faltan(progreso[id], tieneVideo(id));
 export const parteHecha = (id, parte) => R.parteHecha(progreso[id], parte);
-export const PARTES = R.PARTES;
 export const alCambiar = f => { oyentes.add(f); return () => oyentes.delete(f); };
 export const usuario = () => cuenta.estado().usuario;
 export const conServidor = () => !!usuario() && remoto === true;
@@ -162,6 +167,8 @@ function alinear(e, forzar = false) {
   return t;
 }
 cuenta.alCambiar(e => { alinear(e); });
+// Los videos asignados en el panel llegan con la identidad del sitio: cambian qué lecciones piden video
+alIdentidad(() => avisar(null));
 
 // Con sesión, une el progreso con la cuenta. Devuelve true si el servidor respondió.
 // El argumento de código de la versión anónima ya no se usa.

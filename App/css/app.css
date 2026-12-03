@@ -200,6 +200,8 @@ svg.mapa .tope { fill: #f2b33d; }
 .res-lineas { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .siguiente { margin-top: 18px; padding: 20px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .siguiente .faltan { margin-top: 10px; gap: 8px; }
+.video-estado { font-size: 14px; font-weight: 700; color: var(--tinta-2); margin: 4px 0 6px; }
+.video-estado.hecho { color: var(--ok); }
 .insignia-ganada { background: var(--ebano); color: #f4eee6; border: 0; }
 .insignia-ganada .sobre { color: rgba(255, 255, 255, .75); }
 .insignia-ganada h3 { font-size: 34px; }
