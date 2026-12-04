@@ -6,7 +6,8 @@ import { montarUbicar } from './ubicar.js';
 import { montarSenalar } from './senalar.js';
 
 const VISTAS = { saber: montarQuiz, oido: montarQuiz, nota: montarNota, acorde: montarAcorde, tecnica: montarTecnica, pulso: montarCancion, cancion: montarCancion, melodia: montarMelodia, creacion: montarCreacion, ubicar: montarUbicar, senalar: montarSenalar };
-export const necesitaSonido = c => !['saber', 'oido', 'senalar'].includes(c);
+// Hace falta una fuente de sonido salvo en los cuestionarios que se responden solo eligiendo o señalando
+export const necesitaSonido = cfg => !['saber', 'oido', 'senalar'].includes(cfg.comprobador) || (cfg.preguntas ?? cfg.items ?? []).some(q => q.toca);
 export function montarReto(caja, o) {
   const v = VISTAS[o.cfg.comprobador];
   if (!v) { caja.textContent = `Comprobador desconocido: ${o.cfg.comprobador}`; return () => {}; }

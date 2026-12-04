@@ -1,7 +1,7 @@
 // Pruebas del motor con guitarra sintetizada.  Uso: node pruebas/probar.mjs
 import { Motor } from '../js/motor/nucleo.js';
 import { yin } from '../js/dsp/yin.js';
-import { AIRE, ORDINAL, midiAFrec, centsEntre, notasDeAcorde, nombreNota } from '../js/dsp/notas.js';
+import { AIRE, ORDINAL, midiAFrec, centsEntre, notasDeAcorde, nombreNota, leerNotas } from '../js/dsp/notas.js';
 import { cuerdaPulsada, azar } from '../js/dsp/sintesis.js';
 import { ComprobadorNota } from '../js/comprobadores/nota.js';
 import { ComprobadorAcorde } from '../js/comprobadores/acorde.js';
@@ -9,6 +9,8 @@ import { ComprobadorCancion } from '../js/comprobadores/cancion.js';
 import { ComprobadorMelodia } from '../js/comprobadores/melodia.js';
 import { ComprobadorTecnica } from '../js/comprobadores/tecnica.js';
 import { ComprobadorCreacion } from '../js/comprobadores/creacion.js';
+import { ComprobadorEco } from '../js/comprobadores/eco.js';
+import { golpe } from '../js/motor/interprete.js';
 import { partitura } from '../js/motor/interprete.js';
 import { tocar, rasgueo, alimentar } from './sim.mjs';
 import { consejoLejos } from '../js/ui/afinador.js';
@@ -257,6 +259,106 @@ for (const sr of process.argv.includes('--rapido') ? [48000] : [48000, 44100]) {
     ok(r(e).aprobado, `improvisación en La pentatónica menor → aprueba: ${fmt(e)}`);
     e = correrReto(ComprobadorCreacion, impro, { cambiar: () => notasPenta.map((midi, k) => ({ t: 1.2 + k * 0.75, midi: midi + (k % 2), cuerda: k % 3, gan: 0.25 })) });
     ok(!r(e).aprobado, `la mitad de las notas fuera de la escala → no aprueba: ${fmt(e)}`);
+  }
+
+  titulo('12. Comprobador Acorde: rasgueado');
+  {
+    // Rasgueos de 6.ª a 1.ª cada 2,9 s; alterar(n, cuerda, midi) → 'quitar' | otro midi | null
+    const correr = (acordes, alterar = () => null, o = {}) => {
+      const m = new Motor(sr), reg = [], ev = [];
+      const ch = new ComprobadorAcorde(m, { acordes: [...new Set(acordes)], racha: o.racha ?? 3, rasgueo: true }, e => { if (e.ultimo && e.ultimo !== reg.at(-1)) reg.push(e.ultimo); });
+      ch.iniciar();
+      acordes.forEach((k, n) => golpe(k, 'D', 0.8 + n * 2.9).forEach(x => { const a = alterar(n, x.cuerda, x.midi); if (a !== 'quitar') ev.push(a != null ? { ...x, midi: a } : x); }));
+      (o.extra ?? []).forEach(x => ev.push(x));
+      alimentar(m, tocar(ev, sr, 1.5 + acordes.length * 2.9, o));
+      return { e: ch.e, reg };
+    };
+    const sucios = r => r.reg.filter(u => u.estado === 'rasgueo-sucio');
+    const describir = r => sucios(r).map(u => u.problemas.map(c => `${ORDINAL[c.cuerda]} ${c.estado}`).join(', ')).join(' | ') || 'ninguno';
+    for (const [k, cond] of [['Em', {}], ['Am', {}], ['G', {}], ['C', { ruido: 0.01 }], ['D', { sala: 0.35 }], ['E', { pasaAltos: 150 }]]) {
+      const r = correr([k, k, k], undefined, cond);
+      ok(r.e.terminado && r.e.resultado?.puas === 3, `${k} rasgueado limpio tres veces${Object.keys(cond).length ? ' (' + JSON.stringify(cond) + ')' : ''} → aprueba con ${r.e.resultado?.puas} púas (problemas: ${describir(r)})`);
+    }
+    let r = correr(['Em', 'Em', 'Em', 'Em'], (n, c) => (n === 0 && c === 3 ? 'quitar' : null));
+    ok(sucios(r)[0]?.problemas.some(c => c.cuerda === 3 && c.estado === 'apagada') && r.e.resultado?.puas === 2, `Em con la 3.ª apagada en el primer golpe → la marca y aprueba después con 2 púas (${describir(r)})`);
+    r = correr(['Am', 'Am', 'Am', 'Am'], () => null, { extra: [{ t: 0.8, cuerda: 0, midi: 40, gan: 0.2 }] });
+    ok(sucios(r)[0]?.problemas.some(c => c.cuerda === 0 && c.estado === 'sobra'), `Am con la 6.ª (X) sonando → «sonó la 6.ª, que lleva X» (${describir(r)})`);
+    r = correr(['C', 'C', 'C', 'C'], (n, c, m) => (n === 0 && c === 4 ? m - 1 : null));
+    ok(sucios(r)[0]?.problemas.some(c => c.cuerda === 4 && c.estado === 'otra'), `C con la 2.ª al aire (sin el dedo 1) → la marca como otro traste (${describir(r)})`);
+    // varias cuerdas apagadas a la vez: la mayoría de las comprobables no suena (la referencia no puede salir solo de ellas)
+    r = correr(['Em', 'Em', 'Em', 'Em'], (n, c) => (n === 0 && c <= 2 ? 'quitar' : null));
+    ok(sucios(r)[0]?.problemas.some(c => c.cuerda <= 2 && c.estado === 'apagada') && r.e.resultado?.puas === 2, `Em sin la 6.ª, la 5.ª ni la 4.ª en el primer golpe → no cuenta y marca una apagada (${describir(r)})`);
+    r = correr(['Am', 'Am', 'Am', 'Am'], (n, c) => (n === 0 && (c === 1 || c === 2) ? 'quitar' : null));
+    ok(sucios(r)[0]?.problemas.some(c => (c.cuerda === 1 || c.cuerda === 2) && c.estado === 'apagada'), `Am sin la 5.ª ni la 4.ª en el primer golpe → no cuenta y marca una apagada (${describir(r)})`);
+    r = correr(['G', 'G', 'G'], (n, c) => (c === 2 ? 'quitar' : null));
+    ok(!r.e.terminado && r.e.racha === 0, `G con la 4.ª siempre apagada → no aprueba (${describir(r)})`);
+  }
+
+  titulo('13. Comprobador Canción: un acorde ajeno no cuenta');
+  {
+    const compases = ['Em', 'Am', 'Em', 'Am'], bpm = 60, t0 = 1.5;
+    const correr = cambio => {
+      const ev = [];
+      for (let k = 0; k < 16; k++) ev.push(...rasgueo(t0 + k * 60 / bpm, cambio(compases[k >> 2], k >> 2)));
+      const m = new Motor(sr), ch = new ComprobadorCancion(m, { bpm, compas: 4, patron: 'D_D_D_D_', compases, tolerancia: 0.1, latencia: 0, umbralRitmo: 0.8, umbralAcordes: 0.75 });
+      ch.iniciar(Math.round(t0 * sr));
+      alimentar(m, tocar(ev, sr, t0 + 18));
+      return ch.e;
+    };
+    let e = correr(k => k);
+    ok(e.resultado.aprobado && e.resultado.acordesOk === 4, `Em y Am bien → ${e.resultado.acordesOk}/4 compases`);
+    e = correr((k, b) => (b === 0 || b === 2 ? 'G' : k));
+    ok(e.resultado.acordesOk === 2 && !e.resultado.aprobado && e.segmentos[0].oido === 'G', `Sol donde va Mi menor → se oye Sol y no cuenta: ${e.resultado.acordesOk}/4, oyó ${e.segmentos.map(s => s.oido).join(' ')}`);
+    e = correr((k, b) => (b === 1 ? 'C' : k));
+    ok(e.resultado.acordesOk === 3 && e.segmentos[1].oido === 'C', `Do donde va La menor → no cuenta: oyó ${e.segmentos.map(s => s.oido).join(' ')}`);
+  }
+
+  titulo('14. Responder tocando (ítems con «toca»)');
+  {
+    // ev: lo que toca el estudiante, desde el segundo 0,8; o.parlante: el sonido del ítem antes, con la escucha en pausa
+    const correr = (toca, ev, o = {}) => {
+      const m = new Motor(sr), resp = [];
+      const ch = new ComprobadorEco(m, toca, { octava: o.octava, alIntento: r => resp.push(r) });
+      ch.iniciar();
+      let todo = ev.map(x => ({ ...x, t: x.t + 0.8 }));
+      if (o.parlante) {                                  // suena el ítem (la respuesta correcta) mientras la escucha está en pausa
+        ch.pausar();
+        todo = [...o.parlante.map(x => ({ ...x, t: x.t + 0.3 })), ...ev.map(x => ({ ...x, t: x.t + 3.5 }))];
+        m.en(Math.round(2.6 * sr), () => ch.reanudar(0.3));
+      }
+      alimentar(m, tocar(todo, sr, 6.5, o));
+      return resp;
+    };
+    const nota = (txt, d = 0) => { const n = leerNotas(txt)[0]; return [{ t: 0, midi: n.midi + d, cuerda: 6 - n.cuerda, gan: 0.25 }]; };
+    let r = correr({ nota: '5-2' }, nota('5-2'));
+    ok(r[0]?.ok && !r[0].nulo, `toca Si (5.ª, traste 2) → correcto (${r[0]?.texto})`);
+    r = correr({ nota: '5-2' }, nota('5-2', 1));
+    ok(r[0] && !r[0].ok && !r[0].nulo, `toca el traste 3 en lugar del 2 → incorrecto (${r[0]?.texto})`);
+    r = correr({ nota: '5-2' }, nota('2-0'));
+    ok(r[0] && !r[0].ok, `Si una octava arriba, en un ítem de lectura → incorrecto (${r[0]?.texto})`);
+    r = correr({ nota: '5-2' }, nota('2-0'), { octava: true });
+    ok(r[0]?.ok, `Si una octava arriba, en un ítem de oído → correcto (${r[0]?.texto})`);
+    r = correr({ nota: '1-3' }, [], { parlante: nota('1-3') });
+    ok(r.length === 0, `el parlante toca la respuesta mientras la escucha está en pausa → no responde por el estudiante (${r.length} respuestas)`);
+    r = correr({ nota: '1-3' }, nota('1-3'), { parlante: nota('1-0') });
+    ok(r.length === 1 && r[0].ok, `después del sonido del ítem, el estudiante toca Sol → correcto (${r.map(x => x.texto).join(', ')})`);
+    r = correr({ acorde: 'E', entre: ['E', 'Em'] }, golpe('E', 'D', 0));
+    ok(r[0]?.ok, `rasguea Mi mayor cuando suena Mi mayor → correcto (${r[0]?.texto})`);
+    r = correr({ acorde: 'E', entre: ['E', 'Em'] }, golpe('Em', 'D', 0));
+    ok(r[0] && !r[0].ok && !r[0].nulo, `rasguea Mi menor → incorrecto (${r[0]?.texto})`);
+    r = correr({ acorde: 'Am', entre: ['Am', 'C', 'Em'] }, golpe('Am', 'D', 0), { pasaAltos: 150, sala: 0.3 });
+    ok(r[0]?.ok, `La menor entre Am, C y Em, con micrófono sin graves y cuarto con eco → correcto (${r[0]?.texto})`);
+  }
+
+  titulo('15. Condiciones duras: cuarto con eco, ruido y micrófono de celular a la vez');
+  {
+    const duro = { sala: 0.4, ruido: 0.008, pasaAltos: 150 };
+    const m = new Motor(sr), ch = new ComprobadorNota(m, { objetivos: AIRE, tolerancia: 15, sostenido: 1, modo: 'secuencia' });
+    ch.iniciar();
+    alimentar(m, tocar(AIRE.map((midi, i) => ({ t: 0.4 + i * 2.2, cuerda: i, midi, cents: [3, -4, 2, -6, 5, -2][i] })), sr, 14, duro));
+    ok(ch.e.terminado && ch.e.resultado?.aprobado, `afinar las seis cuerdas → aprueba (peor ${ch.e.resultado?.peor?.toFixed(1)} cents)`);
+    const e = correrReto(ComprobadorCancion, { comprobador: 'cancion', bpm: 70, compas: 4, patron: 'D_D_D_D_', compases: ['G', 'C', 'G', 'D', 'G', 'C', 'D', 'G'], tolerancia: 0.1, umbralRitmo: 0.8, umbralAcordes: 0.75 }, { ...duro, desvio: rand => (rand() - 0.5) * 0.06 });
+    ok(e.resultado?.aprobado, `canción con G, C y D → aprueba: ritmo ${Math.round(e.resultado.ritmo * 100)} %, acordes ${e.resultado.acordesOk}/${e.resultado.totalAcordes}`);
   }
 }
 titulo('10. Afinador: qué hacer cuando la cuerda suena lejos de su nota');

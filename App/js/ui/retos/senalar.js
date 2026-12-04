@@ -120,7 +120,7 @@ export function montarSenalar(caja, { cfg, momento, alResultado }) {
   const fin = () => {
     const aprobado = aciertos >= minimo, n = puasDe(aprobado, margenSobre(aciertos / total, minimo / total));
     raiz.append(tarjeta({ aprobado, n, momento,
-      titulo: practica ? `${aciertos} de ${total} encontradas` : aprobado ? `${aciertos} de ${total}: aprobado` : `${aciertos} de ${total}: te faltan ${minimo - aciertos}`,
+      titulo: practica ? `${aciertos} de ${total} encontradas` : aprobado ? `${aciertos} de ${total}: aprobado` : `${aciertos} de ${total}: ${minimo - aciertos === 1 ? 'te falta 1' : `te faltan ${minimo - aciertos}`}`,
       lineas: [practica ? 'En el reto las preguntas son otras: te piden la parte por lo que hace o por dónde está.' : `Se necesitan ${minimo} respuestas correctas.`,
         !practica && !aprobado ? 'Vuelve a «Se enseña» y a «Se practica», y repite.' : null],
       acciones: [h('button.btn', { type: 'button', onclick: () => { i = 0; aciertos = 0; pintar(); } }, 'Repetir')] }));

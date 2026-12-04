@@ -36,11 +36,15 @@ node pruebas/medir-tomas.mjs <carpeta> # tomas de guitarra real grabadas en el L
 
 - El motor pasa el banco de pruebas con guitarra sintetizada.
 - Los retos se recorrieron en el navegador con el modo de prueba de QA (la aplicación toca por ti).
-- Todavía no se ha probado con una guitarra real ni con el micrófono. Los umbrales de `js/comprobadores/` son valores de partida que habrá que calibrar.
+- Todavía no se ha probado con una guitarra real ni con el micrófono. Los umbrales de `js/comprobadores/` son valores de partida que habrá que calibrar con tomas del Lab (`pruebas/medir-tomas.mjs`).
+- El banco sintético incluye condiciones duras: cuarto con eco, ruido y micrófono de celular sin graves (`sala`, `ruido` y `pasaAltos` en `pruebas/sim.mjs`).
+- Acorde rasgueado (`js/dsp/rasgueo.js`): con guitarra sintetizada no rechaza rasgueos limpios y encuentra la cuerda apagada, el traste equivocado y la cuerda con X que suena. Con un micrófono de celular que casi no capta graves, a veces no nota la 6.ª o la 5.ª apagada. Una cuerda cuya nota es la octava de otra más grave del acorde no se puede comprobar sola.
 - Límites conocidos:
   - Los patrones de rasgueo no tienen swing.
   - No se validan acentos ni volumen.
   - El comprobador de canción no tiene en cuenta la cejilla.
+  - No se detecta el trasteo (la cuerda que zumba contra un traste): hace falta grabarlo con guitarra real para modelarlo.
+  - Los golpes hacia arriba se oyen peor que los de abajo; pesan la mitad y no se castiga un golpe de más cerca de ellos.
 
 ## Roles y panel de administración
 

@@ -433,30 +433,30 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'Así suena el Em del diagrama', suena: { acorde: 'Em' } }
       ],
       muestra: { texto: 'Mira cómo el diagrama se convierte en la mano: primero las cuerdas, luego el traste y por último el dedo.', acordes: ['Em', 'Am'] },
-      practica: { texto: 'Mira cada diagrama y arma el acorde en tu guitarra antes de responder.', ajustes: {
+      practica: { texto: 'Mira cada diagrama y arma el acorde en tu guitarra. Cuando la pregunta pida tocar, pisa esa nota y déjala sonar.', ajustes: {
         preguntas: [
-          { p: 'En este acorde, ¿qué dedo pisa la 4.ª cuerda?', op: ['El dedo 1 (índice)', 'El dedo 2 (medio)', 'El dedo 3 (anular)'], ok: 0, por: 'El número dentro del punto es el dedo. La 4.ª cuerda se pisa en el traste 2, pero con el dedo 1 (índice).', fig: { acorde: 'A' } },
-          { p: '¿Cuál es la cuerda más grave que suena en este acorde?', op: ['La 6.ª', 'La 5.ª', 'La 4.ª'], ok: 1, por: 'La 6.ª lleva X y no se toca. Do (C) empieza en la 5.ª, pisada en el traste 3.', fig: { acorde: 'C' } },
+          { p: 'En este acorde, pisa y toca la nota del dedo 1.', toca: { nota: '4-2' }, por: 'El punto con el 1 está en la 4.ª cuerda, en la fila del traste 2: el número es el dedo, no el traste.', fig: { acorde: 'A' } },
+          { p: 'Pisa y toca la cuerda más grave que suena en este acorde.', toca: { nota: '5-3' }, por: 'La 6.ª lleva X y no se toca. Do (C) empieza en la 5.ª, pisada en el traste 3.', fig: { acorde: 'C' } },
           { p: '¿Cuántas cuerdas llevan X en este diagrama?', op: ['Ninguna', 'Una', 'Dos'], ok: 2, por: 'La 6.ª y la 5.ª llevan X: no se tocan. Re menor (Dm) suena desde la 4.ª.', fig: { acorde: 'Dm' } },
           { p: 'En este acorde, ¿cuántas cuerdas tocas sin pisar?', op: ['Una', 'Dos', 'Tres'], ok: 2, por: 'Los círculos marcan las cuerdas al aire: en Sol (G) son la 4.ª, la 3.ª y la 2.ª.', fig: { acorde: 'G' } },
           { p: '¿Cómo se escribe Re menor en cifrado?', op: ['Dm', 'D', 'Rm'], ok: 0, por: 'Re se escribe D, y la m después de la nota indica menor: Dm.' },
           { p: 'En el cifrado, ¿qué letra es la nota Fa?', op: ['E', 'F', 'G'], ok: 1, por: 'Fa es F. E es Mi y G es Sol.' },
-          { p: 'En este diagrama, ¿dónde pisa el dedo 3?', op: ['6.ª cuerda, traste 3', '5.ª cuerda, traste 2', '1.ª cuerda, traste 3'], ok: 2, por: 'El punto con el 3 está en la línea de la derecha, la 1.ª cuerda, en la fila del traste 3. En la 6.ª, traste 3, va el dedo 2.', fig: { acorde: 'G' } }
+          { p: 'En este acorde, pisa y toca la nota del dedo 3.', toca: { nota: '1-3' }, por: 'El punto con el 3 está en la línea de la derecha, la 1.ª cuerda, en la fila del traste 3. En la 6.ª, traste 3, va el dedo 2.', fig: { acorde: 'G' } }
         ]
       } },
       reto: {
         comprobador: 'saber',
-        consigna: 'Lee cada diagrama y responde.',
+        consigna: 'Lee cada diagrama y responde. Unas preguntas se responden eligiendo y otras tocando la nota en tu guitarra.',
         criterio: 'Aprueba con 6 de 7 respuestas correctas.',
         minimo: 6,
         preguntas: [
-          { p: '¿Qué cuerda no se toca en este acorde?', op: ['La 6.ª', 'La 5.ª', 'La 1.ª'], ok: 0, por: 'La X sobre la 6.ª dice que no se toca. Am empieza en la 5.ª.', fig: { acorde: 'Am' } },
-          { p: '¿Qué dedo pisa la 2.ª cuerda en el traste 1?', op: ['El dedo 2 (medio)', 'El dedo 1 (índice)', 'El dedo 3 (anular)'], ok: 1, por: 'El número dentro del punto es el dedo: el 1 es el índice.', fig: { acorde: 'Am' } },
-          { p: '¿Cuántas cuerdas suenan al aire?', op: ['Dos', 'Tres', 'Cuatro'], ok: 2, por: 'En Em suenan al aire la 6.ª, la 3.ª, la 2.ª y la 1.ª.', fig: { acorde: 'Em' } },
-          { p: '¿Desde qué cuerda empiezas a tocar este acorde?', op: ['Desde la 4.ª', 'Desde la 6.ª', 'Desde la 5.ª'], ok: 0, por: 'La 6.ª y la 5.ª tienen X. Re empieza en la 4.ª al aire.', fig: { acorde: 'D' } },
+          { p: 'Toca al aire la cuerda más grave que suena en este acorde.', toca: { nota: '5-0' }, por: 'La X sobre la 6.ª dice que no se toca. Am empieza en la 5.ª, al aire.', fig: { acorde: 'Am' } },
+          { p: 'Pisa y toca la nota que marca el dedo 1.', toca: { nota: '2-1' }, por: 'El punto con el 1 está en la 2.ª cuerda, en la fila del traste 1. El número es el dedo; el traste lo da la fila.', fig: { acorde: 'Am' } },
+          { p: 'Pisa y toca la nota que marca el dedo 2.', toca: { nota: '5-2' }, por: 'El punto con el 2 está en la 5.ª cuerda, en la fila del traste 2.', fig: { acorde: 'Em' } },
+          { p: 'Toca al aire la cuerda desde la que empiezas este acorde.', toca: { nota: '4-0' }, por: 'La 6.ª y la 5.ª tienen X. Re empieza en la 4.ª al aire.', fig: { acorde: 'D' } },
           { p: '¿Qué significa «Am»?', op: ['La mayor', 'Mi menor', 'La menor'], ok: 2, por: 'A es La y la m indica menor.' },
           { p: '¿Qué nota es G?', op: ['Sol', 'Re', 'La'], ok: 0, por: 'En el cifrado, G es Sol.' },
-          { p: '¿Dónde pisa el dedo 1?', op: ['En la 2.ª cuerda, traste 1', 'En la 3.ª cuerda, traste 1', 'En la 5.ª cuerda, traste 2'], ok: 1, por: 'En Mi mayor (E), el dedo 1 pisa la 3.ª cuerda en el traste 1.', fig: { acorde: 'E' } }
+          { p: 'Pisa y toca la nota que marca el dedo 1.', toca: { nota: '3-1' }, por: 'En Mi mayor (E), el dedo 1 pisa la 3.ª cuerda en el traste 1.', fig: { acorde: 'E' } }
         ]
       },
       errores: [
@@ -499,10 +499,10 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'La segunda tab: Do, Re, Mi, Fa, Sol', suena: { notas: '2-1/1 2-3/1 1-0/1 1-1/1 1-3/2', bpm: 60 } }
       ],
       muestra: { texto: 'Mira cómo cada número de la tab se vuelve un dedo en el diapasón.', notas: '2-1/1 2-3/1 1-0/1 1-1/1 1-3/2', bpm: 60 },
-      practica: { texto: 'Toca cada tab en tu guitarra antes de responder.', ajustes: {
+      practica: { texto: 'Toca cada tab en tu guitarra antes de responder. Cuando la pregunta pida tocar, toca esa nota y déjala sonar.', ajustes: {
         preguntas: [
-          { p: '¿En qué cuerda y en qué traste está esta nota?', op: ['2.ª cuerda, traste 4', '4.ª cuerda, traste 2', '3.ª cuerda, traste 2'], ok: 1, por: 'El número está en la 4.ª línea contando desde arriba: la 4.ª cuerda. El 2 es el traste.', fig: { tab: '4-2/1' } },
-          { p: '¿Cómo tocas esta nota?', op: ['Pisas la 5.ª en el traste 1', 'No la tocas: es un silencio', 'Tocas la 5.ª cuerda al aire'], ok: 2, por: 'El 0 en la 5.ª línea es la 5.ª cuerda al aire: suena sin pisar.', fig: { tab: '5-0/1' } },
+          { p: 'Lee la tab y toca esa nota en tu guitarra.', toca: { nota: '4-2' }, por: 'El número está en la 4.ª línea contando desde arriba: la 4.ª cuerda. El 2 es el traste.', fig: { tab: '4-2/1' } },
+          { p: 'Lee la tab y toca esa nota en tu guitarra.', toca: { nota: '5-0' }, por: 'El 0 en la 5.ª línea es la 5.ª cuerda al aire: suena sin pisar.', fig: { tab: '5-0/1' } },
           { p: 'Una nota está escrita en la línea de abajo de la tab. ¿Qué cuerda tocas?', op: ['La 1.ª, la delgada', 'La 6.ª, la gruesa', 'La 3.ª, la del medio'], ok: 1, por: 'En la tab, la línea de arriba es la 1.ª cuerda y la de abajo, la 6.ª, la más gruesa.' },
           { p: '¿Cómo tocas estas dos notas?', op: ['Las dos al mismo tiempo', 'Una después de la otra', 'Solo la de la línea de arriba'], ok: 0, por: 'Los dos números están uno encima del otro: la 5.ª al aire y la 2.ª en el traste 1 suenan juntas.', fig: { tab: '5-0+2-1/2' } },
           { p: 'Esta tab tiene tres notas. ¿Cuántas cuerdas distintas pulsas?', op: ['Una', 'Dos', 'Tres'], ok: 0, por: 'Las tres notas están en la misma línea, la 2.ª cuerda: cambias de traste, no de cuerda.', fig: { tab: '2-0/1 2-1/1 2-3/2' } },
@@ -512,17 +512,17 @@ export const NIVEL = {
       } },
       reto: {
         comprobador: 'saber',
-        consigna: 'Lee cada tablatura y responde.',
+        consigna: 'Lee cada tablatura y responde. Unas preguntas se responden eligiendo y otras tocando la nota en tu guitarra.',
         criterio: 'Aprueba con 6 de 7 respuestas correctas.',
         minimo: 6,
         preguntas: [
-          { p: '¿Qué tocas?', op: ['3.ª cuerda, traste 1', '1.ª cuerda, traste 3', '6.ª cuerda, traste 3'], ok: 1, por: 'El número está en la línea de arriba, la 1.ª cuerda. El 3 es el traste.', fig: { tab: '1-3/1' } },
-          { p: '¿Qué tocas?', op: ['La 2.ª cuerda al aire', 'La 2.ª cuerda en el traste 1', 'Nada: es un silencio'], ok: 0, por: 'El 0 es cuerda al aire: suena sin pisar.', fig: { tab: '2-0/1' } },
+          { p: 'Toca la nota que marca la tab.', toca: { nota: '1-3' }, por: 'El número está en la línea de arriba, la 1.ª cuerda. El 3 es el traste: suena Sol.', fig: { tab: '1-3/1' } },
+          { p: 'Toca la nota que marca la tab.', toca: { nota: '2-0' }, por: 'El 0 es cuerda al aire: la 2.ª suena sin pisar.', fig: { tab: '2-0/1' } },
           { p: '¿Qué línea de la tab es la 6.ª cuerda?', op: ['La de arriba', 'La del medio', 'La de abajo'], ok: 2, por: 'Arriba va la 1.ª, la delgada; abajo, la 6.ª, la gruesa.' },
           { p: 'Hay dos números uno encima del otro. ¿Qué haces?', op: ['Tocas las dos cuerdas a la vez', 'Tocas primero la de arriba', 'Tocas solo la más grave'], ok: 0, por: 'Números alineados en vertical suenan juntos.', fig: { tab: '6-0+3-0/2' } },
           { p: '¿Cuántas cuerdas distintas usa esta tab?', op: ['Una', 'Dos', 'Tres'], ok: 1, por: 'Usa la 3.ª (al aire y traste 2) y la 2.ª al aire.', fig: { tab: '3-0/1 3-2/1 2-0/2' } },
           { p: '¿Con qué dedo pisas esta nota?', op: ['Con el dedo 1 (índice)', 'Con el dedo 2 (medio)', 'Con el dedo 3 (anular)'], ok: 2, por: 'En los primeros trastes, un dedo por traste: traste 3, dedo 3.', fig: { tab: '2-3/1' } },
-          { p: '¿Qué significa un 0 en la tab?', op: ['Cuerda que no se toca', 'Cuerda al aire', 'Silencio de un pulso'], ok: 1, por: 'El 0 es la cuerda sin pisar. Sí suena.' }
+          { p: 'Toca la nota que marca la tab.', toca: { nota: '5-2' }, por: 'El número está en la 5.ª línea contando desde arriba, la 5.ª cuerda, y el 2 es el traste: suena Si.', fig: { tab: '5-2/1' } }
         ]
       },
       errores: [
@@ -1236,32 +1236,32 @@ export const NIVEL = {
         { t: 'tip', x: 'Dos notas pueden ser iguales en cuerdas distintas: el traste 5 de la 6.ª suena igual que la 5.ª al aire. Así afinaste de oído en la lección 1.07.' }
       ],
       muestra: { texto: 'Escucha los ejemplos y mira cómo la mano se mueve hacia las cuerdas delgadas cuando la melodía sube.' },
-      practica: { texto: 'Escucha cada ejemplo las veces que quieras antes de responder. Puedes repetir la práctica cuantas veces quieras.', ajustes: {
+      practica: { texto: 'Escucha cada ejemplo las veces que quieras antes de responder. Cuando te pida tocar, busca la nota en la cuerda que se indica. Puedes repetir la práctica cuantas veces quieras.', ajustes: {
         items: [
           { suena: { intervalo: ['4-0', '1-0'] }, p: 'Escucha dos notas. Comparada con la primera, ¿cómo es la segunda?', op: ['Más aguda', 'Más grave', 'Igual'], ok: 0, por: 'Primero suena Re, la 4.ª cuerda al aire, y luego Mi, la 1.ª, la más delgada: la segunda es más aguda.' },
           { suena: { intervalo: ['1-0', '5-0'] }, p: 'Escucha dos notas. Comparada con la primera, ¿cómo es la segunda?', op: ['Más aguda', 'Más grave', 'Igual'], ok: 1, por: 'De la 1.ª cuerda, la más delgada, pasas a la 5.ª, una de las gruesas: la segunda es más grave.' },
           { suena: { notas: '4-0 4-2 3-0 3-2 2-0', bpm: 70 }, p: 'Escucha la melodía. ¿Qué hace?', op: ['Sube', 'Baja', 'Sube y baja'], ok: 0, por: 'Re, Mi, Sol, La, Si: cada nota es más aguda que la anterior.' },
           { suena: { intervalo: ['5-5', '4-0'] }, p: 'Escucha dos notas. Comparada con la primera, ¿cómo es la segunda?', op: ['Más aguda', 'Más grave', 'Igual'], ok: 2, por: 'El traste 5 de la 5.ª es Re, la misma nota de la 4.ª al aire.' },
           { suena: { notas: '1-1 1-0 2-3 2-1 2-0', bpm: 70 }, p: 'Escucha la melodía. ¿Qué hace?', op: ['Sube', 'Baja', 'Sube y baja'], ok: 1, por: 'Fa, Mi, Re, Do, Si: cada nota es más grave que la anterior.' },
-          { suena: { intervalo: ['2-0', '2-3'] }, p: 'Escucha dos notas. Comparada con la primera, ¿cómo es la segunda?', op: ['Más aguda', 'Más grave', 'Igual'], ok: 0, por: 'Es la misma cuerda: al pisar el traste 3, más cerca del cuerpo, la cuerda suena más aguda que al aire.' },
+          { suena: { intervalo: ['2-0', '2-3'] }, p: 'Empieza en Si (2.ª cuerda al aire). Encuentra la segunda nota en la misma cuerda y tócala.', toca: { nota: '2-3' }, por: 'Sube de Si a Re: 2.ª cuerda, traste 3. Al pisar más cerca del cuerpo, la cuerda suena más aguda.' },
           { suena: { notas: '3-0 3-2 2-0 3-2 3-0', bpm: 70 }, p: 'Escucha la melodía. ¿Qué hace?', op: ['Sube', 'Baja', 'Sube y baja'], ok: 2, por: 'Sol, La, Si y de vuelta: La, Sol. Sube y luego baja.' },
-          { suena: { intervalo: ['3-2', '6-0'] }, p: 'Escucha dos notas. Comparada con la primera, ¿cómo es la segunda?', op: ['Más aguda', 'Más grave', 'Igual'], ok: 1, por: 'Primero suena La en la 3.ª cuerda y luego la 6.ª al aire, la nota más grave de la guitarra.' }
+          { suena: { intervalo: ['1-3', '1-1'] }, p: 'Empieza en Sol (1.ª cuerda, traste 3). Encuentra la segunda nota en la misma cuerda y tócala.', toca: { nota: '1-1' }, por: 'Baja de Sol a Fa: 1.ª cuerda, traste 1.' }
         ]
       } },
       reto: {
         comprobador: 'oido',
-        consigna: 'Escucha cada ejemplo y elige la respuesta.',
+        consigna: 'Escucha cada ejemplo y responde: eligiendo o, cuando te lo pida, tocando la nota en tu guitarra.',
         criterio: 'Aprueba con 6 de 8 respuestas correctas.',
         minimo: 6,
         items: [
           { suena: { intervalo: ['6-0', '1-0'] }, p: 'Suenan dos notas. ¿Cómo es la segunda?', op: ['Más aguda', 'Más grave', 'Igual'], ok: 0, por: 'Es la 1.ª cuerda, la más delgada: la más aguda de la guitarra.' },
-          { suena: { intervalo: ['2-3', '3-0'] }, p: 'Suenan dos notas. ¿Cómo es la segunda?', op: ['Más aguda', 'Más grave', 'Igual'], ok: 1, por: 'Primero Re (2.ª, traste 3) y luego Sol (3.ª al aire): baja.' },
+          { suena: { intervalo: ['2-3', '2-0'] }, p: 'Empieza en Re (2.ª cuerda, traste 3). La segunda nota está en la misma cuerda: encuéntrala y tócala.', toca: { nota: '2-0' }, por: 'Baja de Re a Si: es la 2.ª cuerda al aire.' },
           { suena: { intervalo: ['6-5', '5-0'] }, p: 'Suenan dos notas. ¿Cómo es la segunda?', op: ['Más aguda', 'Más grave', 'Igual'], ok: 2, por: 'El traste 5 de la 6.ª es La, la misma nota de la 5.ª al aire.' },
           { suena: { notas: '3-0 3-2 2-0 2-1 2-3', bpm: 70 }, p: '¿Qué hace esta melodía?', op: ['Sube', 'Baja', 'Sube y baja'], ok: 0, por: 'Sol, La, Si, Do, Re: cada nota es más aguda que la anterior.' },
           { suena: { notas: '1-3 1-1 1-0 2-3 2-1', bpm: 70 }, p: '¿Qué hace esta melodía?', op: ['Sube', 'Baja', 'Sube y baja'], ok: 1, por: 'Sol, Fa, Mi, Re, Do: cada nota es más grave.' },
           { suena: { notas: '2-1 2-3 1-0 2-3 2-1', bpm: 70 }, p: '¿Qué hace esta melodía?', op: ['Sube', 'Baja', 'Sube y baja'], ok: 2, por: 'Do, Re, Mi y de vuelta: Re, Do. Sube y luego baja.' },
-          { suena: { intervalo: ['5-0', '4-0'] }, p: 'Suenan dos notas. ¿Cómo es la segunda?', op: ['Más aguda', 'Más grave', 'Igual'], ok: 0, por: 'La 4.ª cuerda, Re, es más aguda que la 5.ª, La.' },
-          { suena: { intervalo: ['1-3', '1-0'] }, p: 'Suenan dos notas. ¿Cómo es la segunda?', op: ['Más aguda', 'Más grave', 'Igual'], ok: 1, por: 'En la misma cuerda, el traste 3 suena más agudo que al aire. La segunda es más grave.' }
+          { suena: { intervalo: ['3-0', '3-2'] }, p: 'Empieza en Sol (3.ª cuerda al aire). La segunda nota está en la misma cuerda: encuéntrala y tócala.', toca: { nota: '3-2' }, por: 'Sube de Sol a La: 3.ª cuerda, traste 2.' },
+          { suena: { intervalo: ['1-0', '1-3'] }, p: 'Empieza en Mi (1.ª cuerda al aire). La segunda nota está en la misma cuerda: encuéntrala y tócala.', toca: { nota: '1-3' }, por: 'Sube de Mi a Sol: 1.ª cuerda, traste 3. En el camino queda Fa, en el traste 1.' }
         ]
       },
       errores: [
@@ -1302,7 +1302,7 @@ export const NIVEL = {
         items: [
           { suena: { progresion: ['G', 'Gm'], bpm: 60, patron: 'D_______' }, p: 'Suenan dos acordes seguidos. ¿Qué cambio oyes?', op: ['De mayor a menor', 'De menor a mayor', 'Los dos son iguales'], ok: 0, por: 'Sol mayor y luego Sol menor: el color pasa de claro a oscuro.' },
           { suena: { acorde: 'Bm' }, p: 'Escucha el acorde. ¿Es mayor o menor?', op: ['Mayor', 'Menor'], ok: 1, por: 'Es Si menor (Bm): suena oscuro y serio.' },
-          { suena: { acorde: 'A' }, p: 'Escucha el acorde. ¿Es mayor o menor?', op: ['Mayor', 'Menor'], ok: 0, por: 'Es La mayor (A): suena claro y abierto.' },
+          { suena: { acorde: 'A' }, p: 'Escucha el acorde. ¿La mayor o La menor? Rasguéalo en tu guitarra.', toca: { acorde: 'A', entre: ['A', 'Am'] }, por: 'Es La mayor (A): suena claro y abierto.' },
           { suena: { acorde: 'C' }, p: 'Escucha el acorde. ¿Es mayor o menor?', op: ['Mayor', 'Menor'], ok: 0, por: 'Es Do mayor (C): suena claro y luminoso.' },
           { suena: { acorde: 'F#m' }, p: 'Escucha el acorde. ¿Es mayor o menor?', op: ['Mayor', 'Menor'], ok: 1, por: 'Es Fa sostenido menor (F#m): suena oscuro.' },
           { suena: { acorde: 'C#m' }, p: 'Escucha el acorde. ¿Es mayor o menor?', op: ['Mayor', 'Menor'], ok: 1, por: 'Es Do sostenido menor (C#m): suena oscuro, como Si menor.' },
@@ -1312,15 +1312,15 @@ export const NIVEL = {
       } },
       reto: {
         comprobador: 'oido',
-        consigna: 'Escucha cada acorde y di si es mayor o menor.',
+        consigna: 'Escucha cada acorde y di si es mayor o menor: eligiendo o rasgueando en tu guitarra el que oíste.',
         criterio: 'Aprueba con 6 de 8 respuestas correctas.',
         minimo: 6,
         items: [
-          { suena: { acorde: 'E' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 0, por: 'Es Mi mayor (E): suena claro y abierto.' },
-          { suena: { acorde: 'Am' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 1, por: 'Es La menor (Am): suena oscuro.' },
+          { suena: { acorde: 'E' }, p: '¿Mi mayor o Mi menor? Rasguea en tu guitarra el que oíste.', toca: { acorde: 'E', entre: ['E', 'Em'] }, por: 'Es Mi mayor (E): suena claro y abierto.' },
+          { suena: { acorde: 'Am' }, p: '¿La mayor o La menor? Rasguea en tu guitarra el que oíste.', toca: { acorde: 'Am', entre: ['A', 'Am'] }, por: 'Es La menor (Am): suena oscuro.' },
           { suena: { acorde: 'D' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 0, por: 'Es Re mayor (D): suena claro.' },
           { suena: { acorde: 'Em' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 1, por: 'Es Mi menor (Em): suena oscuro.' },
-          { suena: { acorde: 'Dm' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 1, por: 'Es Re menor (Dm): suena oscuro, como Em.' },
+          { suena: { acorde: 'Dm' }, p: '¿Re mayor o Re menor? Rasguea en tu guitarra el que oíste.', toca: { acorde: 'Dm', entre: ['D', 'Dm'] }, por: 'Es Re menor (Dm): suena oscuro, como Em.' },
           { suena: { acorde: 'G' }, p: '¿Este acorde es mayor o menor?', op: ['Mayor', 'Menor'], ok: 0, por: 'Es Sol mayor (G): suena claro y muy brillante.' },
           { suena: { progresion: ['A', 'Am'], bpm: 60, patron: 'D_______' }, p: 'Suenan dos acordes. ¿Qué pasó?', op: ['De mayor a menor', 'De menor a mayor', 'Los dos son iguales'], ok: 0, por: 'La mayor y luego La menor: el color se oscurece.' },
           { suena: { progresion: ['Dm', 'D'], bpm: 60, patron: 'D_______' }, p: 'Suenan dos acordes. ¿Qué pasó?', op: ['De mayor a menor', 'De menor a mayor', 'Los dos son iguales'], ok: 1, por: 'Re menor y luego Re mayor: el color se aclara.' }
@@ -1367,26 +1367,26 @@ export const NIVEL = {
         items: [
           { suena: { progresion: ['G', 'Em'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Parte de Sol. ¿A qué acorde llega?', op: ['Do', 'Mi menor', 'Re'], ok: 1, por: 'El bajo baja y el color se oscurece: el segundo acorde es menor. Es Mi menor.' },
           { suena: { progresion: ['D', 'Dm'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Parte de Re. ¿A qué acorde llega?', op: ['Sol', 'Mi menor', 'Re menor'], ok: 2, por: 'El bajo se queda en Re y el color se oscurece: Re menor.' },
-          { suena: { progresion: ['Am', 'Dm'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Parte de La menor. ¿A qué acorde llega?', op: ['Re menor', 'La mayor', 'Do'], ok: 0, por: 'El bajo se mueve y el color sigue oscuro: Re menor.' },
+          { suena: { progresion: ['Am', 'Dm'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Parte de La menor. ¿A qué acorde llega? Rasguéalo en tu guitarra.', toca: { acorde: 'Dm', entre: ['Dm', 'A', 'C', 'Am'] }, por: 'El bajo se mueve y el color sigue oscuro: Re menor.' },
           { suena: { progresion: ['E', 'A'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Parte de Mi. ¿A qué acorde llega?', op: ['Mi menor', 'La menor', 'La'], ok: 2, por: 'El bajo sube de Mi a La y el color sigue claro: La. Es la vuelta que pide Mi cuando sale de La.' },
           { suena: { progresion: ['Am', 'A'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Parte de La menor. ¿A qué acorde llega?', op: ['Re menor', 'La mayor', 'Do'], ok: 1, por: 'El bajo no se mueve y el color se aclara: La mayor.' },
-          { suena: { progresion: ['D', 'G'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Parte de Re. ¿A qué acorde llega?', op: ['Sol', 'Mi menor', 'Re menor'], ok: 0, por: 'El bajo se mueve y el color sigue claro: Sol. Suena a regreso, al revés del suspenso de Sol → Re.' },
+          { suena: { progresion: ['D', 'G'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Parte de Re. ¿A qué acorde llega? Rasguéalo en tu guitarra.', toca: { acorde: 'G', entre: ['G', 'Em', 'Dm', 'D'] }, por: 'El bajo se mueve y el color sigue claro: Sol. Suena a regreso, al revés del suspenso de Sol → Re.' },
           { suena: { progresion: ['C', 'Am'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Parte de Do. ¿A qué acorde llega?', op: ['Sol', 'Fa', 'La menor'], ok: 2, por: 'El bajo baja de Do a La y el color se oscurece: La menor.' }
         ]
       } },
       reto: {
         comprobador: 'oido',
-        consigna: 'Escucha cada cambio y elige a qué acorde llega.',
+        consigna: 'Escucha cada cambio y di a qué acorde llega: eligiendo o rasgueándolo en tu guitarra.',
         criterio: 'Aprueba con 5 de 7 respuestas correctas.',
         minimo: 5,
         items: [
-          { suena: { progresion: ['Em', 'Am'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en Mi menor. ¿A qué acorde cambia?', op: ['La menor', 'Mi mayor', 'Sol'], ok: 0, por: 'El bajo se mueve y el color sigue oscuro: La menor.' },
+          { suena: { progresion: ['Em', 'Am'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en Mi menor. ¿A qué acorde cambia? Rasguéalo en tu guitarra.', toca: { acorde: 'Am', entre: ['Am', 'E', 'G', 'Em'] }, por: 'El bajo se mueve y el color sigue oscuro: La menor.' },
           { suena: { progresion: ['Em', 'E'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en Mi menor. ¿A qué acorde cambia?', op: ['La menor', 'Mi mayor', 'Sol'], ok: 1, por: 'El bajo se queda y el color se aclara: Mi mayor.' },
           { suena: { progresion: ['A', 'D'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en La. ¿A qué acorde cambia?', op: ['Re', 'Mi', 'La menor'], ok: 0, por: 'El bajo sube y el acorde suena tranquilo, más agudo: Re.' },
-          { suena: { progresion: ['A', 'E'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en La. ¿A qué acorde cambia?', op: ['Re', 'Mi', 'La menor'], ok: 1, por: 'El bajo baja a la 6.ª cuerda y el acorde pide volver a La: Mi.' },
+          { suena: { progresion: ['A', 'E'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en La. ¿A qué acorde cambia? Rasguéalo en tu guitarra.', toca: { acorde: 'E', entre: ['D', 'E', 'Am', 'A'] }, por: 'El bajo baja a la 6.ª cuerda y el acorde pide volver a La: Mi.' },
           { suena: { progresion: ['A', 'Am'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en La. ¿A qué acorde cambia?', op: ['Re', 'Mi', 'La menor'], ok: 2, por: 'El bajo no se mueve; el color se oscurece: La menor.' },
           { suena: { progresion: ['G', 'D'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en Sol. ¿A qué acorde cambia?', op: ['Do', 'Re', 'Mi menor'], ok: 1, por: 'Queda en suspenso, pidiendo volver a Sol: Re.' },
-          { suena: { progresion: ['G', 'C'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en Sol. ¿A qué acorde cambia?', op: ['Do', 'Re', 'Mi menor'], ok: 0, por: 'Suena tranquilo y mayor: Do.' }
+          { suena: { progresion: ['G', 'C'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en Sol. ¿A qué acorde cambia? Rasguéalo en tu guitarra.', toca: { acorde: 'C', entre: ['C', 'D', 'Em', 'G'] }, por: 'Suena tranquilo y mayor: Do.' }
         ]
       },
       errores: [

@@ -1,4 +1,4 @@
-// Vistas de los retos que escuchan la altura de las notas: Nota (afinar, ubicar notas), Acorde (cuerda por cuerda)
+// Vistas de los retos que escuchan la altura de las notas: Nota (afinar, ubicar notas), Acorde (cuerda por cuerda o rasgueado)
 // y Técnica (bend, vibrato, ligado, slide, palm mute, armónicos).
 import { h, vaciar, diagramaAcorde } from '../piezas.js';
 import { ACORDES, ORDINAL, nombreNota, leerNotas, frecAMidi } from '../../dsp/notas.js';
@@ -66,23 +66,33 @@ const MENSAJE_ACORDE = {
   apagada: u => `La ${ORDINAL[u.cuerda]} cuerda no sonó clara: pisa más cerca del traste y arquea los dedos.`,
   rapido: () => 'Más despacio: una cuerda a la vez, dejando que cada una suene.',
   'acorde-limpio': u => `¡${ACORDES[u.acorde]?.es ?? u.acorde} limpio!`,
-  'acorde-repetir': () => 'Hubo una cuerda con problemas: repite el acorde desde la primera cuerda que suena.'
+  'acorde-repetir': () => 'Hubo una cuerda con problemas: repite el acorde desde la primera cuerda que suena.',
+  'rasgueo-sucio': u => 'Revisa: ' + u.problemas.map(c => c.estado === 'sobra' ? `sonó la ${ORDINAL[c.cuerda]}, que lleva X` : c.estado === 'otra' ? `la ${ORDINAL[c.cuerda]} sonó ${nombreNota(c.sono)} (otro traste)` : `la ${ORDINAL[c.cuerda]} no sonó`).join('; ') + '. Arma el acorde otra vez y rasguea.',
+  'rapido-rasgueo': () => 'Deja sonar el acorde un momento antes del siguiente golpe.'
 };
+const estadoCuerda = c => (c.estado === 'sobra' ? 'otra' : c.estado);
 export function montarAcorde(caja, { cfg, momento, sonido, alResultado }) {
   let ch = null, toque = null;
   const ui = esqueleto(caja, sonido, momento, empezar);
   const diag = h('div.diag-vivo'), nombre = h('h3'), racha = h('div.racha'), lista = h('div.fila.acordes-reto', cfg.acordes.map(k => h('span.chip', k)));
   ui.vivo.append(h('div.acorde-vivo', diag, h('div', nombre, racha, lista)));
+  let volver = 0;
   const pintarDiag = (k, cuerdas = [], i = -1) => {
-    const est = {}; cuerdas.forEach((c, j) => { est[c.cuerda] = j === i ? 'actual' : c.estado === 'pendiente' ? '' : c.estado; });
+    const est = {}; cuerdas.forEach((c, j) => { est[c.cuerda] = j === i ? 'actual' : c.estado === 'pendiente' ? '' : estadoCuerda(c); });
     diag.innerHTML = diagramaAcorde(k, { estados: est }); nombre.textContent = ACORDES[k]?.es ?? k;
   };
   pintarDiag(cfg.acordes[0]);
   const pintar = e => {
-    pintarDiag(e.acorde, e.cuerdas, e.i);
+    clearTimeout(volver);
+    const u0 = e.ultimo;
+    if (cfg.rasgueo && u0 && (u0.estado === 'rasgueo-sucio' || u0.estado === 'acorde-limpio') && e.anterior) {
+      // el resultado del rasgueo se ve un momento sobre el acorde tocado; después, el acorde que sigue
+      pintarDiag(u0.acorde, e.anterior);
+      volver = setTimeout(() => pintarDiag(e.acorde), 1800);
+    } else pintarDiag(e.acorde, e.cuerdas, cfg.rasgueo ? -1 : e.i);
     racha.replaceChildren(h('span', 'Acordes limpios seguidos'), h('b.num-tab', `${e.racha} de ${e.meta}`), h('i', h('b', { style: `width:${Math.min(1, e.racha / e.meta) * 100}%` })));
     const u = e.ultimo;
-    ui.estado.textContent = u ? MENSAJE_ACORDE[u.estado]?.(u) ?? '' : `Toca la ${ORDINAL[e.cuerdas[e.i]?.cuerda ?? 0]} cuerda.`;
+    ui.estado.textContent = u ? MENSAJE_ACORDE[u.estado]?.(u) ?? '' : cfg.rasgueo ? `Arma ${ACORDES[e.acorde]?.es ?? e.acorde} y rasguéalo una vez, de la 6.ª a la 1.ª.` : `Toca la ${ORDINAL[e.cuerdas[e.i]?.cuerda ?? 0]} cuerda.`;
     if (e.terminado && e.resultado) fin(e.resultado);
   };
   function fin(r) {
@@ -98,7 +108,7 @@ export function montarAcorde(caja, { cfg, momento, sonido, alResultado }) {
     ch = new ComprobadorAcorde(sonido.motor, { ...cfg, racha: momento === 'muestra' ? Math.min(2, cfg.racha ?? 4) : cfg.racha }, pintar); ch.iniciar();
     ui.btn.hidden = true; ui.parar.hidden = false;
   }
-  function detener() { ch?.detener(); ch = null; toque?.parar(); toque = null; ui.btn.hidden = false; ui.parar.hidden = true; }
+  function detener() { clearTimeout(volver); ch?.detener(); ch = null; toque?.parar(); toque = null; ui.btn.hidden = false; ui.parar.hidden = true; }
   ui.parar.onclick = detener;
   return detener;
 }

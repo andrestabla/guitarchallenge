@@ -74,6 +74,11 @@ export function limpiarLeccion(d) {
     if (!Array.isArray(items) || !items.length) throw error(400, `El reto necesita al menos una ${r.comprobador === 'saber' ? 'pregunta' : 'pista de oído'}`);
     items.forEach((q, i) => {
       if (!q || typeof q.p !== 'string' || !q.p.trim()) throw error(400, `La pregunta ${i + 1} no tiene enunciado`);
+      if (q.toca) {                                                       // se responde tocando: una nota o un acorde
+        const t = q.toca;
+        if (typeof t !== 'object' || !(typeof t.nota === 'string' && /^[1-6]-\d{1,2}$/.test(t.nota)) && !(typeof t.acorde === 'string' && t.acorde.trim())) throw error(400, `La pregunta ${i + 1} se responde tocando: indica la nota («5-2») o el acorde`);
+        return;
+      }
       if (!Array.isArray(q.op) || q.op.length < 2 || q.op.some(o => typeof o !== 'string' || !o.trim())) throw error(400, `La pregunta ${i + 1} necesita al menos dos opciones con texto`);
       if (!Number.isInteger(q.ok) || q.ok < 0 || q.ok >= q.op.length) throw error(400, `Marca la respuesta correcta de la pregunta ${i + 1}`);
     });

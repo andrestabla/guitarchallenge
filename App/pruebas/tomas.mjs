@@ -9,6 +9,7 @@ import { ComprobadorCancion } from '../js/comprobadores/cancion.js';
 import { ComprobadorMelodia } from '../js/comprobadores/melodia.js';
 import { ComprobadorCreacion } from '../js/comprobadores/creacion.js';
 import { ComprobadorUbicar } from '../js/comprobadores/ubicar.js';
+import { ComprobadorEco } from '../js/comprobadores/eco.js';
 
 const CLASES = { nota: ComprobadorNota, acorde: ComprobadorAcorde, tecnica: ComprobadorTecnica, cancion: ComprobadorCancion, melodia: ComprobadorMelodia, creacion: ComprobadorCreacion };
 
@@ -33,9 +34,10 @@ export function repetirToma({ sr, muestras, meta }) {
   let activo = null, sig = 0;
   const crear = r => {
     activo?.ch?.detener?.();
-    r.ch = r.comprobador === 'ubicar' ? new ComprobadorUbicar(m, r.item) : CLASES[r.comprobador] ? new CLASES[r.comprobador](m, r.cfg) : null;
+    r.ch = r.comprobador === 'ubicar' ? new ComprobadorUbicar(m, r.item) : r.comprobador === 'eco' ? new ComprobadorEco(m, r.toca, { octava: r.octava })
+      : CLASES[r.comprobador] ? new CLASES[r.comprobador](m, r.cfg) : null;
     if (!r.ch) return;
-    if (['cancion', 'melodia', 'creacion'].includes(r.comprobador)) r.ch.iniciar(r.cuadro0); else r.ch.iniciar();
+    if (['cancion', 'melodia', 'creacion', 'eco'].includes(r.comprobador)) r.ch.iniciar(r.cuadro0); else r.ch.iniciar();
     activo = r;
   };
   for (let i = 0; i < muestras.length; i += 1024) {

@@ -3,6 +3,7 @@ import { cuerdaPulsada, cuerdaApagada, clic, azar, cuerdaCurva, cuerdaPalma, arm
 import { midiAFrec, notasDeAcorde } from '../js/dsp/notas.js';
 
 // eventos: { t, cuerda, midi, cents?, gan?, apagada? } o { t, clic: true }
+// o: { semilla, ruido (amplitud), pasaAltos (Hz: micrófono de celular), sala (0–1: reverberación de un cuarto) }
 export function tocar(eventos, sr, dur, o = {}) {
   const y = new Float32Array(Math.ceil(dur * sr)), rand = azar(o.semilla ?? 7);
   const ev = [...eventos].sort((a, b) => a.t - b.t);
@@ -26,6 +27,19 @@ export function tocar(eventos, sr, dur, o = {}) {
     const desv = Math.floor(sr * 0.004);
     for (let i = ini; i < fin && i < y.length; i++) y[i] += buf[i - ini] * (cortada && fin - i < desv ? (fin - i) / desv : 1);
   });
+  if (o.sala) {                                   // reverberación de un cuarto (Schroeder: 4 peines y 2 pasatodos); o.sala = mezcla 0–1
+    const seco = Float32Array.from(y), mojado = new Float32Array(y.length);
+    for (const [ms, g] of [[29.7, 0.77], [37.1, 0.75], [41.1, 0.73], [43.7, 0.71]]) {
+      const d = Math.round(ms * sr / 1000);
+      const z = new Float32Array(y.length);
+      for (let i = 0; i < y.length; i++) { z[i] = seco[i] + (i >= d ? g * z[i - d] : 0); mojado[i] += z[i] / 4; }
+    }
+    for (const [ms, g] of [[5, 0.7], [1.7, 0.7]]) {
+      const d = Math.round(ms * sr / 1000), x = Float32Array.from(mojado);
+      for (let i = 0; i < y.length; i++) mojado[i] = -g * x[i] + (i >= d ? x[i - d] + g * mojado[i - d] : 0);
+    }
+    for (let i = 0; i < y.length; i++) y[i] = seco[i] + o.sala * mojado[i];
+  }
   const ruido = o.ruido ?? 0.002;
   for (let i = 0; i < y.length; i++) y[i] += ruido * (rand() * 2 - 1);
   if (o.pasaAltos) {                              // imita un micrófono de celular, que casi no capta los graves

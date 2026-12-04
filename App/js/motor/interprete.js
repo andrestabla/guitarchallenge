@@ -76,6 +76,10 @@ export function partitura(reto, o = {}) {
     case 'acorde': {
       let t = 0.4;
       const veces = Math.max(r.acordes.length, r.racha ?? 0);          // la racha pide acordes limpios seguidos
+      if (r.rasgueo) {                                                 // un golpe por acorde y la pausa del comprobador (2 s)
+        for (let a = 0; a < veces; a++) { ev.push(...golpe(r.acordes[a % r.acordes.length], 'D', t)); t += 2.9; }
+        return { eventos: ev, duracion: t };
+      }
       for (let a = 0; a < veces; a++) { const k = r.acordes[a % r.acordes.length]; for (const n of cuerdasDe(k)) { ev.push({ t, ...n, gan: 0.25 }); t += 0.75; } t += 2.7; }   // el comprobador hace una pausa de 2,5 s tras cada acorde
       return { eventos: ev, duracion: t };
     }

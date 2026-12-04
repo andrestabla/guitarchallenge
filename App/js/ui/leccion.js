@@ -122,7 +122,7 @@ export function vistaLeccion(l, momento, ctx) {
       momento !== 'muestra' ? h('p.criterio', h('b', momento === 'valida' ? 'Se aprueba con ' : 'En la práctica no hay púas. '), momento === 'valida' ? l.reto.criterio : 'Repite cuanto quieras; cuando te salga seguido, ve al reto.') : null));
     const caja = h('div.reto-caja');
     principal.append(caja);
-    if (momento !== 'muestra' && necesitaSonido(cfg.comprobador) && !ctx.sonido.fuente) {
+    if (momento !== 'muestra' && necesitaSonido(cfg) && !ctx.sonido.fuente) {
       caja.append(h('div.puerta.panel', h('h3', '¿Con qué vas a sonar?'),
         h('p', 'Para practicar y validar, la aplicación tiene que oír una guitarra: la tuya, con el micrófono.'),
         h('div.fila', h('button.btn.primario', { type: 'button', onclick: () => ctx.elegirFuente() }, 'Elegir fuente de sonido'))));

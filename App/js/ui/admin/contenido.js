@@ -418,7 +418,7 @@ function editorLeccion({ id, nivel: nNueva, desde }) {
   });
   function pintarReto() {
     const c = d.reto.comprobador;
-    if (c !== 'saber') {
+    if (c !== 'saber' || (d.reto.preguntas || []).some(q => q.toca)) {      // las preguntas que se responden tocando se editan en JSON
       const { comprobador, consigna: _c, criterio: _k, ...params } = d.reto;
       poner(cajaReto, campoJSON('Parámetros del reto', params, v => { d.reto = { comprobador, consigna: d.reto.consigna, criterio: d.reto.criterio, ...(v || {}) }; },
         'Los parámetros de cada comprobador están en js/contenido/ESQUEMA.md.', 'reto'));

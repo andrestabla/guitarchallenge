@@ -1,10 +1,14 @@
 // Comprobador Canción (y Pulso): golpes a tiempo según el patrón y acorde correcto en cada compás.
 // Pulso es el mismo comprobador sin acordes: `compases` es un número.
+// El acorde de cada compás se elige entre los de la canción y los ocho abiertos del nivel 1 (OTROS): así un acorde
+// ajeno (Sol donde va Mi menor) gana como él mismo y no cuenta, en lugar de parecerse al acorde de la canción más cercano.
 import { clasesDeAcorde } from '../dsp/notas.js';
 import { croma, compararAcordes } from '../dsp/croma.js';
 import { N_FFT } from '../motor/nucleo.js';
 import { rejilla } from '../motor/interprete.js';
 import { puasDe, margenSobre } from './comun.js';
+
+const OTROS = ['C', 'D', 'Dm', 'E', 'Em', 'G', 'A', 'Am'];
 
 export class ComprobadorCancion {
   // cfg: { bpm, compas, patron, compases, tolerancia, latencia, umbralRitmo|umbral, umbralAcordes }
@@ -18,7 +22,7 @@ export class ComprobadorCancion {
       extras: 0, terminado: false, resultado: null
     };
     this.cromas = this.rj.segmentos.map(() => new Float32Array(12));
-    const unicos = [...new Set(this.rj.segmentos.map(s => s.acorde).filter(Boolean))];
+    const unicos = [...new Set([...this.rj.segmentos.map(s => s.acorde).filter(Boolean), ...(this.conAcordes ? (cfg.otros ?? OTROS) : [])])];
     this.candidatos = Object.fromEntries(unicos.map(k => [k, clasesDeAcorde(k)]));
   }
   // cuadro0: cuadro en que cae el primer tiempo del primer compás

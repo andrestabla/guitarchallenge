@@ -63,7 +63,14 @@ function preguntas(d, lista, conSonido) {
   (lista || []).forEach((q, i) => {
     const dq = `${d} #${i + 1}`;
     if (!texto(q.p, 5)) mal(dq, 'pregunta vacía');
-    if (!Array.isArray(q.op) || q.op.length < 2 || q.op.length > 4) mal(dq, 'opciones: 2 a 4');
+    if (q.toca) {                                                     // se responde tocando (comprobadores/eco.js)
+      if (q.op || q.ok != null) mal(dq, 'un ítem con «toca» no lleva opciones');
+      if (q.toca.nota) { notas(dq, q.toca.nota); if (q.toca.nota.trim().includes(' ')) mal(dq, '«toca.nota» es una sola nota'); }
+      else if (q.toca.acorde) {
+        acorde(dq, q.toca.acorde); (q.toca.entre || []).forEach(k => acorde(dq, k));
+        if (!Array.isArray(q.toca.entre) || q.toca.entre.length < 2 || q.toca.entre.length > 4 || !q.toca.entre.includes(q.toca.acorde)) mal(dq, '«toca.entre»: 2 a 4 acordes, con el correcto entre ellos');
+      } else mal(dq, '«toca» necesita «nota» o «acorde»');
+    } else if (!Array.isArray(q.op) || q.op.length < 2 || q.op.length > 4) mal(dq, 'opciones: 2 a 4');
     else if (!Number.isInteger(q.ok) || q.ok < 0 || q.ok >= q.op.length) mal(dq, 'ok fuera de rango');
     if (!texto(q.por, 5)) mal(dq, 'falta «por»');
     if (q.fig) figura(dq, q.fig);
@@ -78,7 +85,7 @@ function reto(d, r) {
     case 'saber': preguntas(d, r.preguntas, false); if (!num(r.minimo, 1, r.preguntas?.length ?? 0)) mal(d, 'minimo inválido'); break;
     case 'oido': preguntas(d, r.items, true); if (!num(r.minimo, 1, r.items?.length ?? 0)) mal(d, 'minimo inválido'); break;
     case 'nota': notas(d, r.notas); if (!num(r.tolerancia, 5, 50)) mal(d, 'tolerancia en cents 5 a 50'); if (!num(r.sostenido, 0.3, 3)) mal(d, 'sostenido 0.3 a 3'); if (!['secuencia', 'libre'].includes(r.modo)) mal(d, 'modo secuencia o libre'); break;
-    case 'acorde': if (!Array.isArray(r.acordes) || !r.acordes.length) mal(d, 'acordes vacíos'); else r.acordes.forEach(k => acorde(d, k)); if (!num(r.racha, 1, 8)) mal(d, 'racha 1 a 8'); break;
+    case 'acorde': if (!Array.isArray(r.acordes) || !r.acordes.length) mal(d, 'acordes vacíos'); else r.acordes.forEach(k => acorde(d, k)); if (!num(r.racha, 1, 8)) mal(d, 'racha 1 a 8'); if (r.rasgueo != null && typeof r.rasgueo !== 'boolean') mal(d, 'rasgueo: true o false'); break;
     case 'pulso': if (!num(r.bpm, 30, 200)) mal(d, 'bpm'); patron(d, r.patron, r.compas ?? 4); if (!num(r.compases, 1, 64)) mal(d, 'compases (número)'); if (!num(r.tolerancia, 0.04, 0.2)) mal(d, 'tolerancia'); if (!num(r.umbral, 0.5, 1)) mal(d, 'umbral'); break;
     case 'cancion': if (!num(r.bpm, 30, 200)) mal(d, 'bpm'); patron(d, r.patron, r.compas ?? 4); compases(d, r.compases); if (!num(r.tolerancia, 0.04, 0.2)) mal(d, 'tolerancia'); if (!num(r.umbralRitmo, 0.5, 1)) mal(d, 'umbralRitmo'); if (!num(r.umbralAcordes, 0.3, 1)) mal(d, 'umbralAcordes (fracción)'); break;
     case 'melodia': notas(d, r.notas); if (r.bpm != null && !num(r.bpm, 30, 220)) mal(d, 'bpm'); if (!num(r.umbral, 0.5, 1)) mal(d, 'umbral'); if (r.bpm != null && !num(r.tolerancia, 0.04, 0.25)) mal(d, 'tolerancia'); break;
@@ -179,6 +186,11 @@ for (const n of niveles) {
   if (ins.length !== 1 || L.at(-1) !== ins[0]) mal('nivel', 'debe haber un solo reto de insignia y ser la última lección');
   for (const b of bloques) if (!usados.has(b)) ojo('nivel', `bloque sin lecciones: ${b}`);
   console.log(`  comprobadores: ${Object.entries(comp).map(([k, v]) => `${k} ${v}`).join(' · ')}`);
+  // Prioridad del curso: que el reto se resuelva tocando. Cuenta los que se tocan del todo y los mixtos
+  const itemsDe = r => r.preguntas ?? r.items ?? [];
+  const tocan = L.filter(l => !['saber', 'oido', 'senalar'].includes(l.reto.comprobador) || itemsDe(l.reto).every(q => q.toca)).length;
+  const mixtos = L.filter(l => ['saber', 'oido'].includes(l.reto.comprobador) && itemsDe(l.reto).some(q => q.toca) && !itemsDe(l.reto).every(q => q.toca)).length;
+  console.log(`  se resuelven tocando: ${tocan} de ${L.length} retos${mixtos ? ` y ${mixtos} en parte` : ''}`);
 }
 console.log(errores ? `\n${errores} errores, ${avisos} avisos.` : `\nSin errores. ${avisos} avisos.`);
 process.exit(errores ? 1 : 0);
