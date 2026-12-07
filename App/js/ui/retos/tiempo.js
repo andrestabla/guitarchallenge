@@ -84,7 +84,9 @@ export function montarCancion(caja, { cfg, momento, sonido, alResultado }) {
       tarde >= total / 2 ? `Casi todos los golpes llegaron tarde. Si usas audífonos o parlante inalámbricos, mide la latencia en Laboratorio.` : tarde >= 3 && tarde > antes ? `${tarde} golpes llegaron tarde: prepara el cambio de acorde antes del «uno».` : null,
       antes >= 3 && antes > tarde ? `${antes} golpes llegaron antes del pulso: escucha el clic y no te adelantes.` : null,
       r.golpesOk >= 4 && Math.abs(r.sesgo) >= 0.03 ? `En los golpes buenos llegas, en promedio, ${ms(r.sesgo)} ${r.sesgo > 0 ? 'tarde' : 'antes'}.` : null,
-      r.extras > total * 0.25 ? `Sonaron ${r.extras} golpes que no estaban en el patrón.` : null
+      r.extras > r.extrasMax ? (r.ritmo >= (cfg.umbralRitmo ?? cfg.umbral ?? 0.8) && r.acordes >= (conAcordes ? cfg.umbralAcordes ?? 0.75 : 0)
+        ? `Los golpes a tiempo alcanzan, pero sonaron ${r.extras} golpes fuera del patrón y se aceptan hasta ${r.extrasMax}: por eso no se aprueba. Toca solo en las flechas. Si tocaste limpio, el micrófono puede estar oyendo el clic del parlante o tu voz: usa audífonos y cuenta en silencio.`
+        : `Sonaron ${r.extras} golpes fuera del patrón (se aceptan hasta ${r.extrasMax}).`) : null
     ];
     ui.final.replaceChildren(tarjeta({ aprobado: r.aprobado, n: r.puas, momento, titulo: momento === 'muestra' ? 'Así se valida' : r.aprobado ? '¡A tiempo!' : 'Todavía no', lineas,
       acciones: [h('button.btn' + (r.aprobado ? '' : '.primario'), { type: 'button', onclick: empezar }, 'Otra vez')] }));

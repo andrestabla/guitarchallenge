@@ -405,3 +405,34 @@ div.op { cursor: default; }
 .lab-aviso { font-size: 14px; font-weight: 600; min-height: 1.4em; }
 .lab code { font-size: 15px; font-weight: 700; padding: 6px 10px; border-radius: 8px; background: var(--fondo-2); overflow-wrap: anywhere; }
 
+
+/* Animación del movimiento (Se muestra y Se practica): mástil visto por quien toca, se repite sola */
+.animacion { display: grid; gap: 12px; margin: 0 0 22px; padding: 16px; border-radius: var(--radio); background: var(--fondo-2); min-width: 0; }
+.an-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.an-cab h3 { font-size: 17px; }
+.an-cab .fila { margin-left: auto; gap: 8px; }
+.an-cab .btn[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--superficie); }
+.an-acorde:empty { display: none; }
+.an-lienzo svg { display: block; width: 100%; height: auto; max-width: 640px; }
+.an-cuerda { stroke: var(--tinta-2); }
+.an-cuerda.suena { stroke: var(--vivo); stroke-width: 3; animation: an-vibra .08s linear infinite; }
+.an-cuerda.muda { stroke: var(--mal); stroke-width: 3; }
+@keyframes an-vibra { 50% { transform: translateY(1.3px); } }
+.an-boca { fill: var(--fondo); stroke: var(--linea-2); stroke-width: 2; }
+.an-puente { fill: var(--linea-2); }
+.an-ord, .an-num { font: 700 13px var(--texto); fill: var(--tinta-3); text-anchor: middle; }
+.an-palma { fill: color-mix(in srgb, var(--tinta) 12%, transparent); stroke: var(--tinta-3); stroke-dasharray: 4 3; }
+.an-izq .an-punto, .an-izq .an-ceja { stroke: var(--superficie); stroke-width: 2; }
+.an-izq .num { font: 800 12px var(--texto); fill: var(--superficie); text-anchor: middle; }
+.an-izq .aire { fill: none; stroke: var(--tinta); stroke-width: 2; }
+.an-izq .muda { font: 700 13px var(--texto); fill: var(--tinta-3); text-anchor: middle; }
+.an-izq .an-armonico { fill: none; stroke: var(--d1); stroke-width: 3; }
+.an-pua path { fill: var(--vivo); stroke: var(--superficie); stroke-width: 1.5; }
+.an-dedo-d circle { fill: var(--acento); stroke: var(--superficie); stroke-width: 2; }
+.an-dedo-d text { font: 800 13px var(--texto); fill: var(--acento-tinta); text-anchor: middle; }
+.an-mano.aire { opacity: .35; }
+.an-cuenta { max-width: 640px; }
+.an-cuenta .golpe-r i b { font: 800 condensed 18px var(--display); }
+.golpe-r.aqui { background: var(--acento); }
+.golpe-r.aqui i, .golpe-r.aqui span { color: var(--acento-tinta); }
+.an-pie { font-size: 14px; color: var(--tinta-2); }

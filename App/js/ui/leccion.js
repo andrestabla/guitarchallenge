@@ -2,6 +2,7 @@
 import { h, vaciar, puas, botonSonido } from './piezas.js';
 import { icono } from './iconos.js';
 import { figura } from './figuras.js';
+import { animacion, animacionDe } from './animacion.js';
 import { reproducir } from './reproductor.js';
 import { montarReto, necesitaSonido, NOMBRE_COMPROBADOR } from './retos/index.js';
 import { nivel, bloqueDe, siguiente, anterior, retoPara } from '../contenido/indice.js';
@@ -120,6 +121,9 @@ export function vistaLeccion(l, momento, ctx) {
     const intro = momento === 'muestra' ? l.muestra?.texto : momento === 'practica' ? l.practica?.texto : l.reto.consigna;
     principal.append(h('div.momento-intro', h('p.sobre', MOMENTOS[i][1]), texto('p.momento-txt', intro || ''),
       momento !== 'muestra' ? h('p.criterio', h('b', momento === 'valida' ? 'Se aprueba con ' : 'En la práctica no hay púas. '), momento === 'valida' ? l.reto.criterio : 'Repite cuanto quieras; cuando te salga seguido, ve al reto.') : null));
+    // En las lecciones prácticas, una animación muestra el movimiento que se pide (sin sonido, se repite sola)
+    const spec = momento !== 'valida' ? animacionDe(l) : null;
+    if (spec) { const a = animacion(spec); principal.append(a.el); desmontes.push(a.parar); }
     const caja = h('div.reto-caja');
     principal.append(caja);
     if (momento !== 'muestra' && necesitaSonido(cfg) && !ctx.sonido.fuente) {

@@ -30,12 +30,24 @@ export const NIVEL = {
   ensena: [ bloques de contenido ],            // 4 a 9 bloques
   muestra: { texto: 'Qué mirar en la demostración.' },     // opcional: notas | acordes | compases | bpm para tocar otra cosa que el reto
   practica: { texto: 'Consigna de práctica.', ajustes: { bpm: 50 } },   // ajustes sobrescriben parámetros del reto
+  animacion: { dedos: ['p6', 'i3'] },   // opcional: ver «Animación del movimiento»; false la quita
   reto: { comprobador: '…', consigna: '…', criterio: '…', …parámetros },
   errores: [ 'Error frecuente: cómo se corrige.', … ],      // 2 a 4
   video: { titulo: '…', minutos: 3, puntos: [ '…', '…', '…' ], url: null },
   insignia: true               // solo en el reto final del nivel
 }
 ```
+
+### Animación del movimiento
+
+En las lecciones prácticas (`pulso`, `cancion`, `melodia`, `nota`, `acorde`, `tecnica`), «Se muestra» y «Se practica» llevan, antes del reto, una animación dibujada que se repite sola y sin sonido: el mástil visto por quien toca (6.ª cuerda arriba), los dedos de la mano izquierda con su número, la púa o los dedos p, i, m, a de la mano derecha y, si hay tempo, la cuenta del compás con el golpe que suena. Sale sola de la demostración de la lección (`retoPara(l, 'muestra')`):
+
+- con `notas`, cada nota: qué dedo pisa y qué cuerda se pulsa (las primeras 12 notas o unos 10 s);
+- con `patron` y `bpm` (pulso, canción), el rasgueo: la púa sube y baja sin parar y suena donde el patrón lo pide (hasta 4 compases de la canción); `B` y `R` se tocan con p e i, m, a;
+- con `acordes`, cada acorde (hasta 4): los dedos llegan uno a uno y luego suena cuerda por cuerda;
+- en `tecnica`, el gesto de la técnica (`desde`, `hasta`, `tipo`).
+
+`animacion` en la lección la ajusta: `dedos: ['p6', 'i3']` reparte los golpes o las notas entre los dedos de la mano derecha (dedo y cuerda opcional), y `notas`, `patron`, `bpm`, `compas`, `compases` o `acordes` cambian lo que se dibuja. `animacion: false` la quita. Con «reducir movimiento» queda quieta hasta que se pulsa Reproducir. Hay botón «Más lento» (mitad de velocidad).
 
 ### Bloques de contenido de `ensena`
 

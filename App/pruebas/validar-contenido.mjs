@@ -1,6 +1,7 @@
 // Valida los archivos de nivel contra ESQUEMA.md. Uso: node pruebas/validar-contenido.mjs [1 2 3 4]
 import { ACORDES, leerNotas, leerCompases, ESCALAS, esTonica } from '../js/dsp/notas.js';
 import { FOTOS } from '../js/contenido/fotos.js';
+import { animacionDe } from '../js/ui/animacion.js';
 
 const niveles = process.argv.slice(2).length ? process.argv.slice(2).map(Number) : [1, 2, 3, 4];
 let errores = 0, avisos = 0;
@@ -160,6 +161,16 @@ for (const n of niveles) {
     });
     if (l.muestra && typeof l.muestra !== 'object') mal(d, 'muestra');
     if (!l.practica || !texto(l.practica.texto)) mal(d, 'practica sin texto');
+    // Animación del movimiento: false la quita; un objeto solo puede cambiar lo que se dibuja
+    if (l.animacion != null && l.animacion !== false) {
+      const a = l.animacion, permitidas = new Set(['dedos', 'notas', 'patron', 'bpm', 'compas', 'compases', 'acordes']);
+      if (typeof a !== 'object') mal(d, 'animacion: false o un objeto');
+      else {
+        Object.keys(a).filter(k => !permitidas.has(k)).forEach(k => mal(d, `animacion: clave desconocida «${k}»`));
+        if (a.dedos != null && (!Array.isArray(a.dedos) || !a.dedos.length || a.dedos.some(x => !/^[pima][1-6]?$/.test(x)))) mal(d, "animacion.dedos: lista como ['p6', 'i3'] (dedo p, i, m o a y cuerda opcional)");
+      }
+    }
+    try { animacionDe(l); } catch (e) { mal(d, `la animación no se puede armar: ${e.message}`); }
     reto(d, l.reto);
     // Práctica con preguntas propias: obligatoria en los cuestionarios, válidas y distintas de las del reto.
     // En «oido» una pregunta se repite si coinciden el enunciado y el sonido; en los demás, el enunciado.

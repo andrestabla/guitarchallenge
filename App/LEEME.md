@@ -45,6 +45,7 @@ node pruebas/medir-tomas.mjs <carpeta> # tomas de guitarra real grabadas en el L
   - El comprobador de canción no tiene en cuenta la cejilla.
   - No se detecta el trasteo (la cuerda que zumba contra un traste): hace falta grabarlo con guitarra real para modelarlo.
   - Los golpes hacia arriba se oyen peor que los de abajo; pesan la mitad y no se castiga un golpe de más cerca de ellos.
+  - En canción y pulso se aceptan golpes fuera del patrón hasta un 25 % de los golpes del patrón. Un ataque que cae dentro de la ventana de un golpe ya contado no cuenta como de más: suele ser el mismo sonido oído dos veces (pulsación doble o el clic del parlante en el micrófono). El clic del parlante todavía puede contar como golpe a tiempo si el estudiante no toca: falta medirlo con tomas reales.
 
 ## Roles y panel de administración
 

@@ -190,6 +190,14 @@ for (const sr of process.argv.includes('--rapido') ? [48000] : [48000, 44100]) {
     ok(r(e).aprobado && !r(e).conAcordes, `pulso D_DU_UDU a 90 ppm (solo ritmo) → aprueba: ritmo ${Math.round(r(e).ritmo * 100)} %`);
     e = correrReto(ComprobadorCancion, pulso, { desvio: rand => 0.15 + (rand() - 0.5) * 0.03 });
     ok(!r(e).aprobado, `pulso 150 ms tarde → no aprueba: ritmo ${Math.round(r(e).ritmo * 100)} %`);
+    // Reto 1.05: pulgar en la 6.ª e índice en la 3.ª, dos sonidos por clic. Un segundo ataque pegado a cada golpe
+    // (pulsación doble, o el clic del parlante que entra al micrófono) no es un golpe de más.
+    const r105 = { comprobador: 'pulso', bpm: 50, compas: 4, patron: 'DDDDDDDD', compases: 4, tolerancia: 0.12, umbral: 0.75 };
+    const dedos = ev => ev.map((x, k) => (x.midi != null ? { ...x, midi: k % 2 ? 55 : 40, cuerda: k % 2 ? 3 : 0 } : x));
+    e = correrReto(ComprobadorCancion, r105, { cambiar: ev => { const d = dedos(ev.filter(x => x.midi != null).filter((x, k, a) => a.findIndex(y => Math.abs(y.t - x.t) < 0.05) === k)); return [...d, ...d.filter((x, k) => k % 2 === 0).map(x => ({ ...x, t: x.t + 0.1, cuerda: 1, gan: 0.1 }))]; } });
+    ok(r(e).aprobado && r(e).extras === 0, `1.05 con un segundo ataque a 100 ms en cada pulgar → aprueba: ritmo ${Math.round(r(e).ritmo * 100)} %, sobran ${r(e).extras}`);
+    e = correrReto(ComprobadorCancion, r105, { cambiar: () => Array.from({ length: 120 }, (_, k) => ({ t: 0.9 + k * 0.15, cuerda: k % 6, midi: 40 + (k % 6) * 5, gan: 0.15 })) });
+    ok(!r(e).aprobado && r(e).extras > r(e).extrasMax, `1.05 rasgueando sin parar cada 0,15 s → no aprueba: ritmo ${Math.round(r(e).ritmo * 100)} %, sobran ${r(e).extras} (se aceptan ${r(e).extrasMax})`);
   }
 
   titulo('7. Comprobador Melodía: escalas, arpegios y riffs');

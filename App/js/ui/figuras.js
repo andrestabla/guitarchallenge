@@ -80,15 +80,16 @@ export function escala({ tonica, tipo, desde = 0, hasta = 12 }) {
 }
 
 // Patrón de rasgueo con flechas y la cuenta
-const CUENTA = { 4: ['1', 'y', '2', 'y', '3', 'y', '4', 'y'], 3: ['1', 'y', '2', 'y', '3', 'y'], 6: ['1', '2', '3', '4', '5', '6'] };
+export const CUENTA = { 4: ['1', 'y', '2', 'y', '3', 'y', '4', 'y'], 3: ['1', 'y', '2', 'y', '3', 'y'], 6: ['1', '2', '3', '4', '5', '6'] };
 export function ritmo(patron, compas) {
   compas = compas ?? (patron.length === 8 ? 4 : 3);
   const cuenta = CUENTA[compas] || CUENTA[4];
-  return h('div.fig-ritmo', { role: 'img', 'aria-label': `Patrón ${patron}` }, [...patron].map((l, i) => h('div.golpe-r.' + ({ D: 'abajo', U: 'arriba', X: 'apagado', B: 'bajo', R: 'resto', _: 'nada' }[l] || 'nada'),
+  return h('div.fig-ritmo', { role: 'img', 'aria-label': `Patrón ${patron}` }, [...patron].map((l, i) => h('div.golpe-r.' + (CLASE_GOLPE[l] || 'nada'),
     h('i', { html: ICONO_GOLPE[l] || '' }), h('span', cuenta[i] ?? ''))));
 }
+export const CLASE_GOLPE = { D: 'abajo', U: 'arriba', X: 'apagado', B: 'bajo', R: 'resto', _: 'nada' };
 const flecha = abajo => `<svg viewBox="0 0 24 40" aria-hidden="true"><path d="${abajo ? 'M12 3v28M4 24l8 10 8-10' : 'M12 37V9M4 16l8-10 8 10'}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const ICONO_GOLPE = { D: flecha(true), U: flecha(false), X: '<svg viewBox="0 0 24 40" aria-hidden="true"><path d="M5 12l14 16M19 12L5 28" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>', B: '<b>B</b>', R: '<b>R</b>', _: '' };
+export const ICONO_GOLPE = { D: flecha(true), U: flecha(false), X: '<svg viewBox="0 0 24 40" aria-hidden="true"><path d="M5 12l14 16M19 12L5 28" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>', B: '<b>B</b>', R: '<b>R</b>', _: '' };
 
 // Fotografías de banco (Magnific, licencias en el registro de medios). Sin rostros.
 const FOTOS = {

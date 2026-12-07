@@ -295,6 +295,7 @@ export const NIVEL = {
       ],
       muestra: { texto: 'Mira que la mano no se mueve: solo trabajan el pulgar y el índice. El pulgar cae con el clic.', notas: '6-0/0.5 3-0/0.5 6-0/0.5 3-0/0.5 6-0/0.5 3-0/0.5 6-0/0.5 3-0/0.5', bpm: 50 },
       practica: { texto: 'Alterna pulgar e índice con el clic, a 50 ppm (pulsos por minuto), durante solo dos compases.', ajustes: { compases: 2 } },
+      animacion: { dedos: ['p6', 'i3'] },
       reto: {
         comprobador: 'pulso',
         consigna: 'Con los dedos, alterna pulgar en la 6.ª cuerda e índice en la 3.ª, dos sonidos por clic, durante 4 compases a 50 ppm.',
