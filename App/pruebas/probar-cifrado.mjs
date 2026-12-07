@@ -4,6 +4,7 @@ import { leerCifrado, acordeDeTexto, simplificar, mostrarAcorde } from '../js/ds
 import { leerAcorde, voicings } from '../js/dsp/voicings.js';
 import { CANCIONES, IDIOMAS, TEMAS } from '../js/contenido/canciones.js';
 import { readdirSync, readFileSync } from 'node:fs';
+import { leerVideo } from '../js/ui/video.js';
 
 let bien = 0, mal = 0;
 const ok = (c, t) => { if (c) { bien++; console.log('  ✓ ' + t); } else { mal++; console.log('  ✗ ' + t); } };
@@ -61,6 +62,14 @@ titulo('5. Transponer, cejilla y simplificar');
   ok(['G7', 'Am7', 'Cmaj7', 'D/F#', 'Asus4', 'F#m7b5', 'Cadd9'].map(simplificar).join(' ') === 'G Am C D A F#m C', 'simplificar deja la tríada');
 }
 
+titulo('5b. Videos de YouTube y Vimeo');
+{
+  const v = u => JSON.stringify(leerVideo(u));
+  ok(v('https://youtu.be/HT38kN7eBAA') === v('https://www.youtube.com/watch?v=HT38kN7eBAA&t=10') && leerVideo('https://youtu.be/HT38kN7eBAA')?.id === 'HT38kN7eBAA', 'YouTube: youtu.be y watch?v= dan el mismo id');
+  ok(leerVideo('https://www.youtube.com/shorts/HT38kN7eBAA')?.fuente === 'youtube' && leerVideo('https://vimeo.com/76979871')?.id === '76979871' && leerVideo('https://player.vimeo.com/video/76979871')?.fuente === 'vimeo', 'shorts de YouTube y Vimeo (página y reproductor)');
+  ok(!leerVideo('https://lacuerda.net/x') && !leerVideo('') && !leerVideo(null), 'lo que no es video no se incrusta');
+}
+
 titulo('6. Canciones completas');
 {
   const ABIERTOS = new Set(['C', 'D', 'E', 'G', 'A', 'Am', 'Em', 'Dm']);   // los ocho acordes abiertos del nivel 1
@@ -83,6 +92,7 @@ titulo('6. Canciones completas');
       r.partes.some(p => !p.nombre) && 'texto fuera de una parte con nombre',
       c.patron && c.patron.length !== largo && `patrón de ${c.patron.length} golpes en ${c.compas}/4`,
       !c.fuente && 'sin fuente',
+      c.video && !leerVideo(c.video) && `video que no es de YouTube ni de Vimeo: ${c.video}`,
       !IDIOMAS[c.idioma] && `idioma sin nombre en IDIOMAS: ${c.idioma}`,
       !TEMAS[c.tema] && `tema que no está en TEMAS: ${c.tema}`,
       !enArchivo.get(c.slug) ? 'no está en js/contenido/canciones/' : enArchivo.get(c.slug) !== c.idioma && `está en canciones/${enArchivo.get(c.slug)}.js y es «${c.idioma}»`,

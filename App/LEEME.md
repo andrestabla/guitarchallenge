@@ -30,6 +30,7 @@ node pruebas/probar.mjs --rapido     # solo 48 kHz
 node pruebas/validar-contenido.mjs 1 # contenido del nivel 1 (también 2, 3 y 4)
 node pruebas/probar-voicings.mjs     # formas de acordes del buscador
 node pruebas/probar-cifrado.mjs      # lector de cifrados y canciones completas del cancionero
+node pruebas/probar-videos.mjs       # con red: el video de cada canción existe y se deja incrustar
 node pruebas/medir-tomas.mjs <carpeta> # tomas de guitarra real grabadas en el Lab
 ```
 

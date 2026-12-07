@@ -4,16 +4,21 @@ Lista de trabajo del agente que suma canciones completas a `canciones/<idioma>.j
 
 Los arreglos de acordes se escriben aquí desde la melodía; nunca se copian de LaCuerda, Cifra Club ni otros sitios de cifrados.
 
+## Videos
+
+Cada canción lleva `video` (YouTube o Vimeo) con una interpretación clara y completa, cercana a la letra y al tono de la guía, de un canal oficial o confiable (coros, orquestas, sellos, canales infantiles conocidos). Nada de karaokes con otra letra. Se comprueba con `node pruebas/probar-videos.mjs`; si no hay uno bueno, la canción queda sin video. Se alterna una tanda de videos (unas 20) con una de canciones nuevas, y cada canción nueva entra ya con su video.
+
+- Tanda de videos 1: las 20 primeras de `es.js` (de «La cucaracha» a «Las golondrinas»). 20 de 20 sirven.
+- Faltan: las demás de `es.js` y luego `en.js`, `pt.js` y `fr.js`.
+
 ## Pendientes
 
 ### Español
 - Los pastores a Belén — villancico tradicional (verificar las estrofas en un cancionero fiable antes de escribirla)
-- Riu, riu, chiu — Cancionero de Upsala (1556), anónimo
 - Fum, fum, fum — villancico tradicional catalán (versión en español tradicional)
 - Antón tiruriruriru — villancico tradicional
 - Velo qué bonito — arrullo tradicional del Pacífico colombiano
 - Estaba la Catalina («Las señas del esposo») — romance tradicional; Wikipedia da 6 estrofas con muchas variantes: fijar la versión antes de escribirla
-- Himnos nacionales de dominio público (tema «himnos»): faltan México (Bocanegra m. 1858 y Nunó m. 1908), Chile (Lillo m. 1910 y Carnicer m. 1855), Argentina (López y Planes m. 1856 y Parera m. 1840), Perú (De la Torre Ugarte m. 1831 y Alcedo m. 1878; la primera estrofa es discutida), Ecuador (Mera m. 1894 y Neumane m. 1871). Escribir solo con el texto oficial completo verificado y decir cuáles estrofas se cantan en los actos
 - Lunes antes de almorzar, Arroyo claro, Cinco ratoncitos — rondas que se tienen por tradicionales; falta una fuente con el texto y el origen
 - La Tarara — tradicional (España); solo estrofas anteriores a la versión de García Lorca (m. 1936)
 - Ya se van los pastores — tradicional (España); confirmar la armonía
@@ -194,17 +199,26 @@ Cada canción lleva un `tema` de `TEMAS` (canciones.js); al sumar una, elige el 
 | Anda jaleo | Canción popular tradicional (Andalucía) | Anónima; texto tradicional (el que recogió García Lorca), con acordes propios y no su armonización | 20 |
 | La viudita del conde Laurel | Ronda tradicional (España y América) | Anónima | 20 |
 | ¿Dónde están las llaves? | Juego de corro tradicional (España y América) | Anónimo; variante de «Matarile» con el castillo | 20 |
-| Himno Nacional de Colombia | Rafael Núñez (letra) y Oreste Sindici (música) | Núñez m. 1894; Sindici m. 1904. Las once estrofas del texto oficial | 21 |
-| Gloria al bravo pueblo (Himno de Venezuela) | Vicente Salias y Juan José Landaeta (1810) | Ambos m. 1814 | 21 |
 | Los reyes de la baraja | Canción popular tradicional (Andalucía) | Anónima; texto tradicional (lo recogió García Lorca), acordes propios | 21 |
 | El juego chirimbolo | Canción de juego tradicional | Anónima | 21 |
 | Tin Marín de dos pingüé | Retahíla de sorteo tradicional (México) | Anónima | 21 |
+| Gozos de la novena de aguinaldos | Bertilda Samper Acosta, Madre María Ignacia (letra); melodía tradicional (Colombia) | Samper m. 1910; las once estrofas y el estribillo «Dulce Jesús mío» | 22 |
+| Estaba una pastora | Canción infantil tradicional (España y América) | Anónima | 22 |
+| Una mosca parada en la pared | Canción de juego tradicional (Latinoamérica) | Anónima; vueltas con cada vocal | 22 |
+| Romance del prisionero | Romance viejo (siglo XV) | Anónimo; Cancionero de romances (Amberes, h. 1550); acordes propios | 22 |
+| Romance del conde Arnaldos | Romance viejo | Anónimo; Cancionero de romances (Amberes, h. 1550); acordes propios | 22 |
+| Riu, riu, chiu | Villancico del Cancionero de Upsala (Venecia, 1556) | Anónimo; las siete coplas, cotejadas con es.wikisource (solo cambia la ortografía antigua) | 23 |
+| Romance de Abenámar | Romance fronterizo (siglo XV) | Anónimo; cotejado con es.wikisource «Romance de Abenámar»; acordes propios | 23 |
+| Romance del enamorado y la muerte | Romance tradicional (España) | Anónimo; cotejado con es.wikisource; acordes propios | 23 |
+| Pajarito que cantas | Nana tradicional (España) | Anónima | 23 |
+| Martinillo | Canon tradicional, versión en español de «Frère Jacques» | Anónima, sin traductor conocido | 23 |
 
 ## Descartadas
 
 | Canción | Motivo |
 |---|---|
 | Kookaburra Sits in the Old Gum Tree | Marion Sinclair (1932, m. 1988): protegida |
+| Himnos nacionales (Colombia, Venezuela, México y los demás) | Decisión del proyecto: el cancionero no lleva himnos. Colombia y Venezuela se quitaron después de la tanda 22; además, las leyes de símbolos patrios regulan su interpretación (la mexicana pide autorización para ediciones y prohíbe arreglos) |
 | Mi burrito sabanero | Hugo Blanco (m. 2015) |
 | Cielito lindo | Quirino Mendoza y Cortés (m. 1957) |
 | Guantanamera | Joseíto Fernández (m. 1979) |

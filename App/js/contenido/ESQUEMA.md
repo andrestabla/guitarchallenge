@@ -120,9 +120,10 @@ Cada canción vive en el archivo de su idioma, `js/contenido/canciones/<idioma>.
 | Campo | Qué es |
 |---|---|
 | `slug` | Dirección, en minúsculas y con guiones. Única. |
-| `titulo`, `fuente`, `idioma`, `tema`, `nivel` | `fuente`: 'Tradicional (México)', 'Stephen Foster (1850)'…, con autor y año cuando se conocen. `idioma`: código de `IDIOMAS` ('es', 'en'…), el mismo del archivo donde está. `tema`: una clave de `TEMAS` ('infantil', 'navidad', 'fiesta', 'espiritual', 'mar', 'folclor', 'himnos'); el índice filtra por tema y el buscador encuentra su nombre. `nivel`: el nivel del curso cuyos acordes alcanzan; nivel 1 solo usa los ocho abiertos (C, D, E, G, A, Am, Em, Dm). |
+| `titulo`, `fuente`, `idioma`, `tema`, `nivel` | `fuente`: 'Tradicional (México)', 'Stephen Foster (1850)'…, con autor y año cuando se conocen. `idioma`: código de `IDIOMAS` ('es', 'en'…), el mismo del archivo donde está. `tema`: una clave de `TEMAS` ('infantil', 'navidad', 'fiesta', 'espiritual', 'mar', 'folclor'); el índice filtra por tema y el buscador encuentra su nombre. `nivel`: el nivel del curso cuyos acordes alcanzan; nivel 1 solo usa los ocho abiertos (C, D, E, G, A, Am, Em, Dm). |
 | `tono`, `capo` | Tono en que está escrita y cejilla (0 si no lleva). Los acordes del cifrado son las formas que se pisan con esa cejilla. |
 | `compas`, `bpm`, `patron`, `ritmo?` | Como en el comprobador `cancion`: `patron` tiene 6 golpes en 3/4 y 8 en 4/4 (`D`, `U`, `B`, `R`, `_`). `ritmo` es una frase sobre cómo se siente. |
+| `video?` | Dirección de un video de la canción en YouTube o Vimeo (`https://youtu.be/…`). Se muestra en la columna derecha con una portada propia y solo se carga al tocarla (youtube-nocookie o Vimeo con `dnt=1`). Debe ser público y dejarse incrustar: `node pruebas/probar-videos.mjs` lo comprueba con red. Preferir canales oficiales o confiables y una versión cercana al tono y la letra de la guía. |
 | `consejos` | Lista de frases cortas: el cambio difícil, dónde respirar, qué simplificar. |
 | `cifrado` | El texto de la canción con los acordes entre corchetes (ChordPro: `La cu[C]caracha`), las partes entre corchetes en su propia línea (`[Coro]`, `[Estrofa 1]`) y las líneas de solo acordes como `\| G \| D7 \|`. Lo lee `js/dsp/cifrado.js`, el mismo lector de los cifrados pegados, que también entiende el formato de acordes encima de la letra. |
 

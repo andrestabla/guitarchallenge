@@ -4,6 +4,7 @@
 export const CANCIONES_ES = [
   {
     slug: 'la-cucaracha', titulo: 'La cucaracha', fuente: 'Tradicional (México)', idioma: 'es', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/G3aliChMiiA',
     tono: 'C', capo: 0, compas: 3, bpm: 90, patron: 'B_R_R_', ritmo: 'Ranchera: bum, chi, chi',
     consejos: ['El bajo (B) es la cuerda más grave del acorde; el «chi, chi» es el resto del acorde, corto.', 'El cambio difícil es G7 → C → F: ensáyalo solo antes de cantar.'],
     cifrado: `[Intro]
@@ -42,6 +43,7 @@ las dos patitas de a[C]trás.
   },
   {
     slug: 'de-colores', titulo: 'De colores', fuente: 'Tradicional (España y América)', idioma: 'es', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/xzGDD4G3aV0',
     tono: 'G', capo: 0, compas: 3, bpm: 84, patron: 'D_DUDU', ritmo: 'Vals: uno, dos y tres y',
     consejos: ['Cada acorde dura mucho: aprovecha para cantar tranquilo y cambiar sin prisa.', 'G7 es G con el dedo 1 en la 1.ª cuerda, traste 1: avisa que viene C.'],
     cifrado: `[Intro]
@@ -64,6 +66,7 @@ y por [C]eso los grandes a[G]mores de muchos colores me [D7]gustan a [G]mí.
   },
   {
     slug: 'las-mananitas', titulo: 'Las mañanitas', fuente: 'Tradicional (México)', idioma: 'es', tema: 'fiesta', nivel: 2,
+    video: 'https://youtu.be/D7jBZjkulHk',
     tono: 'G', capo: 0, compas: 3, bpm: 80, patron: 'B_R_R_', ritmo: 'Ranchera lenta: bum, chi, chi',
     consejos: ['Empieza a cantar en «Es-», sin golpe: el primer acorde cae en «son».', 'Si quieres cantarla más grave o más aguda, cambia el tono o usa la cejilla.'],
     cifrado: `[Intro]
@@ -92,6 +95,7 @@ la luna ya se me[G]tió.
   },
   {
     slug: 'noche-de-paz', titulo: 'Noche de paz', fuente: 'Franz Gruber y Joseph Mohr (1818) · versión tradicional en español', idioma: 'es', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/MmT6vBdxpuw',
     tono: 'G', capo: 0, compas: 3, bpm: 66, patron: 'D_DUDU', ritmo: 'Vals lento',
     consejos: ['Toca suave: un golpe abajo por compás también suena bien.', 'Todo es G, C y D7. El cambio C → G es el de cada frase.'],
     cifrado: `[Intro]
@@ -123,6 +127,7 @@ la luna ya se me[G]tió.
   },
   {
     slug: 'cumpleanos-feliz', titulo: 'Cumpleaños feliz', fuente: 'Tradicional · melodía de Mildred y Patty Hill (1893)', idioma: 'es', tema: 'fiesta', nivel: 2,
+    video: 'https://youtu.be/aSQ4gDKeJnM',
     tono: 'G', capo: 0, compas: 3, bpm: 96, patron: 'D_D_D_', ritmo: 'Tres golpes abajo por compás',
     consejos: ['Empieza a cantar «Cum-ple-» antes del primer golpe: el acorde cae en «a-».', 'Cambia «querido amigo» por el nombre de quien cumple años.'],
     cifrado: `[Canción]
@@ -133,6 +138,7 @@ cumple[G]años fe[D7]liz[G].`
   },
   {
     slug: 'los-peces-en-el-rio', titulo: 'Los peces en el río', fuente: 'Villancico tradicional (España)', idioma: 'es', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/PXh0hazINDw',
     tono: 'Am', capo: 0, compas: 4, bpm: 96, patron: 'D_DUD_DU', ritmo: 'Alegre, en dos: abajo, abajo-arriba',
     consejos: ['La estrofa es menor (Am y E7) y el coro se aclara con G7 → C: deja que se oiga el cambio.', 'E7 es E con el dedo 3 levantado: cambia de Am a E7 moviendo todo un traste hacia arriba.', 'Respira después de «río» y de «nacido»: la frase siguiente arranca enseguida.'],
     cifrado: `[Intro]
@@ -177,6 +183,7 @@ los [E7]peces en el río por ver a Dios na[Am]cer.
   },
   {
     slug: 'la-marimorena', titulo: 'Ande, ande, ande (La marimorena)', fuente: 'Villancico tradicional (España)', idioma: 'es', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/PBTzI1xvQZM',
     tono: 'G', capo: 0, compas: 4, bpm: 104, patron: 'D_DUD_DU', ritmo: 'Fiesta: abajo, abajo-arriba, con palmas',
     consejos: ['Solo dos acordes: G y D7. Cada estrofa va de G a D7 y vuelve a G en «cuna».', 'El coro es el mismo cambio, más rápido: practica G → D7 → G sin mirar la mano.', 'Si cantan varios, que el grupo entre en «Ande» y tú marques el primer golpe fuerte.'],
     cifrado: `[Intro]
@@ -225,6 +232,7 @@ ande, ande, ande, que es la Noche[G]buena.
   },
   {
     slug: 'arroz-con-leche', titulo: 'Arroz con leche', fuente: 'Tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/V2wYYQ9gDH0',
     tono: 'G', capo: 0, compas: 6, bpm: 63, patron: 'D__D__', ritmo: 'Ronda en 6/8: dos golpes por compás, uno en cada pulso',
     consejos: ['Con G y D, dos acordes del nivel 1. Cuando te salga, prueba el rasgueo abajo, abajo, arriba (DDUDDU).', 'Empieza a cantar «A-» antes del golpe: el acorde cae en «-rroz».', 'Es una ronda: se repite mientras alguien elige pareja en «con esta sí».'],
     cifrado: `[Estrofa]
@@ -249,6 +257,7 @@ con esta seño[D]rita me caso [G]yo.`
   },
   {
     slug: 'la-vibora-de-la-mar', titulo: 'La víbora de la mar', fuente: 'Tradicional (México)', idioma: 'es', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/sU00G9s2WiU',
     tono: 'C', capo: 0, compas: 4, bpm: 108, patron: 'D_DUD_DU', ritmo: 'Juego de ronda, en dos y con brío',
     consejos: ['Solo C y G. El cambio llega al final de cada frase: «pa-sar», «ven-día», «mata-tena».', 'En «tras, tras, tras, tras» toca cuatro golpes abajo, secos, uno por palabra.', 'Al final, «día, día, día» se acelera mientras la fila corre: sube el pulso poco a poco.'],
     cifrado: `[Estrofa 1]
@@ -278,6 +287,7 @@ día, día, día, día…`
   },
   {
     slug: 'mambru-se-fue-a-la-guerra', titulo: 'Mambrú se fue a la guerra', fuente: 'Tradicional (de la francesa «Malbrough s’en va-t-en guerre», siglo XVIII)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/WJZ4vgskKQ0',
     tono: 'G', capo: 0, compas: 6, bpm: 66, patron: 'DDUDDU', ritmo: '6/8: abajo, abajo, arriba en cada pulso',
     consejos: ['Todas las estrofas se cantan igual: cuando te sepas la primera, te sabes la canción.', 'D7 llega en «pena» y en «sé»: tenlo listo antes de la sílaba.', 'La historia se pone triste hacia el final: baja el volumen en «lo llevan a enterrar».'],
     cifrado: `[Estrofa 1]
@@ -346,6 +356,7 @@ can[D7]tando el pío, [G]pa.`
   },
   {
     slug: 'estaba-la-pajara-pinta', titulo: 'Estaba la pájara pinta', fuente: 'Tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/sixWjW8qvuY',
     tono: 'G', capo: 0, compas: 6, bpm: 60, patron: 'DDUDDU', ritmo: 'Ronda en 6/8, balanceada',
     consejos: ['G y D7 de principio a fin: el reto es cantar y mantener el balanceo del 6/8.', 'La canción cambia de juego en «Daré la media vuelta»: ahí los niños giran; marca bien el primer golpe.', 'En «pero no, pero no» puedes parar el rasgueo y tocar un solo golpe por frase.'],
     cifrado: `[Estrofa 1]
@@ -376,6 +387,7 @@ porque te quiero a [G]ti.`
   },
   {
     slug: 'la-bamba', titulo: 'La bamba', fuente: 'Tradicional (son jarocho, Veracruz, México) · coplas tradicionales', idioma: 'es', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/S466wBSxkOI',
     tono: 'C', capo: 0, compas: 4, bpm: 104, patron: 'D_DU_UDU', ritmo: 'Son alegre: el ciclo C – F – G no para nunca',
     consejos: ['Toda la canción es el mismo ciclo: C y F medio compás cada uno, G un compás entero.', 'F puede ser la forma pequeña de cuatro cuerdas del nivel 2.', 'Aprende primero el ciclo con la boca cerrada; después canta encima sin cambiar la mano derecha.'],
     cifrado: `[Intro]
@@ -423,6 +435,7 @@ y [C]venga otro [F]son, y venga otro [G]son.
   },
   {
     slug: 'hacia-belen-va-una-burra', titulo: 'Hacia Belén va una burra', fuente: 'Villancico tradicional (España)', idioma: 'es', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/lrG9Qfi_Yhw',
     tono: 'G', capo: 0, compas: 4, bpm: 108, patron: 'D_DUD_DU', ritmo: 'Alegre, en dos, como de pandereta',
     consejos: ['G y D7 toda la canción. El «rin, rin» siempre cae en D7.', 'El estribillo «yo me remendaba» va rápido: si se enreda la lengua, toca un golpe por acorde y canta despacio.', 'En «María, María» sube un poco el volumen: es el llamado de la canción.'],
     cifrado: `[Intro]
@@ -463,6 +476,7 @@ que el chocola[D7]tillo se lo están co[G]miendo.
   },
   {
     slug: 'dona-blanca', titulo: 'Doña Blanca', fuente: 'Ronda tradicional (México)', idioma: 'es', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/ZbwQPIEjQVA',
     tono: 'C', capo: 0, compas: 4, bpm: 96, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, tranquila',
     consejos: ['Con C y G, dos acordes del nivel 1. G llega a la mitad de cada pareja de versos.', 'En la ronda, quien hace de jicotillo intenta romper los pilares: repite la canción hasta que entre.', 'Si te cuesta C → G a tiempo, toca solo los golpes abajo (D_D_D_D_).'],
     cifrado: `[Estrofa 1]
@@ -485,6 +499,7 @@ para ver a Doña [C]Blanca.`
   },
   {
     slug: 'un-elefante-se-balanceaba', titulo: 'Un elefante se balanceaba', fuente: 'Tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/950AAFXgivk',
     tono: 'C', capo: 0, compas: 4, bpm: 92, patron: 'D_DUD_DU', ritmo: 'En dos, meciéndose como el elefante',
     consejos: ['C y G: cada estrofa va de C a G y vuelve a C en «araña» y en «elefante».', 'Cada estrofa suma un elefante: sigue contando hasta donde aguante la tela.', 'Fíjate en el plural: «se balanceaban», «veían», «fueron a llamar».'],
     cifrado: `[Estrofa 1]
@@ -519,6 +534,7 @@ fueron a llamar a otro ele[C]fante.`
   },
   {
     slug: 'el-patio-de-mi-casa', titulo: 'El patio de mi casa', fuente: 'Ronda tradicional (España)', idioma: 'es', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/JU2sCEjgvXQ',
     tono: 'G', capo: 0, compas: 4, bpm: 104, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, juguetona',
     consejos: ['G y D, dos acordes del nivel 1.', 'En «agáchate» los niños se agachan: puedes parar el rasgueo y tocar un solo golpe largo.', 'El final se canta cada vez más rápido: «corre, corre, que te pillo».'],
     cifrado: `[Estrofa 1]
@@ -541,6 +557,7 @@ que la [D]reina va a pa[G]sar.`
   },
   {
     slug: 'tengo-una-muneca', titulo: 'Tengo una muñeca vestida de azul', fuente: 'Tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/WBRIzt4UEzY',
     tono: 'G', capo: 0, compas: 6, bpm: 60, patron: 'DDUDDU', ritmo: '6/8: abajo, abajo, arriba en cada pulso',
     consejos: ['G y D7. D7 llega al final de la primera frase de cada pareja.', 'La última parte es una tabla de sumar: canta claro cada número.', 'Si el 6/8 se te enreda, empieza con dos golpes por compás (D__D__).'],
     cifrado: `[Estrofa 1]
@@ -561,6 +578,7 @@ y ocho, veinti[G]cuatro, y ocho, treinta y [D7]dos.
   },
   {
     slug: 'al-pasar-la-barca', titulo: 'Al pasar la barca', fuente: 'Ronda tradicional (España)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/fpqKLTCYxoo',
     tono: 'C', capo: 0, compas: 6, bpm: 56, patron: 'DDUDDU', ritmo: 'Barcarola en 6/8: mécete como la barca',
     consejos: ['C y G7. Cada pareja de versos va de C a G7 y la siguiente vuelve a C.', 'G7 es G con el dedo 1 en la 1.ª cuerda, traste 1: desde C es un paso corto.', 'Cuenta en voz alta «una, dos y tres» al final y para el rasgueo en el «tres».'],
     cifrado: `[Estrofa 1]
@@ -589,6 +607,7 @@ una, dos y [C]tres.`
   },
   {
     slug: 'que-llueva-que-llueva', titulo: 'Que llueva, que llueva', fuente: 'Tradicional (España)', idioma: 'es', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/8qzzWzI6ZlQ',
     tono: 'C', capo: 0, compas: 4, bpm: 100, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, como gotas',
     consejos: ['Solo C y G: la primera canción para cantar y tocar a la vez.', 'Golpes abajo, parejos, como lluvia: sin acelerar.', 'En «que sí, que no» puedes tocar un golpe por palabra.'],
     cifrado: `[Estrofa]
@@ -606,6 +625,7 @@ de la esta[C]ción!`
   },
   {
     slug: 'las-golondrinas', titulo: 'Las golondrinas', fuente: 'Narciso Serradell (1862) · letra de Niceto de Zamacois, sobre un poema atribuido a Aben Humeya', idioma: 'es', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/2uadn5O_o00',
     tono: 'G', capo: 0, compas: 3, bpm: 72, patron: 'D_DUDU', ritmo: 'Vals lento, de despedida',
     consejos: ['Es la canción de despedida en México: tócala suave y sin prisa.', 'G7 en «también yo estoy» abre el camino a C: es el momento más emotivo.', 'Respira al final de cada verso: las frases son largas.'],
     cifrado: `[Intro]
@@ -2399,204 +2419,6 @@ Celebremos todos [C]juntos, matarile, rile, [G7]rile,
 celebremos todos juntos, matarile, rile, [C]ron, ¡chimpón!`
   },
   {
-    slug: 'himno-nacional-de-colombia', titulo: 'Himno Nacional de Colombia', fuente: 'Rafael Núñez (letra, 1887) y Oreste Sindici (música)', idioma: 'es', tema: 'himnos', nivel: 2,
-    tono: 'G', capo: 0, compas: 4, bpm: 96, patron: 'D_D_DUD_', ritmo: 'Marcha solemne, con paso firme',
-    consejos: ['En los actos oficiales se canta el coro, la primera estrofa y otra vez el coro. Aquí están las once estrofas completas.', 'La versión oficial suena en Mi bemol; aquí va en G para tocarlo con acordes abiertos. Si quieres cantar junto a la grabación oficial, usa el botón de tono para subirlo.', 'Marca la marcha con golpes hacia abajo en los tiempos fuertes y no corras en el coro.'],
-    cifrado: `[Coro]
-¡Oh, [G]gloria inmarcesible!
-¡Oh, júbilo in[D7]mortal!
-En surcos de do[C]lores
-el [G]bien ger[D7]mina [G]ya.
-¡Oh, [G]gloria inmarcesible!
-¡Oh, júbilo in[D7]mortal!
-En surcos de do[C]lores
-el [G]bien ger[D7]mina [G]ya.
-
-[Estrofa I]
-Ce[G]só la horrible noche,
-la libertad su[D7]blime
-derrama las au[D7]roras
-de su inven[G]cible luz.
-La huma[C]nidad entera,
-que entre ca[G]denas gime,
-com[D7]prende las palabras
-del que mu[D7]rió en la [G]cruz.
-
-[Coro]
-¡Oh, [G]gloria inmarcesible!
-¡Oh, júbilo in[D7]mortal!
-En surcos de do[C]lores
-el [G]bien ger[D7]mina [G]ya.
-
-[Estrofa II]
-«Indepen[G]dencia» grita
-el mundo ameri[D7]cano;
-se baña en sangre de [D7]héroes
-la tierra de Co[G]lón.
-Pero este [C]gran principio:
-«el rey no es so[G]berano»
-re[D7]suena, y los que sufren
-ben[D7]dicen su pa[G]sión.
-
-[Estrofa III]
-Del Ori[G]noco el cauce
-se colma de des[D7]pojos;
-de sangre y llanto un [D7]río
-se mira allí co[G]rrer.
-En Bárbula no [C]saben
-las almas ni los [G]ojos
-si admi[D7]ración o espanto
-sen[D7]tir o pade[G]cer.
-
-[Estrofa IV]
-A orillas [G]del Caribe
-hambriento un pueblo [D7]lucha,
-horrores prefi[D7]riendo
-a pérfida sa[G]lud.
-¡Oh, sí!, de Carta[C]gena
-la abnegación es [G]mucha,
-y es[D7]combros de la muerte
-des[D7]precia su vir[G]tud.
-
-[Estrofa V]
-De Boya[G]cá en los campos
-el genio de la [D7]gloria
-con cada espiga un [D7]héroe
-invicto coro[G]nó.
-Soldados sin co[C]raza
-ganaron la vic[G]toria;
-su va[D7]ronil aliento
-de es[D7]cudo les sir[G]vió.
-
-[Estrofa VI]
-Bolívar [G]cruza el Ande
-que riega dos o[D7]céanos;
-espadas cual cen[D7]tellas
-fulguran en Ju[G]nín.
-Centauros indo[C]mables
-descienden a los [G]llanos,
-y em[D7]pieza a presentirse
-de la e[D7]popeya el [G]fin.
-
-[Estrofa VII]
-La trompa [G]victoriosa
-en Ayacucho [D7]truena
-y en cada triunfo [D7]crece
-su formidable [G]son.
-En su expan[C]sivo empuje
-la libertad se es[G]trena,
-del [D7]cielo americano
-for[D7]mando un pabe[G]llón.
-
-[Estrofa VIII]
-La virgen [G]sus cabellos
-arranca en ago[D7]nía
-y de su amor [D7]viuda
-los cuelga del ci[G]prés.
-Lamenta su espe[C]ranza
-que cubre losa [G]fría,
-pero glo[D7]rioso orgullo
-cir[D7]cunda su alba [G]tez.
-
-[Estrofa IX]
-La patria [G]así se forma,
-termópilas bro[D7]tando;
-constelación de [D7]cíclopes
-su noche ilumi[G]nó.
-La flor estreme[C]cida,
-mortal el viento ha[G]llando,
-de[D7]bajo los laureles
-segu[D7]ridad bus[G]có.
-
-[Estrofa X]
-Mas no es com[G]pleta gloria
-vencer en la ba[D7]talla,
-que el brazo que com[D7]bate
-lo anima la ver[G]dad.
-La indepen[C]dencia sola
-al gran clamor no a[G]calla;
-si el [D7]sol alumbra a todos,
-jus[D7]ticia es liber[G]tad.
-
-[Estrofa XI]
-Del hombre [G]los derechos
-Nariño predi[D7]cando,
-el alma de la [D7]lucha
-profético ense[G]ñó.
-Ricaurte en San Ma[C]teo,
-en átomos vo[G]lando,
-«de[D7]ber antes que vida»
-con [D7]llamas escri[G]bió.
-
-[Coro final]
-¡Oh, [G]gloria inmarcesible!
-¡Oh, júbilo in[D7]mortal!
-En surcos de do[C]lores
-el [G]bien ger[D7]mina [G]ya.`
-  },
-  {
-    slug: 'gloria-al-bravo-pueblo', titulo: 'Gloria al bravo pueblo (Himno Nacional de Venezuela)', fuente: 'Vicente Salias (letra) y Juan José Landaeta (música), 1810', idioma: 'es', tema: 'himnos', nivel: 2,
-    tono: 'G', capo: 0, compas: 4, bpm: 100, patron: 'D_D_DUD_', ritmo: 'Marcha, enérgica',
-    consejos: ['El coro se canta dos veces al comienzo y una vez después de cada estrofa.', 'Solo G, C y D7: el coro va de G a D7 y vuelve a G en «honor».', 'Rasguea firme hacia abajo en cada tiempo fuerte, como una marcha.'],
-    cifrado: `[Coro]
-[G]Gloria al bravo pueblo
-que el yugo lan[D7]zó,
-la ley respe[D7]tando,
-la virtud y ho[G]nor.
-[G]Gloria al bravo pueblo
-que el yugo lan[D7]zó,
-la ley respe[D7]tando,
-la virtud y ho[G]nor.
-
-[Estrofa I]
-¡Abajo ca[G]denas!,
-gritaba el se[D7]ñor;
-y el pobre en su [D7]choza
-libertad pi[G]dió.
-A este santo [C]nombre
-tembló de pa[G]vor
-el vil ego[D7]ísmo
-que otra vez triun[G]fó.
-
-[Coro]
-[G]Gloria al bravo pueblo
-que el yugo lan[D7]zó,
-la ley respe[D7]tando,
-la virtud y ho[G]nor.
-
-[Estrofa II]
-Gritemos con [G]brío:
-¡Muera la opre[D7]sión!
-Compatriotas [D7]fieles,
-la fuerza es la u[G]nión;
-y desde el Em[C]píreo
-el supremo Au[G]tor
-un sublime a[D7]liento
-al pueblo infun[G]dió.
-
-[Coro]
-[G]Gloria al bravo pueblo
-que el yugo lan[D7]zó,
-la ley respe[D7]tando,
-la virtud y ho[G]nor.
-
-[Estrofa III]
-Unida con [G]lazos
-que el cielo for[D7]mó,
-la América [D7]toda
-existe en na[G]ción;
-y si el despo[C]tismo
-levanta la [G]voz,
-seguid el e[D7]jemplo
-que Caracas [G]dio.
-
-[Coro final]
-[G]Gloria al bravo pueblo
-que el yugo lan[D7]zó,
-la ley respe[D7]tando,
-la virtud y ho[G]nor.`
-  },
-  {
     slug: 'los-reyes-de-la-baraja', titulo: 'Los reyes de la baraja', fuente: 'Canción popular tradicional (Andalucía)', idioma: 'es', tema: 'folclor', nivel: 2,
     tono: 'Am', capo: 0, compas: 3, bpm: 126, patron: 'D_DUDU', ritmo: 'En tres, rápida y juguetona',
     consejos: ['Am, G, C y E7. La primera copla enumera los cuatro reyes: un acorde por rey.', 'El «Corre que te pillo» es un juego de persecución: acelera un poco y vuelve al tempo en la última copla.', 'Termina en Am con un golpe seco, como quien atrapa a alguien.'],
@@ -2845,5 +2667,793 @@ Dulce Jesús [G]mío,
 mi Niño ado[D7]rado,
 ¡ven a nuestras [D7]almas!,
 ¡ven, no tardes [G]tanto!`
+  },
+  {
+    slug: 'estaba-una-pastora', titulo: 'Estaba una pastora', fuente: 'Canción infantil tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 1,
+    tono: 'G', capo: 0, compas: 3, bpm: 108, patron: 'D_DUDU', ritmo: 'En tres, saltadito, como para contar el cuento',
+    consejos: ['Toda la canción se mueve entre G y D: cambia a D en «pastora» y vuelve a G en «larán».', 'El «larán, larán, larito» va un poco más suave, como un eco de la historia.', 'Cada estrofa repite su primer verso: aprovecha la repetición para mirar la mano izquierda.'],
+    cifrado: `[Intro]
+| G | D | G |
+
+[Estrofa 1]
+Es[G]taba una pas[D]tora, la[G]rán, larán, la[D]rito,
+es[G]taba una pas[D]tora cui[D]dando un reba[G]ñito.
+
+[Estrofa 2]
+Con [G]leche de sus [D]cabras, la[G]rán, larán, la[D]rito,
+con [G]leche de sus [D]cabras ha[D]cía un que[G]sito.
+
+[Estrofa 3]
+El [G]gato la mi[D]raba, la[G]rán, larán, la[D]rito,
+el [G]gato la mi[D]raba con [D]ojos golo[G]sitos.
+
+[Estrofa 4]
+Si [G]tú me hincas la [D]uña, la[G]rán, larán, la[D]rito,
+si [G]tú me hincas la [D]uña, te [D]corto el ra[G]bito.
+
+[Estrofa 5]
+La [G]uña se la [D]hincó, la[G]rán, larán, la[D]rito,
+la [G]uña se la [D]hincó y el [D]rabo le cor[G]tó.
+
+[Estrofa 6]
+A con[G]fesar su [D]culpa, la[G]rán, larán, la[D]rito,
+a con[G]fesar su [D]culpa se [D]fue al frai[G]lecito.
+
+[Estrofa 7]
+Yo me a[G]cuso, pa[D]dre, la[G]rán, larán, la[D]rito,
+yo me a[G]cuso, pa[D]dre, que le [D]corté el ra[G]bito.
+
+[Estrofa 8]
+De peni[G]tencia te [D]echo, la[G]rán, larán, la[D]rito,
+de peni[G]tencia te [D]echo que le [D]des un be[G]sito.
+
+[Estrofa 9]
+El [G]beso se lo [D]dio, la[G]rán, larán, la[D]rito,
+el [G]beso se lo [D]dio a su [D]pobre ga[G]tito.`
+  },
+  {
+    slug: 'una-mosca-parada-en-la-pared', titulo: 'Una mosca parada en la pared', fuente: 'Canción infantil tradicional (Latinoamérica)', idioma: 'es', tema: 'infantil', nivel: 1,
+    tono: 'G', capo: 0, compas: 4, bpm: 112, patron: 'D_D_DUDU', ritmo: 'Marcadito, para jugar a cambiar las vocales',
+    consejos: ['Son solo G y D: el cambio cae siempre en «pared».', 'Cada vuelta se canta con una sola vocal: primero normal y luego con a, e, i, o y u.', 'Mantén el rasgueo parejo aunque te dé risa: el juego está en la boca, no en la mano.'],
+    cifrado: `[Intro]
+| G | D | G |
+
+[Normal]
+Una [G]mosca parada en la pa[D]red, en la pa[G]red, en la pa[D]red,
+una [G]mosca parada en la pa[D]red, en la pa[G]red.
+
+[Con a]
+Ana [G]masca parada an la pa[D]rad, an la pa[G]rad, an la pa[D]rad,
+ana [G]masca parada an la pa[D]rad, an la pa[G]rad.
+
+[Con e]
+Ene [G]mesque perede en le pe[D]red, en le pe[G]red, en le pe[D]red,
+ene [G]mesque perede en le pe[D]red, en le pe[G]red.
+
+[Con i]
+Ini [G]misqui piridi in li pi[D]rid, in li pi[G]rid, in li pi[D]rid,
+ini [G]misqui piridi in li pi[D]rid, in li pi[G]rid.
+
+[Con o]
+Ono [G]mosco porodo on lo po[D]rod, on lo po[G]rod, on lo po[D]rod,
+ono [G]mosco porodo on lo po[D]rod, on lo po[G]rod.
+
+[Con u]
+Unu [G]muscu purudu un lu pu[D]rud, un lu pu[G]rud, un lu pu[D]rud,
+unu [G]muscu purudu un lu pu[D]rud, un lu pu[G]rud.`
+  },
+  {
+    slug: 'romance-del-prisionero', titulo: 'Romance del prisionero', fuente: 'Romance viejo anónimo (siglo XV; Cancionero de romances, Amberes, hacia 1550)', idioma: 'es', tema: 'folclor', nivel: 1,
+    tono: 'Am', capo: 0, compas: 4, bpm: 76, patron: 'D_D_DUDU', ritmo: 'Lento y contado, como quien narra desde la celda',
+    consejos: ['El romance va en La menor: Am, G, C, Dm y E. El E del final de cada parte prepara la vuelta a Am.', 'Los versos son de ocho sílabas; deja que el acorde cambie al final de cada verso y respira ahí.', 'Las últimas dos líneas cambian el tono de la historia: tócalas más suave y más despacio.'],
+    cifrado: `[Intro]
+| Am | G | Am | E |
+
+[Parte 1]
+Que por [Am]mayo era, por [G]mayo,
+cuando hace la ca[Am]lor,
+cuando los trigos en[Dm]cañan
+y están los campos en [E]flor,
+
+[Parte 2]
+cuando [Am]canta la ca[G]landria
+y responde el rui[C]señor,
+cuando los enamo[Dm]rados
+van a servir al a[E]mor;
+
+[Parte 3]
+sino [Am]yo, triste, cui[G]tado,
+que vivo en esta pri[Am]sión;
+que ni sé cuándo es de [Dm]día
+ni cuándo las noches [E]son,
+
+[Parte 4]
+sino [Am]por una ave[G]cilla
+que me cantaba al al[C]bor.
+Matómela un balles[Dm]tero;
+¡déle Dios mal galar[E]dón! [Am]
+
+[Final]
+| Dm | E | Am |`
+  },
+  {
+    slug: 'romance-del-conde-arnaldos', titulo: 'Romance del conde Arnaldos', fuente: 'Romance viejo anónimo (Cancionero de romances, Amberes, hacia 1550)', idioma: 'es', tema: 'mar', nivel: 1,
+    tono: 'Em', capo: 0, compas: 3, bpm: 92, patron: 'D_DUDU', ritmo: 'En tres, meciéndose como una galera sobre el agua',
+    consejos: ['Se toca solo con acordes abiertos: Em, D, G, C y Am. El D al final de cada parte te devuelve a Em.', 'Cada pareja de versos termina en Em o en G; escucha cuál pide la melodía antes de cambiar.', 'El final queda abierto a propósito: el marinero no canta su canción. Termina en Em y deja sonar.'],
+    cifrado: `[Intro]
+| Em | D | Em |
+
+[Parte 1]
+¡Quién hu[Em]biera tal ven[D]tura
+sobre las aguas del [Em]mar
+como hubo el conde Ar[C]naldos
+la mañana de San [D]Juan! [Em]
+
+[Parte 2]
+Andando a [Em]buscar la [D]caza
+para su falcón ce[Em]bar,
+vio venir una ga[C]lera
+que a tierra quiere lle[D]gar; [Em]
+
+[Parte 3]
+las velas [G]trae de [D]seda,
+la ejarcia de oro tor[Em]zal,
+áncoras tiene de [C]plata,
+tablas de fino co[D]ral. [Em]
+
+[Parte 4]
+Marinero que la [Em]guía,
+diciendo viene un can[D]tar,
+que la mar ponía en [C]calma,
+los vientos hace amai[Em]nar;
+
+[Parte 5]
+los peces que andan al [Em]hondo,
+arriba los hace an[D]dar;
+las aves que van vo[C]lando,
+al mástil vienen po[Em]sar.
+
+[Parte 6]
+Allí ha[G]bló el conde Ar[D]naldos,
+bien oiréis lo que di[Em]rá:
+—Por tu vida, el mari[C]nero,
+dígasme ahora ese can[D]tar. [Em]
+
+[Parte 7]
+Respon[G]dióle el mari[D]nero,
+tal respuesta le fue a [Em]dar:
+—Yo no digo mi can[Am]ción
+sino a quien con[D]migo [Em]va.`
+  },
+  {
+    slug: 'riu-riu-chiu', titulo: 'Riu, riu, chiu', fuente: 'Villancico anónimo del Cancionero de Upsala (Venecia, 1556)', idioma: 'es', tema: 'navidad', nivel: 1,
+    tono: 'Am', capo: 0, compas: 4, bpm: 112, patron: 'D_DUD_DU', ritmo: 'Animado y marcado, como una danza de pastores',
+    consejos: ['El estribillo va entre Am y G y cierra con E para volver a Am. Cántalo fuerte y entre todos.', 'Las coplas son de seis sílabas por verso: cambia de acorde cada dos versos y no te apures.', 'El villancico tiene más de cuatrocientos años; suena bien con un golpe seco en el primer tiempo, como un tambor.'],
+    cifrado: `[Intro]
+| Am | G | Am | E |
+
+[Estribillo]
+[Am]Riu, riu, [G]chiu,
+la guarda ri[Am]bera;
+Dios guardó el [G]lobo
+de nuestra cor[E]dera. [Am]
+
+[Copla 1]
+El lobo ra[Am]bioso
+la quiso mor[G]der,
+mas Dios pode[C]roso
+la supo de[G]fender;
+quísola ha[Am]cer
+que no pudiese pe[G]car,
+ni aun origi[C]nal
+esta Virgen no tu[E]viera.
+
+[Estribillo]
+[Am]Riu, riu, [G]chiu,
+la guarda ri[Am]bera;
+Dios guardó el [G]lobo
+de nuestra cor[E]dera. [Am]
+
+[Copla 2]
+Este que es na[Am]cido
+es el gran mo[G]narca,
+Cristo pa[C]triarca
+de carne ves[G]tido;
+hanos redi[Am]mido
+con se hacer chi[G]quito,
+aunque es in[C]finito,
+finito se hi[E]ciera.
+
+[Estribillo]
+[Am]Riu, riu, [G]chiu,
+la guarda ri[Am]bera;
+Dios guardó el [G]lobo
+de nuestra cor[E]dera. [Am]
+
+[Copla 3]
+Muchas profe[Am]cías
+lo han profeti[G]zado,
+y aun en nuestros [C]días
+lo hemos alcan[G]zado.
+A Dios huma[Am]nado
+vemos en el [G]suelo,
+y al hombre en el [C]cielo
+porque él le qui[E]siera.
+
+[Estribillo]
+[Am]Riu, riu, [G]chiu,
+la guarda ri[Am]bera;
+Dios guardó el [G]lobo
+de nuestra cor[E]dera. [Am]
+
+[Copla 4]
+Yo vi mil gar[Am]zones
+que andaban can[G]tando,
+por aquí vo[C]lando,
+haciendo mil [G]sones,
+diciendo a gas[Am]cones:
+«Gloria sea en el [G]cielo,
+y paz en el [C]suelo»,
+pues Jesús na[E]ciera.
+
+[Estribillo]
+[Am]Riu, riu, [G]chiu,
+la guarda ri[Am]bera;
+Dios guardó el [G]lobo
+de nuestra cor[E]dera. [Am]
+
+[Copla 5]
+Este viene a [Am]dar
+a los muertos [G]vida,
+y viene a repa[C]rar
+de todos la ca[G]ída;
+es la luz del [Am]día
+aqueste mo[G]zuelo;
+este es el cor[C]dero
+que San Juan di[E]jera.
+
+[Estribillo]
+[Am]Riu, riu, [G]chiu,
+la guarda ri[Am]bera;
+Dios guardó el [G]lobo
+de nuestra cor[E]dera. [Am]
+
+[Copla 6]
+Mirad bien que os [Am]cuadre,
+que así lo o[G]yera,
+que Dios no pu[C]diera
+hacerla más que [G]madre;
+el que era su [Am]padre
+hoy de ella na[G]ció,
+y el que la cri[C]ó
+su hijo se di[E]jera.
+
+[Estribillo]
+[Am]Riu, riu, [G]chiu,
+la guarda ri[Am]bera;
+Dios guardó el [G]lobo
+de nuestra cor[E]dera. [Am]
+
+[Copla 7]
+Pues que ya te[Am]nemos
+lo que desea[G]mos,
+todos juntos [C]vamos,
+presentes lle[G]vemos;
+todos le da[Am]remos
+nuestra volun[G]tad,
+pues a se igua[C]lar
+con el hombre vi[E]niera.
+
+[Estribillo final]
+[Am]Riu, riu, [G]chiu,
+la guarda ri[Am]bera;
+Dios guardó el [G]lobo
+de nuestra cor[E]dera. [Am]`
+  },
+  {
+    slug: 'romance-de-abenamar', titulo: 'Romance de Abenámar', fuente: 'Romance fronterizo anónimo (siglo XV; Cancionero de romances, Amberes, hacia 1550)', idioma: 'es', tema: 'folclor', nivel: 1,
+    tono: 'Dm', capo: 0, compas: 4, bpm: 80, patron: 'D_D_DUDU', ritmo: 'Pausado, como un diálogo contado en voz alta',
+    consejos: ['El romance gira en Re menor con Dm, C, Am y A. El A al final de cada parte llama de vuelta a Dm.', 'Es un diálogo: el rey pregunta, el moro responde y al final habla la ciudad. Cambia un poco la voz en cada personaje.', 'Los versos van de dos en dos; el acorde cambia al final de cada pareja y ahí respiras.'],
+    cifrado: `[Intro]
+| Dm | C | Dm | A |
+
+[Parte 1]
+¡Abená[Dm]mar, Abenámar,
+moro de la more[C]ría,
+el día que tú na[Dm]ciste
+grandes señales ha[A]bía! [Dm]
+
+[Parte 2]
+Estaba la mar en [Dm]calma,
+la luna estaba cre[C]cida;
+moro que en tal signo [Dm]nace
+no debe decir men[A]tira. [Dm]
+
+[Parte 3]
+Allí respondiera el [Dm]moro,
+bien oiréis lo que de[C]cía:
+—Yo te la diré, se[Dm]ñor,
+aunque me cueste la [A]vida, [Dm]
+
+[Parte 4]
+porque soy hijo de un [Dm]moro
+y una cristiana cau[C]tiva;
+siendo yo niño y mu[Dm]chacho
+mi madre me lo de[A]cía: [Dm]
+
+[Parte 5]
+que mentira no di[Dm]jese,
+que era grande villa[C]nía;
+por tanto pregunta, [Dm]rey,
+que la verdad te di[A]ría. [Dm]
+
+[Parte 6]
+—Yo te agradezco, Abe[Dm]námar,
+aquesa tu corte[C]sía.
+¿Qué castillos son a[Dm]quéllos?
+¡Altos son y relu[A]cían! [Dm]
+
+[Parte 7]
+—El Alhambra era, se[Dm]ñor,
+y la otra la mez[C]quita;
+los otros los Ali[Dm]jares,
+labrados a mara[A]villa. [Dm]
+
+[Parte 8]
+El moro que los la[Dm]braba
+cien doblas ganaba al [C]día,
+y el día que no los [Dm]labra
+otras tantas se per[A]día. [Dm]
+
+[Parte 9]
+El otro es Genera[Dm]life,
+huerta que par no te[C]nía;
+el otro Torres Ber[Dm]mejas,
+castillo de gran va[A]lía. [Dm]
+
+[Parte 10]
+Allí habló el rey don [Dm]Juan,
+bien oiréis lo que de[C]cía:
+—Si tú quisieses, Gra[Dm]nada,
+contigo me casa[A]ría; [Dm]
+
+[Parte 11]
+daréte en arras y [Am]dote
+a Córdoba y a Se[C]villa.
+—Casada soy, rey don [Dm]Juan,
+casada soy, que no [A]viuda; [Dm]
+
+[Parte 12]
+el moro que a mí me [Dm]tiene
+muy grande bien me que[A]ría. [Dm]
+
+[Final]
+| C | A | Dm |`
+  },
+  {
+    slug: 'romance-del-enamorado-y-la-muerte', titulo: 'Romance del enamorado y la muerte', fuente: 'Romance tradicional anónimo (España)', idioma: 'es', tema: 'folclor', nivel: 1,
+    tono: 'Em', capo: 0, compas: 3, bpm: 84, patron: 'D_DUDU', ritmo: 'En tres, lento y con misterio, como un cuento de noche',
+    consejos: ['Toda la historia va con acordes abiertos: Em, D y C, y un Am en el cierre.', 'Cada pareja de versos cierra en Em; el D y el C del medio llevan la pregunta y la respuesta.', 'Hay tres voces: el enamorado, la Muerte y la amada. Baja el volumen cuando habla la Muerte.'],
+    cifrado: `[Intro]
+| Em | D | C | Em |
+
+[Parte 1]
+Un sueño so[Em]ñaba anoche,
+soñito del alma [D]mía,
+soñaba con mis a[C]mores,
+que en mis brazos los te[Em]nía.
+
+[Parte 2]
+Vi entrar se[Em]ñora tan blanca,
+muy más que la nieve [D]fría.
+—¿Por dónde has en[C]trado, amor?
+¿Cómo has entrado, mi [Em]vida?
+
+[Parte 3]
+Las puertas es[Em]tán cerradas,
+ventanas y celo[D]sías.
+—No soy el a[C]mor, amante:
+la Muerte que Dios te en[Em]vía.
+
+[Parte 4]
+—¡Ay, Muerte tan [Em]rigurosa,
+déjame vivir un [D]día!
+—Un día no [C]puede ser,
+una hora tienes de [Em]vida.
+
+[Parte 5]
+Muy deprisa [Em]se calzaba,
+más deprisa se ves[D]tía;
+ya se va para la [C]calle,
+en donde su amor vi[Em]vía.
+
+[Parte 6]
+—¡Ábreme la [Em]puerta, blanca,
+ábreme la puerta, [D]niña!
+—¿Cómo te podré yo a[C]brir
+si la ocasión no es ve[Em]nida?
+
+[Parte 7]
+Mi padre no [Em]fue al palacio,
+mi madre no está dor[D]mida.
+—Si no me abres esta [C]noche,
+ya no me abrirás, que[Em]rida;
+
+[Parte 8]
+la Muerte me [Em]está buscando,
+junto a ti vida se[D]ría.
+—Vete bajo la ven[C]tana
+donde labraba y co[Em]sía,
+
+[Parte 9]
+te echaré cor[Em]dón de seda
+para que subas a[D]rriba,
+y si el cordón no al[C]canzare,
+mis trenzas añadi[Em]ría.
+
+[Parte 10]
+La fina [Em]seda se rompe;
+la Muerte que allí ve[D]nía:
+—Vamos, el ena[C]morado,
+que la hora ya está cum[Em]plida. [Am] [Em]`
+  },
+  {
+    slug: 'pajarito-que-cantas', titulo: 'Pajarito que cantas', fuente: 'Nana tradicional (España)', idioma: 'es', tema: 'infantil', nivel: 1,
+    tono: 'Am', capo: 0, compas: 3, bpm: 72, patron: 'D_DUDU', ritmo: 'En tres, muy suave, meciendo como una cuna',
+    consejos: ['Toca solo bajando, sin golpes hacia arriba, y casi sin volumen: es para dormir a alguien.', 'Am, Dm, E y C: el E del final de cada copla pide volver a Am.', 'El «Ea, la nana» se canta más despacio todavía; deja que la última nota se apague sola.'],
+    cifrado: `[Intro]
+| Am | Dm | E | Am |
+
+[Copla 1]
+Pajarito que [Am]cantas
+en la la[Dm]guna,
+no despiertes al [E]niño
+que está en la [Am]cuna.
+
+[Estribillo]
+Ea, la [C]nana,
+ea, la [Dm]nana,
+duérmete, lu[E]cerito
+de la ma[Am]ñana.
+
+[Copla 2]
+Duérmete, niño [Am]mío,
+que viene el [Dm]coco
+y se lleva a los [E]niños
+que duermen [Am]poco.
+
+[Estribillo final]
+Ea, la [C]nana,
+ea, la [Dm]nana,
+duérmete, lu[E]cerito
+de la ma[Am]ñana.`
+  },
+  {
+    slug: 'martinillo', titulo: 'Martinillo', fuente: 'Canon tradicional (versión en español de «Frère Jacques», anónima)', idioma: 'es', tema: 'infantil', nivel: 1,
+    tono: 'G', capo: 0, compas: 4, bpm: 100, patron: 'D_D_DUDU', ritmo: 'Parejo, para cantarlo en canon con otra persona',
+    consejos: ['Toda la canción funciona con G y D: el D cae en la segunda mitad de cada verso.', 'Es un canon: cuando tú vayas en «¿Dónde estás?», la otra persona empieza desde el principio.', 'Las campanas «din, don, dan» van más lentas y marcadas.'],
+    cifrado: `[Intro]
+| G | D | G |
+
+[Canon]
+Marti[G]nillo, Marti[D]nillo,
+¿dónde es[G]tás?, ¿dónde es[D]tás?
+Toca la cam[G]pana, toca la cam[D]pana,
+din, don, [G]dan, din, don, [G]dan.
+
+[Otra vez]
+Marti[G]nillo, Marti[D]nillo,
+¿dónde es[G]tás?, ¿dónde es[D]tás?
+Toca la cam[G]pana, toca la cam[D]pana,
+din, don, [G]dan, din, don, [G]dan.`
+  },
+  {
+    slug: 'romance-de-fontefrida', titulo: 'Romance de Fontefrida', fuente: 'Romance viejo anónimo (Cancionero general, 1511)', idioma: 'es', tema: 'folclor', nivel: 1,
+    tono: 'Em', capo: 0, compas: 3, bpm: 84, patron: 'D_DUDU', ritmo: 'En tres, tranquilo, como el agua de una fuente',
+    consejos: ['Em, D, C y Am, todos abiertos. Cada pareja de versos vuelve a Em.', 'La segunda mitad es la respuesta de la tórtola: cántala con más fuerza, porque está rechazando al ruiseñor.', 'Si el tres se te enreda, cuenta en voz baja «UN-dos-tres» mientras rasgueas.'],
+    cifrado: `[Intro]
+| Em | D | Em |
+
+[Parte 1]
+Fonte[Em]frida, Fonte[D]frida,
+Fontefrida y con a[Em]mor,
+do todas las ave[C]cicas
+van tomar conso[D]lación, [Em]
+
+[Parte 2]
+sino es la [Em]tortoli[D]ca,
+que está viuda y con do[Em]lor.
+Por ahí fuera a pa[C]sar
+el traidor del rui[D]señor; [Em]
+
+[Parte 3]
+las pa[Em]labras que le [D]dice
+llenas son de trai[Em]ción:
+—Si tú quisieses, se[C]ñora,
+yo sería tu servi[D]dor. [Em]
+
+[Parte 4]
+—Vete de [Em]ahí, ene[D]migo,
+malo, falso, enga[Em]ñador,
+que ni poso en ramo [C]verde,
+ni en prado que tenga [D]flor; [Em]
+
+[Parte 5]
+que si el [Em]agua hallo [D]clara,
+turbia la bebiera [Em]yo;
+que no quiero haber ma[C]rido,
+porque hijos no haya, [D]no; [Em]
+
+[Parte 6]
+no quiero pla[Em]cer con [D]ellos,
+ni menos conso[Em]lación.
+¡Déjame, triste ene[Am]migo,
+malo, falso, mal trai[D]dor,
+
+[Final]
+que no quiero [Em]ser tu a[D]miga
+ni casar con[D]tigo, [Em]no!`
+  },
+  {
+    slug: 'romance-de-la-misa-de-amor', titulo: 'Romance de la misa de amor', fuente: 'Romance tradicional anónimo (España, siglo XVI)', idioma: 'es', tema: 'folclor', nivel: 1,
+    tono: 'Am', capo: 0, compas: 4, bpm: 96, patron: 'D_D_DUDU', ritmo: 'Andando, con picardía, como quien cuenta un chisme del pueblo',
+    consejos: ['Am, G, C y E. El E al final de cada parte deja la frase en el aire y vuelve a Am.', 'La gracia del romance está al final: en «amor, amor» frena el rasgueo y deja sonar el último Am.', 'Los versos son de ocho sílabas y riman en «-or»: marca con el acorde esa última sílaba.'],
+    cifrado: `[Intro]
+| Am | G | Am | E |
+
+[Parte 1]
+Mañanita de San [Am]Juan,
+mañanita de pri[G]mor,
+cuando damas y ga[C]lanes
+van a oír misa ma[E]yor. [Am]
+
+[Parte 2]
+Allá va la mi se[Am]ñora,
+entre todas la me[G]jor;
+viste saya sobre [C]saya,
+mantellín de torna[E]sol, [Am]
+
+[Parte 3]
+camisa con oro y [Am]perla
+bordada en el cabe[G]zón.
+En la su boca muy [C]linda
+lleva un poco de dul[E]zor; [Am]
+
+[Parte 4]
+en la su cara tan [Am]blanca,
+un poquito de arre[G]bol,
+y en los sus ojuelos [C]garzos
+lleva un poco de al[E]cohol; [Am]
+
+[Parte 5]
+así entraba por la i[Am]glesia
+relumbrando como el [G]sol.
+Las damas mueren de en[C]vidia,
+y los galanes de a[E]mor. [Am]
+
+[Parte 6]
+El que cantaba en el [Am]coro,
+en el credo se per[G]dió;
+el abad que dice [C]misa,
+ha trocado la li[E]ción; [Am]
+
+[Parte 7]
+monacillos que le a[Am]yudan,
+no aciertan responder, [G]non,
+por decir amén, a[E]mén,
+decían amor, a[Am]mor.
+
+[Final]
+| G | E | Am |`
+  },
+  {
+    slug: 'romance-de-la-perdida-de-alhama', titulo: 'Romance de la pérdida de Alhama («¡Ay de mi Alhama!»)', fuente: 'Romance fronterizo anónimo (siglo XV; recogido por Ginés Pérez de Hita, 1595)', idioma: 'es', tema: 'folclor', nivel: 1,
+    tono: 'Dm', capo: 0, compas: 4, bpm: 84, patron: 'D_D_DUDU', ritmo: 'Firme y triste, como un lamento que se repite',
+    consejos: ['Dm, C, A y Am. El «¡Ay de mi Alhama!» siempre baja de A a Dm: es el lamento que todos repiten.', 'Cada estrofa son cuatro versos y el estribillo; después del estribillo haz una pausa corta antes de seguir.', 'El romance cuenta una noticia que va empeorando: sube un poco la intensidad en cada estrofa.'],
+    cifrado: `[Intro]
+| Dm | C | A | Dm |
+
+[Estrofa 1]
+Paseábase el rey [Dm]moro
+por la ciudad de Gra[C]nada,
+desde la puerta de El[Dm]vira
+hasta la de Viva[A]rrambla.
+¡Ay de mi Al[A]hama! [Dm]
+
+[Estrofa 2]
+Cartas le fueron ve[Dm]nidas
+que Alhama era ga[C]nada:
+las cartas echó en el [Dm]fuego
+y al mensajero ma[A]tara.
+¡Ay de mi Al[A]hama! [Dm]
+
+[Estrofa 3]
+Descabalga de una [Dm]mula
+y en un caballo ca[C]balga;
+por el Zacatín a[Dm]rriba
+subido se había al Al[A]hambra.
+¡Ay de mi Al[A]hama! [Dm]
+
+[Estrofa 4]
+Como en el Alhambra es[Dm]tuvo,
+al mismo punto man[C]daba
+que se toquen sus trom[Dm]petas,
+sus añafiles de [A]plata.
+¡Ay de mi Al[A]hama! [Dm]
+
+[Estrofa 5]
+Y que las cajas de [Dm]guerra
+apriesa toquen al [C]arma,
+porque lo oigan sus [Dm]moros,
+los de la Vega y Gra[A]nada.
+¡Ay de mi Al[A]hama! [Dm]
+
+[Estrofa 6]
+Los moros que el son o[Dm]yeron
+que al sangriento Marte [C]llama,
+uno a uno y dos a [Dm]dos
+juntado se ha gran ba[A]talla.
+¡Ay de mi Al[A]hama! [Dm]
+
+[Estrofa 7]
+Allí habló un moro [Dm]viejo,
+de esta manera ha[C]blara:
+—¿Para qué nos llamas, [Dm]rey,
+para qué es esta lla[A]mada?
+¡Ay de mi Al[A]hama! [Dm]
+
+[Estrofa 8]
+—Habéis de saber, a[Dm]migos,
+una nueva desdi[C]chada:
+que cristianos de bra[Dm]veza
+ya nos han ganado Al[A]hama.
+¡Ay de mi Al[A]hama! [Dm]
+
+[Estrofa 9]
+Allí habló un alfa[Dm]quí
+de barba crecida y [C]cana:
+—Bien se te emplea, buen [Dm]rey,
+buen rey, bien se te em[A]pleara.
+¡Ay de mi Al[A]hama! [Dm]
+
+[Estrofa 10]
+Mataste los Bence[Dm]rrajes,
+que eran la flor de Gra[C]nada;
+cogiste los torna[Dm]dizos
+de Córdoba la nom[A]brada.
+¡Ay de mi Al[A]hama! [Dm]
+
+[Estrofa 11]
+Por eso mereces, [Dm]rey,
+una pena muy do[C]blada:
+que te pierdas tú y el [Dm]reino,
+y aquí se pierda Gra[A]nada.
+¡Ay de mi Al[A]hama! [Dm]`
+  },
+  {
+    slug: 'mis-arreos-son-las-armas', titulo: 'Mis arreos son las armas', fuente: 'Romance viejo anónimo (Cancionero de romances, Amberes, hacia 1550)', idioma: 'es', tema: 'folclor', nivel: 1,
+    tono: 'Am', capo: 0, compas: 4, bpm: 88, patron: 'D_D_DUDU', ritmo: 'Marcado, como el paso de un caballero que no se rinde',
+    consejos: ['Am, G, C y E: los mismos cuatro acordes en cada pareja de versos.', 'Es corto: tócalo dos veces, la segunda más suave.', 'El cierre «todo se ha de comportar» es la promesa del caballero; termina en Am y deja sonar.'],
+    cifrado: `[Intro]
+| Am | G | Am | E |
+
+[Parte 1]
+Mis arreos son las [Am]armas,
+mi descanso el pele[G]ar,
+mi cama las duras [C]peñas,
+mi dormir siempre ve[E]lar. [Am]
+
+[Parte 2]
+Las manidas son [Am]oscuras,
+los caminos por [G]usar,
+el cielo con sus [C]mudanzas
+ha por bien de me [E]dañar, [Am]
+
+[Parte 3]
+andando de sierra en [C]sierra
+por orillas de la [E]mar,
+por probar si en mi [Am]ventura
+hay lugar donde [G]avadar. [Am]
+
+[Final]
+Pero por vos, mi se[Am]ñora,
+todo se ha de compor[E]tar. [Am]`
+  },
+  {
+    slug: 'romance-del-rey-don-rodrigo', titulo: 'Romance del rey don Rodrigo («Las huestes de don Rodrigo»)', fuente: 'Romance viejo anónimo (Cancionero de romances, Amberes, hacia 1550)', idioma: 'es', tema: 'folclor', nivel: 1,
+    tono: 'Em', capo: 0, compas: 4, bpm: 80, patron: 'D_D_DUDU', ritmo: 'Lento y grave, como quien cuenta una derrota',
+    consejos: ['Em, D, C y Am, todos abiertos. Cada cuatro versos el D te devuelve a Em.', 'La segunda mitad es el lamento del rey en primera persona: baja el volumen y canta más despacio.', 'Es largo: si te cansas, para al final de una parte y respira; la historia aguanta la pausa.'],
+    cifrado: `[Intro]
+| Em | D | C | Em |
+
+[Parte 1]
+Las huestes de don Ro[Em]drigo
+desmayaban y hu[D]ían
+cuando en la octava ba[C]talla
+sus enemigos ven[Em]cían.
+
+[Parte 2]
+Rodrigo deja sus [Em]tiendas
+y del real se sa[D]lía;
+solo va el desventu[C]rado,
+que no lleva compa[Em]ñía.
+
+[Parte 3]
+El caballo, de can[Em]sado,
+ya mudar no se po[D]día;
+camina por donde [C]quiere,
+que no le estorba la [Em]vía.
+
+[Parte 4]
+El rey va tan desma[Em]yado
+que sentido no te[D]nía;
+muerto va de sed y [C]hambre,
+que de velle era man[Em]cilla;
+
+[Parte 5]
+iba tan tinto de [Em]sangre
+que una brasa pare[D]cía.
+Las armas lleva abo[C]lladas,
+que eran de gran pedre[Em]ría;
+
+[Parte 6]
+la espada lleva hecha [Em]sierra
+de los golpes que te[D]nía;
+el almete, de abo[C]llado,
+en la cabeza se le hun[Em]día;
+
+[Parte 7]
+la cara llevaba hin[Em]chada
+del trabajo que su[D]fría.
+Subiose encima de un [C]cerro,
+el más alto que ve[Em]ía;
+
+[Parte 8]
+dende allí mira su [Em]gente
+cómo iba de ven[D]cida;
+de allí mira sus ban[C]deras
+y estandartes que te[Em]nía,
+
+[Parte 9]
+cómo están todos pi[Em]sados
+que la tierra los cu[D]bría;
+mira por los capi[C]tanes,
+que ninguno pares[Em]cía;
+
+[Parte 10]
+mira el campo tinto en [Em]sangre,
+la cual arroyos co[D]rría.
+Él, triste de ver a[C]questo,
+gran mancilla en sí te[Em]nía;
+
+[Parte 11]
+llorando de los sus [Em]ojos
+de esta manera de[D]cía:
+«Ayer era rey de Es[C]paña,
+hoy no lo soy de una [Em]villa;
+
+[Parte 12]
+ayer villas y cas[Em]tillos,
+hoy ninguno po[D]seía;
+ayer tenía cri[C]ados
+y gente que me ser[Em]vía;
+
+[Parte 13]
+hoy no tengo ni una al[Em]mena
+que pueda decir que es [D]mía.
+¡Desdichada fue la [C]hora,
+desdichado fue aquel [Em]día
+
+[Parte 14]
+en que nací y he[Em]redé
+la tan grande seño[D]ría,
+pues lo había de per[C]der
+todo junto y en un [Em]día!
+
+[Parte 15]
+¡Oh muerte!, ¿por qué no [Em]vienes
+y llevas esta alma [D]mía
+de aqueste cuerpo mez[Am]quino,
+pues se te agrade[D]cería?» [Em]`
   }
 ];

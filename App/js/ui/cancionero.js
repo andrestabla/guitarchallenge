@@ -488,7 +488,7 @@ export function vistaCancionero(ruta = '', ctx = {}) {
   if (slug.startsWith('mio/')) {
     const m = miCifrado(slug.slice(4));
     if (!m) return { el: noEncontrada(slug) };
-    const p = paginaGuia(ctx, { titulo: m.titulo, fuente: m.artista, texto: m.texto, propia: { id: m.id } });
+    const p = paginaGuia(ctx, { titulo: m.titulo, fuente: m.artista, video: m.video, texto: m.texto, propia: { id: m.id } });
     return { el: p.el, desmontar() { p.desmontar(); callar(); } };
   }
   const g = cancionCompleta(slug);

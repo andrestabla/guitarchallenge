@@ -1,7 +1,8 @@
 // Guía de una canción completa: la letra con sus acordes de principio a fin, para tocarla con la guitarra.
 // La usan las canciones completas (js/contenido/canciones.js) y los cifrados que pega el estudiante.
 // Herramientas: transponer, cejilla (con sugerencia), simplificar, tamaño de letra, desplazamiento automático,
-// metrónomo, partes de la canción, diagramas que suenan al tocarlos y el ritmo animado (la animación de las lecciones, js/ui/animacion.js).
+// metrónomo, partes de la canción, diagramas que suenan al tocarlos, el ritmo animado (la animación de las lecciones,
+// js/ui/animacion.js) y el video de la canción (js/ui/video.js), que no carga nada externo hasta que se toca.
 // «Mis cifrados» se guardan solo en este navegador (localStorage): no se publican ni se envían.
 import { h, vaciar, diagramaAcorde, botonSonido } from './piezas.js';
 import { ACORDES } from '../dsp/notas.js';
@@ -9,6 +10,7 @@ import { leerAcorde, voicings, transponer, clavesDe, notasDeForma } from '../dsp
 import { leerCifrado, mostrarAcorde, conBemoles } from '../dsp/cifrado.js';
 import { metronomo, reproducir } from './reproductor.js';
 import { animacion, animacionDeRitmo } from './animacion.js';
+import { videoCancion, leerVideo } from './video.js';
 import { rutaAcorde, bonito } from './buscador.js';
 
 const compasTxt = c => (c === 6 ? '6/8' : `${c}/4`);
@@ -20,9 +22,9 @@ export function misCifrados() {
 }
 function guardarTodos(lista) { try { localStorage.setItem(CLAVE, JSON.stringify(lista.slice(0, MAX))); return true; } catch { return false; } }
 export const miCifrado = id => misCifrados().find(c => c.id === id) ?? null;
-export function guardarCifrado({ id, titulo, artista, texto }) {
+export function guardarCifrado({ id, titulo, artista, video, texto }) {
   const lista = misCifrados(), ahora = Date.now();
-  const c = { id: id || ahora.toString(36) + Math.random().toString(36).slice(2, 6), titulo: titulo.slice(0, 120), artista: (artista || '').slice(0, 120), texto: texto.slice(0, MAX_TEXTO), editado: ahora };
+  const c = { id: id || ahora.toString(36) + Math.random().toString(36).slice(2, 6), titulo: titulo.slice(0, 120), artista: (artista || '').slice(0, 120), video: (video || '').slice(0, 300), texto: texto.slice(0, MAX_TEXTO), editado: ahora };
   const i = lista.findIndex(x => x.id === c.id);
   if (i >= 0) lista.splice(i, 1);
   lista.unshift(c);
@@ -295,7 +297,17 @@ export function paginaGuia(ctx, d) {
         d.propia ? h('a.btn', { href: `#/cancionero/pegar/${d.propia.id}` }, 'Editar') : null,
         d.propia ? h('button.btn.suave', { type: 'button', onclick: () => { if (confirm(`¿Borrar «${d.titulo}» de tus cifrados? No se puede deshacer.`)) { borrarCifrado(d.propia.id); location.hash = '#/cancionero'; } } }, 'Borrar') : null)));
 
+  // Video: arriba de la columna derecha en escritorio; en el celular, antes del ritmo (la columna queda al final)
+  const video = d.video ? videoCancion(d.video, d.titulo) : null;
+  const ranuraLado = h('div.cif-ranura-video'), ranuraArriba = h('div.cif-ranura-video');
+  if (video) {
+    const mq = typeof matchMedia === 'function' ? matchMedia('(min-width: 761px)') : null;
+    const ubicar = () => (mq?.matches ?? true ? ranuraLado : ranuraArriba).append(video);
+    ubicar(); mq?.addEventListener('change', ubicar);
+    limpiar.push(() => mq?.removeEventListener('change', ubicar));
+  }
   const lado = h('aside.can-lado.cif-lado',
+    video ? ranuraLado : null,
     h('div.can-bloque', h('h2.can-h2', 'Acordes'), h('p.nota', s ? 'Toca un acorde, en la letra o aquí, para oírlo.' : 'Elige con qué vas a sonar para oír los acordes.'), diagramas),
     d.consejos?.length ? h('div.can-bloque', h('h2.can-h2', 'Consejos'), h('ul.cif-consejos', d.consejos.map(c => h('li', c)))) : null);
 
@@ -304,6 +316,7 @@ export function paginaGuia(ctx, d) {
       barra, sugerencia,
       h('div.can-rejilla.cif-rejilla',
         h('div.can-principal',
+          video ? ranuraArriba : null,
           d.patron ? h('section.cif-ritmo-bloque', { 'aria-labelledby': 'cif-ritmo-t' },
             h('div.cif-ritmo-cab', h('h2.can-h2', { id: 'cif-ritmo-t' }, 'Ritmo'), s ? botonSonido('Oír el ritmo', oirRitmo) : null),
             d.ritmo ? h('p.cif-ritmo', d.ritmo) : null,
@@ -324,6 +337,7 @@ export function vistaPegar(id) {
   const previo = id ? miCifrado(id) : null;
   const titulo = h('input.campo', { id: 'cif-titulo-campo', required: true, maxlength: 120, value: previo?.titulo || '', autocomplete: 'off' });
   const artista = h('input.campo', { id: 'cif-artista-campo', maxlength: 120, value: previo?.artista || '', autocomplete: 'off' });
+  const video = h('input.campo', { id: 'cif-video-campo', type: 'url', maxlength: 300, value: previo?.video || '', autocomplete: 'off', placeholder: 'https://youtu.be/…' });
   const texto = h('textarea.campo.cif-pegado', { id: 'cif-texto-campo', rows: 18, spellcheck: 'false', required: true, maxlength: MAX_TEXTO,
     placeholder: '[Intro] G D Em C\n\n[Verso]\nG              D\nLa letra va debajo de sus acordes\nEm             C\ntal como la copias del cancionero' });
   texto.value = previo?.texto || '';
@@ -339,7 +353,9 @@ export function vistaPegar(id) {
     const r = leerCifrado(texto.value);
     if (!r.acordes.length) { resumen(); texto.focus(); return; }
     const t = titulo.value.trim() || texto.value.trim().split('\n')[0].slice(0, 80) || 'Mi canción';
-    const c = guardarCifrado({ id: previo?.id, titulo: t, artista: artista.value.trim(), texto: texto.value });
+    const v = video.value.trim();
+    if (v && !leerVideo(v)) { aviso.textContent = 'Esa dirección de video no es de YouTube ni de Vimeo. Déjala vacía o pega el enlace del video.'; video.focus(); return; }
+    const c = guardarCifrado({ id: previo?.id, titulo: t, artista: artista.value.trim(), video: v, texto: texto.value });
     if (!c) { aviso.textContent = 'No pude guardarlo en este navegador (¿navegación privada o sin espacio?).'; return; }
     location.hash = '#/cancionero/mio/' + c.id;
   };
@@ -353,7 +369,8 @@ export function vistaPegar(id) {
       h('form.cif-form', { onsubmit: enviar },
         h('div.cif-form-fila',
           h('label', { for: 'cif-titulo-campo' }, h('span', 'Canción'), titulo),
-          h('label', { for: 'cif-artista-campo' }, h('span', 'Artista (opcional)'), artista)),
+          h('label', { for: 'cif-artista-campo' }, h('span', 'Artista (opcional)'), artista),
+          h('label', { for: 'cif-video-campo' }, h('span', 'Video en YouTube o Vimeo (opcional)'), video)),
         h('label', { for: 'cif-texto-campo' }, h('span', 'Cifrado'), texto),
         aviso,
         h('p.nota.cif-privado', 'Se guarda solo en este navegador: no se publica ni se envía a Guitar Challenge. Si borras los datos del navegador, se borra también.'),
