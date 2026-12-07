@@ -18,7 +18,7 @@ import { CANCIONES_PT } from './canciones/pt.js';
 export const IDIOMAS = { es: 'Español', en: 'Inglés', pt: 'Portugués', fr: 'Francés' };
 
 // Tema de cada canción (campo `tema`): el índice muestra un botón por cada tema que tenga canciones.
-export const TEMAS = { infantil: 'Infantiles y rondas', navidad: 'Navidad', fiesta: 'Celebraciones', espiritual: 'Espirituales', mar: 'Del mar', folclor: 'Folclor y baladas' };
+export const TEMAS = { infantil: 'Infantiles y rondas', navidad: 'Navidad', fiesta: 'Celebraciones', espiritual: 'Espirituales', mar: 'Del mar', folclor: 'Folclor y baladas', himnos: 'Himnos' };
 
 export const CANCIONES = [...CANCIONES_ES, ...CANCIONES_EN, ...CANCIONES_PT, ...CANCIONES_FR];
 

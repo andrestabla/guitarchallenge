@@ -30,6 +30,14 @@ export function animacionDe(l) {
   return null;
 }
 
+// Ritmo de una canción del cancionero (sin lección): el patrón sobre sus primeros acordes, uno por compás.
+// acordes: claves de ACORDES (las desconocidas se ignoran); sin ninguna, rasguea las seis al aire.
+export function animacionDeRitmo({ patron, bpm, compas = 4, acordes = [] }) {
+  if (!patron || !bpm) return null;
+  const ks = acordes.filter(k => ACORDES[k]).slice(0, 4);
+  return lineaRitmo({ patron, bpm, compas, compases: ks.length ? ks : 2, acordes: ks.slice(0, 1) }, []);
+}
+
 // Cuerdas que suenan en un acorde, de la 6.ª a la 1.ª (sin acorde: las seis al aire)
 const cuerdasDe = k => (ACORDES[k] ? ACORDES[k].t.map((t, i) => (t >= 0 ? 6 - i : null)).filter(Boolean) : [6, 5, 4, 3, 2, 1]);
 const nombreAcorde = k => (k ? `${k.replace('_c', '')} · ${ACORDES[k]?.es ?? ''}` : '');

@@ -1,13 +1,14 @@
 // Guía de una canción completa: la letra con sus acordes de principio a fin, para tocarla con la guitarra.
 // La usan las canciones completas (js/contenido/canciones.js) y los cifrados que pega el estudiante.
 // Herramientas: transponer, cejilla (con sugerencia), simplificar, tamaño de letra, desplazamiento automático,
-// metrónomo, partes de la canción, diagramas que suenan al tocarlos y el patrón de rasgueo.
+// metrónomo, partes de la canción, diagramas que suenan al tocarlos y el ritmo animado (la animación de las lecciones, js/ui/animacion.js).
 // «Mis cifrados» se guardan solo en este navegador (localStorage): no se publican ni se envían.
 import { h, vaciar, diagramaAcorde, botonSonido } from './piezas.js';
 import { ACORDES } from '../dsp/notas.js';
 import { leerAcorde, voicings, transponer, clavesDe, notasDeForma } from '../dsp/voicings.js';
 import { leerCifrado, mostrarAcorde, conBemoles } from '../dsp/cifrado.js';
 import { metronomo, reproducir } from './reproductor.js';
+import { animacion, animacionDeRitmo } from './animacion.js';
 import { rutaAcorde, bonito } from './buscador.js';
 
 const compasTxt = c => (c === 6 ? '6/8' : `${c}/4`);
@@ -179,7 +180,7 @@ export function paginaGuia(ctx, d) {
   }
   const btnMenos = h('button.btn.mini.can-paso', { type: 'button', 'aria-label': 'Bajar un semitono', onclick: () => { semis--; repintar(); } }, '−');
   const btnMas = h('button.btn.mini.can-paso', { type: 'button', 'aria-label': 'Subir un semitono', onclick: () => { semis++; repintar(); } }, '+');
-  function repintar() { memoForma.clear(); pintarHerramientas(); pintarHoja(); pintarDiagramas(); }
+  function repintar() { memoForma.clear(); pintarHerramientas(); pintarHoja(); pintarDiagramas(); pintarRitmo(); }
 
   // Tamaño de la letra
   const cambiarTam = d => { tam = Math.max(0.8, Math.min(1.8, Math.round((tam + d) * 10) / 10)); hojaEl.style.setProperty('--cif-tam', tam); guardarPref({ tam, vel }); };
@@ -257,8 +258,21 @@ export function paginaGuia(ctx, d) {
   }
   limpiar.push(() => { try { ritmoDemo?.parar(); } catch {} });
 
+  // La misma animación de las lecciones: el patrón sobre los primeros acordes de la canción, con las formas que se pisan
+  const claveDe = f => { const a = leerAcorde(f); return a ? clavesDe(a).find(k => ACORDES[k]) : null; };
+  const ritmoCaja = h('div.cif-animacion');
+  let anim = null;
+  function pintarRitmo() {
+    anim?.parar(); anim = null; vaciar(ritmoCaja);
+    if (!d.patron || !d.bpm) return;
+    const ks = [...new Set(hoja.acordes.map(x => claveDe(forma(x))).filter(Boolean))].slice(0, 4);
+    const spec = animacionDeRitmo({ patron: d.patron, bpm: d.bpm, compas, acordes: ks });
+    if (spec) { anim = animacion(spec); ritmoCaja.append(anim.el); }
+  }
+  limpiar.push(() => anim?.parar());
+
   // ----- Armado -----
-  pintarHerramientas(); pintarHoja(); pintarEstructura(); pintarDiagramas();
+  pintarHerramientas(); pintarHoja(); pintarEstructura(); pintarDiagramas(); pintarRitmo();
   const sinAcordes = !hoja.acordes.length;
   const datos = h('ul.can-datos',
     tono0 ? h('li', capo0 ? `Suena en ${bonito(mostrarAcorde(tono0, capo0))} · formas de ${bonito(tono0)}` : `Tono ${bonito(tono0)}`) : null,
@@ -283,9 +297,6 @@ export function paginaGuia(ctx, d) {
 
   const lado = h('aside.can-lado.cif-lado',
     h('div.can-bloque', h('h2.can-h2', 'Acordes'), h('p.nota', s ? 'Toca un acorde, en la letra o aquí, para oírlo.' : 'Elige con qué vas a sonar para oír los acordes.'), diagramas),
-    d.patron ? h('div.can-bloque', h('h2.can-h2', 'Ritmo'), d.ritmo ? h('p.cif-ritmo', d.ritmo) : null, patronDibujo(d.patron, compas),
-      h('ul.can-leyenda', LEYENDA.filter(([letra]) => d.patron.includes(letra)).map(([, sim, t]) => h('li', h('b', sim), ' ', t))),
-      s ? botonSonido('Oír el ritmo', oirRitmo) : null) : null,
     d.consejos?.length ? h('div.can-bloque', h('h2.can-h2', 'Consejos'), h('ul.cif-consejos', d.consejos.map(c => h('li', c)))) : null);
 
   const cuerpo = h('section.bus-banda.can-cuerpo',
@@ -293,6 +304,11 @@ export function paginaGuia(ctx, d) {
       barra, sugerencia,
       h('div.can-rejilla.cif-rejilla',
         h('div.can-principal',
+          d.patron ? h('section.cif-ritmo-bloque', { 'aria-labelledby': 'cif-ritmo-t' },
+            h('div.cif-ritmo-cab', h('h2.can-h2', { id: 'cif-ritmo-t' }, 'Ritmo'), s ? botonSonido('Oír el ritmo', oirRitmo) : null),
+            d.ritmo ? h('p.cif-ritmo', d.ritmo) : null,
+            ritmoCaja,
+            h('ul.can-leyenda', LEYENDA.filter(([letra]) => d.patron.includes(letra)).map(([, sim, t]) => h('li', h('b', sim), ' ', t)))) : null,
           estructura,
           sinAcordes ? h('p.cif-aviso', 'No encontré acordes en este texto. Revisa que los acordes estén en su propia línea, encima de la letra, o entre corchetes: [Am].') : null,
           hojaEl,

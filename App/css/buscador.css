@@ -403,3 +403,9 @@
   .cif-mas > summary { display: list-item; cursor: pointer; font-weight: 700; font-size: 14px; color: var(--tinta-2); }
   .cif-mas-grupos { gap: 10px 14px; margin-top: 10px; }
 }
+
+/* Ritmo de la canción: la animación de las lecciones, encima de la letra */
+.cif-ritmo-bloque { margin: 0 0 28px; }
+.cif-ritmo-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cif-ritmo-bloque .cif-ritmo { margin: 4px 0 12px; }
+.cif-ritmo-bloque .can-leyenda { margin-top: 8px; }

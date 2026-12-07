@@ -7,30 +7,23 @@ Los arreglos de acordes se escriben aquí desde la melodía; nunca se copian de 
 ## Pendientes
 
 ### Español
-- Campana sobre campana — villancico tradicional andaluz (confirmar si la estrofa va en menor antes de armonizar)
-- Dime, niño, ¿de quién eres? — villancico tradicional
 - Los pastores a Belén — villancico tradicional (verificar las estrofas en un cancionero fiable antes de escribirla)
 - Riu, riu, chiu — Cancionero de Upsala (1556), anónimo
 - Fum, fum, fum — villancico tradicional catalán (versión en español tradicional)
 - Antón tiruriruriru — villancico tradicional
-- Tutaina — villancico tradicional (Colombia, novena); verificar el texto en una fuente fiable
 - Velo qué bonito — arrullo tradicional del Pacífico colombiano
-- Vamos, pastores, vamos — villancico tradicional
+- Estaba la Catalina («Las señas del esposo») — romance tradicional; Wikipedia da 6 estrofas con muchas variantes: fijar la versión antes de escribirla
+- Himnos nacionales de dominio público (tema «himnos»): faltan México (Bocanegra m. 1858 y Nunó m. 1908), Chile (Lillo m. 1910 y Carnicer m. 1855), Argentina (López y Planes m. 1856 y Parera m. 1840), Perú (De la Torre Ugarte m. 1831 y Alcedo m. 1878; la primera estrofa es discutida), Ecuador (Mera m. 1894 y Neumane m. 1871). Escribir solo con el texto oficial completo verificado y decir cuáles estrofas se cantan en los actos
+- Lunes antes de almorzar, Arroyo claro, Cinco ratoncitos — rondas que se tienen por tradicionales; falta una fuente con el texto y el origen
 - La Tarara — tradicional (España); solo estrofas anteriores a la versión de García Lorca (m. 1936)
-- Los cuatro muleros — tradicional (España); solo el texto tradicional, no el arreglo de García Lorca
-- Pimpón — confirmar autoría antes de usarla
-- Allá en la fuente — confirmar que es anónima
 - Ya se van los pastores — tradicional (España); confirmar la armonía
-- La Adelita — corrido de la Revolución; confirmar autoría (se atribuye a Antonio Gil del Río Armenta) antes de usarla
-- Ay, del chiquirritín — villancico tradicional; confirmar la armonía de la estrofa
-- Arre, borriquito — villancico tradicional; verificar las estrofas
-- Anda jaleo — tradicional (España)
-- El vito — tradicional (Andalucía)
-- Romance del conde Olinos — romance tradicional
-- La paloma — Sebastián Iradier (1809–1865), letra y música
+- Arre, borriquito — villancico tradicional; verificar las estrofas (no hay artículo en Wikipedia)
 - La bayamesa — Céspedes y Fornaris (1851)
 - La llorona — tradicional (México); usar solo coplas anteriores a la versión de Henestrosa (1941)
 - La guaneña — bambuco tradicional (Nariño, Colombia); confirmar anonimato
+- Yo tenía diez perritos — anónima, pero no hay un texto estándar: la versión de Wikipedia cita fuentes de 1996 y 2017 (adaptación moderna, sin la rima «nieve/nueve»). Buscar una versión tradicional documentada (cancionero anterior a 1950)
+- Mariposita («Mariposita está en la cocina») — ronda que se tiene por tradicional colombiana; no encontré fuente que confirme el origen
+- La Sandunga — letra atribuida a Máximo Ramón Ortiz (1816–1855), música de origen incierto; falta fijar el texto estándar y la armonía
 
 ### Inglés
 - Michael, Row the Boat Ashore — espiritual tradicional; usar solo estrofas de *Slave Songs of the United States* (1867): las de «milk and honey» pueden venir del arreglo de los Highwaymen (1960)
@@ -165,6 +158,47 @@ Cada canción lleva un `tema` de `TEMAS` (canciones.js); al sumar una, elige el 
 | Boi da cara preta | Canción de cuna tradicional (Brasil) | Anónima | 13 |
 | Meunier, tu dors | Tradicional (Francia) | Anónima | 13 |
 | Promenons-nous dans les bois | Juego de corro tradicional (Francia) | Anónimo | 13 |
+| Campana sobre campana | Villancico tradicional (Andalucía) | Anónimo. Estrofa en Am y coro en C (relativo mayor), armonía propia | 14 |
+| Dime, niño, ¿de quién eres? | Villancico tradicional (España) | Anónimo | 14 |
+| Vamos, pastores, vamos | Villancico tradicional (Colombia y España) | Anónimo; se canta en la novena de aguinaldos | 14 |
+| La paloma | Sebastián Iradier (hacia 1863), letra y música | Iradier m. 1865 | 14 |
+| Romance del conde Olinos | Romance tradicional (España, s. XV–XVI) | Anónimo; versión de tradición oral (recogida por Menéndez Pidal) | 14 |
+| Los cuatro muleros | Canción popular tradicional (Andalucía) | Anónima. Solo el texto tradicional (tres coplas); los acordes son propios, no la armonización de García Lorca | 14 |
+| Ay, del chiquirritín | Villancico tradicional (Navarra) | Anónimo | 15 |
+| Matarile | Juego de corro tradicional (España y América) | Anónimo; sin autor ni fecha conocidos (estudios de El Colegio de México lo tratan como juego tradicional) | 15 |
+| Doña Ana | Juego de ronda tradicional (España y América) | Anónimo | 15 |
+| Quisiera ser tan alta | Canción popular tradicional (España) | Anónima | 15 |
+| Ahora que vamos despacio | Canción popular tradicional (España) | Anónima | 15 |
+| Madre, en la puerta hay un niño | Villancico tradicional (España) | Anónimo; variantes de tradición oral en Castilla, Andalucía, Galicia, Aragón y Asturias (Pan-Hispanic Ballad Project) | 16 |
+| El florón | Juego tradicional (Colombia) | Anónimo; recogido como canción folclórica | 16 |
+| La mar estaba serena | Canción de juego tradicional | Anónima | 16 |
+| Antón Pirulero | Juego de prendas tradicional | Anónimo | 16 |
+| El farolero | Canción de juego tradicional (España) | Anónima; emparentada con «La farolera» de las rondas | 16 |
+| Para pedir posada | Canto tradicional de las posadas (México) | Anónimo, de la tradición de las posadas (s. XIX) | 17 |
+| La piñata | Canto tradicional de las posadas (México) | Anónimo | 17 |
+| Al alimón | Juego de puente tradicional (España) | Anónimo | 17 |
+| Pase misí, pase misá | Juego de puente tradicional | Anónimo | 17 |
+| Chocolate, molinillo | Retahíla de juego tradicional (España) | Anónima | 17 |
+| A mi burro | Canción infantil tradicional (España) | Anónima | 18 |
+| Tres morillas me enamoran | Cancionero Musical de Palacio (hacia 1500) | Anónima, siglo XV; texto modernizado de la edición tradicional | 18 |
+| Juan Pequeño baila | Canción de juego tradicional (España) | Anónima | 18 |
+| El puente está quebrado | Juego de puente tradicional (Colombia) | Anónimo | 18 |
+| Agua de limones | Ronda tradicional (Colombia y México) | Anónima | 18 |
+| La loba parda | Romance tradicional (Extremadura y Castilla) | Anónimo, de tradición oral | 19 |
+| Este niño tiene sueño | Nanas tradicionales (España y América) | Coplas de cuna anónimas; no se usa el estribillo de «A la nanita nana» (Muñoz y Pabón) | 19 |
+| San Serení | Ronda tradicional (España y América) | Anónima | 19 |
+| El chocolate | Juego de palmas tradicional (México) | Anónimo | 19 |
+| A la rueda de San Miguel | Ronda tradicional (México) | Anónima | 19 |
+| Ya viene la vieja | Villancico tradicional (México y España) | Anónimo; tres estrofas y estribillo, como en es.wikipedia «Ya viene la vieja» | 20 |
+| El vito | Canción popular tradicional (Andalucía) | Anónima; coplas tradicionales (es.wikipedia «El vito») | 20 |
+| Anda jaleo | Canción popular tradicional (Andalucía) | Anónima; texto tradicional (el que recogió García Lorca), con acordes propios y no su armonización | 20 |
+| La viudita del conde Laurel | Ronda tradicional (España y América) | Anónima | 20 |
+| ¿Dónde están las llaves? | Juego de corro tradicional (España y América) | Anónimo; variante de «Matarile» con el castillo | 20 |
+| Himno Nacional de Colombia | Rafael Núñez (letra) y Oreste Sindici (música) | Núñez m. 1894; Sindici m. 1904. Las once estrofas del texto oficial | 21 |
+| Gloria al bravo pueblo (Himno de Venezuela) | Vicente Salias y Juan José Landaeta (1810) | Ambos m. 1814 | 21 |
+| Los reyes de la baraja | Canción popular tradicional (Andalucía) | Anónima; texto tradicional (lo recogió García Lorca), acordes propios | 21 |
+| El juego chirimbolo | Canción de juego tradicional | Anónima | 21 |
+| Tin Marín de dos pingüé | Retahíla de sorteo tradicional (México) | Anónima | 21 |
 
 ## Descartadas
 
@@ -190,3 +224,10 @@ Cada canción lleva un `tema` de `TEMAS` (canciones.js); al sumar una, elige el 
 | Asturias, patria querida | Wikipedia atribuye la letra a Ignacio Piñeiro (m. 1969); la ley de 1984 la llama «popular». Ante la duda, fuera |
 | Go Tell It on the Mountain | Las estrofas se atribuyen a Frederick J. Work (m. 1942); John W. Work Jr. la publicó en 1907. Ante la duda, fuera |
 | Kumbaya | Marvin Frey (m. 1992) reclamó la autoría en 1936; origen discutido. Ante la duda, fuera |
+| Allá en la fuente («El chorrito») | Francisco Gabilondo Soler, «Cri-Cri» (m. 1990) |
+| Pimpón | Autoría sin confirmar (se le atribuyen orígenes distintos en Chile y España). Ante la duda, fuera |
+| La Adelita | Autoría disputada con autores con nombre (Antonio Gil del Río, Elías Cortázar, Guadalupe Barajas). Ante la duda, fuera |
+| La rielera | Las grabaciones la acreditan a Samuel M. Lozano (siglo XX). Ante la duda, fuera |
+| El son de la negra | Registrada en la SACM a nombre de Rubén Fuentes y Silvestre Vargas; el texto tradicional no está deslindado. Ante la duda, fuera |
+| Ojos azules | Taquirari registrado por Gilberto Rojas Enríquez (1947) |
+| Tutaina | Autor desconocido, pero una fuente la atribuye a un tal Blanco (disco de Topo Gigio). Ante la duda, fuera |
