@@ -1062,6 +1062,7 @@ duérmase, mi [D7]niño, duérmase [G]ya.`
   },
   {
     slug: 'campana-sobre-campana', titulo: 'Campana sobre campana', fuente: 'Villancico tradicional (Andalucía)', idioma: 'es', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/HefqDlURayo',
     tono: 'Am', capo: 0, compas: 4, bpm: 100, patron: 'D_DUD_DU', ritmo: 'Estrofa en menor y coro en mayor, como campanas que repican',
     consejos: ['La estrofa va en La menor (Am, Dm, E7) y el coro salta a Do mayor (C, G7): ese cambio de color es la gracia del villancico.', 'Al final del coro, E7 en «traéis» te devuelve a Am para la estrofa siguiente.', 'En el coro, marca fuerte el primer golpe de «Belén»: imita la campana.'],
     cifrado: `[Intro]
@@ -1114,6 +1115,7 @@ que los ángeles to[C]can,
   },
   {
     slug: 'dime-nino-de-quien-eres', titulo: 'Dime, niño, ¿de quién eres?', fuente: 'Villancico tradicional (España)', idioma: 'es', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/esAdlK7TJzs',
     tono: 'G', capo: 0, compas: 4, bpm: 108, patron: 'D_DUD_DU', ritmo: 'Alegre, de pandereta',
     consejos: ['Tres acordes: G, C y D7. Las preguntas suben a D7 y las respuestas vuelven a G.', 'En «La Nochebuena se viene» acelera un poco el rasgueo y deja que el «tururú» lo canten todos.', 'Si el cambio a C se te atrasa, deja el dedo 3 listo en la quinta cuerda desde el G.'],
     cifrado: `[Intro]
@@ -1157,6 +1159,7 @@ y no volvere[D7]mos [G]más.`
   },
   {
     slug: 'vamos-pastores-vamos', titulo: 'Vamos, pastores, vamos', fuente: 'Villancico tradicional (Colombia y España)', idioma: 'es', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/W0ycKxemcIk',
     tono: 'G', capo: 0, compas: 3, bpm: 112, compasesPorLinea: 2, patron: 'D_DUDU', ritmo: 'En tres, de camino a Belén',
     consejos: ['Es el villancico de la novena: el coro se canta entre todos después de cada estrofa.', 'El cambio G → D7 cae en «Belén» y vuelve a G en «Edén»; la última vuelta pasa por C antes de cerrar.', 'Cuenta «uno-dos-tres» con el pie: el golpe fuerte va en «Va» de «Vamos».'],
     cifrado: `[Intro]
@@ -1204,6 +1207,7 @@ la [D7]gloria del E[G]dén.`
   },
   {
     slug: 'la-paloma', titulo: 'La paloma', fuente: 'Sebastián Iradier (hacia 1863)', idioma: 'es', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/RqD5eeEuIxY',
     tono: 'G', capo: 0, compas: 4, bpm: 72, patron: 'D__DD_D_', ritmo: 'Habanera: largo, corto-corto, lento y cadencioso',
     consejos: ['Es una habanera: el golpe largo del principio y los dos cortos le dan el vaivén. Toca despacio.', 'Las preguntas se quedan en D7 y las respuestas vuelven a G; en «¡Ay, chinita!» aparece C.', 'Respira después de «¡válgame Dios!» y de «que sí, señor»: son las pausas de la canción.'],
     cifrado: `[Intro]
@@ -1241,6 +1245,7 @@ a [D7]donde vivo [G]yo!`
   },
   {
     slug: 'romance-del-conde-olinos', titulo: 'Romance del conde Olinos', fuente: 'Romance tradicional (España, s. XV–XVI)', idioma: 'es', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/EaEc-_XkYQ0',
     tono: 'Am', capo: 0, compas: 3, bpm: 84, compasesPorLinea: 2, patron: 'D_D_DU', ritmo: 'En tres, como quien cuenta una historia',
     consejos: ['Todas las estrofas usan la misma vuelta: Am, E7, G, C y E7 de regreso a Am. Apréndela una vez y te sirve para todo el romance.', 'Es una historia larga: cambia la voz para la reina y para la infantina, y baja el volumen cuando llegan las muertes.', 'Si te cansas, toca solo el bajo y un golpe por compás en las estrofas del medio.'],
     cifrado: `[Intro]
@@ -1320,6 +1325,7 @@ juntos [E7]vuelan, par a [Am]par.`
   },
   {
     slug: 'los-cuatro-muleros', titulo: 'Los cuatro muleros', fuente: 'Canción popular tradicional (Andalucía)', idioma: 'es', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/EHaeKyhW9aQ',
     tono: 'Am', capo: 0, compas: 3, bpm: 120, compasesPorLinea: 2, patron: 'D_DUDU', ritmo: 'En tres, ligera, con aire andaluz',
     consejos: ['La bajada Am → G → C → E7 es la cadencia andaluza: suena a flamenco aunque sean acordes abiertos.', '«Mamita mía» siempre cae en E7: deja que suene antes de volver a Am.', 'Toca rápido pero sin correr: cuenta «uno-dos-tres» y acentúa el uno.'],
     cifrado: `[Intro]
@@ -1349,6 +1355,7 @@ la brasa [Am]viva?
   },
   {
     slug: 'ay-del-chiquirritin', titulo: 'Ay, del chiquirritín', fuente: 'Villancico tradicional (Navarra, España)', idioma: 'es', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/DyUo4gh-VwQ',
     tono: 'G', capo: 0, compas: 3, bpm: 116, compasesPorLinea: 2, patron: 'D_DUDU', ritmo: 'En tres, saltarín, con pandereta',
     consejos: ['G y D7 hacen casi todo el villancico; C aparece solo en «queridín».', 'El estribillo es un trabalenguas: dilo primero despacio, sin guitarra, y luego súmale el rasgueo.', 'En las estrofas baja el volumen y vuelve a subirlo en cada «¡Ay!» del estribillo.'],
     cifrado: `[Intro]
@@ -1386,6 +1393,7 @@ que[C]ridín, que[D7]ridito del [G]alma!`
   },
   {
     slug: 'matarile', titulo: 'Matarile', fuente: 'Juego de corro tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/Quy3RbKdmVg',
     tono: 'C', capo: 0, compas: 4, bpm: 108, patron: 'D_DUD_DU', ritmo: 'Diálogo entre dos filas, de ida y vuelta',
     consejos: ['Solo C y G7: cada pregunta va a G7 en «rile rile» y la respuesta vuelve a C en «rile ron».', 'Se juega en dos filas que se acercan y se alejan: una canta la pregunta y la otra responde.', 'Cambia el nombre y el oficio en cada vuelta; el «¡chimpón!» del final va con un golpe seco.'],
     cifrado: `[Intro]
@@ -1429,6 +1437,7 @@ celebremos todos juntos, matarile, rile, [C]ron. ¡Chim[G7]pón! [C]`
   },
   {
     slug: 'dona-ana', titulo: 'Doña Ana', fuente: 'Juego de ronda tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/meQYXRVFC44',
     tono: 'G', capo: 0, compas: 4, bpm: 104, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Ronda que gira y se detiene para preguntar',
     consejos: ['G y D7. La ronda gira mientras se canta y se detiene en cada pregunta.', 'Las respuestas de doña Ana se dicen, sin guitarra; vuelve a rasguear cuando la ronda gira otra vez.', 'Al final, cuando doña Ana sale a perseguir, termina con un golpe fuerte en G.'],
     cifrado: `[Intro]
@@ -1478,6 +1487,7 @@ los va a alcan[G]zar!`
   },
   {
     slug: 'quisiera-ser-tan-alta', titulo: 'Quisiera ser tan alta', fuente: 'Canción popular tradicional (España)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/DEvRILNG8g0',
     tono: 'G', capo: 0, compas: 3, bpm: 108, patron: 'D_DUDU', ritmo: 'En tres, como un vals de patio',
     consejos: ['Cada estrofa se canta en dos mitades iguales: la primera termina en D7 y la segunda vuelve a G.', 'Los «¡ay, ay!» y las repeticiones («como la luna, como la luna») son el eco: cántalos más suave.', 'Si el cambio a D7 llega tarde, prepara el dedo 1 en la segunda cuerda mientras cantas «¡ay, ay!».'],
     cifrado: `[Intro]
@@ -1509,6 +1519,7 @@ una Virgen de plata y un Cristo de [D7]oro,
   },
   {
     slug: 'ahora-que-vamos-despacio', titulo: 'Ahora que vamos despacio', fuente: 'Canción popular tradicional (España)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/V3m4OQjEZ_Q',
     tono: 'G', capo: 0, compas: 4, bpm: 112, patron: 'D_DUD_DU', ritmo: 'De marcha, para cantar caminando',
     consejos: ['G y D7. El «tralará» siempre cae en D7 y la repetición del verso vuelve a G.', 'Es la canción de las mentiras: cada estrofa dice algo al revés; exagera la voz en lo absurdo.', 'Marca el paso con el rasgueo: abajo en cada pisada.'],
     cifrado: `[Intro]
@@ -1558,6 +1569,7 @@ que no es mío el melo[D7]nar.[G]`
   },
   {
     slug: 'madre-en-la-puerta-hay-un-nino', titulo: 'Madre, en la puerta hay un niño', fuente: 'Villancico tradicional (España)', idioma: 'es', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/ZAsqkg8Svl4',
     tono: 'Am', capo: 0, compas: 3, bpm: 92, compasesPorLinea: 2, patron: 'D_D_DU', ritmo: 'En tres, sereno, como quien cuenta',
     consejos: ['Toda la canción vive en La menor: Am, Dm y E7. La estrofa pregunta con E7 y la respuesta vuelve a Am.', 'En «Pues dile que entre» el rasgueo se suaviza: es la parte más tierna.', 'Cuenta la historia: la madre, la patrona y el niño hablan; cambia el tono de voz para cada uno.'],
     cifrado: `[Intro]
@@ -1601,6 +1613,7 @@ ha de ser a[Am]sí.`
   },
   {
     slug: 'el-floron', titulo: 'El florón', fuente: 'Juego tradicional (Colombia)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/AOjvgGFNqdI',
     tono: 'G', capo: 0, compas: 4, bpm: 100, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Mientras el florón pasa de mano en mano',
     consejos: ['G y D7: el florón (una piedrita o una flor) pasa escondido de mano en mano mientras suena la canción.', 'En «¿Dónde está el florón?» para de rasguear: quien adivine quién lo tiene, gana.', 'Canta despacio la primera vez para que los niños alcancen a pasar el florón sin que se vea.'],
     cifrado: `[Intro]
@@ -1626,6 +1639,7 @@ debajo del arra[D7]yán.
   },
   {
     slug: 'la-mar-estaba-serena', titulo: 'La mar estaba serena', fuente: 'Canción de juego tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/2qF2PpxN6ug',
     tono: 'C', capo: 0, compas: 3, bpm: 104, compasesPorLinea: 2, patron: 'D_DUDU', ritmo: 'En tres, mecida como las olas',
     consejos: ['Solo C y G7, siempre en el mismo lugar: cuando aprendes la primera estrofa ya sabes toda la canción.', 'El juego es cambiar todas las vocales por una sola: a, e, i, o, u. Ve despacio en la «i» y la «u», que son las más difíciles.', 'Rasguea suave y largo, como una ola que va y viene.'],
     cifrado: `[Intro]
@@ -1669,6 +1683,7 @@ surunu ustubu lu [C]mur.`
   },
   {
     slug: 'anton-pirulero', titulo: 'Antón Pirulero', fuente: 'Juego de prendas tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/z5oX6VLizYk',
     tono: 'G', capo: 0, compas: 4, bpm: 112, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Rápida, mientras cada uno imita su oficio',
     consejos: ['G y D7. Cada jugador imita un instrumento u oficio; quien hace de Antón cambia de oficio y el que no lo sigue paga prenda.', 'Repite la canción subiendo un poco la velocidad en cada vuelta.', 'Marca fuerte el golpe de «Antón»: es la señal para cambiar de imitación.'],
     cifrado: `[Intro]
@@ -1692,6 +1707,7 @@ paga[D7]rá una [G]prenda.`
   },
   {
     slug: 'el-farolero', titulo: 'El farolero', fuente: 'Canción de juego tradicional (España)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/yoDftv_SbhI',
     tono: 'C', capo: 0, compas: 4, bpm: 104, patron: 'D_DUD_DU', ritmo: 'De paso firme, subiendo la escalera',
     consejos: ['C y G7. En «Dos y dos son cuatro» los acordes cambian cada verso: es la cuenta del farolero.', 'La cuenta va de ocho en ocho (16, 24, 32): cántala más despacio la primera vez.', 'Termina en C con un golpe largo en «me arrodillo yo».'],
     cifrado: `[Intro]
@@ -1719,6 +1735,7 @@ me arrodillo [C]yo.`
   },
   {
     slug: 'para-pedir-posada', titulo: 'Para pedir posada', fuente: 'Canto tradicional de las posadas (México)', idioma: 'es', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/DMdwwlho39k',
     tono: 'G', capo: 0, compas: 4, bpm: 88, patron: 'D_DUD_DU', ritmo: 'Diálogo entre los de afuera y los de adentro',
     consejos: ['Se canta en dos grupos: los peregrinos afuera y los caseros adentro, separados por una puerta.', 'Todas las coplas usan G y D7; el «Entren, santos peregrinos» final pasa por C y es la parte más alegre.', 'Afuera canta suave y cansado; adentro, más duro hasta que reconocen a José y María.'],
     cifrado: `[Intro]
@@ -1805,6 +1822,7 @@ os la doy de cora[G]zón.
   },
   {
     slug: 'la-pinata', titulo: 'La piñata', fuente: 'Canto tradicional de las posadas (México)', idioma: 'es', tema: 'fiesta', nivel: 2,
+    video: 'https://youtu.be/NUbFFdAQ6dc',
     tono: 'G', capo: 0, compas: 4, bpm: 120, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Rápida, al ritmo de los palazos',
     consejos: ['G y D7, cambio en cada verso: aguanta el ritmo aunque todos griten.', 'La cuenta («ya le diste uno, ya le diste dos…») va más despacio para que quien pega sepa cuánto le queda.', 'Las dos coplas del final se cantan cuando la piñata se rompe: sube el volumen.'],
     cifrado: `[Intro]
@@ -1842,6 +1860,7 @@ que son muy tra[G]gones.`
   },
   {
     slug: 'al-alimon', titulo: 'Al alimón', fuente: 'Juego de puente tradicional (España)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/waEXbF7k5OA',
     tono: 'C', capo: 0, compas: 4, bpm: 104, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Diálogo entre los dos que hacen el puente y la fila',
     consejos: ['C y G7: cada verso empieza en C y el segundo verso de cada pareja va a G7.', 'Dos niños hacen el puente con los brazos y la fila responde; turna las voces.', 'En «que pase el caballero», la fila pasa bajo el puente: sigue rasgueando y cierra en C cuando atrapen a alguien.'],
     cifrado: `[Intro]
@@ -1878,6 +1897,7 @@ que pase el caba[G7]llero.
   },
   {
     slug: 'pase-misi', titulo: 'Pase misí, pase misá', fuente: 'Juego de puente tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/TjR7lGBA5gE',
     tono: 'C', capo: 0, compas: 4, bpm: 108, patron: 'D_DUD_DU', ritmo: 'De paso, mientras la fila cruza el puente',
     consejos: ['Solo C y G: buena para empezar a cambiar acordes con una canción completa.', 'Repítela hasta que el puente atrape a alguien; el último «quedarán» va lento.', 'Mientras pasa la fila, rasguea solo hacia abajo y deja el abajo-arriba para la última vuelta.'],
     cifrado: `[Intro]
@@ -1913,6 +1933,7 @@ que el de[D]monio va a pa[G]sar.`
   },
   {
     slug: 'a-mi-burro', titulo: 'A mi burro', fuente: 'Canción infantil tradicional (España)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/gKkrMgGzN7E',
     tono: 'C', capo: 0, compas: 3, bpm: 112, compasesPorLinea: 2, patron: 'D_DUDU', ritmo: 'En tres, con paso de burrito',
     consejos: ['C y G7. Cada estrofa es igual: la queja va a G7 y el remedio del médico vuelve a C.', 'Señala la parte del cuerpo que le duele al burro en cada estrofa; los niños la tocan.', 'La última estrofa es la de la cura: cántala más alegre y termina con un golpe largo en C.'],
     cifrado: `[Intro]
@@ -1956,6 +1977,7 @@ jarabe de man[C]zana.`
   },
   {
     slug: 'tres-morillas', titulo: 'Tres morillas me enamoran', fuente: 'Cancionero Musical de Palacio (hacia 1500), anónimo', idioma: 'es', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/ovR1tf1aBS4',
     tono: 'Am', capo: 0, compas: 3, bpm: 96, compasesPorLinea: 2, patron: 'D_D_DU', ritmo: 'En tres, de danza antigua',
     consejos: ['Es una canción de hace más de quinientos años: suena antigua porque gira alrededor de Am y G, sin dominante séptima.', 'El estribillo «Axa y Fátima y Marién» se repite después de cada estrofa; pronuncia «Axa» como «Aja».', 'Rasguea con el pulgar, suave y parejo, como un laúd.'],
     cifrado: `[Intro]
@@ -1989,6 +2011,7 @@ Axa y [C]Fátima y Ma[G]ri[Am]én.`
   },
   {
     slug: 'juan-pequeno-baila', titulo: 'Juan Pequeño baila', fuente: 'Canción de juego tradicional (España)', idioma: 'es', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/gGwWZfGCgi8',
     tono: 'C', capo: 0, compas: 4, bpm: 112, patron: 'D_DUD_DU', ritmo: 'De baile, moviendo cada parte del cuerpo',
     consejos: ['Solo C y G: el baile va en C y la parte del cuerpo cae en G.', 'En cada vuelta se baila con una parte nueva: dedo, pie, rodilla, codo, cabeza… y al final con todo el cuerpo.', 'Sube un poco la velocidad en cada vuelta y frena en la última.'],
     cifrado: `[Intro]
@@ -2032,6 +2055,7 @@ así baila Juan Pe[C]queño.`
   },
   {
     slug: 'el-puente-esta-quebrado', titulo: 'El puente está quebrado', fuente: 'Juego de puente tradicional (Colombia)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/AOANrVViSQk',
     tono: 'G', capo: 0, compas: 4, bpm: 104, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Mientras la fila pasa bajo el puente',
     consejos: ['G y D7. Dos niños hacen el puente con los brazos y la fila pasa por debajo mientras suena.', 'En «se ha de quedar» el puente baja los brazos y atrapa a alguien: corta el rasgueo en seco en G.', 'Es la versión colombiana del juego de «Al alimón».'],
     cifrado: `[Intro]
@@ -2075,6 +2099,7 @@ solo queda[C]rá. ¡Hey!`
   },
   {
     slug: 'la-loba-parda', titulo: 'La loba parda', fuente: 'Romance tradicional (Extremadura y Castilla)', idioma: 'es', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/VS3gsK63DY8',
     tono: 'Am', capo: 0, compas: 4, bpm: 96, patron: 'D_D_D_DU', ritmo: 'Romance de pastores, contado con calma',
     consejos: ['Todas las estrofas usan la misma vuelta: Am y E7 en la primera mitad, G y C en la segunda, y E7 de vuelta a Am.', 'Es una historia con personajes: el pastor, la loba y los perros. Cambia la voz cuando habla cada uno.', 'Toma aire al final de cada estrofa: el último verso cae en Am y ahí descansas.'],
     cifrado: `[Intro]
@@ -2153,6 +2178,7 @@ para que bailen las [E7]damas.
   },
   {
     slug: 'este-nino-tiene-sueno', titulo: 'Este niño tiene sueño', fuente: 'Nanas tradicionales (España y América)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/fFDuNssfm1Q',
     tono: 'G', capo: 0, compas: 3, bpm: 72, compasesPorLinea: 2, patron: 'D_D_D_', ritmo: 'Nana en tres, muy lenta',
     consejos: ['G, C y D7, despacio: un golpe suave por tiempo.', 'Son tres coplas de cuna que se cantan juntas; puedes repetir la primera al final hasta que el niño se duerma.', 'Baja el volumen en cada copla y termina tocando solo el bajo de G.'],
     cifrado: `[Copla 1]
@@ -2181,6 +2207,7 @@ y el otro no lo puede a[G]brir.`
   },
   {
     slug: 'san-sereni', titulo: 'San Serení', fuente: 'Ronda tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/12JIOIY5yWM',
     tono: 'C', capo: 0, compas: 4, bpm: 108, patron: 'D_DUD_DU', ritmo: 'Ronda que se detiene para imitar cada oficio',
     consejos: ['Solo C y G: la ronda gira en C y el oficio se imita en G.', 'En «así, así, así» los niños imitan el oficio: martillar, lavar, serruchar, planchar, amasar.', 'Puedes inventar oficios nuevos al final, con la misma música.'],
     cifrado: `[Zapateros]
@@ -2215,6 +2242,7 @@ así me gusta a [C]mí.`
   },
   {
     slug: 'el-chocolate', titulo: 'El chocolate', fuente: 'Juego de palmas tradicional (México)', idioma: 'es', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/bjIo0oaCgMg',
     tono: 'G', capo: 0, compas: 4, bpm: 104, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Golpes parejos, como palmas',
     consejos: ['G y D: un cambio por verso, con golpes iguales hacia abajo.', 'Cada «uno, dos, tres» va con tres palmas y la sílaba se grita; acelera en cada vuelta.', 'Es un juego de palmas en pareja: toca más despacio la primera vez para que sigan las manos.'],
     cifrado: `[Palmas]
@@ -2231,6 +2259,7 @@ tu nariz de caca[D]hua[G]te.`
   },
   {
     slug: 'la-rueda-de-san-miguel', titulo: 'A la rueda de San Miguel', fuente: 'Ronda tradicional (México)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/FYs8ubySCQs',
     tono: 'C', capo: 0, compas: 4, bpm: 108, patron: 'D_DUD_DU', ritmo: 'Ronda que gira mientras cada uno se voltea',
     consejos: ['C y G7. Al decir el nombre, ese niño se voltea de espaldas y la ronda sigue girando.', 'Repite hasta que todos estén volteados; en la última vuelta sube el volumen.', 'El cambio a G7 cae en «miel» y en «burro»: anticípalo un tiempo antes.'],
     cifrado: `[Ronda]
@@ -2249,6 +2278,7 @@ que se voltee [G7]Ana de [C]burro.`
   },
   {
     slug: 'ya-viene-la-vieja', titulo: 'Ya viene la vieja', fuente: 'Villancico tradicional (México y España)', idioma: 'es', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/sm2WvaaZ5s0',
     tono: 'G', capo: 0, compas: 4, bpm: 108, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'De posada, alegre y saltado',
     consejos: ['G y D7: cada estrofa y el estribillo van de G a D7 y vuelven a G.', 'El estribillo («Pampanitos verdes») es igual después de cada estrofa: que lo canten todos.', 'Rasguea con energía en las estrofas y un poco más suave en el estribillo.'],
     cifrado: `[Intro]
@@ -2292,6 +2322,7 @@ madre del Se[G]ñor.`
   },
   {
     slug: 'el-vito', titulo: 'El vito', fuente: 'Canción popular tradicional (Andalucía)', idioma: 'es', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/WExeYKtkf_E',
     tono: 'Am', capo: 0, compas: 3, bpm: 132, compasesPorLinea: 2, patron: 'D_DUDU', ritmo: 'En tres, rápido y zapateado',
     consejos: ['La copla baja por la cadencia andaluza (Am, G y E7) y el estribillo repite E7 → Am.', 'Es muy rápida: aprende primero el estribillo despacio y luego sube el metrónomo de a poco.', 'Marca fuerte el primer tiempo de cada compás, como el taconeo del baile.'],
     cifrado: `[Intro]
@@ -2335,6 +2366,7 @@ que me pongo colo[Am]rá.`
   },
   {
     slug: 'anda-jaleo', titulo: 'Anda jaleo', fuente: 'Canción popular tradicional (Andalucía)', idioma: 'es', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/xobUKDoCd1Y',
     tono: 'Am', capo: 0, compas: 3, bpm: 120, compasesPorLinea: 2, patron: 'D_DUDU', ritmo: 'En tres, con aire de bulería suave',
     consejos: ['La copla va de Am a E7 y el estribillo «Anda jaleo» baja por G y C antes de volver a E7 y Am.', 'Toca las palmas en el primer tiempo mientras cantas el estribillo.', 'La segunda copla tiene cinco versos: el último repite la idea del anterior; alarga E7 antes de entrar al estribillo.'],
     cifrado: `[Intro]
@@ -2376,6 +2408,7 @@ y ahora em[E7]pieza el tiro[Am]teo.`
   },
   {
     slug: 'la-viudita-del-conde-laurel', titulo: 'La viudita del conde Laurel', fuente: 'Ronda tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/SyL0a6Jx7PI',
     tono: 'G', capo: 0, compas: 3, bpm: 104, compasesPorLinea: 2, patron: 'D_DUDU', ritmo: 'En tres, ronda de vals',
     consejos: ['G y D7, en tres. La viudita canta en el centro y la ronda le responde.', 'En «Elijo a…» se dice el nombre de quien escoge; ese niño pasa al centro.', 'Canta despacio la parte de «Contigo sí, contigo no»: es el momento de escoger.'],
     cifrado: `[Intro]
@@ -2409,6 +2442,7 @@ pasarás la [G]vida.`
   },
   {
     slug: 'donde-estan-las-llaves', titulo: '¿Dónde están las llaves?', fuente: 'Juego de corro tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/m6PrAScx0N0',
     tono: 'C', capo: 0, compas: 4, bpm: 108, patron: 'D_DUD_DU', ritmo: 'Diálogo entre dos filas',
     consejos: ['C y G7, como en «Matarile»: la pregunta va a G7 y la respuesta vuelve a C.', 'Una fila tiene el castillo y la otra pregunta por las llaves; turna las voces.', 'Golpe seco en el «¡chimpón!» del final de cada verso.'],
     cifrado: `[Intro]
@@ -2440,6 +2474,7 @@ celebremos todos juntos, matarile, rile, [C]ron, ¡chimpón!`
   },
   {
     slug: 'los-reyes-de-la-baraja', titulo: 'Los reyes de la baraja', fuente: 'Canción popular tradicional (Andalucía)', idioma: 'es', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/01z52hoyNZ0',
     tono: 'Am', capo: 0, compas: 3, bpm: 126, compasesPorLinea: 2, patron: 'D_DUDU', ritmo: 'En tres, rápida y juguetona',
     consejos: ['Am, G, C y E7. La primera copla enumera los cuatro reyes: un acorde por rey.', 'El «Corre que te pillo» es un juego de persecución: acelera un poco y vuelve al tempo en la última copla.', 'Termina en Am con un golpe seco, como quien atrapa a alguien.'],
     cifrado: `[Intro]
@@ -2471,6 +2506,7 @@ la cara de [Am]barro.`
   },
   {
     slug: 'el-juego-chirimbolo', titulo: 'El juego chirimbolo', fuente: 'Canción de juego tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/FxWMhA_nMDc',
     tono: 'C', capo: 0, compas: 4, bpm: 104, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Juego de señalar el cuerpo, cada vez más rápido',
     consejos: ['Solo C y G. Mientras cantas, los niños tocan la parte del cuerpo que nombra la canción.', 'Cada vuelta va más rápido; la última, lo más rápido que puedas sin perder el cambio a G.', 'Si se enredan, para el rasgueo en «el gorro» y empieza otra vez.'],
     cifrado: `[Juego]
@@ -3749,5 +3785,266 @@ yo mismo [Dm]seré el al[Am]calde,
 yo me [E]seré la jus[Am]ticia:
 que me [Dm]corten pies y [Am]manos
 y me a[E]rrastren por la [Am]villa.`
+  },
+  {
+    slug: 'romance-de-dona-alda', titulo: 'Romance de doña Alda («En París está doña Alda»)', fuente: 'Romance viejo anónimo del ciclo carolingio (Primavera y flor de romances, 1856, sobre pliegos del siglo XVI)', idioma: 'es', tema: 'folclor', nivel: 1,
+    video: 'https://youtu.be/ATezMIP94bk',
+    tono: 'Am', capo: 0, compas: 4, bpm: 84, patron: 'D_D_DUDU', ritmo: 'Narrado, que se oiga la historia; más lento en el sueño',
+    consejos: ['Am, G, Dm y E, todos abiertos: la misma vuelta en cada estrofa, con el E justo antes del Am final.', 'Doña Alda es la esposa de Roldán, el héroe que murió en Roncesvalles. El sueño del azor y el águila anuncia la noticia del final.', 'Es largo: puedes dividirlo en tres partes (la corte, el sueño, la carta) y respirar entre ellas.'],
+    cifrado: `[Intro]
+| Am | G | Dm | E | Am |
+
+[Estrofa 1]
+[Am]En París está doña [G]Alda,
+la esposa de don Ro[Am]ldán,
+tres[Dm]cientas damas con [Am]ella
+para la acompa[E]ñar[Am]:
+
+[Estrofa 2]
+[Am]todas visten un ves[G]tido,
+todas calzan un cal[Am]zar,
+todas [Dm]comen a una [Am]mesa,
+todas co[E]mían de un [Am]pan,
+
+[Estrofa 3]
+[Am]sino era doña [G]Alda,
+que era la mayo[Am]ral.
+Las [Dm]ciento hilaban [Am]oro,
+las ciento [E]tejen cen[Am]dal,
+
+[Estrofa 4]
+[Am]las ciento instrumentos [G]tañen
+para doña Alda hol[Am]gar.
+Al [Dm]son de los instru[Am]mentos
+doña Alda [E]dormido se [Am]ha;
+
+[Estrofa 5]
+[Am]ensoñado había un [G]sueño,
+un sueño de gran pe[Am]sar.
+Recor[Dm]dó despavo[Am]rida
+y con un pa[E]vor muy [Am]grande,
+
+[Estrofa 6]
+[Am]los gritos daba tan [G]grandes
+que se oían en la ciu[Am]dad.
+Allí ha[Dm]blaron sus don[Am]cellas,
+bien oi[E]réis lo que di[Am]rán:
+
+[Estrofa 7]
+[Am]—¿Qué es aquesto, mi se[G]ñora?
+¿Quién es el que os hizo [Am]mal?
+—Un [Dm]sueño soñé, don[Am]cellas,
+que me ha [E]dado gran pe[Am]sar:
+
+[Estrofa 8]
+[Am]que me veía en un [G]monte
+en un desierto lu[Am]gar;
+do so los [Dm]montes muy [Am]altos
+un a[E]zor vide vo[Am]lar,
+
+[Estrofa 9]
+[Am]tras de él viene un a[G]guililla
+que lo ahínca muy [Am]mal.
+El a[Dm]zor con grande [Am]cuita
+metióse [E]so mi bri[Am]al;
+
+[Estrofa 10]
+[Am]el aguililla con grande [G]ira
+de allí lo iba a sa[Am]car;
+con las [Dm]uñas lo des[Am]pluma,
+con el [E]pico lo des[Am]hace.
+
+[Estrofa 11]
+[Am]Allí habló su cama[G]rera,
+bien oiréis lo que di[Am]rá:
+—A[Dm]quese sueño, se[Am]ñora,
+bien os lo en[E]tiendo sol[Am]tar:
+
+[Estrofa 12]
+[Am]el azor es vuestro es[G]poso,
+que viene de allén la [Am]mar;
+el [Dm]águila sodes [Am]vos,
+con la cual ha [E]de ca[Am]sar,
+
+[Estrofa 13]
+[Am]y aquel monte es la i[G]glesia
+donde os han de ve[Am]lar.
+—Si así [Dm]es, mi came[Am]rera,
+bien te lo en[E]tiendo pa[Am]gar.
+
+[Estrofa 14]
+[Am]Otro día de ma[G]ñana
+cartas de fuera le [Am]traen;
+tintas ve[Dm]nían de [Am]dentro,
+de fuera es[E]critas con [Am]sangre,
+que su Ro[Dm]ldán era [Am]muerto
+en la caza de [E]Ronces[Am]valles.`
+  },
+  {
+    slug: 'romance-de-rosafresca', titulo: 'Romance de Rosafresca («Rosa fresca, rosa fresca»)', fuente: 'Romance viejo anónimo (Cancionero de romances, Amberes, hacia 1550)', idioma: 'es', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/Hpm0ILXnhwI',
+    tono: 'Em', capo: 0, compas: 4, bpm: 80, patron: 'D_D_DUDU', ritmo: 'Lento y conversado: es un diálogo entre dos enamorados',
+    consejos: ['Em, D, C y B7 en el final de cada estrofa: si el B7 te cuesta, cámbialo por un B7 simplificado o quédate en Em.', 'Son dos voces: el caballero habla en la primera estrofa y la última; la dama, en las del medio.', 'Las palabras antiguas («garrida» es hermosa; «érades», erais; «vos», os) se cantan tal cual.'],
+    cifrado: `[Intro]
+| Em | D | C | B7 | Em |
+
+[Estrofa 1]
+[Em]—Rosafresca, rosa[D]fresca,
+tan garrida y con a[Em]mor,
+cuando [C]yo os tuve en mis [Em]brazos
+no vos [B7]supe servir, [Em]no;
+
+[Estrofa 2]
+[Em]y ahora que os servi[D]ría
+no vos puedo ha[Em]ber, no.
+—Vuestra [C]fue la culpa, a[Em]migo,
+vuestra [B7]fue, que mía [Em]no;
+
+[Estrofa 3]
+[Em]enviásteme una [D]carta
+con un vuestro servi[Em]dor,
+y en lu[C]gar de recau[Em]dar
+él di[B7]jera otra ra[Em]zón:
+
+[Estrofa 4]
+[Em]que érades casado, a[D]migo,
+allá en tierras de Le[Em]ón;
+que te[C]néis mujer her[Em]mosa
+y hijos [B7]como una [Em]flor.
+
+[Estrofa 5]
+[Em]—Quien vos lo dijo, se[D]ñora,
+no vos dijo verdad, [Em]no;
+que yo [C]nunca entré en Cas[Em]tilla
+ni allá en [B7]tierras de Le[Em]ón,
+sino [C]cuando era pe[Em]queño,
+que no sa[B7]bía de a[Em]mor.`
+  },
+  {
+    slug: 'romance-de-la-hija-del-rey-de-francia', titulo: 'Romance de la hija del rey de Francia («De Francia partió la niña»)', fuente: 'Romance viejo anónimo (Primavera y flor de romances, 1856, sobre pliegos del siglo XVI)', idioma: 'es', tema: 'folclor', nivel: 1,
+    tono: 'G', capo: 0, compas: 3, bpm: 100, compasesPorLinea: 2, patron: 'D_DUDU', ritmo: 'Ligero y con picardía: la niña se burla del caballero',
+    consejos: ['G, C, D y Em, todos abiertos. Cada estrofa sale de G y vuelve a G con el D.', 'Palabras viejas: «guarnida» es bien vestida, «malato» es enfermo de lepra, «catarle cortesía» es tratarla con respeto.', 'La niña se inventa que es hija de enfermos para que el caballero la deje en paz; la sorpresa del final es que es la hija del rey.'],
+    cifrado: `[Intro]
+| G | C | D | G |
+
+[Estrofa 1]
+[G]De Francia partió la [C]niña,
+de Francia la bien guar[G]nida;
+íbase [Em]para Pa[C]rís,
+do padre y [D]madre te[G]nía.
+
+[Estrofa 2]
+[G]Errado lleva el ca[C]mino,
+errada lleva la [G]vía;
+arrimá[Em]rase a un [C]roble
+por espe[D]rar compa[G]ñía.
+
+[Estrofa 3]
+[G]Vio venir un caba[C]llero
+que a París lleva la [G]guía.
+La niña, [Em]desque lo [C]vido,
+de esta [D]suerte le de[G]cía:
+
+[Estrofa 4]
+[G]—Si te place, caba[C]llero,
+llévesme en tu compa[G]ñía.
+—Pláceme [Em]—dijo—, se[C]ñora;
+pláceme [D]—dijo—, mi [G]vida.
+
+[Estrofa 5]
+[G]Apeóse del ca[C]ballo
+por hacerle corte[G]sía;
+puso la [Em]niña en las [C]ancas
+y él subié[D]rase en la [G]silla.
+
+[Estrofa 6]
+[G]En el medio del ca[C]mino
+de amores la reque[G]ría.
+La niña, [Em]desque lo o[C]yera,
+díjole [D]con osa[G]día:
+
+[Estrofa 7]
+[G]—Tate, tate, caba[C]llero,
+no hagáis tal villa[G]nía:
+hija soy [Em]de un ma[C]lato
+y de [D]una mala[G]tía;
+
+[Estrofa 8]
+[G]el hombre que a mí lle[C]gase
+malato se torna[G]ría.
+Con te[Em]mor el caba[C]llero
+palabra [D]no respon[G]día.
+
+[Estrofa 9]
+[G]A la entrada de Pa[C]rís
+la niña se sonre[G]ía.
+—¿De qué [Em]vos reís, se[C]ñora?
+¿De qué vos [D]reís, mi [G]vida?
+
+[Estrofa 10]
+[G]—Ríome del caba[C]llero
+y de su gran cobar[G]día:
+¡tener la [Em]niña en el [C]campo
+y catarle [D]corte[G]sía!
+
+[Estrofa 11]
+[G]Caballero con ver[C]güenza
+estas palabras de[G]cía:
+—Vuelta, [Em]vuelta, mi se[C]ñora,
+que una cosa [D]se me ol[G]vida.
+
+[Estrofa 12]
+[G]La niña, como dis[C]creta,
+dijo: —Yo no volve[G]ría,
+ni per[Em]sona, aunque vol[C]viese,
+en mi [D]cuerpo toca[G]ría:
+
+[Estrofa 13]
+[G]hija soy del rey de [C]Francia
+y la reina Constan[G]tina;
+el hombre [Em]que a mí lle[C]gase
+muy caro [D]le costa[G]ría.`
+  },
+  {
+    slug: 'romance-de-durandarte', titulo: 'Romance de Durandarte («Durandarte, Durandarte»)', fuente: 'Romance viejo anónimo (Cancionero general, 1511; lo puso en música Luis de Milán en 1536)', idioma: 'es', tema: 'folclor', nivel: 1,
+    video: 'https://youtu.be/OAEApBhwdfY',
+    tono: 'Am', capo: 0, compas: 3, bpm: 84, compasesPorLinea: 2, patron: 'D_D_D_', ritmo: 'Lento y noble, como un reproche cantado',
+    consejos: ['Am, C, G, Dm y E: la misma vuelta en cada estrofa, con el E antes del Am final.', 'Habla primero la dama (tres estrofas) y luego responde Durandarte: cambia un poco el color de la voz.', 'Rasguea suave, nota por golpe, como si fuera una vihuela del siglo XVI.'],
+    cifrado: `[Intro]
+| Am | C | G | E | Am |
+
+[Estrofa 1]
+[Am]—Durandarte, Duran[C]darte,
+[G]buen caballero pro[Am]bado,
+[Dm]yo te ruego que ha[Am]blemos
+[E]en aquel tiempo pa[Am]sado,
+
+[Estrofa 2]
+[Am]y dime si se te a[C]cuerda
+[G]cuando fuiste enamo[Am]rado,
+[Dm]cuando en galas e inven[Am]ciones
+[E]publicabas tu cui[Am]dado,
+
+[Estrofa 3]
+[Am]cuando venciste a los [C]moros
+[G]en campo por mí apla[Am]zado;
+[Dm]agora, desconoc[Am]ido,
+[E]di, ¿por qué me has olvi[Am]dado?
+
+[Estrofa 4]
+[Am]—Palabras son lison[C]jeras,
+[G]señora, de vuestro [Am]grado,
+[Dm]que si yo mudanza [Am]hice
+[E]vos lo habéis todo cau[Am]sado,
+
+[Estrofa 5]
+[Am]pues amasteis a Gai[C]feros
+[G]cuando yo fui deste[Am]rrado;
+[Dm]que si amor queréis con[Am]migo
+[E]tenéislo muy mal pen[Am]sado,
+
+[Estrofa 6]
+[Am]que por no sufrir ul[C]traje
+[E]moriré desespe[Am]rado.`
   }
 ];

@@ -12,8 +12,12 @@ Cada canción lleva `video` (YouTube o Vimeo) con una interpretación clara y co
 - Tanda 24 (canciones nuevas con video): video para las 10 de las tandas 22 y 23 y para Alhama. Sin video bueno por ahora: Fontefrida (solo hay un popurrí de Amancio Prada), Misa de amor (solo recitada), Mis arreos y Don Rodrigo (no hay grabación cantada de este texto).
 - Tanda de videos 2: 20 más de `es.js` (de «El barquito chiquitito» a «A la rurru, niño»): CantaJuego, Pica-Pica, Marta Gómez, Codiscos (Canticuentos), Flor Silvestre, Amadeus Chamber Choir, LooLoo, guiainfantil… 51 de 51 sirven.
 - Tanda 25 (canciones nuevas con video): Estaba la Catalina (Canciones Populares), Los peregrinitos (Raphael, canal oficial), Nana de Sevilla (García Lorca y La Argentinita, 1931, canal oficial), Ya se van los pastores (Joaquín Díaz, canal oficial) y Romance de la infantina (El Cantar Viejo, canal oficial). 56 de 56 sirven.
+- Tanda de videos 3: 20 más de `es.js` (de «Campana sobre campana» a «Pase misí»): Discos Fuentes (Niños Cantores de Navidad), Coro La Trepa, Codiscos y Mundo Canticuentos, Joaquín Díaz, García Lorca y La Argentinita, Candeal, Cantoalegre, Canti Rondas, CantaJuego, Plim Plim, guiainfantil, Juan D y Beatriz… «La paloma» la canta el barítono Guillermo Ruiz (canal propio). 76 de 76 sirven; quedan 23 de `es.js` sin video.
 - `compasesPorLinea` (para «Tocar conmigo»): se pone solo donde la melodía no ocupa los compases por omisión (4 en 3/4, 2 en 4/4). Va en 63 canciones: 45 de `es.js` (27 en 3/4 con 2 compases por verso y 18 rondas rápidas en 4/4 con 1), 7 de `en.js`, 6 de `pt.js` y 4 de `fr.js`. Las de versos largos en 3/4 (Noche de paz, Las golondrinas, Señora Santa Ana…) y las de melodía en negras (Martinillo, Twinkle, Frère Jacques…) se quedan con el valor por omisión. Al corro de la patata, A la rueda, rueda y Pirulito que bate bate también, porque con 1 tendrían menos de 8 compases.
-- Faltan: las demás de `es.js` y luego `en.js`, `pt.js` y `fr.js`.
+- Tanda 26 (canciones nuevas con video): Romance de doña Alda (Sociedad Coral Polifónica de Pontevedra, canal oficial), Romance de Rosafresca (Amancio Prada, canal oficial) y Romance de Durandarte (Ana María Ruimonte, la versión de Luis de Milán). La hija del rey de Francia queda sin video: no hay uno bueno. 79 de 79 sirven.
+- Tanda de videos 4: 16 más de `es.js`. Fuentes: Jordi Savall, CantaJuego (canal oficial), Canti Rondas, Toy Cantando, Alalumbre Folk, Cecilia Echenique, Pro Musica Niños Rosario, José-Luis Orozco (Smithsonian Folkways), El Coro Infantil, Emilio Villalba (La Dézima Musa), García Lorca y La Argentinita, Gabriel Calvo y VideoKidsTV. 95 de 95 sirven.
+- Sin video bueno en `es.js` (8): «Chocolate, molinillo» (los videos son de «El patio de mi casa», otra canción), «Agua de limones», «Tin Marín» y cinco romances (Fontefrida, Misa de amor, Mis arreos, Don Rodrigo, Hija del rey de Francia).
+- Faltan: `en.js`, `pt.js` y `fr.js`.
 
 ## Pendientes
 
@@ -222,6 +226,10 @@ Cada canción lleva un `tema` de `TEMAS` (canciones.js); al sumar una, elige el 
 | Nana de Sevilla («Este galapaguito») | Nana tradicional andaluza | Anónima (también recogida por García Lorca; acordes propios, no su arreglo) | 25 |
 | Ya se van los pastores | Canción tradicional de la trashumancia (Castilla y Extremadura) | Anónima; solo las dos coplas tradicionales (la canción de Ismael Serrano es otra obra); acordes propios | 25 |
 | Romance de la infantina («A cazar va el caballero») | Romance viejo (Primavera y flor de romances, 1856) | Anónimo; cotejado con es.wikisource (228 de 230 palabras); acordes propios | 25 |
+| Romance de doña Alda («En París está doña Alda») | Romance viejo del ciclo carolingio (Primavera y flor de romances, 1856, sobre pliegos del siglo XVI) | Anónimo; cotejado con es.wikisource (272 de 276 palabras); acordes propios | 26 |
+| Romance de Rosafresca («Rosa fresca, rosa fresca») | Romance viejo (Cancionero de romances, Amberes, h. 1550) | Anónimo; cotejado con es.wikisource (103 de 104); acordes propios; nivel 2 por el B7 | 26 |
+| Romance de la hija del rey de Francia («De Francia partió la niña») | Romance viejo (Primavera y flor de romances, 1856, sobre pliegos del siglo XVI) | Anónimo; cotejado con es.wikisource (220 de 224); acordes propios; sin video bueno | 26 |
+| Romance de Durandarte («Durandarte, Durandarte») | Romance viejo (Cancionero general, 1511; música de Luis de Milán, 1536) | Anónimo; cotejado con LiederNet (88 de 90; una diferencia es solo ortográfica); acordes propios, no los de Milán | 26 |
 
 ## Descartadas
 
@@ -229,6 +237,7 @@ Cada canción lleva un `tema` de `TEMAS` (canciones.js); al sumar una, elige el 
 |---|---|
 | Los pastores a Belén | Una página de letras la atribuye a Jesús Gluck (arreglista vivo) y no encontré un cancionero que la dé por anónima; ante la duda, fuera. Además, la copla «Un pastor comiendo sopas» es de otro villancico |
 | Arre, borriquito | La prensa la data entre 1925 y 1930 y la acredita a Jesús Gluck; sin prueba de que sea anónima |
+| Uno de enero (canción de San Fermín) | Letra de Ignacio Baleztena (1916; m. 1972): protegida |
 | Kookaburra Sits in the Old Gum Tree | Marion Sinclair (1932, m. 1988): protegida |
 | Himnos nacionales (Colombia, Venezuela, México y los demás) | Decisión del proyecto: el cancionero no lleva himnos. Colombia y Venezuela se quitaron después de la tanda 22; además, las leyes de símbolos patrios regulan su interpretación (la mexicana pide autorización para ediciones y prohíbe arreglos) |
 | Mi burrito sabanero | Hugo Blanco (m. 2015) |
