@@ -536,7 +536,7 @@ export const NIVEL = {
         'Números, trastes y el 0.',
         'Notas que suenan juntas.',
         'Leer y tocar una tab corta, nota por nota.'
-      ], url: null }
+      ], url: 'https://youtu.be/OAIcE71PZBw' }
     },
     // ───────────────────────── Primeras notas ─────────────────────────
     {
@@ -580,7 +580,7 @@ export const NIVEL = {
         'Dónde poner el dedo: justo detrás del traste.',
         'La presión mínima: el truco de bajar y subir.',
         'El pulgar detrás del mástil y los dedos arqueados.'
-      ], url: null }
+      ], url: 'https://youtu.be/BkAPL-qTA0Y' }
     },
     {
       id: '1.11',
