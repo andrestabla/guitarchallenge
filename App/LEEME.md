@@ -29,6 +29,7 @@ node pruebas/probar.mjs              # motor y comprobadores con guitarra sintet
 node pruebas/probar.mjs --rapido     # solo 48 kHz
 node pruebas/validar-contenido.mjs 1 # contenido del nivel 1 (también 2, 3 y 4)
 node pruebas/probar-voicings.mjs     # formas de acordes del buscador
+node pruebas/probar-cifrado.mjs      # lector de cifrados y canciones completas del cancionero
 node pruebas/medir-tomas.mjs <carpeta> # tomas de guitarra real grabadas en el Lab
 ```
 
@@ -46,6 +47,12 @@ node pruebas/medir-tomas.mjs <carpeta> # tomas de guitarra real grabadas en el L
   - No se detecta el trasteo (la cuerda que zumba contra un traste): hace falta grabarlo con guitarra real para modelarlo.
   - Los golpes hacia arriba se oyen peor que los de abajo; pesan la mitad y no se castiga un golpe de más cerca de ellos.
   - En canción y pulso se aceptan golpes fuera del patrón hasta un 25 % de los golpes del patrón. Un ataque que cae dentro de la ventana de un golpe ya contado no cuenta como de más: suele ser el mismo sonido oído dos veces (pulsación doble o el clic del parlante en el micrófono). El clic del parlante todavía puede contar como golpe a tiempo si el estudiante no toca: falta medirlo con tomas reales.
+
+## Cancionero
+
+`#/cancionero` junta dos cosas: las canciones completas de dominio público (`js/contenido/canciones/<idioma>.js`, reunidas en `canciones.js`; la lista de trabajo y las descartadas por derechos están en `REPERTORIO.md`), con letra, acordes, partes, ritmo, desplazamiento automático, tono, cejilla y metrónomo, y las piezas del curso (los retos de canción y de melodía). El índice filtra por nivel, por tipo, por idioma de la letra y por tema (infantiles, Navidad, celebraciones, espirituales, del mar, folclor). «Pega tu cifrado» convierte un cifrado copiado de LaCuerda, Cifra Club u otro sitio en la misma guía. Ese texto se guarda solo en el navegador (`localStorage`, clave `gc-cifrados`, hasta 60 cifrados) y no se envía a ningún lado: la app no publica letras protegidas.
+
+Comprobado: el lector pasa `probar-cifrado.mjs` y la guía se revisó en el navegador en escritorio y a 375 px. No comprobado: cifrados reales pegados de cada sitio (solo con ejemplos escritos a mano en su formato) y el desplazamiento en celulares reales.
 
 ## Roles y panel de administración
 

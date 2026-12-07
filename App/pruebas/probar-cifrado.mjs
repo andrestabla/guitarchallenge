@@ -1,0 +1,101 @@
+// Pruebas del lector de cifrados (js/dsp/cifrado.js) y de las canciones completas del cancionero (js/contenido/canciones.js).
+// Uso: node pruebas/probar-cifrado.mjs
+import { leerCifrado, acordeDeTexto, simplificar, mostrarAcorde } from '../js/dsp/cifrado.js';
+import { leerAcorde, voicings } from '../js/dsp/voicings.js';
+import { CANCIONES, IDIOMAS, TEMAS } from '../js/contenido/canciones.js';
+import { readdirSync, readFileSync } from 'node:fs';
+
+let bien = 0, mal = 0;
+const ok = (c, t) => { if (c) { bien++; console.log('  ✓ ' + t); } else { mal++; console.log('  ✗ ' + t); } };
+const titulo = t => console.log('\n' + t);
+const bloques = r => r.partes.flatMap(p => p.bloques);
+const letra = segs => segs.map(s => s.texto).join('');
+
+titulo('1. Acordes encima de la letra (LaCuerda, Cifra Club)');
+{
+  const r = leerCifrado('[Verso]\nAm            F\nCamino por la orilla del río\nC                  G\nbuscando la canción que perdí');
+  const [a, b] = bloques(r);
+  ok(r.partes[0].nombre === 'Verso' && a.tipo === 'letra', 'la parte se llama «Verso» y la línea es letra con acordes');
+  ok(a.segmentos[0].acorde === 'Am' && a.segmentos[0].texto.startsWith('Camino') && a.segmentos[1].acorde === 'F' && a.segmentos[1].texto.startsWith('orilla'), `Am sobre «Camino», F sobre «orilla»: ${JSON.stringify(a.segmentos)}`);
+  ok(letra(b.segmentos) === 'buscando la canción que perdí', 'la letra se conserva entera');
+  ok(r.acordes.join(' ') === 'Am F C G', `acordes en orden de aparición: ${r.acordes.join(' ')}`);
+}
+
+titulo('2. Acordes entre corchetes (ChordPro)');
+{
+  const r = leerCifrado('[Coro]\nLa cu[C]caracha, la cucaracha,\nya no puede cami[G7]nar');
+  const [a, b] = bloques(r);
+  ok(a.segmentos[0].acorde === null && a.segmentos[0].texto === 'La cu' && a.segmentos[1].acorde === 'C' && a.segmentos[1].texto.startsWith('caracha'), 'C cae en «-caracha»');
+  ok(b.segmentos.at(-1).acorde === 'G7' && b.segmentos.at(-1).texto === 'nar', 'G7 cae en «-nar»');
+  ok(r.partes[0].nombre === 'Coro', '«[Coro]» es una parte, no un acorde');
+}
+
+titulo('3. Partes, compases, tablatura y datos');
+{
+  const r = leerCifrado('Tom: G\nCapo en el traste 2\nAfinación: Mi La Re Sol Si Mi\n\n[Intro] G  D  Em  C\n\nCoro:\n| G | D | Em | C |\n\n[Solo]\ne|-----0---3---|\nB|---1---------|\nG|-0-----------|\n\nESTRIBILLO\nG\nOtra vez (x2)');
+  ok(r.tono === 'G' && r.capo === 2 && /Mi La/.test(r.afinacion), `tono, cejilla y afinación: ${r.tono}, ${r.capo}, ${r.afinacion}`);
+  ok(r.partes.map(p => p.nombre).join(',') === 'Intro,Coro,Solo,Estribillo', `partes: ${r.partes.map(p => p.nombre).join(', ')}`);
+  ok(r.partes[0].bloques[0].tipo === 'acordes' && r.partes[0].bloques[0].fichas.length === 4, 'los acordes detrás de «[Intro]» quedan en la intro');
+  ok(r.partes[1].bloques[0].fichas.filter(f => f.barra).length === 5, 'los compases con barras conservan las barras');
+  ok(r.partes[2].bloques[0].tipo === 'tab' && r.partes[2].bloques[0].lineas.length === 3, 'tres líneas de tablatura en un bloque');
+  ok(letra(r.partes[3].bloques[0].segmentos) === 'Otra vez (x2)', '«(x2)» queda en la letra');
+}
+
+titulo('4. Lo que no es un acorde');
+{
+  const r = leerCifrado('A la víbora de la mar\nMi corazón\nLa luna\nE');
+  const b = bloques(r);
+  ok(b.slice(0, 3).every(x => x.tipo === 'texto'), 'una línea de letra que empieza con «A» o con «Mi» no es una línea de acordes');
+  ok(b[3].tipo === 'acordes' && b[3].fichas[0].acorde === 'E', 'una línea con solo «E» sí lo es');
+  ok(acordeDeTexto('A7(9)') === 'A9' && acordeDeTexto('E7/9') === 'E9' && acordeDeTexto('F#m7(b5)') === 'F#m7b5' && acordeDeTexto('D/F#') === 'D/F#', 'formas escritas raras: A7(9), E7/9, F#m7(b5), D/F#');
+  ok(!acordeDeTexto('Hola') && !acordeDeTexto('la') && !acordeDeTexto('x2'), '«Hola», «la» y «x2» no son acordes');
+}
+
+titulo('5. Transponer, cejilla y simplificar');
+{
+  ok(mostrarAcorde('Am', 2) === 'Bm' && mostrarAcorde('C/G', 2) === 'D/A', 'subir dos semitonos: Am → Bm, C/G → D/A');
+  ok(mostrarAcorde('F', -1, { bemoles: false }) === 'E' && mostrarAcorde('A', 1, { bemoles: true }) === 'Bb', 'con sostenidos o bemoles según el tono');
+  // Formas de Am con cejilla en el 2 (suena Bm); quitar la cejilla: se pisa Bm
+  const semis = 0, capo0 = 2, capo = 0;
+  ok(mostrarAcorde('Am', semis - (capo - capo0)) === 'Bm', 'sin la cejilla del cifrado, las formas suben lo mismo que la cejilla quitada');
+  ok(['G7', 'Am7', 'Cmaj7', 'D/F#', 'Asus4', 'F#m7b5', 'Cadd9'].map(simplificar).join(' ') === 'G Am C D A F#m C', 'simplificar deja la tríada');
+}
+
+titulo('6. Canciones completas');
+{
+  const ABIERTOS = new Set(['C', 'D', 'E', 'G', 'A', 'Am', 'Em', 'Dm']);   // los ocho acordes abiertos del nivel 1
+  // Cada canción vive en canciones/<idioma>.js: slug → idioma del archivo
+  const dir = new URL('../js/contenido/canciones/', import.meta.url);
+  const enArchivo = new Map(readdirSync(dir).filter(f => f.endsWith('.js'))
+    .flatMap(f => [...readFileSync(new URL(f, dir), 'utf8').matchAll(/slug: '([^']+)'/g)].map(m => [m[1], f.slice(0, -3)])));
+  ok(readdirSync(dir).filter(f => f.endsWith('.js')).every(f => IDIOMAS[f.slice(0, -3)]), 'cada archivo de canciones/ es un idioma de IDIOMAS');
+  const slugs = new Set();
+  for (const c of CANCIONES) {
+    const r = leerCifrado(c.cifrado);
+    const sinForma = r.acordes.filter(a => { const x = leerAcorde(a); return !x || !voicings(x, 1).length; });
+    const lineas = bloques(r).filter(b => b.tipo === 'letra');
+    const largo = { 3: 6, 4: 8, 6: 6 }[c.compas];
+    const problemas = [
+      slugs.has(c.slug) && 'dirección repetida',
+      !/^[a-z0-9-]+$/.test(c.slug) && 'dirección con caracteres raros',
+      sinForma.length && `acordes sin forma: ${sinForma.join(' ')}`,
+      lineas.length < 4 && 'menos de cuatro líneas de letra',
+      r.partes.some(p => !p.nombre) && 'texto fuera de una parte con nombre',
+      c.patron && c.patron.length !== largo && `patrón de ${c.patron.length} golpes en ${c.compas}/4`,
+      !c.fuente && 'sin fuente',
+      !IDIOMAS[c.idioma] && `idioma sin nombre en IDIOMAS: ${c.idioma}`,
+      !TEMAS[c.tema] && `tema que no está en TEMAS: ${c.tema}`,
+      !enArchivo.get(c.slug) ? 'no está en js/contenido/canciones/' : enArchivo.get(c.slug) !== c.idioma && `está en canciones/${enArchivo.get(c.slug)}.js y es «${c.idioma}»`,
+      !(c.consejos?.length >= 2) && 'menos de dos consejos',
+      ![1, 2, 3, 4].includes(c.nivel) && 'sin nivel',
+      c.nivel === 1 && r.acordes.some(a => !ABIERTOS.has(a)) && `nivel 1 con acordes que no son los ocho abiertos: ${r.acordes.filter(a => !ABIERTOS.has(a)).join(' ')}`,
+      !c.tono || !leerAcorde(c.tono) ? 'sin tono' : null,
+      r.acordes[0] && c.tono && leerAcorde(r.acordes[0])?.raiz !== leerAcorde(c.tono)?.raiz && `el primer acorde (${r.acordes[0]}) no es el tono (${c.tono})`
+    ].filter(Boolean);
+    slugs.add(c.slug);
+    ok(!problemas.length, `${c.titulo}: ${r.partes.length} partes, ${lineas.length} líneas, acordes ${r.acordes.join(' ')}${problemas.length ? ' — ' + problemas.join('; ') : ''}`);
+  }
+}
+
+console.log(`\n${bien} de ${bien + mal} comprobaciones pasaron.`);
+if (mal) process.exit(1);

@@ -1,0 +1,192 @@
+# Repertorio del cancionero
+
+Lista de trabajo del agente que suma canciones completas a `canciones/<idioma>.js`. Cada vuelta toma las primeras pendientes, las escribe y las pasa a «Hechas». La regla de derechos está en `ESQUEMA.md` (Reglas de contenido): solo dominio público, letra **y** música, y la versión concreta de la letra también libre. Ante la duda, a «Descartadas» con el motivo.
+
+Los arreglos de acordes se escriben aquí desde la melodía; nunca se copian de LaCuerda, Cifra Club ni otros sitios de cifrados.
+
+## Pendientes
+
+### Español
+- Campana sobre campana — villancico tradicional andaluz (confirmar si la estrofa va en menor antes de armonizar)
+- Dime, niño, ¿de quién eres? — villancico tradicional
+- Los pastores a Belén — villancico tradicional (verificar las estrofas en un cancionero fiable antes de escribirla)
+- Riu, riu, chiu — Cancionero de Upsala (1556), anónimo
+- Fum, fum, fum — villancico tradicional catalán (versión en español tradicional)
+- Antón tiruriruriru — villancico tradicional
+- Tutaina — villancico tradicional (Colombia, novena); verificar el texto en una fuente fiable
+- Velo qué bonito — arrullo tradicional del Pacífico colombiano
+- Vamos, pastores, vamos — villancico tradicional
+- La Tarara — tradicional (España); solo estrofas anteriores a la versión de García Lorca (m. 1936)
+- Los cuatro muleros — tradicional (España); solo el texto tradicional, no el arreglo de García Lorca
+- Pimpón — confirmar autoría antes de usarla
+- Allá en la fuente — confirmar que es anónima
+- Ya se van los pastores — tradicional (España); confirmar la armonía
+- La Adelita — corrido de la Revolución; confirmar autoría (se atribuye a Antonio Gil del Río Armenta) antes de usarla
+- Ay, del chiquirritín — villancico tradicional; confirmar la armonía de la estrofa
+- Arre, borriquito — villancico tradicional; verificar las estrofas
+- Anda jaleo — tradicional (España)
+- El vito — tradicional (Andalucía)
+- Romance del conde Olinos — romance tradicional
+- La paloma — Sebastián Iradier (1809–1865), letra y música
+- La bayamesa — Céspedes y Fornaris (1851)
+- La llorona — tradicional (México); usar solo coplas anteriores a la versión de Henestrosa (1941)
+- La guaneña — bambuco tradicional (Nariño, Colombia); confirmar anonimato
+
+### Inglés
+- Michael, Row the Boat Ashore — espiritual tradicional; usar solo estrofas de *Slave Songs of the United States* (1867): las de «milk and honey» pueden venir del arreglo de los Highwaymen (1960)
+- This Little Light of Mine — confirmar (se atribuye a Harry Dixon Loes, m. 1965)
+- Old Folks at Home y My Old Kentucky Home — Stephen Foster: la letra original es de minstrel, con lenguaje racista; no se publica tal cual y las letras corregidas son recientes. No entran por ahora.
+- Molly Malone — atribuida a James Yorkston (1883)
+- Wellerman — saloma tradicional de Nueva Zelanda
+- House of the Rising Sun — tradicional (solo la letra tradicional)
+- O Christmas Tree — tradicional alemana (letra inglesa tradicional)
+- Old MacDonald Had a Farm — tradicional; la forma con «E-I-E-I-O» se publicó en 1917: confirmar que no hay autor
+- Long, Long Ago — Thomas Haynes Bayly (m. 1839); verificar las tres estrofas
+- Jeanie with the Light Brown Hair — Stephen Foster (1854); no es de minstrel; lleva F (nivel 2)
+- The Erie Canal («Low Bridge») — Thomas S. Allen (1905, m. 1919); verificar las estrofas
+
+### Portugués, francés, italiano y otros
+- Il pleut, il pleut, bergère — Fabre d'Églantine (m. 1794) y Simon; verificar todas las estrofas
+- Atirei o pau no gato — tradicional (Brasil); la letra tradicional celebra maltratar un gato: valorar si conviene
+- Asa branca — NO: Luiz Gonzaga (m. 1989). Ver descartadas.
+- Il était une bergère — tradicional (Francia); la historia incluye matar al gato: valorar
+- Cadet Rousselle — tradicional (Francia, 1792); verificar las estrofas en una fuente fiable
+- Santa Lucia — música de Teodoro Cottrau (m. 1879, publicada en 1849); versión italiana de Enrico Cossovich (m. 1911). Derechos en regla; falta un texto limpio de las estrofas 4 a 6 (Wikipedia en italiano las muestra rotas y Wikisource no la tiene)
+- Funiculì, funiculà — Peppino Turco (m. 1903) y Luigi Denza (m. 1922): derechos en regla. Falta un texto napolitano con fuente (Wikipedia en italiano lo publica sin citar fuente)
+- O sole mio — NO hasta confirmar: Capurro (m. 1920) y Di Capua (m. 1917), pero Mazzucchi reclamó coautoría (m. 1972)
+- Bella ciao — confirmar (origen discutido, primera documentación tras 1945)
+
+## Hechas
+
+Cada canción lleva un `tema` de `TEMAS` (canciones.js); al sumar una, elige el que mejor la ubica en el índice.
+
+| Canción | Fuente | Por qué es de dominio público | Tanda |
+|---|---|---|---|
+| La cucaracha | Tradicional (México) | Corrido anónimo, coplas de la Revolución | inicial |
+| De colores | Tradicional (España y América) | Canción popular anónima | inicial |
+| Las mañanitas | Tradicional (México) | Anónima, versión tradicional | inicial |
+| Noche de paz | Gruber y Mohr (1818) | Autores m. 1863 y 1848; letra en español tradicional | inicial |
+| Cumpleaños feliz | Mildred y Patty Hill | **Por revisar**: Patty Hill murió en 1946 (menos de 100 años) | inicial |
+| When the Saints Go Marching In | Espiritual tradicional | Anónimo | inicial |
+| Oh! Susanna | Stephen Foster (1848) | Foster m. 1864 | inicial |
+| Amazing Grace | John Newton (1779), «New Britain» (1835) | Newton m. 1807; melodía anónima | inicial |
+| Drunken Sailor | Saloma tradicional | Anónima, siglo XIX | inicial |
+| Los peces en el río | Villancico tradicional (España) | Anónimo, tradición oral (s. XVIII–XIX). La atribución a Muñoz y Pabón y Gomis es una confusión con «A la nanita nana» | 1 |
+| Ande, ande, ande (La marimorena) | Villancico tradicional (España) | Anónimo | 1 |
+| Arroz con leche | Tradicional | Ronda anónima | 1 |
+| La víbora de la mar | Tradicional (México) | Ronda anónima | 1 |
+| Mambrú se fue a la guerra | Tradicional (de «Malbrough», s. XVIII) | Anónima; versión española de tradición oral | 1 |
+| Estaba la pájara pinta | Tradicional | Ronda anónima | 1 |
+| La bamba | Son jarocho tradicional | Coplas tradicionales; no se usa nada propio de la versión de Ritchie Valens (1958) | 1 |
+| Hacia Belén va una burra | Villancico tradicional (España) | Anónimo | 2 |
+| Doña Blanca | Ronda tradicional (México) | Anónima | 2 |
+| Un elefante se balanceaba | Tradicional | Anónima | 2 |
+| El patio de mi casa | Ronda tradicional (España) | Anónima | 2 |
+| Tengo una muñeca vestida de azul | Tradicional | Anónima | 2 |
+| Al pasar la barca | Ronda tradicional (España) | Anónima | 2 |
+| Que llueva, que llueva | Tradicional (España) | Anónima | 2 |
+| Las golondrinas | Narciso Serradell (1862), letra de Niceto de Zamacois | Serradell m. 1910; Zamacois m. 1885 (tradujo un poema atribuido a Aben Humeya). Fuente: Wikipedia, «La golondrina» | 3 |
+| El barquito chiquitito | Tradicional (España) | Anónima | 3 |
+| Cucú, cantaba la rana | Tradicional (España) | Anónima | 3 |
+| Juguemos en el bosque | Ronda tradicional | Anónima | 3 |
+| Swing Low, Sweet Chariot | Espiritual tradicional | Wallace Willis (m. hacia 1880); difundido por los Fisk Jubilee Singers en 1871 | 3 |
+| He's Got the Whole World in His Hands | Espiritual tradicional | Anónimo; solo estrofas de tradición oral | 3 |
+| Oh My Darling, Clementine | Tradicional (EE. UU.) | Publicada en 1884 (Percy Montrose / Barker Bradford), autores del siglo XIX | 3 |
+| Aserrín, aserrán | Tradicional · versión de J. A. Silva | Rima anónima; Silva la recoge en 1894 y murió en 1896 | 4 |
+| Arrorró, mi niño | Canción de cuna tradicional | Anónima | 4 |
+| Camptown Races | Stephen Foster (1850) | Foster m. 1864 | 4 |
+| Home on the Range | Higley (1872) y Kelley | Higley m. 1911; Kelley m. 1905 | 4 |
+| Red River Valley | Tradicional (hacia 1870) | Anónima | 4 |
+| Auld Lang Syne | Robert Burns (1788), melodía tradicional | Burns m. 1796 | 4 |
+| Jingle Bells | James Lord Pierpont (1857) | Pierpont m. 1893 | 4 |
+| Los pollitos dicen | Ismael Parraguez (Chile, hacia 1907) | Parraguez m. 1917 (Wikipedia, «Ismael Parraguez»; Dartmouth Folklore Archive) | 5 |
+| Joy to the World | Isaac Watts (1719), Lowell Mason (1839) | Watts m. 1748; Mason m. 1872 | 5 |
+| We Wish You a Merry Christmas | Villancico tradicional inglés | Anónimo | 5 |
+| Down by the Riverside | Espiritual tradicional | Anónimo; publicado en 1918 | 5 |
+| Beautiful Dreamer | Stephen Foster (1864) | Foster m. 1864 | 5 |
+| Hard Times Come Again No More | Stephen Foster (1854) | Foster m. 1864 | 5 |
+| Scarborough Fair | Balada tradicional inglesa | Letra y melodía de tradición oral; no se usa nada del arreglo de Simon & Garfunkel (1966) | 6 |
+| The Water Is Wide | Tradicional (versión de Cecil Sharp, 1906) | Anónima; Sharp m. 1924 | 6 |
+| Ciranda, cirandinha | Ronda tradicional (Brasil) | Anónima | 6 |
+| Escravos de Jó | Juego de ronda tradicional (Brasil) | Anónimo | 6 |
+| Frère Jacques | Tradicional (Francia, s. XVIII) | Anónima | 6 |
+| Au clair de la lune | Tradicional (Francia, s. XVIII) | Anónima | 6 |
+| Sur le pont d'Avignon | Tradicional (Francia) | Anónima | 6 |
+| Silent Night | Gruber y Mohr (1818), versión inglesa de J. F. Young (1859) | Young m. 1885 | 7 |
+| Greensleeves | Balada tradicional inglesa (1580) | Anónima | 7 |
+| The Wild Rover | Tradicional (Irlanda y Escocia) | Anónima | 7 |
+| She'll Be Coming 'Round the Mountain | Tradicional (EE. UU.) | Anónima | 7 |
+| À la claire fontaine | Tradicional (Francia y Quebec) | Anónima | 7 |
+| Peixe vivo | Tradicional (Minas Gerais) | Anónima | 7 |
+| Marcha, soldado | Tradicional (Brasil) | Anónima | 7 |
+| Señora Santana | Canción de cuna tradicional (España y México) | Anónima | 8 |
+| Naranja dulce | Ronda tradicional (México) | Anónima | 8 |
+| Shenandoah | Saloma tradicional (EE. UU.) | Anónima | 8 |
+| O Come, All Ye Faithful | Wade (hacia 1743), versión de Oakeley (1841) | Wade m. 1786; Oakeley m. 1880 | 8 |
+| Hark! The Herald Angels Sing | Wesley (1739), Mendelssohn (1840), Cummings (1855) | Wesley m. 1788; Mendelssohn m. 1847; Cummings m. 1915 | 8 |
+| God Rest Ye Merry, Gentlemen | Villancico tradicional inglés | Anónimo | 8 |
+| La Valentina | Corrido tradicional (México) | Anónimo, de la Revolución | 9 |
+| El cocherito, leré | Canción de comba tradicional (España) | Anónima | 9 |
+| Debajo de un botón | Canción infantil tradicional | Anónima | 9 |
+| Nobody Knows the Trouble I've Seen | Espiritual tradicional (*Slave Songs of the United States*, 1867) | Anónimo | 9 |
+| Leave Her, Johnny | Saloma tradicional | Anónima | 9 |
+| Twinkle, Twinkle, Little Star | Jane Taylor (1806), melodía francesa tradicional (1761) | Taylor m. 1824; melodía anónima | 9 |
+| Teresinha de Jesus | Ronda tradicional (Brasil y Portugal) | Anónima | 9 |
+| Alouette | Tradicional (Canadá francés) | Anónima | 9 |
+| Tengo, tengo, tengo | Canción infantil tradicional | Anónima | 10 |
+| Al corro de la patata | Ronda tradicional (España) | Anónima | 10 |
+| Cinco lobitos | Canción de cuna tradicional (España) | Anónima | 10 |
+| Mi barba tiene tres pelos | Tradicional, melodía de «El carnaval de Venecia» | Anónima; la melodía es popular napolitana (Paganini la variaba en 1829) | 10 |
+| A la rueda, rueda | Ronda tradicional | Anónima | 10 |
+| London Bridge Is Falling Down | Ronda tradicional inglesa (s. XVIII) | Anónima | 10 |
+| Oh, Dear, What Can the Matter Be? | Tradicional inglesa (s. XVIII) | Anónima | 10 |
+| Row, Row, Row Your Boat | Eliphalet Oram Lyte (1881) | Lyte m. 1913 | 10 |
+| Ah ! vous dirai-je, maman | Tradicional francesa (1761) | Anónima | 10 |
+| Sol, solecito | Retahíla tradicional (España) | Anónima | 11 |
+| Ratón, que te pilla el gato | Juego de corro tradicional (España) | Anónimo | 11 |
+| Bingo | Canción infantil tradicional (Inglaterra, s. XVIII) | Anónima | 11 |
+| Yankee Doodle | Tradicional (EE. UU., s. XVIII) | Anónima | 11 |
+| O cravo brigou com a rosa | Ronda tradicional (Brasil y Portugal) | Anónima | 11 |
+| Sapo cururu | Canción de cuna tradicional (Brasil) | Anónima | 11 |
+| El señor don Gato | Romance infantil tradicional | Anónimo | 12 |
+| Home! Sweet Home! | John Howard Payne y Henry Bishop (1823) | Payne m. 1852; Bishop m. 1855 | 12 |
+| My Bonnie Lies over the Ocean | Tradicional escocesa | Anónima | 12 |
+| Down in the Valley | Tradicional (EE. UU.) | Anónima | 12 |
+| Skip to My Lou | Canción de juego tradicional (EE. UU.) | Anónima | 12 |
+| Pirulito que bate bate | Ronda tradicional (Brasil) | Anónima | 12 |
+| Une souris verte | Comptine tradicional (Francia) | Anónima | 12 |
+| A la rurru, niño | Canción de cuna tradicional (México) | Anónima | 13 |
+| When Johnny Comes Marching Home | Patrick Gilmore (1863) | Gilmore m. 1892 | 13 |
+| Mary Had a Little Lamb | Sarah Josepha Hale (1830), melodía de Lowell Mason | Hale m. 1879; Mason m. 1872 | 13 |
+| The Itsy Bitsy Spider | Tradicional (EE. UU., publicada en 1910) | Anónima | 13 |
+| Polly, Put the Kettle On | Tradicional (Inglaterra, s. XVIII) | Anónima | 13 |
+| Cai, cai, balão | Tradicional de las fiestas juninas (Brasil) | Anónima | 13 |
+| Capelinha de melão | Tradicional de las fiestas juninas (Brasil) | Anónima | 13 |
+| Boi da cara preta | Canción de cuna tradicional (Brasil) | Anónima | 13 |
+| Meunier, tu dors | Tradicional (Francia) | Anónima | 13 |
+| Promenons-nous dans les bois | Juego de corro tradicional (Francia) | Anónimo | 13 |
+
+## Descartadas
+
+| Canción | Motivo |
+|---|---|
+| Kookaburra Sits in the Old Gum Tree | Marion Sinclair (1932, m. 1988): protegida |
+| Mi burrito sabanero | Hugo Blanco (m. 2015) |
+| Cielito lindo | Quirino Mendoza y Cortés (m. 1957) |
+| Guantanamera | Joseíto Fernández (m. 1979) |
+| Danny Boy | Letra de Frederic Weatherly (m. 1929) |
+| A la nanita nana | Juan Francisco Muñoz y Pabón (m. 1920) y José Ramón Gomis (m. 1939), 1904 |
+| El tamborilero | Katherine K. Davis (1941); versión en español moderna |
+| Allá en el rancho grande | Silvano Ramos y Emilio Uranga (1927) |
+| Estrellita | Manuel M. Ponce (m. 1948) |
+| El cóndor pasa | Daniel Alomía Robles (m. 1942) |
+| Alma llanera | Pedro Elías Gutiérrez (m. 1954) y Rafael Bolívar Coronado |
+| Bunde tolimense | Alberto Castilla (m. 1937) |
+| Pueblito viejo | José A. Morales (m. 1978) |
+| Se va el caimán | José María Peñaranda (m. 2006) |
+| Asa branca | Luiz Gonzaga y Humberto Teixeira (1947) |
+| Clavelitos | Joaquín «Quinito» Valverde (1909); autoría de la letra sin confirmar: ante la duda, fuera |
+| Himno de la alegría (letra en español) | La letra cantada es de 1970 (Miguel Ríos / Waldo de los Ríos) |
+| Asturias, patria querida | Wikipedia atribuye la letra a Ignacio Piñeiro (m. 1969); la ley de 1984 la llama «popular». Ante la duda, fuera |
+| Go Tell It on the Mountain | Las estrofas se atribuyen a Frederick J. Work (m. 1942); John W. Work Jr. la publicó en 1907. Ante la duda, fuera |
+| Kumbaya | Marvin Frey (m. 1992) reclamó la autoría en 1936; origen discutido. Ante la duda, fuera |

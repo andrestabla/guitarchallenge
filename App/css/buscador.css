@@ -318,3 +318,88 @@
 .can-ext:hover { background: var(--acento); border-color: var(--acento); color: var(--acento-tinta); }
 .can-ext:hover span { color: inherit !important; }
 @media (max-width: 760px) { .can-ext-lista { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Cancionero: guía de una canción completa (cif-*) ---------- */
+.cif-barra-herr { position: sticky; top: 64px; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 12px 16px; border-radius: 6px;
+  background: var(--superficie); border: 1.5px solid var(--tinta); box-shadow: 0 6px 18px -14px rgba(0, 0, 0, .5); }
+.cif-grupo { display: inline-flex; align-items: center; gap: 8px; }
+.cif-etiqueta { font-weight: 700; font-size: 14px; }
+.cif-valor { min-width: 9.5em; text-align: center; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.cif-valor.corto { min-width: 4.2em; }
+.cif-capo.campo { width: auto; min-height: 40px; padding-block: 0; }
+.cif-alterna[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); }
+.cif-desplazar.btn { min-height: 40px; }
+.cif-sugerencia { margin-top: 10px; min-height: 1.4em; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--tinta-2); }
+.cif-sugerencia:empty { display: none; }
+.cif-rejilla { margin-top: 22px; }
+.cif-estructura { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cif-ir { min-height: 34px; padding: 0 12px; border-radius: 4px; border: 1.5px solid var(--linea-2); background: var(--superficie); color: inherit; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.cif-ir:hover { border-color: var(--acento); color: var(--acento); }
+
+.cif-hoja { --cif-tam: 1; font-size: calc(19px * var(--cif-tam)); line-height: 1.5; }
+.cif-parte { margin-bottom: 1.4em; scroll-margin-top: 150px; }
+.cif-parte-nombre { margin-bottom: .45em; font-size: .78em; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: var(--acento); }
+.cif-linea { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cif-linea.con-acordes { padding-top: 1.15em; line-height: 2.5; }
+.cif-anc { position: relative; display: inline-block; white-space: pre; line-height: 1.5; }
+.cif-anc > .cif-acorde { position: absolute; left: -.12em; bottom: 100%; }
+.cif-acorde { padding: 0 .12em; border: 0; border-radius: 3px; background: none; color: var(--acento); cursor: pointer; white-space: nowrap;
+  font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: .92em; line-height: 1.2; letter-spacing: -.01em; }
+.cif-acorde:hover, .cif-acorde:focus-visible { background: var(--acento); color: var(--acento-tinta); }
+.cif-solo-acordes { margin: .2em 0 .5em; display: flex; flex-wrap: wrap; align-items: center; gap: .3em .9em; }
+.cif-solo-acordes .cif-acorde { font-size: 1.05em; }
+.cif-barra { color: var(--tinta-3); font-weight: 400; }
+.cif-nota { font-size: .8em; color: var(--tinta-2); font-weight: 700; }
+.cif-texto { margin: 0; white-space: pre-wrap; }
+.cif-espacio { height: .8em; }
+.cif-tab { margin: .3em 0 .8em; padding: 12px 14px; border-radius: 6px; background: var(--fondo-2); font-family: var(--mono); font-size: .72em; line-height: 1.45; overflow-x: auto; }
+.cif-fin { margin-top: 10px; padding-top: 14px; border-top: 5px double var(--tinta); font-weight: 700; color: var(--tinta-2); }
+.cif-aviso { padding: 14px 16px; border-radius: 6px; background: var(--campo); color: var(--campo-tinta); font-weight: 600; }
+.cif-lado { position: sticky; top: 150px; max-height: calc(100dvh - 170px); overflow-y: auto; }
+.can-diag.marcado .can-diag-boton { border-color: var(--acento); background: var(--fondo-2); }
+.cif-ritmo { margin-top: 6px; font-weight: 700; }
+.cif-lado .btn { margin-top: 12px; }
+.cif-consejos { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 8px; font-size: 15px; }
+.cif-flotante { display: none; }
+
+/* Índice: canciones con letra y mis cifrados */
+.can-tarjeta-letra { font-size: 14px; font-weight: 700; color: var(--acento); }
+.cif-cab-acciones { margin-top: 18px; align-items: center; gap: 12px 18px; }
+.cif-cab-acciones .bus-al-cancionero { margin: 0; flex: 1 1 320px; }
+.cif-mios { margin: 26px 0 0; padding: 20px 22px; border-radius: 6px; border: 1.5px dashed var(--linea-2); display: grid; gap: 4px; }
+.cif-mios-titulo { font-size: 22px; letter-spacing: -.02em; }
+.cif-mios-lista { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cif-mio { display: grid; padding: 10px 14px; border-radius: 6px; border: 1.5px solid var(--tinta); text-decoration: none; color: var(--tinta); background: var(--superficie); }
+.cif-mio:hover { border-color: var(--acento); }
+.cif-mio span { font-size: 13px; color: var(--tinta-2); }
+
+/* Pegar un cifrado */
+.cif-form { display: grid; gap: 16px; max-width: 900px; }
+.cif-form label { display: grid; gap: 6px; font-weight: 700; }
+.cif-form-fila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cif-pegado.campo { min-height: 360px; font-family: var(--mono); font-size: 14px; line-height: 1.45; white-space: pre; overflow-wrap: normal; overflow-x: auto; resize: vertical; }
+.cif-aviso-form { min-height: 1.4em; font-weight: 700; color: var(--acento); }
+.cif-privado { max-width: 70ch; }
+
+@media (max-width: 980px) {
+  .cif-lado { position: static; max-height: none; overflow: visible; }
+}
+@media (max-width: 760px) {
+  .cif-barra-herr { position: static; gap: 10px 14px; padding: 12px; }
+  .cif-valor { min-width: 7.5em; }
+  .cif-hoja { font-size: calc(17px * var(--cif-tam)); }
+  .cif-flotante.btn { display: inline-flex; position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30; min-height: 52px; padding: 0 22px; box-shadow: 0 8px 22px -10px rgba(0, 0, 0, .6); }
+  .cif-form-fila { grid-template-columns: minmax(0, 1fr); }
+  .cif-parte { scroll-margin-top: 80px; }
+}
+@media print {
+  .barra, .cif-barra-herr, .cif-sugerencia, .cif-estructura, .cif-flotante, .can-cab-acciones, .can-volver, .cif-lado { display: none !important; }
+  .can-rejilla { grid-template-columns: 1fr !important; }
+}
+.cif-mas > summary { display: none; }
+.cif-mas-grupos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+@media (max-width: 760px) {
+  .cif-mas { flex-basis: 100%; }
+  .cif-mas > summary { display: list-item; cursor: pointer; font-weight: 700; font-size: 14px; color: var(--tinta-2); }
+  .cif-mas-grupos { gap: 10px 14px; margin-top: 10px; }
+}

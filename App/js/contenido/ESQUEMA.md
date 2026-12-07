@@ -108,8 +108,25 @@ En `saber` y `oido`, un ítem con `toca` (en lugar de `op` y `ok`) se responde e
 - Cada lección enseña una sola cosa nueva y su reto valida exactamente eso. La dificultad sube de forma gradual.
 - Los retos tienen que ser comprobables por el micrófono con el comprobador elegido. **Prioridad: que se resuelvan tocando.** Si lo que se enseña suena (una nota, una cuerda, un acorde, un cambio), el reto lo pide en la guitarra: un comprobador que toca, `ubicar`, o ítems con `toca` en `saber` y `oido`. La opción múltiple queda para lo que no se oye (postura, cuidado de la guitarra, nombres y cifrado, qué dedo pisa). `validar-contenido.mjs` cuenta por nivel cuántos retos se resuelven tocando.
 - Velocidades realistas para cada nivel: Bronce 50 a 70 ppm, Plata 60 a 90, Oro 70 a 110, Platino libre.
-- **Repertorio**: solo melodías y canciones de dominio público (tradicionales, clásicos de compositores fallecidos hace más de 100 años) o ejercicios originales escritos para el curso. Se anota `fuente` ('Tradicional', 'Beethoven (1824)', 'Original Guitar Challenge'). **Nunca letras de canciones** ni canciones protegidas. Las progresiones de acordes genéricas (I–V–vi–IV, blues) son libres.
+- **Repertorio**: solo melodías y canciones de dominio público (tradicionales, clásicos de compositores fallecidos hace más de 100 años) o ejercicios originales escritos para el curso. Se anota `fuente` ('Tradicional', 'Beethoven (1824)', 'Original Guitar Challenge'). **Letras, solo de canciones de dominio público** (tradicionales o de autores fallecidos hace más de 100 años, con la versión de la letra también libre) y solo en `js/contenido/canciones.js`. Nunca letras ni cifrados de canciones protegidas: para esas, el estudiante pega su propio cifrado en el cancionero y se queda en su navegador. Las progresiones de acordes genéricas (I–V–vi–IV, blues) son libres.
 - El video de cada lección: 2 a 6 minutos, un tema puntual, 3 a 5 puntos que el video muestra. `url: null` hasta que se publique.
+
+## Canciones completas del cancionero
+
+`js/contenido/canciones.js` exporta `CANCIONES`, `IDIOMAS` y `TEMAS`: canciones de dominio público con letra y acordes de principio a fin, que el cancionero muestra como guía (`#/cancionero/<slug>`). No son lecciones ni tienen reto; si el título coincide con una pieza del curso, la guía enlaza al reto de esa lección.
+
+Cada canción vive en el archivo de su idioma, `js/contenido/canciones/<idioma>.js` (`es.js`, `en.js`…), y `canciones.js` las reúne. Para un idioma nuevo: crea su archivo, impórtalo en `canciones.js` y agrega su nombre a `IDIOMAS`; el índice muestra un botón por cada idioma que tenga canciones. La lista de candidatas, las hechas y las descartadas (con el motivo de derechos) está en `js/contenido/REPERTORIO.md`.
+
+| Campo | Qué es |
+|---|---|
+| `slug` | Dirección, en minúsculas y con guiones. Única. |
+| `titulo`, `fuente`, `idioma`, `tema`, `nivel` | `fuente`: 'Tradicional (México)', 'Stephen Foster (1850)'…, con autor y año cuando se conocen. `idioma`: código de `IDIOMAS` ('es', 'en'…), el mismo del archivo donde está. `tema`: una clave de `TEMAS` ('infantil', 'navidad', 'fiesta', 'espiritual', 'mar', 'folclor'); el índice filtra por tema y el buscador encuentra su nombre. `nivel`: el nivel del curso cuyos acordes alcanzan; nivel 1 solo usa los ocho abiertos (C, D, E, G, A, Am, Em, Dm). |
+| `tono`, `capo` | Tono en que está escrita y cejilla (0 si no lleva). Los acordes del cifrado son las formas que se pisan con esa cejilla. |
+| `compas`, `bpm`, `patron`, `ritmo?` | Como en el comprobador `cancion`: `patron` tiene 6 golpes en 3/4 y 8 en 4/4 (`D`, `U`, `B`, `R`, `_`). `ritmo` es una frase sobre cómo se siente. |
+| `consejos` | Lista de frases cortas: el cambio difícil, dónde respirar, qué simplificar. |
+| `cifrado` | El texto de la canción con los acordes entre corchetes (ChordPro: `La cu[C]caracha`), las partes entre corchetes en su propia línea (`[Coro]`, `[Estrofa 1]`) y las líneas de solo acordes como `\| G \| D7 \|`. Lo lee `js/dsp/cifrado.js`, el mismo lector de los cifrados pegados, que también entiende el formato de acordes encima de la letra. |
+
+`node pruebas/probar-cifrado.mjs` comprueba que cada canción tiene partes con nombre, al menos cuatro líneas de letra, acordes con forma en el buscador, el patrón del largo del compás, el primer acorde en el tono, al menos dos consejos, un nivel cuyos acordes alcanzan (nivel 1: solo los ocho abiertos) y un idioma de `IDIOMAS` que coincide con su archivo y un tema de `TEMAS`.
 
 ## Edición desde el panel
 
