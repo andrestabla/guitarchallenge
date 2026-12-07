@@ -3,14 +3,17 @@
 // Herramientas: transponer, cejilla (con sugerencia), simplificar, tamaño de letra, desplazamiento automático,
 // metrónomo, partes de la canción, diagramas que suenan al tocarlos, el ritmo animado (la animación de las lecciones,
 // js/ui/animacion.js) y el video de la canción (js/ui/video.js), que no carga nada externo hasta que se toca.
+// «Tocar conmigo» abre el acompañante flotante (js/ui/acompanante.js), que toca la canción entera y marca lo que suena:
+// cada línea lleva data-pb="parte-bloque" y cada acorde data-seg para que el acompañante los encuentre.
 // «Mis cifrados» se guardan solo en este navegador (localStorage): no se publican ni se envían.
 import { h, vaciar, diagramaAcorde, botonSonido } from './piezas.js';
 import { ACORDES } from '../dsp/notas.js';
 import { leerAcorde, voicings, transponer, clavesDe, notasDeForma } from '../dsp/voicings.js';
-import { leerCifrado, mostrarAcorde, conBemoles } from '../dsp/cifrado.js';
+import { leerCifrado, mostrarAcorde, conBemoles, compasesDeHoja, compasesPorLineaDe } from '../dsp/cifrado.js';
 import { metronomo, reproducir } from './reproductor.js';
 import { animacion, animacionDeRitmo } from './animacion.js';
 import { videoCancion, leerVideo } from './video.js';
+import { acompanante } from './acompanante.js';
 import { rutaAcorde, bonito } from './buscador.js';
 
 const compasTxt = c => (c === 6 ? '6/8' : `${c}/4`);
@@ -67,6 +70,8 @@ export function paginaGuia(ctx, d) {
   let semis = 0, capo = capo0, simple = false, tam = pref.tam, vel = pref.vel;
   let desplazando = false, raf = 0, ultimoT = 0, resto = 0, metro = null, ritmoDemo = null;
   const limpiar = [];
+  let acomp = null, vista = null;
+  const botonAcomp = clase => h('button.btn.primario' + clase, { type: 'button', onclick: () => acomp?.abrir(0) }, 'Tocar conmigo');
 
   // Acorde que se ve: la forma que se pisa con la cejilla puesta. Acorde que suena: la forma más la cejilla
   const desplaz = () => semis - (capo - capo0);
@@ -90,20 +95,20 @@ export function paginaGuia(ctx, d) {
   // ----- Hoja -----
   const hojaEl = h('div.cif-hoja', { style: `--cif-tam:${tam}` });
   const partesEls = [];
-  function botonAcorde(sim) {
+  function botonAcorde(sim, seg) {
     const f = forma(sim), a = leerAcorde(f);
-    return h('button.cif-acorde', { type: 'button', 'data-acorde': f, 'aria-label': `Acorde ${a?.es || f}${s ? ', tócalo para oírlo' : ''}`, onclick: () => oirAcorde(f) }, bonito(f));
+    return h('button.cif-acorde', { type: 'button', 'data-acorde': f, 'data-seg': seg, 'aria-label': `Acorde ${a?.es || f}${s ? ', tócalo para oírlo' : ''}`, onclick: () => oirAcorde(f) }, bonito(f));
   }
-  function linea(b) {
-    const p = h('p.cif-linea' + (b.segmentos.some(x => x.acorde) ? '.con-acordes' : ''));
-    for (const sg of b.segmentos) {
+  function linea(b, pb) {
+    const p = h('p.cif-linea' + (b.segmentos.some(x => x.acorde) ? '.con-acordes' : ''), { 'data-pb': pb });
+    for (const [i, sg] of b.segmentos.entries()) {
       if (!sg.acorde) { p.append(sg.texto); continue; }
       const f = forma(sg.acorde);
       // Bajo el acorde va la primera palabra (o el espacio sobre el que cae); el resto sigue como texto normal
       const m = /^(\s+|\S*)/.exec(sg.texto)[0], resto = sg.texto.slice(m.length);
       // Si el texto bajo el acorde es más corto que el acorde, se abre espacio para que no se pisen
       const corto = sg.texto.length <= f.length + 1;
-      p.append(h('span.cif-anc', corto ? { style: `min-width:calc(${f.length}ch + .9em)` } : null, botonAcorde(sg.acorde), m || ' '), resto);
+      p.append(h('span.cif-anc', corto ? { style: `min-width:calc(${f.length}ch + .9em)` } : null, botonAcorde(sg.acorde, i), m || ' '), resto);
     }
     return p;
   }
@@ -111,11 +116,12 @@ export function paginaGuia(ctx, d) {
     vaciar(hojaEl); partesEls.length = 0;
     hoja.partes.forEach((pt, k) => {
       const sec = h('section.cif-parte', { 'aria-label': pt.nombre || `Parte ${k + 1}` }, pt.nombre ? h('h3.cif-parte-nombre', pt.nombre) : null);
-      for (const b of pt.bloques) {
-        if (b.tipo === 'letra') sec.append(linea(b));
-        else if (b.tipo === 'acordes') sec.append(h('p.cif-solo-acordes', b.fichas.map(f => f.acorde ? botonAcorde(f.acorde) : f.barra ? h('span.cif-barra', { 'aria-hidden': 'true' }, '|') : h('span.cif-nota', f.texto))));
+      for (const [j, b] of pt.bloques.entries()) {
+        const pb = `${k}-${j}`;   // lo usa el acompañante para marcar lo que suena
+        if (b.tipo === 'letra') sec.append(linea(b, pb));
+        else if (b.tipo === 'acordes') sec.append(h('p.cif-solo-acordes', { 'data-pb': pb }, b.fichas.map((f, i) => f.acorde ? botonAcorde(f.acorde, i) : f.barra ? h('span.cif-barra', { 'aria-hidden': 'true' }, '|') : h('span.cif-nota', f.texto))));
         else if (b.tipo === 'tab') sec.append(h('pre.cif-tab', { tabindex: 0, 'aria-label': 'Tablatura' }, b.lineas.join('\n')));
-        else if (b.tipo === 'texto') sec.append(h('p.cif-texto', b.texto));
+        else if (b.tipo === 'texto') sec.append(h('p.cif-texto', { 'data-pb': pb }, b.texto));
         else sec.append(h('div.cif-espacio', { 'aria-hidden': 'true' }));
       }
       partesEls.push(sec); hojaEl.append(sec);
@@ -126,7 +132,7 @@ export function paginaGuia(ctx, d) {
   const estructura = h('ol.cif-estructura', { 'aria-label': 'Partes de la canción' });
   function pintarEstructura() {
     vaciar(estructura);
-    hoja.partes.forEach((pt, k) => { if (pt.nombre) estructura.append(h('li', h('button.cif-ir', { type: 'button', onclick: () => partesEls[k]?.scrollIntoView({ block: 'start', behavior: 'smooth' }) }, pt.nombre))); });
+    hoja.partes.forEach((pt, k) => { if (pt.nombre) estructura.append(h('li', h('button.cif-ir', { type: 'button', onclick: () => (acomp?.activo() ? acomp.irAParte(k) : partesEls[k]?.scrollIntoView({ block: 'start', behavior: 'smooth' })) }, pt.nombre))); });
     estructura.hidden = !estructura.children.length;
   }
 
@@ -182,7 +188,7 @@ export function paginaGuia(ctx, d) {
   }
   const btnMenos = h('button.btn.mini.can-paso', { type: 'button', 'aria-label': 'Bajar un semitono', onclick: () => { semis--; repintar(); } }, '−');
   const btnMas = h('button.btn.mini.can-paso', { type: 'button', 'aria-label': 'Subir un semitono', onclick: () => { semis++; repintar(); } }, '+');
-  function repintar() { memoForma.clear(); pintarHerramientas(); pintarHoja(); pintarDiagramas(); pintarRitmo(); }
+  function repintar() { memoForma.clear(); pintarHerramientas(); pintarHoja(); pintarDiagramas(); pintarRitmo(); acomp?.refrescar(); }
 
   // Tamaño de la letra
   const cambiarTam = d => { tam = Math.max(0.8, Math.min(1.8, Math.round((tam + d) * 10) / 10)); hojaEl.style.setProperty('--cif-tam', tam); guardarPref({ tam, vel }); };
@@ -237,6 +243,7 @@ export function paginaGuia(ctx, d) {
     h('div.cif-grupo', h('span.cif-etiqueta', 'Tono'), btnMenos, tonoTxt, btnMas),
     h('label.cif-grupo', h('span.cif-etiqueta', 'Cejilla'), capoSel),
     h('div.cif-grupo', btnSimple),
+    h('div.cif-grupo', botonAcomp('.mini')),
     mas);
   // En el teléfono, lo que no se usa a cada rato queda plegado
   mas.append(h('div.cif-mas-grupos',
@@ -272,6 +279,20 @@ export function paginaGuia(ctx, d) {
     if (spec) { anim = animacion(spec); ritmoCaja.append(anim.el); }
   }
   limpiar.push(() => anim?.parar());
+
+  // ----- Tocar conmigo: el acompañante flotante, que toca la canción entera parte por parte -----
+  const patronAcomp = d.patron || (compas === 3 ? 'D_DUDU' : 'D_DU_UDU');
+  acomp = acompanante({
+    s, hojaEl, compas, patron: patronAcomp,
+    compases: compasesDeHoja(hoja, { porLinea: compasesPorLineaDe(compas, d.compasesPorLinea) }),
+    partes: hoja.partes.map(pt => pt.nombre),
+    bpm: () => bpm, cambiarBpm,
+    forma, nombre: bonito, clave: claveDe,
+    notas: f => { const v = dibujoDe(f); return v ? notasDeForma(v).map(n => ({ ...n, midi: n.midi + capo })) : []; },
+    alAbrir: () => { pararDesplazar(); pararMetro(); try { ritmoDemo?.parar(); } catch {} vista?.classList.add('con-acomp'); },
+    alCerrar: () => vista?.classList.remove('con-acomp')
+  });
+  limpiar.push(() => acomp.desmontar());
 
   // ----- Armado -----
   pintarHerramientas(); pintarHoja(); pintarEstructura(); pintarDiagramas(); pintarRitmo();
@@ -318,7 +339,8 @@ export function paginaGuia(ctx, d) {
         h('div.can-principal',
           video ? ranuraArriba : null,
           d.patron ? h('section.cif-ritmo-bloque', { 'aria-labelledby': 'cif-ritmo-t' },
-            h('div.cif-ritmo-cab', h('h2.can-h2', { id: 'cif-ritmo-t' }, 'Ritmo'), s ? botonSonido('Oír el ritmo', oirRitmo) : null),
+            h('div.cif-ritmo-cab', h('h2.can-h2', { id: 'cif-ritmo-t' }, 'Ritmo'), h('div.fila', s ? botonSonido('Oír el ritmo', oirRitmo) : null, botonAcomp('.mini'))),
+            h('p.nota.cif-acomp-nota', '«Tocar conmigo» abre un acompañante flotante: toca la canción entera, parte por parte, marca la línea y el acorde que van y lleva la página.'),
             d.ritmo ? h('p.cif-ritmo', d.ritmo) : null,
             ritmoCaja,
             h('ul.can-leyenda', LEYENDA.filter(([letra]) => d.patron.includes(letra)).map(([, sim, t]) => h('li', h('b', sim), ' ', t)))) : null,
@@ -329,7 +351,8 @@ export function paginaGuia(ctx, d) {
         lado),
       btnFlotante));
 
-  return { el: h('div.bus-vista.can-vista.cif-vista', cabecera, cuerpo), desmontar: () => limpiar.forEach(f => { try { f(); } catch {} }) };
+  vista = h('div.bus-vista.can-vista.cif-vista', cabecera, cuerpo, acomp.el);
+  return { el: vista, desmontar: () => limpiar.forEach(f => { try { f(); } catch {} }) };
 }
 
 // ---------- Pegar un cifrado ----------

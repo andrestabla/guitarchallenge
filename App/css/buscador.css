@@ -427,3 +427,36 @@
 .vid-texto span { font-size: .85rem; opacity: .8; }
 .vid-cancion figcaption { margin-top: 8px; font-size: .85rem; }
 @media (prefers-reduced-motion: reduce) { .vid-play { transition: none; } }
+
+/* Tocar conmigo: el acompañante flotante y lo que va sonando en la letra */
+.acomp { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: min(430px, calc(100vw - 24px)); max-height: calc(100dvh - 100px); overflow-y: auto;
+  background: var(--superficie); color: var(--tinta); border: 1.5px solid var(--linea-2); border-radius: 10px; box-shadow: 0 12px 32px rgb(0 0 0 / .18); padding: 12px 14px; }
+.acomp[hidden] { display: none; }
+.acomp-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.acomp-donde { display: grid; gap: 2px; min-width: 0; }
+.acomp-parte { font-family: var(--display); font-size: 1.05rem; }
+.acomp-acordes { display: flex; align-items: baseline; gap: 10px; }
+.acomp-acorde { font-family: var(--display); font-size: 1.7rem; color: var(--acento); line-height: 1.1; }
+.acomp-sigue { color: var(--tinta-3); font-weight: 600; }
+.acomp-estado { font-size: .85rem; color: var(--tinta-2); min-height: 1.2em; }
+.acomp-cerrar { border: 0; background: none; color: var(--tinta-2); font-size: 1.1rem; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; flex: none; }
+.acomp-cerrar:hover, .acomp-cerrar:focus-visible { background: var(--fondo-2); color: var(--tinta); }
+.acomp-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px; }
+.acomp-tempo { display: inline-flex; align-items: center; gap: 6px; }
+.acomp-bpm { font-size: .85rem; min-width: 5.2em; text-align: center; }
+.acomp-cuerpo .animacion { margin: 8px 0 0; }
+.acomp.plegado .acomp-cuerpo { display: none; }
+.acomp-ver[aria-expanded="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); }
+.con-acomp .cif-flotante { display: none !important; }
+.con-acomp .cif-hoja { padding-bottom: 45vh; }
+.cif-sonando { background: color-mix(in srgb, var(--acento) 12%, transparent); box-shadow: -6px 0 0 color-mix(in srgb, var(--acento) 12%, transparent), 6px 0 0 color-mix(in srgb, var(--acento) 12%, transparent); border-radius: 4px; }
+.cif-acorde.cif-acorde-sonando { background: var(--acento); color: var(--acento-tinta); border-radius: 4px; }
+.cif-acomp-nota { margin: 4px 0 10px; font-size: .9rem; }
+@media (max-width: 760px) {
+  .acomp { right: 8px; left: 8px; bottom: 8px; width: auto; max-height: 60dvh; padding: 8px 12px; }
+  .acomp-acorde { font-size: 1.4rem; }
+  .acomp-controles { gap: 6px; margin-top: 6px; }
+  .acomp-controles .btn.mini { padding: 0 10px; }
+  .acomp-bpm { min-width: 4.4em; }
+}
+@media print { .acomp { display: none !important; } }

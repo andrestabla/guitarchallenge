@@ -29,7 +29,7 @@ when the [A]saints go [E]marching [A]in.`
   },
   {
     slug: 'oh-susanna', titulo: 'Oh! Susanna', fuente: 'Stephen Foster (1848)', idioma: 'en', tema: 'folclor', nivel: 1,
-    tono: 'G', capo: 0, compas: 4, bpm: 66, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo por compás',
+    tono: 'G', capo: 0, compas: 4, bpm: 66, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo por compás',
     consejos: ['G, C y D: los tres acordes del círculo en Sol.', 'En el coro, C llega con «Su-»: cámbialo justo al cantar esa sílaba.'],
     cifrado: `[Estrofa 1]
 I [G]come from Alabama with a [D]banjo on my [G]knee,
@@ -75,7 +75,7 @@ and [G]grace will [D]lead me [G]home.`
   },
   {
     slug: 'drunken-sailor', titulo: 'Drunken Sailor', fuente: 'Tradicional (saloma marinera, siglo XIX)', idioma: 'en', tema: 'mar', nivel: 1,
-    tono: 'Dm', capo: 0, compas: 4, bpm: 64, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, con fuerza',
+    tono: 'Dm', capo: 0, compas: 4, bpm: 64, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, con fuerza',
     consejos: ['Solo dos acordes: Dm y C. El reto es no perder el pulso al cantar.', 'Marca fuerte el primer golpe de cada compás, como un remo.'],
     cifrado: `[Estrofa 1]
 [Dm]What will we do with a drunken sailor?
@@ -477,7 +477,7 @@ and [D]wonders, [G]wonders [D]of [A7]his [D]love.`
   },
   {
     slug: 'we-wish-you-a-merry-christmas', titulo: 'We Wish You a Merry Christmas', fuente: 'Villancico tradicional (Inglaterra, Oeste del país)', idioma: 'en', tema: 'navidad', nivel: 2,
-    tono: 'G', capo: 0, compas: 3, bpm: 108, patron: 'D_DUDU', ritmo: 'Vals rápido y alegre',
+    tono: 'G', capo: 0, compas: 3, bpm: 108, compasesPorLinea: 2, patron: 'D_DUDU', ritmo: 'Vals rápido y alegre',
     consejos: ['G, C, A7, D7, B7 y Em: la frase sube de acorde en acorde y cierra en G.', 'B7 → Em es el cambio nuevo: el dedo 2 de B7 se queda casi donde está para Em.', 'Si un acorde no te sale aún, toca solo el bajo de esa cuerda y sigue.'],
     cifrado: `[Coro]
 We [G]wish you a merry [C]Christmas,
@@ -563,7 +563,7 @@ I ain't gonna [C]study war no more,
   },
   {
     slug: 'beautiful-dreamer', titulo: 'Beautiful Dreamer', fuente: 'Stephen Foster (1864)', idioma: 'en', tema: 'folclor', nivel: 2,
-    tono: 'C', capo: 0, compas: 3, bpm: 72, patron: 'B_R_R_', ritmo: 'Serenata lenta, mecida',
+    tono: 'C', capo: 0, compas: 3, bpm: 72, compasesPorLinea: 2, patron: 'B_R_R_', ritmo: 'Serenata lenta, mecida',
     consejos: ['C, Am, Dm, G7, D7, G, C7 y F: la canción más rica en acordes de esta tanda.', 'Dm → G7 → C se repite en las dos primeras frases: apréndelo como un solo movimiento.', 'F puede ser la forma pequeña de cuatro cuerdas. C7 en «gone» prepara a F.'],
     cifrado: `[Estrofa 1]
 Beautiful [C]dreamer, wake unto [Am]me,
@@ -1281,7 +1281,7 @@ and [D]Bingo was his [G]name-o.`
   },
   {
     slug: 'yankee-doodle', titulo: 'Yankee Doodle', fuente: 'Canción tradicional (EE. UU., siglo XVIII)', idioma: 'en', tema: 'folclor', nivel: 2,
-    tono: 'G', capo: 0, compas: 4, bpm: 112, patron: 'D_D_D_D_', ritmo: 'Marcha alegre, un golpe por paso',
+    tono: 'G', capo: 0, compas: 4, bpm: 112, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Marcha alegre, un golpe por paso',
     consejos: ['G y D7 en las estrofas; el coro empieza en C.', 'Nació como burla de los soldados ingleses a los colonos, y los colonos la adoptaron como himno propio.', '«Macaroni» era la palabra de la época para alguien a la moda: el chiste es que una pluma no lo vuelve elegante.'],
     cifrado: `[Estrofa 1]
 [G]Yankee Doodle went to town,
@@ -1431,7 +1431,7 @@ so I can see him as he rides [G]by.`
   },
   {
     slug: 'skip-to-my-lou', titulo: 'Skip to My Lou', fuente: 'Canción de juego tradicional (EE. UU., siglo XIX)', idioma: 'en', tema: 'infantil', nivel: 2,
-    tono: 'G', capo: 0, compas: 4, bpm: 116, patron: 'D_DUD_DU', ritmo: 'Rápida, para bailar en pareja',
+    tono: 'G', capo: 0, compas: 4, bpm: 116, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Rápida, para bailar en pareja',
     consejos: ['G y D7, un acorde por verso.', 'Era un juego de baile: en «lost my partner» cada quien busca nueva pareja.', 'Inventa estrofas: la regla es que rimen con «Lou».'],
     cifrado: `[Coro]
 [G]Lou, Lou, skip to my Lou,
@@ -1489,7 +1489,7 @@ so I can see him as he rides [G]by.`
   },
   {
     slug: 'when-johnny-comes-marching-home', titulo: 'When Johnny Comes Marching Home', fuente: 'Patrick Gilmore (1863)', idioma: 'en', tema: 'folclor', nivel: 2,
-    tono: 'Em', capo: 0, compas: 6, bpm: 104, patron: 'D__D__', ritmo: 'En seis, como una marcha',
+    tono: 'Em', capo: 0, compas: 6, bpm: 104, compasesPorLinea: 4, patron: 'D__D__', ritmo: 'En seis, como una marcha',
     consejos: ['Em, G, D y B7. B7 prepara la vuelta a Em al final de cada estrofa.', 'Está en 6/8: dos pasos de marcha por compás, con acento en el uno y en el cuatro.', 'Los «hurrah!» se cantan cortos y fuertes, como un grito de bienvenida.'],
     cifrado: `[Estrofa 1]
 When [Em]Johnny comes marching home again, hur[G]rah! Hur[G]rah!

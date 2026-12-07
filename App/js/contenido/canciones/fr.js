@@ -58,7 +58,7 @@ sur eux [G]se fer[C]ma.`
   },
   {
     slug: 'sur-le-pont-d-avignon', titulo: 'Sur le pont d’Avignon', fuente: 'Tradicional (Francia, siglo XV en adelante)', idioma: 'fr', tema: 'infantil', nivel: 2,
-    tono: 'C', capo: 0, compas: 4, bpm: 104, patron: 'D_DUD_DU', ritmo: 'Ronda bailable, en dos',
+    tono: 'C', capo: 0, compas: 4, bpm: 104, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Ronda bailable, en dos',
     consejos: ['C y G7. G7 cae en «-gnon» y en cada «danse» impar.', 'En «font comme ça» los niños imitan un gesto: para el rasgueo y deja que se vea.', 'Inventa estrofas: «les guitaristes font comme ça».'],
     cifrado: `[Coro]
 Sur le [C]pont d'Avi[G7]gnon,
@@ -98,7 +98,7 @@ l'on y [G7]danse tous en [C]rond.`
   },
   {
     slug: 'a-la-claire-fontaine', titulo: 'À la claire fontaine', fuente: 'Tradicional (Francia y Quebec, siglo XVII)', idioma: 'fr', tema: 'folclor', nivel: 2,
-    tono: 'G', capo: 0, compas: 4, bpm: 72, patron: 'D_D_DUDU', ritmo: 'Tranquila, como agua que corre',
+    tono: 'G', capo: 0, compas: 4, bpm: 72, compasesPorLinea: 1, patron: 'D_D_DUDU', ritmo: 'Tranquila, como agua que corre',
     consejos: ['G, D7 y C. El estribillo «Il y a longtemps que je t’aime» se canta después de cada estrofa.', 'Es una de las canciones más antiguas de Quebec: cántala sin prisa.', 'Respira en cada coma: los versos son cortos.'],
     cifrado: `[Estrofa 1]
 À la [G]claire fon[D7]taine
@@ -256,7 +256,7 @@ alou[G7]ette, je te plume[C]rai.`
   },
   {
     slug: 'une-souris-verte', titulo: 'Une souris verte', fuente: 'Comptine tradicional (Francia)', idioma: 'fr', tema: 'infantil', nivel: 2,
-    tono: 'C', capo: 0, compas: 4, bpm: 104, patron: 'D_DUD_DU', ritmo: 'Juguetona, en dos',
+    tono: 'C', capo: 0, compas: 4, bpm: 104, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Juguetona, en dos',
     consejos: ['C y G7. G7 llega en «herbe» y en «huile».', 'Es una «comptine», una canción para contar y escoger quién sale en un juego.', 'En «ça fera un escargot tout chaud» frena un poco: es el remate del chiste.'],
     cifrado: `[Estrofa]
 Une [C]souris verte
@@ -280,7 +280,7 @@ ton mou[G7]lin, ton moulin va trop [C]fort.`
   },
   {
     slug: 'promenons-nous-dans-les-bois', titulo: 'Promenons-nous dans les bois', fuente: 'Juego de corro tradicional (Francia)', idioma: 'fr', tema: 'infantil', nivel: 2,
-    tono: 'C', capo: 0, compas: 4, bpm: 100, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, con suspenso',
+    tono: 'C', capo: 0, compas: 4, bpm: 100, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, con suspenso',
     consejos: ['C y G7. La ronda va de C a G7 y vuelve; las preguntas al lobo van en G7.', 'Entre cada respuesta del lobo se repite la ronda: el lobo se viste prenda por prenda.', 'En «j’arrive!» el lobo sale a atrapar a los demás: termina con un golpe fuerte y para.'],
     cifrado: `[Ronda]
 Prome[C]nons-nous dans les bois

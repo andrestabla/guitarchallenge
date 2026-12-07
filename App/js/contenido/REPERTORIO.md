@@ -9,20 +9,20 @@ Los arreglos de acordes se escriben aquí desde la melodía; nunca se copian de 
 Cada canción lleva `video` (YouTube o Vimeo) con una interpretación clara y completa, cercana a la letra y al tono de la guía, de un canal oficial o confiable (coros, orquestas, sellos, canales infantiles conocidos). Nada de karaokes con otra letra. Se comprueba con `node pruebas/probar-videos.mjs`; si no hay uno bueno, la canción queda sin video. Se alterna una tanda de videos (unas 20) con una de canciones nuevas, y cada canción nueva entra ya con su video.
 
 - Tanda de videos 1: las 20 primeras de `es.js` (de «La cucaracha» a «Las golondrinas»). 20 de 20 sirven.
+- Tanda 24 (canciones nuevas con video): video para las 10 de las tandas 22 y 23 y para Alhama. Sin video bueno por ahora: Fontefrida (solo hay un popurrí de Amancio Prada), Misa de amor (solo recitada), Mis arreos y Don Rodrigo (no hay grabación cantada de este texto).
+- Tanda de videos 2: 20 más de `es.js` (de «El barquito chiquitito» a «A la rurru, niño»): CantaJuego, Pica-Pica, Marta Gómez, Codiscos (Canticuentos), Flor Silvestre, Amadeus Chamber Choir, LooLoo, guiainfantil… 51 de 51 sirven.
+- Tanda 25 (canciones nuevas con video): Estaba la Catalina (Canciones Populares), Los peregrinitos (Raphael, canal oficial), Nana de Sevilla (García Lorca y La Argentinita, 1931, canal oficial), Ya se van los pastores (Joaquín Díaz, canal oficial) y Romance de la infantina (El Cantar Viejo, canal oficial). 56 de 56 sirven.
+- `compasesPorLinea` (para «Tocar conmigo»): se pone solo donde la melodía no ocupa los compases por omisión (4 en 3/4, 2 en 4/4). Va en 63 canciones: 45 de `es.js` (27 en 3/4 con 2 compases por verso y 18 rondas rápidas en 4/4 con 1), 7 de `en.js`, 6 de `pt.js` y 4 de `fr.js`. Las de versos largos en 3/4 (Noche de paz, Las golondrinas, Señora Santa Ana…) y las de melodía en negras (Martinillo, Twinkle, Frère Jacques…) se quedan con el valor por omisión. Al corro de la patata, A la rueda, rueda y Pirulito que bate bate también, porque con 1 tendrían menos de 8 compases.
 - Faltan: las demás de `es.js` y luego `en.js`, `pt.js` y `fr.js`.
 
 ## Pendientes
 
 ### Español
-- Los pastores a Belén — villancico tradicional (verificar las estrofas en un cancionero fiable antes de escribirla)
 - Fum, fum, fum — villancico tradicional catalán (versión en español tradicional)
 - Antón tiruriruriru — villancico tradicional
 - Velo qué bonito — arrullo tradicional del Pacífico colombiano
-- Estaba la Catalina («Las señas del esposo») — romance tradicional; Wikipedia da 6 estrofas con muchas variantes: fijar la versión antes de escribirla
 - Lunes antes de almorzar, Arroyo claro, Cinco ratoncitos — rondas que se tienen por tradicionales; falta una fuente con el texto y el origen
 - La Tarara — tradicional (España); solo estrofas anteriores a la versión de García Lorca (m. 1936)
-- Ya se van los pastores — tradicional (España); confirmar la armonía
-- Arre, borriquito — villancico tradicional; verificar las estrofas (no hay artículo en Wikipedia)
 - La bayamesa — Céspedes y Fornaris (1851)
 - La llorona — tradicional (México); usar solo coplas anteriores a la versión de Henestrosa (1941)
 - La guaneña — bambuco tradicional (Nariño, Colombia); confirmar anonimato
@@ -212,11 +212,23 @@ Cada canción lleva un `tema` de `TEMAS` (canciones.js); al sumar una, elige el 
 | Romance del enamorado y la muerte | Romance tradicional (España) | Anónimo; cotejado con es.wikisource; acordes propios | 23 |
 | Pajarito que cantas | Nana tradicional (España) | Anónima | 23 |
 | Martinillo | Canon tradicional, versión en español de «Frère Jacques» | Anónima, sin traductor conocido | 23 |
+| Romance de Fontefrida | Romance viejo (Cancionero general, 1511) | Anónimo; cotejado con es.wikisource (112 de 113 palabras); acordes propios | 24 |
+| Romance de la misa de amor | Romance tradicional (España, s. XVI) | Anónimo; acordes propios | 24 |
+| Romance de la pérdida de Alhama («¡Ay de mi Alhama!») | Romance fronterizo (Pérez de Hita, 1595) | Anónimo; cotejado con es.wikisource (250 de 252); acordes propios | 24 |
+| Mis arreos son las armas | Romance viejo (Amberes, h. 1550) | Anónimo; cotejado con es.wikisource (un pareado en otra versión); acordes propios | 24 |
+| Romance del rey don Rodrigo («Las huestes de don Rodrigo») | Romance viejo (Amberes, h. 1550) | Anónimo; cotejado con es.wikisource «La derrota de don Rodrigo» (265 de 277); acordes propios | 24 |
+| Estaba la Catalina | Romance tradicional de rueda («Las señas del esposo»), España y América | Anónimo; versión de tradición oral (el romance viejo de es.wikisource es otra versión); acordes propios | 25 |
+| Los peregrinitos | Romancillo tradicional andaluz | Anónimo (García Lorca lo recogió y armonizó; aquí va solo la letra popular, sin su arreglo); acordes propios | 25 |
+| Nana de Sevilla («Este galapaguito») | Nana tradicional andaluza | Anónima (también recogida por García Lorca; acordes propios, no su arreglo) | 25 |
+| Ya se van los pastores | Canción tradicional de la trashumancia (Castilla y Extremadura) | Anónima; solo las dos coplas tradicionales (la canción de Ismael Serrano es otra obra); acordes propios | 25 |
+| Romance de la infantina («A cazar va el caballero») | Romance viejo (Primavera y flor de romances, 1856) | Anónimo; cotejado con es.wikisource (228 de 230 palabras); acordes propios | 25 |
 
 ## Descartadas
 
 | Canción | Motivo |
 |---|---|
+| Los pastores a Belén | Una página de letras la atribuye a Jesús Gluck (arreglista vivo) y no encontré un cancionero que la dé por anónima; ante la duda, fuera. Además, la copla «Un pastor comiendo sopas» es de otro villancico |
+| Arre, borriquito | La prensa la data entre 1925 y 1930 y la acredita a Jesús Gluck; sin prueba de que sea anónima |
 | Kookaburra Sits in the Old Gum Tree | Marion Sinclair (1932, m. 1988): protegida |
 | Himnos nacionales (Colombia, Venezuela, México y los demás) | Decisión del proyecto: el cancionero no lleva himnos. Colombia y Venezuela se quitaron después de la tanda 22; además, las leyes de símbolos patrios regulan su interpretación (la mexicana pide autorización para ediciones y prohíbe arreglos) |
 | Mi burrito sabanero | Hugo Blanco (m. 2015) |

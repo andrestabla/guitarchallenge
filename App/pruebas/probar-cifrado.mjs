@@ -1,6 +1,6 @@
 // Pruebas del lector de cifrados (js/dsp/cifrado.js) y de las canciones completas del cancionero (js/contenido/canciones.js).
 // Uso: node pruebas/probar-cifrado.mjs
-import { leerCifrado, acordeDeTexto, simplificar, mostrarAcorde } from '../js/dsp/cifrado.js';
+import { leerCifrado, acordeDeTexto, simplificar, mostrarAcorde, compasesDeHoja, compasesPorLineaDe } from '../js/dsp/cifrado.js';
 import { leerAcorde, voicings } from '../js/dsp/voicings.js';
 import { CANCIONES, IDIOMAS, TEMAS } from '../js/contenido/canciones.js';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -70,6 +70,20 @@ titulo('5b. Videos de YouTube y Vimeo');
   ok(!leerVideo('https://lacuerda.net/x') && !leerVideo('') && !leerVideo(null), 'lo que no es video no se incrusta');
 }
 
+titulo('5c. Compases para «Tocar conmigo»');
+{
+  const r = leerCifrado('[Intro]\n| C | C G | F |\n\n[Verso]\n[C]Uno dos tres cuatro cinco seis [G]siete ocho\nNueve diez once doce\n(x2)\n\n[Coro]\nG  Am  F');
+  const cs = compasesDeHoja(r, { porLinea: 2 });
+  const ver = c => c.acordes.join('+');
+  ok(cs.slice(0, 3).map(ver).join(' ') === 'C C+G F' && cs[1].segs.length === 2, `con barras, un compás por celda: ${cs.slice(0, 3).map(ver).join(' ')}`);
+  ok(ver(cs[3]) === 'C' && ver(cs[4]) === 'G' && cs[3].parte === 1 && cs[3].segs[0] === 0, `una línea de letra dura dos compases y cada acorde cae en el suyo: ${ver(cs[3])} | ${ver(cs[4])}`);
+  ok(ver(cs[5]) === 'G' && ver(cs[6]) === 'G' && cs[5].segs[0] === null, 'una línea sin acordes sostiene el último acorde, sin marcar ninguno');
+  ok(cs.filter(c => c.parte === 1).length === 4, '«(x2)» no suma compases');
+  ok(cs.slice(7).map(ver).join(' ') === 'G Am F' && cs[7].parte === 2, `sin barras, un compás por acorde: ${cs.slice(7).map(ver).join(' ')}`);
+  ok(compasesDeHoja(r, { porLinea: 4 }).filter(c => c.parte === 1).length === 8, 'compasesPorLinea alarga cada línea de letra');
+  ok(compasesPorLineaDe(3) === 4 && compasesPorLineaDe(4) === 2 && compasesPorLineaDe(4, 1) === 1, 'por omisión: 4 compases por línea en 3/4 y 2 en 4/4; el dato de la canción manda');
+}
+
 titulo('6. Canciones completas');
 {
   const ABIERTOS = new Set(['C', 'D', 'E', 'G', 'A', 'Am', 'Em', 'Dm']);   // los ocho acordes abiertos del nivel 1
@@ -93,6 +107,8 @@ titulo('6. Canciones completas');
       c.patron && c.patron.length !== largo && `patrón de ${c.patron.length} golpes en ${c.compas}/4`,
       !c.fuente && 'sin fuente',
       c.video && !leerVideo(c.video) && `video que no es de YouTube ni de Vimeo: ${c.video}`,
+      c.compasesPorLinea != null && ![1, 2, 3, 4, 6, 8].includes(c.compasesPorLinea) && `compasesPorLinea raro: ${c.compasesPorLinea}`,
+      compasesDeHoja(r, { porLinea: compasesPorLineaDe(c.compas, c.compasesPorLinea) }).length < 8 && 'menos de 8 compases para «Tocar conmigo»',
       !IDIOMAS[c.idioma] && `idioma sin nombre en IDIOMAS: ${c.idioma}`,
       !TEMAS[c.tema] && `tema que no está en TEMAS: ${c.tema}`,
       !enArchivo.get(c.slug) ? 'no está en js/contenido/canciones/' : enArchivo.get(c.slug) !== c.idioma && `está en canciones/${enArchivo.get(c.slug)}.js y es «${c.idioma}»`,

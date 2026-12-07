@@ -41,6 +41,19 @@ export function clicsMetronomo(cfg, desde, pulsos) {
   return Array.from({ length: pulsos }, (_, k) => ({ t: desde + k * (m.dBar / porCompas), acento: k % porCompas === 0 }));
 }
 
+// Un golpe del patrón con las notas de una forma cualquiera (no hace falta que el acorde esté en ACORDES).
+// notas: [{ midi, cuerda }] de la 6.ª a la 1.ª, como las da notasDeForma
+export function golpeConForma(notas, letra, t) {
+  switch (letra) {
+    case 'D': return notas.map((n, k) => ({ t: t + k * 0.012, ...n, gan: 0.2 }));
+    case 'U': return notas.slice(-4).reverse().map((n, k) => ({ t: t + k * 0.011, ...n, gan: 0.14 }));
+    case 'X': return [{ t, apagada: true, gan: 0.25 }];
+    case 'B': return notas.length ? [{ t, ...notas[0], gan: 0.25 }] : [];
+    case 'R': return notas.slice(1).map((n, k) => ({ t: t + k * 0.015, ...n, gan: 0.17 }));
+    default: return [];
+  }
+}
+
 // Toca una partitura que empieza en t0. o: { sim, metronomo: cfg de tiempo, cuenta: compases de cuenta atrás }
 export function tocar(s, part, t0, o = {}) {
   const tareas = part.eventos.map(e => ({ t: t0 + e.t, hacer: en => sonarEvento(s, e, en, o.sim) }));

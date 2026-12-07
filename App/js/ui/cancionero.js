@@ -9,7 +9,7 @@ import { icono } from './iconos.js';
 import { ACORDES, leerNotas, leerCompases } from '../dsp/notas.js';
 import { leerAcorde, voicings, transponer, clavesDe, notasDeForma } from '../dsp/voicings.js';
 import { LECCIONES, NIVELES } from '../contenido/indice.js';
-import { tocar } from './reproductor.js';
+import { tocar, golpeConForma as golpeForma } from './reproductor.js';
 import { partitura, rejilla, medidas } from '../motor/interprete.js';
 import { asegurarEstilos, rutaAcorde, bonito } from './buscador.js';
 import { CANCIONES, IDIOMAS, TEMAS, cancionCompleta } from '../contenido/canciones.js';
@@ -74,20 +74,6 @@ function pajar(c) {
     /B/.test(c.patron || '') ? 'bajo arpegio' : '', /X/.test(c.patron || '') ? 'chasquido apagado' : '', /U/.test(c.patron || '') ? 'rasgueo arriba' : '',
     c.tipo === 'melodia' ? 'melodia punteo tablatura' : c.tipo === 'completa' ? `letra cancion completa ${c.ritmo} ${IDIOMAS[c.idioma] || ''} ${TEMAS[c.tema] || ''}` : 'acompanamiento rasgueo cifrado'].join(' ');
   return normal([c.titulo, c.fuente, c.acordes.join(' '), c.acordes.map(a => leerAcorde(a)?.simbolo || a).join(' '), ritmo, `nivel ${c.nivel}`, c.insignia].join(' '));
-}
-
-// ---------- Piezas ----------
-
-// Golpe de mano derecha con las notas de una forma (de grave a agudo), igual que golpe() del intérprete
-function golpeForma(c, letra, t) {
-  switch (letra) {
-    case 'D': return c.map((n, k) => ({ t: t + k * 0.012, ...n, gan: 0.2 }));
-    case 'U': return c.slice(-4).reverse().map((n, k) => ({ t: t + k * 0.011, ...n, gan: 0.14 }));
-    case 'X': return [{ t, apagada: true, gan: 0.25 }];
-    case 'B': return c.length ? [{ t, ...c[0], gan: 0.25 }] : [];
-    case 'R': return c.slice(1).map((n, k) => ({ t: t + k * 0.015, ...n, gan: 0.17 }));
-    default: return [];
-  }
 }
 
 // ---------- Índice ----------

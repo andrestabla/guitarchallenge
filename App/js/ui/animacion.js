@@ -32,8 +32,10 @@ export function animacionDe(l) {
 
 // Ritmo de una canción del cancionero (sin lección): el patrón sobre sus primeros acordes, uno por compás.
 // acordes: claves de ACORDES (las desconocidas se ignoran); sin ninguna, rasguea las seis al aire.
-export function animacionDeRitmo({ patron, bpm, compas = 4, acordes = [] }) {
+// compases: la canción entera, un elemento por compás ('G' o 'G+D7', claves de ACORDES o '?'), para el acompañante.
+export function animacionDeRitmo({ patron, bpm, compas = 4, acordes = [], compases = null }) {
   if (!patron || !bpm) return null;
+  if (compases?.length) return lineaRitmo({ patron, bpm, compas, compases, todos: true }, []);
   const ks = acordes.filter(k => ACORDES[k]).slice(0, 4);
   return lineaRitmo({ patron, bpm, compas, compases: ks.length ? ks : 2, acordes: ks.slice(0, 1) }, []);
 }
@@ -54,7 +56,7 @@ const celda = (letra, cuenta, icono) => ({ clase: CLASE_GOLPE[letra] || 'nada', 
 
 // Rasgueo o patrón de golpes (pulso, canción): la púa sube y baja sin parar; suena donde el patrón lo pide
 function lineaRitmo(cfg, dedos) {
-  const compases = Array.isArray(cfg.compases) ? cfg.compases.slice(0, 4) : Math.min(2, cfg.compases || 2);
+  const compases = Array.isArray(cfg.compases) ? (cfg.todos ? cfg.compases : cfg.compases.slice(0, 4)) : Math.min(2, cfg.compases || 2);
   const r = rejilla({ ...cfg, compases }), fijo = cfg.acordes?.[0] ?? null;
   const conDedos = dedos.length > 0 || /[BR]/.test(cfg.patron);
   const golpes = [], pulsos = [], izq = [], rotulos = [];
@@ -278,7 +280,8 @@ function dibujarIzq(g, m) {
 const PUA = 'M0,-11 C8,-11 11,-5 7,3 L0,12 L-7,3 C-11,-5 -8,-11 0,-11Z';
 const DESFASE = { pua: 0, p: -24, i: 0, m: 9, a: 18 };
 
-export function animacion(spec) {
+// o.reloj: () => segundos de un reloj externo (el acompañante); entonces la animación no lleva tiempo propio ni se repite
+export function animacion(spec, o = {}) {
   const g = geometria(spec.trastes.length ? spec.trastes : [0]);
   const manos = [...new Set([...(spec.vaiven ? ['pua'] : []), ...spec.pulsos.map(p => p.dedo)])];
   const capaManos = manos.map(m => (m === 'pua' ? `<g class="an-mano an-pua" data-m="pua"><path d="${PUA}"/></g>`
@@ -338,7 +341,8 @@ export function animacion(spec) {
   let tiempo = Math.max(0, (spec.golpes[0]?.t ?? 0) + 0.05), velocidad = 1, andando = !quieta, visible = true, raf = 0, previo = 0;
   const cuadro = ahora => {
     raf = 0;
-    if (previo) tiempo = (tiempo + (ahora - previo) / 1000 * velocidad) % spec.dur;
+    if (o.reloj) tiempo = Math.max(0, Math.min(spec.dur - 0.001, o.reloj() ?? 0));
+    else if (previo) tiempo = (tiempo + (ahora - previo) / 1000 * velocidad) % spec.dur;
     previo = ahora;
     pintar(tiempo);
     if (andando && visible) raf = requestAnimationFrame(cuadro);
@@ -354,7 +358,7 @@ export function animacion(spec) {
   if (manos.some(m => m !== 'pua')) partes.push('p, i, m y a son pulgar, índice, medio y anular de la mano derecha.');
   if (spec.vaiven && /_/.test(spec.vaiven.patron)) partes.push('La púa no se detiene: cuando pasa por fuera de las cuerdas, no suena.');
   const el = h('figure.animacion',
-    h('div.an-cab', h('h3', 'Así se mueve'), rotulo, h('div.fila', btnLento, btnPausa)),
+    h('div.an-cab', h('h3', 'Así se mueve'), rotulo, o.reloj ? null : h('div.fila', btnLento, btnPausa)),
     lienzo, fila, h('figcaption.an-pie', partes.join(' ')));
 
   pintar(tiempo);

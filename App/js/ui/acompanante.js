@@ -1,0 +1,132 @@
+// Acompañante de una canción completa: un panel flotante que el estudiante activa para que la app toque la canción de
+// principio a fin (o desde una parte) con la guitarra sintetizada y el metrónomo. Mientras suena, marca la línea y el
+// acorde que van, dice la parte y el acorde que sigue, muestra la animación del rasgueo (js/ui/animacion.js) y lleva la
+// página. Los compases salen de compasesDeHoja (js/dsp/cifrado.js). Lo usa la guía de la canción (cancion-guia.js).
+import { h } from './piezas.js';
+import { tocar, golpeConForma } from './reproductor.js';
+import { rejilla, medidas } from '../motor/interprete.js';
+import { animacion, animacionDeRitmo } from './animacion.js';
+
+// o: { s, hojaEl, compases, partes: [nombre de cada parte], patron, compas,
+//      bpm: () => ppm, cambiarBpm: ±n => void, forma: símbolo escrito → forma que se pisa, notas: forma → [{ midi, cuerda }] (ya con la cejilla),
+//      clave: forma → clave de ACORDES o null, nombre: forma → texto para mostrar, alAbrir, alCerrar }
+export function acompanante(o) {
+  const { s, compases } = o;
+  let desde = 0, t0 = 0, rep = null, anim = null, raf = 0, sonando = false, clic = true, linea = null, acorde = null, ultimo = -1;
+
+  const parteTxt = h('b.acomp-parte'), acordeTxt = h('span.acomp-acorde'), sigueTxt = h('span.acomp-sigue'), estado = h('span.acomp-estado', { role: 'status' });
+  const bpmTxt = h('output.acomp-bpm');
+  const cuerpo = h('div.acomp-cuerpo');
+  const btnTocar = h('button.btn.primario.mini', { type: 'button', onclick: () => (sonando ? pausar() : empezar(desde)) }, 'Tocar');
+  const btnInicio = h('button.btn.mini', { type: 'button', onclick: () => empezar(0), title: 'Desde el principio', 'aria-label': 'Desde el principio' }, '⏮');
+  const btnClic = h('button.btn.mini.cif-alterna', { type: 'button', 'aria-pressed': 'true', onclick: () => { clic = !clic; btnClic.setAttribute('aria-pressed', String(clic)); if (sonando) empezar(actual()); } }, 'Clic');
+  const btnVer = h('button.btn.mini.acomp-ver', { type: 'button', 'aria-expanded': 'true', title: 'Ver u ocultar la animación del rasgueo', onclick: () => plegar(!el.classList.contains('plegado')) }, 'Animación');
+  const el = h('aside.acomp', { 'aria-label': 'Tocar conmigo: la canción completa', hidden: true },
+    h('div.acomp-cab',
+      h('div.acomp-donde', parteTxt, h('span.acomp-acordes', acordeTxt, sigueTxt), estado),
+      h('button.acomp-cerrar', { type: 'button', 'aria-label': 'Cerrar el acompañante', onclick: () => cerrar() }, '✕')),
+    s ? h('div.acomp-controles',
+      btnTocar, btnInicio,
+      h('span.acomp-tempo', h('button.btn.mini.can-paso', { type: 'button', 'aria-label': 'Más lento', onclick: () => tempo(-4) }, '−'), bpmTxt,
+        h('button.btn.mini.can-paso', { type: 'button', 'aria-label': 'Más rápido', onclick: () => tempo(4) }, '+')),
+      btnClic, btnVer)
+      : h('p.nota', 'Elige con qué vas a sonar (arriba, en la barra) para que la app toque la canción contigo.'),
+    cuerpo);
+  const plegar = si => { el.classList.toggle('plegado', si); btnVer.setAttribute('aria-expanded', String(!si)); };
+
+  const actual = () => (sonando ? Math.min(compases.length - 1, desde + Math.max(0, Math.floor((s.ahora - t0) / medidas({ bpm: o.bpm(), compas: o.compas }).dBar))) : desde);
+  const pintarBpm = () => { bpmTxt.textContent = `${o.bpm()} ppm`; };
+  function tempo(dl) { const k = actual(); o.cambiarBpm(dl); pintarBpm(); if (sonando) empezar(k); }
+
+  // Compases desde k: fichas con ids propios (f0, f1…) para que un símbolo con «+» no se confunda con dos acordes
+  function armar(k) {
+    const ids = new Map(), notas = {}, claves = {};
+    const id = sim => {
+      const f = o.forma(sim);
+      if (!ids.has(f)) { const n = 'f' + ids.size; ids.set(f, n); notas[n] = o.notas(f); claves[n] = o.clave(f) ?? '?'; }
+      return ids.get(f);
+    };
+    const tokens = compases.slice(k).map(c => c.acordes.map(a => (a ? id(a) : '-')).join('+'));
+    return { tokens, notas, claves };
+  }
+
+  async function empezar(k) {
+    if (!s || !compases.length) return;
+    parar(false);
+    desde = Math.max(0, Math.min(compases.length - 1, k));
+    await s.preparar(); s.callar();
+    const bpm = o.bpm(), cfg = { bpm, compas: o.compas }, m = medidas(cfg);
+    const { tokens, notas, claves } = armar(desde);
+    const rj = rejilla({ patron: o.patron, compas: o.compas, bpm, compases: tokens.map(t => (t === '-' ? '%' : t)) });
+    const eventos = rj.golpes.flatMap(g => golpeConForma(notas[g.acorde] || [], g.letra, g.t));
+    t0 = s.ahora + 0.25 + m.dBar;
+    rep = tocar(s, { eventos, duracion: rj.duracion }, t0, { ...(clic ? { metronomo: cfg } : {}), cuenta: clic ? 1 : 0, alFin: () => { parar(false); desde = 0; pintar(-1); estado.textContent = 'Fin de la canción.'; } });
+    sonando = true; btnTocar.textContent = 'Pausar';
+    // La animación sigue el mismo reloj del sonido
+    anim?.parar(); cuerpo.replaceChildren();
+    const spec = animacionDeRitmo({ patron: o.patron, bpm, compas: o.compas, compases: tokens.map(t => t.split('+').map(x => claves[x] ?? '?').join('+')) });
+    if (spec) { anim = animacion(spec, { reloj: () => s.ahora - t0 }); cuerpo.append(anim.el); }
+    const paso = () => {
+      if (!sonando) return;
+      const t = s.ahora - t0;
+      if (t < 0) { estado.textContent = clic ? `Cuenta: ${Array.from({ length: Math.min(m.pulsosPorCompas, Math.floor((t + m.dBar) / (m.dBar / m.pulsosPorCompas)) + 1) }, (_, i) => i + 1).join(' … ')}` : ''; pintar(desde, 0); }
+      else { estado.textContent = ''; const b = Math.floor(t / m.dBar), c = compases[desde + b]; if (c) pintar(desde + b, Math.floor((t - b * m.dBar) / (m.dBar / c.acordes.length))); }
+      raf = requestAnimationFrame(paso);
+    };
+    raf = requestAnimationFrame(paso);
+  }
+
+  // Marca la línea y el acorde del compás k (sub: cuál de los acordes del compás), y escribe dónde va
+  function pintar(k, sub = 0) {
+    const c = compases[k];
+    const nuevaLinea = c ? o.hojaEl.querySelector(`[data-pb="${c.parte}-${c.bloque}"]`) : null;
+    const otraLinea = nuevaLinea !== linea;
+    if (otraLinea) {
+      linea?.classList.remove('cif-sonando');
+      linea = nuevaLinea;
+      if (linea) { linea.classList.add('cif-sonando'); linea.scrollIntoView?.({ block: 'center', behavior: 'smooth' }); }
+    }
+    const seg = c?.segs[Math.min(sub, c.segs.length - 1)];
+    // Un compás sin acorde propio sostiene el anterior: si sigue en la misma línea, queda marcado
+    const nuevoAcorde = linea && seg != null ? linea.querySelector(`[data-seg="${seg}"]`) : (otraLinea ? null : acorde);
+    if (nuevoAcorde !== acorde) { acorde?.classList.remove('cif-acorde-sonando'); acorde = nuevoAcorde; acorde?.classList.add('cif-acorde-sonando'); }
+    const clave = `${k}|${sub}`;
+    if (clave === ultimo) return;
+    ultimo = clave;
+    if (!c) { parteTxt.textContent = o.partes.find(Boolean) || ''; acordeTxt.textContent = ''; sigueTxt.textContent = ''; return; }
+    const ahora = c.acordes[Math.min(sub, c.acordes.length - 1)];
+    parteTxt.textContent = o.partes[c.parte] || '';
+    acordeTxt.textContent = ahora ? o.nombre(o.forma(ahora)) : '';
+    // El próximo acorde distinto
+    let sig = null;
+    for (let i = k, j = sub + 1; i < compases.length && !sig; i++, j = 0)
+      for (; j < compases[i].acordes.length; j++) { const a = compases[i].acordes[j]; if (a && o.forma(a) !== o.forma(ahora)) { sig = a; break; } }
+    sigueTxt.textContent = sig ? `→ ${o.nombre(o.forma(sig))}` : '';
+  }
+
+  function parar(limpiarMarca = true) {
+    sonando = false; cancelAnimationFrame(raf);
+    try { rep?.parar(); } catch {}
+    rep = null; btnTocar.textContent = 'Tocar';
+    if (limpiarMarca) { linea?.classList.remove('cif-sonando'); acorde?.classList.remove('cif-acorde-sonando'); linea = acorde = null; ultimo = -1; }
+  }
+  function pausar() { const k = actual(); parar(false); desde = k; estado.textContent = 'En pausa.'; }
+
+  function abrir(k = 0) {
+    el.hidden = false; o.alAbrir?.();
+    pintarBpm();
+    // En el celular abre plegado, para que se vea la letra; en pantallas anchas, con la animación
+    plegar(typeof matchMedia === 'function' && !matchMedia('(min-width: 761px)').matches);
+    if (s) empezar(k); else pintar(k);
+  }
+  function cerrar() { parar(); anim?.parar(); anim = null; cuerpo.replaceChildren(); el.hidden = true; o.alCerrar?.(); }
+
+  return {
+    el, abrir, cerrar,
+    activo: () => !el.hidden,
+    irAParte: p => { const k = compases.findIndex(c => c.parte === p); if (k >= 0) (s ? empezar(k) : pintar(k)); },
+    // Tras cambiar el tono, la cejilla o «Simplificar», la hoja se redibuja: se vuelve a marcar y a sonar desde donde iba
+    refrescar: () => { if (el.hidden) return; linea = acorde = null; ultimo = -1; if (sonando) empezar(actual()); else pintar(desde); },
+    desmontar: () => { parar(); anim?.parar(); el.remove(); }
+  };
+}

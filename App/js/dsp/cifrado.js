@@ -187,3 +187,52 @@ export function conBemoles(referencia, n) {
   if (!a) return undefined;
   return (a.menor ? [2, 7, 0, 5, 10, 3] : [5, 10, 3, 8, 1]).includes(((a.raiz % 12) + 12) % 12);
 }
+
+// ---------- Tiempo: la hoja como compases, para tocarla de principio a fin ----------
+// La letra no dice cuánto dura cada verso: cada línea de letra dura `porLinea` compases y sus acordes caen en el
+// compás más cercano a la sílaba donde están (dos en el mismo compás lo parten en mitades). Las líneas de solo acordes
+// valen un compás por acorde, o un compás por casilla si llevan barras «| C | G7 |». Una línea sin acorde sigue con el
+// que venía sonando. Las tablaturas, las notas («(x2)») y los espacios no suman tiempo.
+// Devuelve [{ acordes: [símbolo…], segs: [índice del segmento o ficha…], parte, bloque }], un elemento por compás.
+export function compasesDeHoja(hoja, { porLinea = 2 } = {}) {
+  const salida = [];
+  let actual = hoja.acordes[0] ?? null;
+  const B = Math.max(1, Math.round(porLinea));
+  const sinAcorde = (parte, bloque) => { for (let b = 0; b < B; b++) salida.push({ acordes: [actual], segs: [null], parte, bloque }); };
+  hoja.partes.forEach((pt, parte) => {
+    const cantada = pt.bloques.some(b => b.tipo === 'letra');
+    pt.bloques.forEach((b, bloque) => {
+      if (b.tipo === 'letra') {
+        const total = Math.max(1, b.segmentos.reduce((n, s) => n + s.texto.length, 0));
+        const caja = Array.from({ length: B }, () => ({ acordes: [], segs: [] }));
+        let pos = 0;
+        b.segmentos.forEach((s, i) => {
+          if (s.acorde) { const k = Math.min(B - 1, Math.round(pos / total * B)); caja[k].acordes.push(s.acorde); caja[k].segs.push(i); }
+          pos += s.texto.length;
+        });
+        for (const c of caja) {
+          if (!c.acordes.length) { c.acordes.push(actual); c.segs.push(null); }
+          actual = c.acordes.at(-1);
+          salida.push({ ...c, parte, bloque });
+        }
+      } else if (b.tipo === 'acordes') {
+        const conBarras = b.fichas.some(f => f.barra);
+        let celda = null;
+        const cerrar = () => { if (celda?.acordes.length) { salida.push({ ...celda, parte, bloque }); actual = celda.acordes.at(-1); } celda = null; };
+        b.fichas.forEach((f, i) => {
+          if (f.barra) { cerrar(); return; }
+          if (!f.acorde) return;
+          if (!conBarras) { salida.push({ acordes: [f.acorde], segs: [i], parte, bloque }); actual = f.acorde; return; }
+          (celda ??= { acordes: [], segs: [] }).acordes.push(f.acorde); celda.segs.push(i);
+        });
+        cerrar();
+      } else if (b.tipo === 'texto' && cantada && actual && !/^\(?\s*(x\s*\d+|\d+\s*x|bis)\s*\)?$/i.test(b.texto.trim()) && b.texto.trim().length > 2) {
+        sinAcorde(parte, bloque);
+      }
+    });
+  });
+  return salida;
+}
+
+// Compases que dura una línea de letra si la canción no lo dice: en 3/4 los versos suelen ocupar 4 compases; en 4/4, 2
+export const compasesPorLineaDe = (compas, dato) => dato ?? (compas === 3 ? 4 : 2);
