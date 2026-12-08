@@ -626,7 +626,7 @@ export const NIVEL = {
         'Por qué Fa está en el traste 1 y Sol en el 3.',
         'Un dedo por traste en la 1.ª cuerda.',
         'El ejercicio de subir y bajar, despacio.'
-      ], url: null }
+      ], url: 'https://youtu.be/_0GkxSn5ZkU' }
     },
     {
       id: '1.12',
