@@ -6,7 +6,7 @@
 // Los usuarios de prueba tienen google_sub «prueba-…» y se borran al terminar (con sus sesiones y su avance).
 import { generateKeyPair, exportJWK, SignJWT, createLocalJWKSet } from 'jose';
 
-if (!process.env.DATABASE_URL && !process.env.POSTGRES_URL) {
+if (!process.env.GC_DATABASE_URL && !process.env.DATABASE_URL && !process.env.POSTGRES_URL) {
   console.error('Falta DATABASE_URL. Uso: node --env-file=<archivo> pruebas/probar-cuentas.mjs');
   process.exit(2);
 }

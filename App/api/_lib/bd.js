@@ -1,8 +1,11 @@
 // Conexión a Postgres (Neon) y creación perezosa de las tablas de cuentas y avance.
 // Las carpetas y archivos de api/ que empiezan por «_» no son rutas en Vercel.
+// La base vive en la organización propia de Neon (proyecto proud-dream, base `guitarchallenge`) y su
+// cadena va en `GC_DATABASE_URL`, puesta a mano en Vercel. `DATABASE_URL` y `POSTGRES_URL` son de la
+// integración vieja de Neon en Vercel: solo quedan de reserva mientras se retira.
 import { neon } from '@neondatabase/serverless';
 
-const URL_BD = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+const URL_BD = process.env.GC_DATABASE_URL || process.env.DATABASE_URL || process.env.POSTGRES_URL;
 export const sql = URL_BD ? neon(URL_BD) : null;
 
 let tablasListas = null;

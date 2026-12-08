@@ -10,6 +10,11 @@ python3 servir.py      # http://localhost:5173
 
 El micrófono solo funciona en `localhost` o con HTTPS. Sin servidor de base de datos, el progreso se guarda en el navegador.
 
+La base de producción es la base `guitarchallenge` del proyecto de Neon proud-dream-11475444, en la
+organización propia (no en la integración de Neon de Vercel). Su cadena con pooling va en la variable
+`GC_DATABASE_URL` de Vercel, marcada como sensible. `api/_lib/bd.js` la lee primero; `DATABASE_URL` y
+`POSTGRES_URL` quedan solo de reserva.
+
 ## Probarla con una guitarra real
 
 1. Arriba a la derecha, pulsa «Sin sonido» y elige «Mi guitarra, con el micrófono». Guarda silencio un momento mientras se mide el ruido del lugar.
