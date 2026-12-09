@@ -806,7 +806,7 @@ export const NIVEL = {
         'La forma A, B, B, A.',
         'El cambio entre Re y Do con el dedo 1 fijo.',
         'La melodía completa, lenta y a velocidad normal.'
-      ], url: null }
+      ], url: 'https://youtu.be/mumKABLqgDc' }
     },
     // ───────────────────────── Primeros acordes ─────────────────────────
     {
