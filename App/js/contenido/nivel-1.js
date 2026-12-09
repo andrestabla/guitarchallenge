@@ -759,7 +759,7 @@ export const NIVEL = {
         'Las tres notas: Sol, La y Si.',
         'Notas cortas y notas largas: contar pulsos.',
         'La frase completa, despacio y a velocidad normal.'
-      ], url: null }
+      ], url: 'https://youtu.be/tsHVIc80EFc' }
     },
     {
       id: '1.15',
