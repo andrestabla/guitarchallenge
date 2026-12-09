@@ -896,7 +896,7 @@ export const NIVEL = {
         'El cambio Em → Am como un bloque de dedos.',
         'Revisar cuerda por cuerda y corregir.',
         'Alternar despacio hasta que salga sin mirar.'
-      ], url: null }
+      ], url: 'https://youtu.be/LRaf7DorG1w' }
     },
     {
       id: '1.18',
