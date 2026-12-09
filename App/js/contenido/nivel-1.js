@@ -670,7 +670,7 @@ export const NIVEL = {
         'Las tres notas de la 2.ª cuerda.',
         'El mismo patrón de dedos que en la 1.ª.',
         'Cambiar de cuerda sin cortar el sonido.'
-      ], url: null }
+      ], url: 'https://youtu.be/924Kd0pzw78' }
     },
     {
       id: '1.13',
