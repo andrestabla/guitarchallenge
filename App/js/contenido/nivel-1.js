@@ -849,7 +849,7 @@ export const NIVEL = {
         'Dónde van los dedos 2 y 3.',
         'Revisar el acorde cuerda por cuerda.',
         'Qué hacer si una cuerda no suena.'
-      ], url: null }
+      ], url: 'https://youtu.be/D2qebjMG4ys' }
     },
     {
       id: '1.17',
