@@ -711,12 +711,12 @@ export const NIVEL = {
         'Perder la cuerda al bajar: al pasar de Si a La, la púa sube a la 3.ª. Mira la tab, no la mano.',
         'Ir rápido y equivocarse: en este reto solo cuenta el orden. Ve despacio.'
       ],
-      video: { titulo: 'Tu primera escala: de Sol a Sol', minutos: 4, puntos: [
+      video: { titulo: 'Tu primera escala: de Sol a Sol', minutos: 3, puntos: [
         'Sol y La en la 3.ª cuerda.',
         'Qué es una escala y qué es una octava.',
         'Un dedo por traste en tres cuerdas.',
         'La escala completa, ida y vuelta.'
-      ], url: null }
+      ], url: 'https://youtu.be/bNOrpjIDovY' }
     },
     {
       id: '1.14',
