@@ -942,7 +942,7 @@ export const NIVEL = {
         'La mayor: tres dedos en un traste.',
         'Escuchar la diferencia entre mayor y menor.',
         'El cambio E ↔ A, despacio.'
-      ], url: null }
+      ], url: 'https://youtu.be/0y61Jh9b6b4' }
     },
     {
       id: '1.19',
