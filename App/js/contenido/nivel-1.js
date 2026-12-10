@@ -982,14 +982,14 @@ export const NIVEL = {
       errores: [
         'Tocar la 5.ª o la 6.ª cuerda: D y Dm empiezan en la 4.ª.',
         'Levantar el dedo 3 en el cambio: déjalo apoyado; es el que te guía.',
-        'En Dm, el dedo 1 queda acostado y apaga la 2.ª cuerda: pisa con la punta.'
+        'En D y en Dm, el dedo 3 roza la 1.ª cuerda y la apaga: arquéalo y pisa con la punta.'
       ],
       video: { titulo: 'Re y Re menor: el dedo guía', minutos: 4, puntos: [
         'Acordes que empiezan en la 4.ª cuerda.',
         'Armar D en forma de triángulo.',
         'De D a Dm sin levantar el dedo 3.',
         'Cómo apuntar la púa para no tocar los bajos.'
-      ], url: null }
+      ], url: 'https://youtu.be/0wl5b3XJMD8' }
     },
     {
       id: '1.20',
@@ -1036,7 +1036,7 @@ export const NIVEL = {
         'Cómo se arma Do y su parecido con La menor.',
         'El cambio G ↔ C con la forma en diagonal.',
         'Revisar las cuerdas que más se apagan.'
-      ], url: null }
+      ], url: 'https://youtu.be/kzKkltppmjs' }
     },
     // ───────────────────────── Pulso y rasgueo ─────────────────────────
     {
@@ -1079,7 +1079,7 @@ export const NIVEL = {
         'Cómo usar el metrónomo.',
         'El rasgueo hacia abajo con la muñeca.',
         'Contar en voz alta y marcar con el pie.'
-      ], url: null }
+      ], url: 'https://youtu.be/pwtUmJXPNR8' }
     },
     {
       id: '1.22',
@@ -1123,7 +1123,7 @@ export const NIVEL = {
         'Usar el tiempo 4 para cambiar.',
         'Sol, Do y Re: la familia de Sol.',
         'El ejercicio completo a 60 ppm.'
-      ], url: null }
+      ], url: 'https://youtu.be/_0dPENpJFOI' }
     },
     {
       id: '1.23',
@@ -1168,7 +1168,7 @@ export const NIVEL = {
         'La familia de La menor: Am, Dm y E.',
         'Am → E como un bloque de dedos.',
         'Qué hacer cuando no llegas al acorde.'
-      ], url: null }
+      ], url: 'https://youtu.be/1ALpcmlNny0' }
     },
     {
       id: '1.24',
