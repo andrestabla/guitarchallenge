@@ -5,110 +5,110 @@ export const CANCIONES_EN = [
   {
     slug: 'when-the-saints-go-marching-in', titulo: 'When the Saints Go Marching In', fuente: 'Tradicional (espiritual afroamericano)', idioma: 'en', tema: 'espiritual', nivel: 1,
     video: 'https://youtu.be/USpYJB6rdRs',
-    tono: 'A', capo: 0, compas: 4, bpm: 60, patron: 'DDDDDDDD', ritmo: 'Corcheas: ocho golpes abajo por compás',
-    consejos: ['Con tres acordes del nivel 1: A, D y E.', 'El cambio a D llega con «be in that number»: prepárate un compás antes.'],
+    tono: 'G', capo: 0, compas: 4, bpm: 71, patron: 'DDDDDDDD', ritmo: 'Corcheas: ocho golpes abajo por compás',
+    consejos: ['Con tres acordes del nivel 1: G, C y D.', 'El cambio a C llega con «be in that number»: prepárate un compás antes.'],
     cifrado: `[Intro]
-| A | A | E | A |
+| G | G | D | G |
 
 [Estrofa 1]
-Oh, when the [A]saints go marching in,
-oh, when the saints go marching [E]in,
-oh, Lord, I [A]want to be [D]in that number,
-when the [A]saints go [E]marching [A]in.
+Oh, when the [G]saints go marching in,
+oh, when the saints go marching [D]in,
+oh, Lord, I [G]want to be [C]in that number,
+when the [G]saints go [D]marching [G]in.
 
 [Estrofa 2]
-Oh, when the [A]sun refuse to shine,
-oh, when the sun refuse to [E]shine,
-oh, Lord, I [A]want to be [D]in that number,
-when the [A]sun re[E]fuse to [A]shine.
+Oh, when the [G]sun refuse to shine,
+oh, when the sun refuse to [D]shine,
+oh, Lord, I [G]want to be [C]in that number,
+when the [G]sun re[D]fuse to [G]shine.
 
 [Estrofa 3]
-Oh, when the [A]saints go marching in,
-oh, when the saints go marching [E]in,
-oh, Lord, I [A]want to be [D]in that number,
-when the [A]saints go [E]marching [A]in.`
+Oh, when the [G]saints go marching in,
+oh, when the saints go marching [D]in,
+oh, Lord, I [G]want to be [C]in that number,
+when the [G]saints go [D]marching [G]in.`
   },
   {
     slug: 'oh-susanna', titulo: 'Oh! Susanna', fuente: 'Stephen Foster (1848)', idioma: 'en', tema: 'folclor', nivel: 1,
     video: 'https://youtu.be/Rvy-AZMk1yY',
-    tono: 'G', capo: 0, compas: 4, bpm: 66, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo por compás',
-    consejos: ['G, C y D: los tres acordes del círculo en Sol.', 'En el coro, C llega con «Su-»: cámbialo justo al cantar esa sílaba.'],
+    tono: 'A', capo: 4, compas: 4, bpm: 72, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo por compás',
+    consejos: ['A, D y E: los tres acordes del círculo en La.', 'En el coro, D llega con «Su-»: cámbialo justo al cantar esa sílaba.'],
     cifrado: `[Estrofa 1]
-I [G]come from Alabama with a [D]banjo on my [G]knee,
-I'm going to Louisiana, my [D]true love for to [G]see.
-It rained all night the day I left, the [D]weather it was [G]dry,
-the sun so hot I froze to death; Su[D]sanna, don't you [G]cry.
+I [A]come from Alabama with a [E]banjo on my [A]knee,
+I'm going to Louisiana, my [E]true love for to [A]see.
+It rained all night the day I left, the [E]weather it was [A]dry,
+the sun so hot I froze to death; Su[E]sanna, don't you [A]cry.
 
 [Coro]
-Oh, Su[C]sanna, oh, [G]don't you cry for [D]me,
-for I [G]come from Alabama with a [D]banjo on my [G]knee.
+Oh, Su[D]sanna, oh, [A]don't you cry for [E]me,
+for I [A]come from Alabama with a [E]banjo on my [A]knee.
 
 [Estrofa 2]
-I [G]had a dream the other night, when [D]everything was [G]still;
-I thought I saw Susanna dear, a-[D]coming down the [G]hill.
-The buckwheat cake was in her mouth, the [D]tear was in her [G]eye;
-says I, "I'm coming from the south, Su[D]sanna, don't you [G]cry."
+I [A]had a dream the other night, when [E]everything was [A]still;
+I thought I saw Susanna dear, a-[E]coming down the [A]hill.
+The buckwheat cake was in her mouth, the [E]tear was in her [A]eye;
+says I, "I'm coming from the south, Su[E]sanna, don't you [A]cry."
 
 [Coro]
-Oh, Su[C]sanna, oh, [G]don't you cry for [D]me,
-for I [G]come from Alabama with a [D]banjo on my [G]knee.`
+Oh, Su[D]sanna, oh, [A]don't you cry for [E]me,
+for I [A]come from Alabama with a [E]banjo on my [A]knee.`
   },
   {
     slug: 'amazing-grace', titulo: 'Amazing Grace', fuente: 'John Newton (1779) · melodía «New Britain» (EE. UU., 1835)', idioma: 'en', tema: 'espiritual', nivel: 2,
     video: 'https://youtu.be/C2arm5ydeJc',
-    tono: 'G', capo: 0, compas: 3, bpm: 72, patron: 'D_DUDU', ritmo: 'Vals: uno, dos y tres y',
-    consejos: ['G7 avisa que viene C: el dedo 1 pasa a la 1.ª cuerda, traste 1.', 'Canta despacio: cada acorde dura uno o dos compases.'],
+    tono: 'D', capo: 1, compas: 3, bpm: 85, patron: 'D_DUDU', ritmo: 'Vals: uno, dos y tres y',
+    consejos: ['D7 avisa que viene G: el dedo 1 va a la 2.ª cuerda, traste 1, y los dedos 2 y 3 al traste 2 de la 3.ª y la 1.ª.', 'Canta despacio: cada acorde dura uno o dos compases.'],
     cifrado: `[Estrofa 1]
-A[G]mazing grace! How [G7]sweet the [C]sound
-that [G]saved a wretch like [D]me!
-I [G]once was lost, but [G7]now am [C]found;
-was [G]blind, but [D]now I [G]see.
+A[D]mazing grace! How [D7]sweet the [G]sound
+that [D]saved a wretch like [A]me!
+I [D]once was lost, but [D7]now am [G]found;
+was [D]blind, but [A]now I [D]see.
 
 [Estrofa 2]
-'Twas [G]grace that taught my [G7]heart to [C]fear,
-and [G]grace my fears re[D]lieved;
-how [G]precious did that [G7]grace ap[C]pear
-the [G]hour I [D]first be[G]lieved!
+'Twas [D]grace that taught my [D7]heart to [G]fear,
+and [D]grace my fears re[A]lieved;
+how [D]precious did that [D7]grace ap[G]pear
+the [D]hour I [A]first be[D]lieved!
 
 [Estrofa 3]
-Through [G]many dangers, [G7]toils and [C]snares,
-I [G]have already [D]come;
-'tis [G]grace hath brought me [G7]safe thus [C]far,
-and [G]grace will [D]lead me [G]home.`
+Through [D]many dangers, [D7]toils and [G]snares,
+I [D]have already [A]come;
+'tis [D]grace hath brought me [D7]safe thus [G]far,
+and [D]grace will [A]lead me [D]home.`
   },
   {
     slug: 'drunken-sailor', titulo: 'Drunken Sailor', fuente: 'Tradicional (saloma marinera, siglo XIX)', idioma: 'en', tema: 'mar', nivel: 1,
     video: 'https://youtu.be/V12FuCX9xJM',
-    tono: 'Dm', capo: 0, compas: 4, bpm: 64, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, con fuerza',
-    consejos: ['Solo dos acordes: Dm y C. El reto es no perder el pulso al cantar.', 'Marca fuerte el primer golpe de cada compás, como un remo.'],
+    tono: 'Em', capo: 0, compas: 4, bpm: 64, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, con fuerza',
+    consejos: ['Solo dos acordes: Em y D. El reto es no perder el pulso al cantar.', 'Marca fuerte el primer golpe de cada compás, como un remo.'],
     cifrado: `[Estrofa 1]
-[Dm]What will we do with a drunken sailor?
-[C]What will we do with a drunken sailor?
-[Dm]What will we do with a drunken sailor,
-[C]early in the [Dm]morning?
+[Em]What will we do with a drunken sailor?
+[D]What will we do with a drunken sailor?
+[Em]What will we do with a drunken sailor,
+[D]early in the [Em]morning?
 
 [Coro]
-[Dm]Way hay and up she rises,
-[C]way hay and up she rises,
-[Dm]way hay and up she rises,
-[C]early in the [Dm]morning.
+[Em]Way hay and up she rises,
+[D]way hay and up she rises,
+[Em]way hay and up she rises,
+[D]early in the [Em]morning.
 
 [Estrofa 2]
-[Dm]Put him in the longboat till he's sober,
-[C]put him in the longboat till he's sober,
-[Dm]put him in the longboat till he's sober,
-[C]early in the [Dm]morning.
+[Em]Put him in the longboat till he's sober,
+[D]put him in the longboat till he's sober,
+[Em]put him in the longboat till he's sober,
+[D]early in the [Em]morning.
 
 [Coro]
-[Dm]Way hay and up she rises,
-[C]way hay and up she rises,
-[Dm]way hay and up she rises,
-[C]early in the [Dm]morning.`
+[Em]Way hay and up she rises,
+[D]way hay and up she rises,
+[Em]way hay and up she rises,
+[D]early in the [Em]morning.`
   },
   {
     slug: 'swing-low-sweet-chariot', titulo: 'Swing Low, Sweet Chariot', fuente: 'Espiritual afroamericano tradicional (Wallace Willis, hacia 1865)', idioma: 'en', tema: 'espiritual', nivel: 2,
     video: 'https://youtu.be/ASUjzszcRws',
-    tono: 'G', capo: 0, compas: 4, bpm: 66, patron: 'D_D_DUDU', ritmo: 'Lento y profundo, como un canto de grupo',
+    tono: 'G', capo: 0, compas: 4, bpm: 85, patron: 'D_D_DUDU', ritmo: 'Lento y profundo, como un canto de grupo',
     consejos: ['G, C y D7. El C dura poco: cae en «sweet» y vuelve a G en «-ot».', 'Es canto de llamada y respuesta: alguien canta el verso y todos contestan «coming for to carry me home».', 'Toca suave en las estrofas y más lleno en el coro.'],
     cifrado: `[Coro]
 Swing [G]low, sweet [C]chari[G]ot,
@@ -149,113 +149,113 @@ coming for to [D7]carry me [G]home.`
   {
     slug: 'hes-got-the-whole-world', titulo: 'He\'s Got the Whole World in His Hands', fuente: 'Espiritual afroamericano tradicional', idioma: 'en', tema: 'espiritual', nivel: 2,
     video: 'https://youtu.be/5oSz45MKQxI',
-    tono: 'G', capo: 0, compas: 4, bpm: 92, patron: 'D_DUD_DU', ritmo: 'Con palmas en 2 y 4',
-    consejos: ['Solo G y D7, siempre en el mismo orden: G, D7, G, D7 → G.', 'D7 llega en «hands» al final del segundo verso; vuelve a G en el tercero.', 'Cada estrofa cambia una sola idea: inventa una más para tu grupo.'],
+    tono: 'A', capo: 1, compas: 4, bpm: 85, patron: 'D_DUD_DU', ritmo: 'Con palmas en 2 y 4',
+    consejos: ['Solo A y E7, siempre en el mismo orden: A, E7, A, E7 → A.', 'E7 llega en «hands» al final del segundo verso; vuelve a A en el tercero.', 'Cada estrofa cambia una sola idea: inventa una más para tu grupo.'],
     cifrado: `[Estrofa 1]
-He's got the [G]whole world in his hands,
-he's got the whole wide world in his [D7]hands,
-he's got the [G]whole world in his hands,
-he's got the [D7]whole world in his [G]hands.
+He's got the [A]whole world in his hands,
+he's got the whole wide world in his [E7]hands,
+he's got the [A]whole world in his hands,
+he's got the [E7]whole world in his [A]hands.
 
 [Estrofa 2]
-He's got the [G]wind and the rain in his hands,
-he's got the wind and the rain in his [D7]hands,
-he's got the [G]wind and the rain in his hands,
-he's got the [D7]whole world in his [G]hands.
+He's got the [A]wind and the rain in his hands,
+he's got the wind and the rain in his [E7]hands,
+he's got the [A]wind and the rain in his hands,
+he's got the [E7]whole world in his [A]hands.
 
 [Estrofa 3]
-He's got the [G]little bitty baby in his hands,
-he's got the little bitty baby in his [D7]hands,
-he's got the [G]little bitty baby in his hands,
-he's got the [D7]whole world in his [G]hands.
+He's got the [A]little bitty baby in his hands,
+he's got the little bitty baby in his [E7]hands,
+he's got the [A]little bitty baby in his hands,
+he's got the [E7]whole world in his [A]hands.
 
 [Estrofa 4]
-He's got [G]you and me, brother, in his hands,
-he's got you and me, sister, in his [D7]hands,
-he's got [G]you and me, brother, in his hands,
-he's got the [D7]whole world in his [G]hands.
+He's got [A]you and me, brother, in his hands,
+he's got you and me, sister, in his [E7]hands,
+he's got [A]you and me, brother, in his hands,
+he's got the [E7]whole world in his [A]hands.
 
 [Estrofa 5]
-He's got [G]everybody here in his hands,
-he's got everybody here in his [D7]hands,
-he's got [G]everybody here in his hands,
-he's got the [D7]whole world in his [G]hands.`
+He's got [A]everybody here in his hands,
+he's got everybody here in his [E7]hands,
+he's got [A]everybody here in his hands,
+he's got the [E7]whole world in his [A]hands.`
   },
   {
     slug: 'clementine', titulo: 'Oh My Darling, Clementine', fuente: 'Tradicional (Estados Unidos, hacia 1884)', idioma: 'en', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/k7H-sOrj-Nk',
-    tono: 'G', capo: 0, compas: 3, bpm: 104, patron: 'B_R_R_', ritmo: 'Vals de vaqueros: bum, chi, chi',
-    consejos: ['G y D7. D7 llega en «mine» y en «lost»; vuelve a G en «-tine».', 'El bajo (B) es la cuerda más grave del acorde: la 6.ª en G y la 4.ª en D7.', 'Es una parodia de la fiebre del oro de 1849: canta la tragedia con cara seria.'],
+    tono: 'D', capo: 1, compas: 3, bpm: 120, patron: 'B_R_R_', ritmo: 'Vals de vaqueros: bum, chi, chi',
+    consejos: ['D y A7. A7 llega en «mine» y en «lost»; vuelve a D en «-tine».', 'El bajo (B) es la cuerda más grave del acorde: la 4.ª en D y la 5.ª en A7.', 'Es una parodia de la fiebre del oro de 1849: canta la tragedia con cara seria.'],
     cifrado: `[Estrofa 1]
-In a [G]cavern, in a canyon, excavating for a [D7]mine,
-dwelt a [D7]miner forty-[G]niner, and his [D7]daughter Clemen[G]tine.
+In a [D]cavern, in a canyon, excavating for a [A7]mine,
+dwelt a [A7]miner forty-[D]niner, and his [A7]daughter Clemen[D]tine.
 
 [Coro]
-Oh, my [G]darling, oh, my darling, oh, my darling Clemen[D7]tine,
-you are [D7]lost and gone for[G]ever, dreadful [D7]sorry, Clemen[G]tine.
+Oh, my [D]darling, oh, my darling, oh, my darling Clemen[A7]tine,
+you are [A7]lost and gone for[D]ever, dreadful [A7]sorry, Clemen[D]tine.
 
 [Estrofa 2]
-Light she [G]was and like a fairy, and her shoes were number [D7]nine,
-herring [D7]boxes, without [G]topses, sandals [D7]were for Clemen[G]tine.
+Light she [D]was and like a fairy, and her shoes were number [A7]nine,
+herring [A7]boxes, without [D]topses, sandals [A7]were for Clemen[D]tine.
 
 [Coro]
-Oh, my [G]darling, oh, my darling, oh, my darling Clemen[D7]tine,
-you are [D7]lost and gone for[G]ever, dreadful [D7]sorry, Clemen[G]tine.
+Oh, my [D]darling, oh, my darling, oh, my darling Clemen[A7]tine,
+you are [A7]lost and gone for[D]ever, dreadful [A7]sorry, Clemen[D]tine.
 
 [Estrofa 3]
-Drove she [G]ducklings to the water every morning just at [D7]nine,
-hit her [D7]foot against a [G]splinter, fell in[D7]to the foaming [G]brine.
+Drove she [D]ducklings to the water every morning just at [A7]nine,
+hit her [A7]foot against a [D]splinter, fell in[A7]to the foaming [D]brine.
 
 [Coro]
-Oh, my [G]darling, oh, my darling, oh, my darling Clemen[D7]tine,
-you are [D7]lost and gone for[G]ever, dreadful [D7]sorry, Clemen[G]tine.
+Oh, my [D]darling, oh, my darling, oh, my darling Clemen[A7]tine,
+you are [A7]lost and gone for[D]ever, dreadful [A7]sorry, Clemen[D]tine.
 
 [Estrofa 4]
-Ruby [G]lips above the water, blowing bubbles soft and [D7]fine,
-but, a[D7]las, I was no [G]swimmer, so I [D7]lost my Clemen[G]tine.
+Ruby [D]lips above the water, blowing bubbles soft and [A7]fine,
+but, a[A7]las, I was no [D]swimmer, so I [A7]lost my Clemen[D]tine.
 
 [Coro]
-Oh, my [G]darling, oh, my darling, oh, my darling Clemen[D7]tine,
-you are [D7]lost and gone for[G]ever, dreadful [D7]sorry, Clemen[G]tine.
+Oh, my [D]darling, oh, my darling, oh, my darling Clemen[A7]tine,
+you are [A7]lost and gone for[D]ever, dreadful [A7]sorry, Clemen[D]tine.
 
 [Estrofa 5]
-How I [G]missed her! How I missed her! How I missed my Clemen[D7]tine,
-but I [D7]kissed her little [G]sister, and for[D7]got my Clemen[G]tine.`
+How I [D]missed her! How I missed her! How I missed my Clemen[A7]tine,
+but I [A7]kissed her little [D]sister, and for[A7]got my Clemen[D]tine.`
   },
   {
     slug: 'camptown-races', titulo: 'Camptown Races', fuente: 'Stephen Foster (1850)', idioma: 'en', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/fwgSrbs0WBE',
-    tono: 'G', capo: 0, compas: 4, bpm: 100, patron: 'D_DUD_DU', ritmo: 'Galope alegre',
-    consejos: ['G, C y D7. Cada verso va de G a D7 en el «doo-dah» y vuelve a G en «day».', 'Que el grupo conteste «doo-dah! doo-dah!»: es canción de llamada y respuesta.', 'El C del coro dura poco: cae en «all day» y vuelve a G.'],
+    tono: 'A', capo: 3, compas: 4, bpm: 106, patron: 'D_DUD_DU', ritmo: 'Galope alegre',
+    consejos: ['A, D y E7. Cada verso va de A a E7 en el «doo-dah» y vuelve a A en «day».', 'Que el grupo conteste «doo-dah! doo-dah!»: es canción de llamada y respuesta.', 'El D del coro dura poco: cae en «all day» y vuelve a A.'],
     cifrado: `[Estrofa 1]
-The [G]Camptown ladies sing this song, doo-dah! doo-[D7]dah!
-The [G]Camptown racetrack's five miles long, oh, [D7]doo-dah [G]day!
-I [G]come down there with my hat caved in, doo-dah! doo-[D7]dah!
-I [G]go back home with a pocket full of tin, oh, [D7]doo-dah [G]day!
+The [A]Camptown ladies sing this song, doo-dah! doo-[E7]dah!
+The [A]Camptown racetrack's five miles long, oh, [E7]doo-dah [A]day!
+I [A]come down there with my hat caved in, doo-dah! doo-[E7]dah!
+I [A]go back home with a pocket full of tin, oh, [E7]doo-dah [A]day!
 
 [Coro]
-[G]Goin' to run all night! [C]Goin' to run all [G]day!
-I'll bet my money on the bob-tail nag, some[D7]body bet on the [G]bay.
+[A]Goin' to run all night! [D]Goin' to run all [A]day!
+I'll bet my money on the bob-tail nag, some[E7]body bet on the [A]bay.
 
 [Estrofa 2]
-The [G]long-tail filly and the big black horse, doo-dah! doo-[D7]dah!
-They [G]fly the track and they both cut across, oh, [D7]doo-dah [G]day!
-The [G]blind horse sticking in a big mud hole, doo-dah! doo-[D7]dah!
-Can't [G]touch the bottom with a ten-foot pole, oh, [D7]doo-dah [G]day!
+The [A]long-tail filly and the big black horse, doo-dah! doo-[E7]dah!
+They [A]fly the track and they both cut across, oh, [E7]doo-dah [A]day!
+The [A]blind horse sticking in a big mud hole, doo-dah! doo-[E7]dah!
+Can't [A]touch the bottom with a ten-foot pole, oh, [E7]doo-dah [A]day!
 
 [Coro]
-[G]Goin' to run all night! [C]Goin' to run all [G]day!
-I'll bet my money on the bob-tail nag, some[D7]body bet on the [G]bay.
+[A]Goin' to run all night! [D]Goin' to run all [A]day!
+I'll bet my money on the bob-tail nag, some[E7]body bet on the [A]bay.
 
 [Estrofa 3]
-See them [G]flying on a ten-mile heat, doo-dah! doo-[D7]dah!
-Round the [G]racetrack, then repeat, oh, [D7]doo-dah [G]day!
-I [G]win my money on the bob-tail nag, doo-dah! doo-[D7]dah!
-I [G]keep my money in an old tow-bag, oh, [D7]doo-dah [G]day!
+See them [A]flying on a ten-mile heat, doo-dah! doo-[E7]dah!
+Round the [A]racetrack, then repeat, oh, [E7]doo-dah [A]day!
+I [A]win my money on the bob-tail nag, doo-dah! doo-[E7]dah!
+I [A]keep my money in an old tow-bag, oh, [E7]doo-dah [A]day!
 
 [Coro final]
-[G]Goin' to run all night! [C]Goin' to run all [G]day!
-I'll bet my money on the bob-tail nag, some[D7]body bet on the [G]bay.`
+[A]Goin' to run all night! [D]Goin' to run all [A]day!
+I'll bet my money on the bob-tail nag, some[E7]body bet on the [A]bay.`
   },
   {
     slug: 'home-on-the-range', titulo: 'Home on the Range', fuente: 'Brewster Higley (letra, 1872) y Daniel Kelley (música)', idioma: 'en', tema: 'folclor', nivel: 2,
@@ -301,95 +301,95 @@ and the [G]skies are [D7]not cloudy all [G]day.`
   {
     slug: 'red-river-valley', titulo: 'Red River Valley', fuente: 'Tradicional (Norteamérica, hacia 1870)', idioma: 'en', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/hrCK_EVjcZ0',
-    tono: 'G', capo: 0, compas: 4, bpm: 84, patron: 'B_DUB_DU', ritmo: 'Country: bajo y rasgueo',
-    consejos: ['G, G7, C y D7. La estrofa solo usa G y D7; el coro suma G7 → C.', 'En el patrón, B es el bajo del acorde y D-U el rasgueo: bum, chi-ca, bum, chi-ca.', 'Canta despacio: es una despedida.'],
+    tono: 'E', capo: 0, compas: 4, bpm: 61, patron: 'B_DUB_DU', ritmo: 'Country: bajo y rasgueo',
+    consejos: ['E, E7, A y B7. La estrofa solo usa E y B7; el coro suma E7 → A.', 'En el patrón, B es el bajo del acorde y D-U el rasgueo: bum, chi-ca, bum, chi-ca.', 'Canta despacio: es una despedida.'],
     cifrado: `[Estrofa 1]
-From this [G]valley they say you are going,
-we will miss your bright eyes and sweet [D7]smile,
+From this [E]valley they say you are going,
+we will miss your bright eyes and sweet [B7]smile,
 for they say you are taking the sunshine
-that has brightened our pathway a [G]while.
+that has brightened our pathway a [E]while.
 
 [Coro]
-Come and [G]sit by my side if you [G7]love me,
-do not [C]hasten to bid me a[G]dieu,
-but re[G]member the Red River [D7]Valley
-and the cowboy who loved you so [G]true.
+Come and [E]sit by my side if you [E7]love me,
+do not [A]hasten to bid me a[E]dieu,
+but re[E]member the Red River [B7]Valley
+and the cowboy who loved you so [E]true.
 
 [Estrofa 2]
-Won't you [G]think of the valley you're leaving?
-Oh, how lonely, how sad it will [D7]be!
+Won't you [E]think of the valley you're leaving?
+Oh, how lonely, how sad it will [B7]be!
 Oh, think of the fond heart you're breaking
-and the grief you are causing to [G]me.
+and the grief you are causing to [E]me.
 
 [Coro]
-Come and [G]sit by my side if you [G7]love me,
-do not [C]hasten to bid me a[G]dieu,
-but re[G]member the Red River [D7]Valley
-and the cowboy who loved you so [G]true.
+Come and [E]sit by my side if you [E7]love me,
+do not [A]hasten to bid me a[E]dieu,
+but re[E]member the Red River [B7]Valley
+and the cowboy who loved you so [E]true.
 
 [Estrofa 3]
-As you [G]go to your home by the ocean,
-may you never forget those sweet [D7]hours
+As you [E]go to your home by the ocean,
+may you never forget those sweet [B7]hours
 that we spent in the Red River Valley
-and the love we exchanged mid the [G]flowers.
+and the love we exchanged mid the [E]flowers.
 
 [Coro final]
-Come and [G]sit by my side if you [G7]love me,
-do not [C]hasten to bid me a[G]dieu,
-but re[G]member the Red River [D7]Valley
-and the cowboy who loved you so [G]true.`
+Come and [E]sit by my side if you [E7]love me,
+do not [A]hasten to bid me a[E]dieu,
+but re[E]member the Red River [B7]Valley
+and the cowboy who loved you so [E]true.`
   },
   {
     slug: 'auld-lang-syne', titulo: 'Auld Lang Syne', fuente: 'Robert Burns (1788) · melodía tradicional escocesa', idioma: 'en', tema: 'fiesta', nivel: 2,
     video: 'https://youtu.be/i_eoiRvdp-A',
-    tono: 'G', capo: 0, compas: 4, bpm: 72, patron: 'D_D_DUDU', ritmo: 'Lento y abrazado: se canta en ronda al terminar el año',
-    consejos: ['G, D7 y C. El verso empieza con «Should» antes del primer golpe: el acorde cae en «auld».', 'Está en escocés: «auld lang syne» es «hace mucho tiempo»; «a cup o’ kindness», un brindis por los amigos.', 'En el último coro todos se toman de las manos cruzadas: baja el rasgueo y deja que canten.'],
+    tono: 'D', capo: 1, compas: 4, bpm: 81, patron: 'D_D_DUDU', ritmo: 'Lento y abrazado: se canta en ronda al terminar el año',
+    consejos: ['D, A7 y G. El verso empieza con «Should» antes del primer golpe: el acorde cae en «auld».', 'Está en escocés: «auld lang syne» es «hace mucho tiempo»; «a cup o’ kindness», un brindis por los amigos.', 'En el último coro todos se toman de las manos cruzadas: baja el rasgueo y deja que canten.'],
     cifrado: `[Estrofa 1]
-Should [G]auld acquaintance [D7]be forgot,
-and [G]never brought to [C]mind?
-Should [G]auld acquaintance [D7]be forgot,
-and [C]auld [D7]lang [G]syne?
+Should [D]auld acquaintance [A7]be forgot,
+and [D]never brought to [G]mind?
+Should [D]auld acquaintance [A7]be forgot,
+and [G]auld [A7]lang [D]syne?
 
 [Coro]
-For [G]auld lang syne, my [D7]dear,
-for [G]auld lang [C]syne,
-we'll [G]tak a cup o' [D7]kindness yet,
-for [C]auld [D7]lang [G]syne.
+For [D]auld lang syne, my [A7]dear,
+for [D]auld lang [G]syne,
+we'll [D]tak a cup o' [A7]kindness yet,
+for [G]auld [A7]lang [D]syne.
 
 [Estrofa 2]
-And [G]surely ye'll be [D7]your pint-stowp,
-and [G]surely I'll be [C]mine!
-And [G]we'll tak a cup o' [D7]kindness yet,
-for [C]auld [D7]lang [G]syne.
+And [D]surely ye'll be [A7]your pint-stowp,
+and [D]surely I'll be [G]mine!
+And [D]we'll tak a cup o' [A7]kindness yet,
+for [G]auld [A7]lang [D]syne.
 
 [Estrofa 3]
-We [G]twa hae run a[D7]bout the braes,
-and [G]pou'd the gowans [C]fine;
-but [G]we've wander'd mony a [D7]weary fit,
-sin' [C]auld [D7]lang [G]syne.
+We [D]twa hae run a[A7]bout the braes,
+and [D]pou'd the gowans [G]fine;
+but [D]we've wander'd mony a [A7]weary fit,
+sin' [G]auld [A7]lang [D]syne.
 
 [Estrofa 4]
-We [G]twa hae paidl'd [D7]in the burn,
-frae [G]morning sun till [C]dine;
-but [G]seas between us [D7]braid hae roar'd
-sin' [C]auld [D7]lang [G]syne.
+We [D]twa hae paidl'd [A7]in the burn,
+frae [D]morning sun till [G]dine;
+but [D]seas between us [A7]braid hae roar'd
+sin' [G]auld [A7]lang [D]syne.
 
 [Estrofa 5]
-And [G]there's a hand, my [D7]trusty fiere!
-And [G]gie's a hand o' [C]thine!
-And [G]we'll tak a right gude-[D7]willie waught,
-for [C]auld [D7]lang [G]syne.
+And [D]there's a hand, my [A7]trusty fiere!
+And [D]gie's a hand o' [G]thine!
+And [D]we'll tak a right gude-[A7]willie waught,
+for [G]auld [A7]lang [D]syne.
 
 [Coro final]
-For [G]auld lang syne, my [D7]dear,
-for [G]auld lang [C]syne,
-we'll [G]tak a cup o' [D7]kindness yet,
-for [C]auld [D7]lang [G]syne.`
+For [D]auld lang syne, my [A7]dear,
+for [D]auld lang [G]syne,
+we'll [D]tak a cup o' [A7]kindness yet,
+for [G]auld [A7]lang [D]syne.`
   },
   {
     slug: 'jingle-bells', titulo: 'Jingle Bells', fuente: 'James Lord Pierpont (1857)', idioma: 'en', tema: 'navidad', nivel: 2,
     video: 'https://youtu.be/eZrjtdRkwDA',
-    tono: 'G', capo: 0, compas: 4, bpm: 112, patron: 'D_DUD_DU', ritmo: 'Trote de caballo, con cascabeles',
+    tono: 'G', capo: 0, compas: 4, bpm: 126, patron: 'D_DUD_DU', ritmo: 'Trote de caballo, con cascabeles',
     consejos: ['G, C, D7 y A7. A7 aparece una sola vez en cada coro, en «one-horse open sleigh, hey!».', 'La estrofa termina en D7 («tonight») para lanzar el coro: no vuelvas a G ahí.', 'Si tienes cascabeles, que alguien los toque en los golpes abajo.'],
     cifrado: `[Estrofa 1]
 Dashing [G]through the snow
@@ -454,7 +454,7 @@ in a [D7]one-horse open [G]sleigh!`
   {
     slug: 'joy-to-the-world', titulo: 'Joy to the World', fuente: 'Isaac Watts (1719) · melodía «Antioch», arreglo de Lowell Mason (1839)', idioma: 'en', tema: 'navidad', nivel: 2,
     video: 'https://youtu.be/w4ksf-MWSwY',
-    tono: 'D', capo: 0, compas: 4, bpm: 84, patron: 'D_D_D_DU', ritmo: 'Solemne y alegre, como campanas',
+    tono: 'D', capo: 0, compas: 4, bpm: 100, patron: 'D_D_D_DU', ritmo: 'Solemne y alegre, como campanas',
     consejos: ['D, G y A7. La primera frase es una escala que baja: un acorde por palabra fuerte (Joy, world, Lord, come).', 'El final de cada estrofa repite la última frase tres veces: la tercera es la que cierra con A7 → D.', 'Si A7 te cuesta, usa A.'],
     cifrado: `[Estrofa 1]
 [D]Joy to the [G]world! The [A7]Lord is [D]come;
@@ -491,7 +491,7 @@ and [D]wonders, [G]wonders [D]of [A7]his [D]love.`
   {
     slug: 'we-wish-you-a-merry-christmas', titulo: 'We Wish You a Merry Christmas', fuente: 'Villancico tradicional (Inglaterra, Oeste del país)', idioma: 'en', tema: 'navidad', nivel: 2,
     video: 'https://youtu.be/SNXWtunvyjg',
-    tono: 'G', capo: 0, compas: 3, bpm: 108, compasesPorLinea: 2, patron: 'D_DUDU', ritmo: 'Vals rápido y alegre',
+    tono: 'G', capo: 3, compas: 3, bpm: 154, compasesPorLinea: 2, patron: 'D_DUDU', ritmo: 'Vals rápido y alegre',
     consejos: ['G, C, A7, D7, B7 y Em: la frase sube de acorde en acorde y cierra en G.', 'B7 → Em es el cambio nuevo: el dedo 2 de B7 se queda casi donde está para Em.', 'Si un acorde no te sale aún, toca solo el bajo de esa cuerda y sigue.'],
     cifrado: `[Coro]
 We [G]wish you a merry [C]Christmas,
@@ -532,7 +532,7 @@ and a [C]happy [D7]new [G]year.`
   {
     slug: 'down-by-the-riverside', titulo: 'Down by the Riverside', fuente: 'Espiritual afroamericano tradicional (publicado en 1918)', idioma: 'en', tema: 'espiritual', nivel: 2,
     video: 'https://youtu.be/nQ1gHm8v3ek',
-    tono: 'G', capo: 0, compas: 4, bpm: 104, patron: 'D_DUD_DU', ritmo: 'Con ánimo, palmas en 2 y 4',
+    tono: 'G', capo: 0, compas: 4, bpm: 110, patron: 'D_DUD_DU', ritmo: 'Con ánimo, palmas en 2 y 4',
     consejos: ['G, D7 y C. La estrofa casi entera es G; D7 llega en el segundo «riverside».', 'El coro empieza en C: «I ain’t gonna study war no more».', 'Inventa estrofas con lo que dejas a la orilla del río: es canción de grupo.'],
     cifrado: `[Estrofa 1]
 Gonna lay [G]down my burden, down by the riverside,
@@ -606,7 +606,7 @@ e'en as the [D7]morn on the streamlet and [G]sea;[G7]
   {
     slug: 'hard-times-come-again-no-more', titulo: 'Hard Times Come Again No More', fuente: 'Stephen Foster (1854)', idioma: 'en', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/5Fddr0CTflQ',
-    tono: 'D', capo: 0, compas: 4, bpm: 66, patron: 'D_D_D_DU', ritmo: 'Lento, como un himno',
+    tono: 'D', capo: 0, compas: 4, bpm: 84, patron: 'D_D_D_DU', ritmo: 'Lento, como un himno',
     consejos: ['D, G, Em y A7. Cada frase sale de D, pasa por G y vuelve a D.', 'En el coro, «hard times, hard times» se canta largo: deja sonar el acorde.', 'Es una canción sobre los que sufren: tócala con calma, sin adornos.'],
     cifrado: `[Estrofa 1]
 Let us [D]pause in life's [G]pleasures and [D]count its many tears,
@@ -647,7 +647,7 @@ oh, [D]hard times, [A7]come again no [D]more.`
   {
     slug: 'scarborough-fair', titulo: 'Scarborough Fair', fuente: 'Balada tradicional inglesa (letra y melodía de tradición oral)', idioma: 'en', tema: 'folclor', nivel: 1,
     video: 'https://youtu.be/kGteFmYgNKM',
-    tono: 'Am', capo: 0, compas: 3, bpm: 84, patron: 'D_DUDU', ritmo: 'Vals lento y antiguo',
+    tono: 'Am', capo: 1, compas: 3, bpm: 84, patron: 'D_DUDU', ritmo: 'Vals lento y antiguo',
     consejos: ['Am, G, C y D: cuatro acordes del nivel 1. El D mayor le da su color antiguo (modo dórico).', 'Arpegia en vez de rasguear: pulgar en el bajo y luego las tres cuerdas agudas, una por tiempo.', 'Es la letra tradicional; no es el arreglo de Simon & Garfunkel, que tiene partes propias.'],
     cifrado: `[Estrofa 1]
 Are you [Am]going to [G]Scarborough [Am]Fair?
@@ -682,7 +682,7 @@ and gather it [C]all in a bunch of [G]heather,
   {
     slug: 'the-water-is-wide', titulo: 'The Water Is Wide', fuente: 'Tradicional (Inglaterra y Escocia; versión publicada por Cecil Sharp, 1906)', idioma: 'en', tema: 'folclor', nivel: 1,
     video: 'https://youtu.be/VCR0MllrO-4',
-    tono: 'G', capo: 0, compas: 4, bpm: 66, patron: 'D_D_DUDU', ritmo: 'Balada lenta',
+    tono: 'G', capo: 7, compas: 4, bpm: 73, patron: 'D_D_DUDU', ritmo: 'Balada lenta',
     consejos: ['G, Em, C, Am y D: todos del nivel 1.', 'G → Em es un cambio corto: solo cambian dos dedos.', 'Canta largo cada final de verso y deja sonar el acorde un compás entero.'],
     cifrado: `[Estrofa 1]
 The [G]water is [Em]wide, I [C]cannot get [G]o'er,
@@ -711,7 +711,7 @@ and [Em]fades a[C]way like the [D]morning [G]dew.`
   {
     slug: 'silent-night', titulo: 'Silent Night', fuente: 'Franz Gruber y Joseph Mohr (1818) · versión inglesa de John Freeman Young (1859)', idioma: 'en', tema: 'navidad', nivel: 2,
     video: 'https://youtu.be/Ez9BT-yoDZc',
-    tono: 'G', capo: 0, compas: 3, bpm: 66, patron: 'D_DUDU', ritmo: 'Vals lento',
+    tono: 'G', capo: 0, compas: 3, bpm: 82, patron: 'D_DUDU', ritmo: 'Vals lento',
     consejos: ['Es «Noche de paz» en inglés, con los mismos acordes: G, D7 y C.', 'Toca suave; un solo golpe abajo por compás también funciona.', 'El cambio C → G de la mitad de la estrofa se repite dos veces seguidas.'],
     cifrado: `[Estrofa 1]
 [G]Silent night, holy night!
@@ -740,7 +740,7 @@ and [Em]fades a[C]way like the [D]morning [G]dew.`
   {
     slug: 'greensleeves', titulo: 'Greensleeves', fuente: 'Balada tradicional inglesa (registrada en 1580)', idioma: 'en', tema: 'folclor', nivel: 1,
     video: 'https://youtu.be/gNaZFmyycA4',
-    tono: 'Am', capo: 0, compas: 6, bpm: 50, patron: 'D__DUU', ritmo: '6/8 lento, como una danza antigua',
+    tono: 'Am', capo: 5, compas: 6, bpm: 60, patron: 'D__DUU', ritmo: '6/8 lento, como una danza antigua',
     consejos: ['Am, G, E y C: todos del nivel 1. El E mayor (no Em) es el que le da el sabor antiguo.', 'Prueba arpegiar: pulgar en el bajo y tres cuerdas agudas, una por corchea.', 'Cada frase termina en E: deja que quede en el aire antes de volver a Am.'],
     cifrado: `[Estrofa 1]
 A[Am]las, my [G]love, you [Am]do me [E]wrong
@@ -781,7 +781,7 @@ and [Am]who but my [E]lady [Am]Greensleeves?`
   {
     slug: 'the-wild-rover', titulo: 'The Wild Rover', fuente: 'Tradicional (Irlanda y Escocia, siglo XIX)', idioma: 'en', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/oDgyPD-HCsw',
-    tono: 'G', capo: 0, compas: 3, bpm: 104, patron: 'B_R_R_', ritmo: 'Vals de taberna: bum, chi, chi',
+    tono: 'G', capo: 0, compas: 3, bpm: 89, patron: 'B_R_R_', ritmo: 'Vals de taberna: bum, chi, chi',
     consejos: ['G, C y D7. Cada estrofa va G → C, G → D7 → G.', 'En el coro, después de «no, nay, never» se dan cuatro palmadas: para el rasgueo y que suenen.', 'Es una canción de arrepentimiento con humor: el último verso promete portarse bien.'],
     cifrado: `[Estrofa 1]
 I've been a wild [G]rover for many a [C]year,
@@ -834,42 +834,42 @@ no [D7]never, no [G]more.`
   {
     slug: 'coming-round-the-mountain', titulo: 'She\'ll Be Coming \'Round the Mountain', fuente: 'Tradicional (Estados Unidos, siglo XIX)', idioma: 'en', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/CeXXT2MRlv8',
-    tono: 'G', capo: 0, compas: 4, bpm: 108, patron: 'D_DUD_DU', ritmo: 'Alegre, en dos, como un tren',
-    consejos: ['G, D7, G7 y C. D7 llega al final del segundo verso; G7 → C, en el tercero.', 'Cada estrofa cambia solo unas palabras: inventa más con tu grupo.', 'Puedes cantar «yee-haw» o hacer un gesto al final de cada verso, como en el campamento.'],
+    tono: 'A', capo: 3, compas: 4, bpm: 120, patron: 'D_DUD_DU', ritmo: 'Alegre, en dos, como un tren',
+    consejos: ['A, E7, A7 y D. E7 llega al final del segundo verso; A7 → D, en el tercero.', 'Cada estrofa cambia solo unas palabras: inventa más con tu grupo.', 'Puedes cantar «yee-haw» o hacer un gesto al final de cada verso, como en el campamento.'],
     cifrado: `[Estrofa 1]
-She'll be coming 'round the [G]mountain when she comes,
-she'll be coming 'round the mountain when she [D7]comes,
-she'll be coming 'round the [G]mountain, she'll be [G7]coming 'round the [C]mountain,
-she'll be [D7]coming 'round the mountain when she [G]comes.
+She'll be coming 'round the [A]mountain when she comes,
+she'll be coming 'round the mountain when she [E7]comes,
+she'll be coming 'round the [A]mountain, she'll be [A7]coming 'round the [D]mountain,
+she'll be [E7]coming 'round the mountain when she [A]comes.
 
 [Estrofa 2]
-She'll be driving six white [G]horses when she comes,
-she'll be driving six white horses when she [D7]comes,
-she'll be driving six white [G]horses, she'll be [G7]driving six white [C]horses,
-she'll be [D7]driving six white horses when she [G]comes.
+She'll be driving six white [A]horses when she comes,
+she'll be driving six white horses when she [E7]comes,
+she'll be driving six white [A]horses, she'll be [A7]driving six white [D]horses,
+she'll be [E7]driving six white horses when she [A]comes.
 
 [Estrofa 3]
-Oh, we'll all go out to [G]meet her when she comes,
-oh, we'll all go out to meet her when she [D7]comes,
-oh, we'll all go out to [G]meet her, oh, we'll [G7]all go out to [C]meet her,
-oh, we'll [D7]all go out to meet her when she [G]comes.
+Oh, we'll all go out to [A]meet her when she comes,
+oh, we'll all go out to meet her when she [E7]comes,
+oh, we'll all go out to [A]meet her, oh, we'll [A7]all go out to [D]meet her,
+oh, we'll [E7]all go out to meet her when she [A]comes.
 
 [Estrofa 4]
-She'll be wearing red pa[G]jamas when she comes,
-she'll be wearing red pajamas when she [D7]comes,
-she'll be wearing red pa[G]jamas, she'll be [G7]wearing red pa[C]jamas,
-she'll be [D7]wearing red pajamas when she [G]comes.
+She'll be wearing red pa[A]jamas when she comes,
+she'll be wearing red pajamas when she [E7]comes,
+she'll be wearing red pa[A]jamas, she'll be [A7]wearing red pa[D]jamas,
+she'll be [E7]wearing red pajamas when she [A]comes.
 
 [Estrofa 5]
-Oh, we'll all have chicken and [G]dumplings when she comes,
-oh, we'll all have chicken and dumplings when she [D7]comes,
-oh, we'll all have chicken and [G]dumplings, oh, we'll [G7]all have chicken and [C]dumplings,
-oh, we'll [D7]all have chicken and dumplings when she [G]comes.`
+Oh, we'll all have chicken and [A]dumplings when she comes,
+oh, we'll all have chicken and dumplings when she [E7]comes,
+oh, we'll all have chicken and [A]dumplings, oh, we'll [A7]all have chicken and [D]dumplings,
+oh, we'll [E7]all have chicken and dumplings when she [A]comes.`
   },
   {
     slug: 'shenandoah', titulo: 'Shenandoah', fuente: 'Saloma tradicional (EE. UU., siglo XIX)', idioma: 'en', tema: 'mar', nivel: 1,
     video: 'https://youtu.be/khxx3sCVhtE',
-    tono: 'G', capo: 0, compas: 4, bpm: 66, patron: 'D_D_D_D_', ritmo: 'Lenta y amplia, como un río',
+    tono: 'G', capo: 1, compas: 4, bpm: 76, patron: 'D_D_D_D_', ritmo: 'Lenta y amplia, como un río',
     consejos: ['G, C, Em y D: cuatro acordes del nivel 1.', 'Los marineros la cantaban jalando el ancla: no la apures y alarga «away».', 'El último verso baja despacio a G en «Missouri»: deja sonar ese acorde.'],
     cifrado: `[Estrofa 1]
 Oh, Shenan[G]doah, I [C]long to [G]see you,
@@ -901,8 +901,8 @@ a[D]way, I'm [G]bound a[Em]way
   },
   {
     slug: 'o-come-all-ye-faithful', titulo: 'O Come, All Ye Faithful', fuente: 'John Francis Wade (hacia 1743), versión inglesa de Frederick Oakeley (1841)', idioma: 'en', tema: 'navidad', nivel: 1,
-    video: 'https://youtu.be/FPteDfK9W2c',
-    tono: 'G', capo: 0, compas: 4, bpm: 84, patron: 'D_D_D_DU', ritmo: 'Solemne, en cuatro',
+    video: 'https://youtu.be/z51apErmAuw',
+    tono: 'G', capo: 1, compas: 4, bpm: 101, patron: 'D_D_D_DU', ritmo: 'Solemne, en cuatro',
     consejos: ['G, D, C, Em y A, todos del nivel 1. La A aparece en «to Bethlehem», donde la melodía sube.', 'Es el «Adeste fideles»: en español se canta como «Venid, fieles todos».', 'El coro crece tres veces: toca más fuerte en cada «O come, let us adore him».'],
     cifrado: `[Estrofa 1]
 O [G]come, all ye [D]faithful, [G]joyful [C]and tri[D]umphant,
@@ -943,7 +943,7 @@ O [G]come, let us a[C]dore [D]him, [G]Christ [D]the [G]Lord.`
   {
     slug: 'hark-the-herald-angels-sing', titulo: 'Hark! The Herald Angels Sing', fuente: 'Charles Wesley (1739); música de Felix Mendelssohn (1840) adaptada por W. H. Cummings (1855)', idioma: 'en', tema: 'navidad', nivel: 1,
     video: 'https://youtu.be/Ob3AtxjgJZo',
-    tono: 'G', capo: 0, compas: 4, bpm: 96, patron: 'D_D_D_DU', ritmo: 'Alegre y firme, en cuatro',
+    tono: 'G', capo: 0, compas: 4, bpm: 124, patron: 'D_D_D_DU', ritmo: 'Alegre y firme, en cuatro',
     consejos: ['G, D, C, Em, A y Am: todo del nivel 1.', 'En “Joyful, all ye nations, rise” la canción pasa a D con A: es el momento más brillante.', 'El estribillo se repite al final de cada estrofa: es la parte que todos cantan.'],
     cifrado: `[Estrofa 1]
 Hark! the [G]herald angels [D]sing,
@@ -984,7 +984,7 @@ Hark! the [C]herald [Am]angels [D]sing,
   {
     slug: 'god-rest-ye-merry-gentlemen', titulo: 'God Rest Ye Merry, Gentlemen', fuente: 'Villancico tradicional inglés (siglo XVIII)', idioma: 'en', tema: 'navidad', nivel: 2,
     video: 'https://youtu.be/07CSu_IgL5A',
-    tono: 'Em', capo: 0, compas: 4, bpm: 100, patron: 'D_D_D_DU', ritmo: 'En cuatro, con paso de villancico antiguo',
+    tono: 'Em', capo: 0, compas: 4, bpm: 142, patron: 'D_D_D_DU', ritmo: 'En cuatro, con paso de villancico antiguo',
     consejos: ['Em, C, B7, Am, G y D. B7 es el único acorde del nivel 2: cae al final de la primera y la segunda frase.', 'Está en menor, pero el estribillo “tidings of comfort and joy” se abre a G: marca ese cambio.', '“God rest ye merry” quiere decir “Dios os guarde alegres”, no “descansen”.'],
     cifrado: `[Estrofa 1]
 God [Em]rest ye merry, gentlemen, let [C]nothing you dis[B7]may;
@@ -1031,111 +1031,111 @@ O [G]tidings of [Em]comfort [B7]and [Em]joy.`
   {
     slug: 'nobody-knows-the-trouble', titulo: "Nobody Knows the Trouble I've Seen", fuente: 'Espiritual tradicional (EE. UU.; publicado en «Slave Songs of the United States», 1867)', idioma: 'en', tema: 'espiritual', nivel: 2,
     video: 'https://youtu.be/O977l4bkv-U',
-    tono: 'G', capo: 0, compas: 4, bpm: 72, patron: 'D_D_D_DU', ritmo: 'Lenta, con peso en cada tiempo',
-    consejos: ['G, C y D7. C cae en «trouble» y en «sometimes»; D7 en «Jesus» y en «Lord».', 'Es un espiritual: el coro se canta entre todos y las estrofas las dice una sola voz.', 'En «glory, hallelujah» la voz sube: deja que la guitarra la sostenga sin apurar.'],
+    tono: 'E', capo: 1, compas: 4, bpm: 85, patron: 'D_D_D_DU', ritmo: 'Lenta, con peso en cada tiempo',
+    consejos: ['E, A y B7. A cae en «trouble» y en «sometimes»; B7 en «Jesus» y en «Lord».', 'Es un espiritual: el coro se canta entre todos y las estrofas las dice una sola voz.', 'En «glory, hallelujah» la voz sube: deja que la guitarra la sostenga sin apurar.'],
     cifrado: `[Coro]
-[G]Nobody knows the [C]trouble I've [G]seen,
-nobody knows but [D7]Jesus;
-[G]nobody knows the [C]trouble I've [G]seen,
-[D7]glory, halle[G]lujah!
+[E]Nobody knows the [A]trouble I've [E]seen,
+nobody knows but [B7]Jesus;
+[E]nobody knows the [A]trouble I've [E]seen,
+[B7]glory, halle[E]lujah!
 
 [Estrofa 1]
-[G]Sometimes I'm up, some[C]times I'm [G]down,
-oh, yes, [D7]Lord;
-[G]sometimes I'm almost [C]to the [G]ground,
-[D7]oh, yes, [G]Lord.
+[E]Sometimes I'm up, some[A]times I'm [E]down,
+oh, yes, [B7]Lord;
+[E]sometimes I'm almost [A]to the [E]ground,
+[B7]oh, yes, [E]Lord.
 
 [Coro]
-[G]Nobody knows the [C]trouble I've [G]seen,
-nobody knows but [D7]Jesus;
-[G]nobody knows the [C]trouble I've [G]seen,
-[D7]glory, halle[G]lujah!
+[E]Nobody knows the [A]trouble I've [E]seen,
+nobody knows but [B7]Jesus;
+[E]nobody knows the [A]trouble I've [E]seen,
+[B7]glory, halle[E]lujah!
 
 [Estrofa 2]
-[G]Although you see me [C]goin' a[G]long so,
-oh, yes, [D7]Lord;
-[G]I have my trials [C]here be[G]low,
-[D7]oh, yes, [G]Lord.
+[E]Although you see me [A]goin' a[E]long so,
+oh, yes, [B7]Lord;
+[E]I have my trials [A]here be[E]low,
+[B7]oh, yes, [E]Lord.
 
 [Coro final]
-[G]Nobody knows the [C]trouble I've [G]seen,
-nobody knows but [D7]Jesus;
-[G]nobody knows the [C]trouble I've [G]seen,
-[D7]glory, halle[G]lujah!`
+[E]Nobody knows the [A]trouble I've [E]seen,
+nobody knows but [B7]Jesus;
+[E]nobody knows the [A]trouble I've [E]seen,
+[B7]glory, halle[E]lujah!`
   },
   {
     slug: 'leave-her-johnny', titulo: 'Leave Her, Johnny', fuente: 'Saloma tradicional (siglo XIX)', idioma: 'en', tema: 'mar', nivel: 2,
     video: 'https://youtu.be/8Fow61Zsn2s',
-    tono: 'G', capo: 0, compas: 4, bpm: 80, patron: 'D_D_D_DU', ritmo: 'Pausada, de fin de viaje',
-    consejos: ['G, C y D7. Las respuestas «leave her, Johnny, leave her» y «it’s time for us to leave her» son el coro: las canta todo el grupo.', 'Se cantaba al terminar el viaje, al bombear el barco por última vez: es cansada, no triste.', 'Una voz canta el primer y el tercer verso; el grupo responde los otros dos.'],
+    tono: 'D', capo: 1, compas: 4, bpm: 67, patron: 'D_D_D_DU', ritmo: 'Pausada, de fin de viaje',
+    consejos: ['D, G y A7. Las respuestas «leave her, Johnny, leave her» y «it’s time for us to leave her» son el coro: las canta todo el grupo.', 'Se cantaba al terminar el viaje, al bombear el barco por última vez: es cansada, no triste.', 'Una voz canta el primer y el tercer verso; el grupo responde los otros dos.'],
     cifrado: `[Estrofa 1]
-Oh, the [G]times are hard and the [C]wages [G]low,
-leave her, [D7]Johnny, leave [G]her;
-I'll [G]pack my bag and [C]go be[G]low;
-it's [D7]time for us to [G]leave her.
+Oh, the [D]times are hard and the [G]wages [D]low,
+leave her, [A7]Johnny, leave [D]her;
+I'll [D]pack my bag and [G]go be[D]low;
+it's [A7]time for us to [D]leave her.
 
 [Estrofa 2]
-I [G]thought I heard the [C]Old Man [G]say,
-leave her, [D7]Johnny, leave [G]her,
-“To[G]morrow you will [C]get your [G]pay”;
-it's [D7]time for us to [G]leave her.
+I [D]thought I heard the [G]Old Man [D]say,
+leave her, [A7]Johnny, leave [D]her,
+“To[D]morrow you will [G]get your [D]pay”;
+it's [A7]time for us to [D]leave her.
 
 [Estrofa 3]
-The [G]rats have gone, and [C]we the [G]crew,
-leave her, [D7]Johnny, leave [G]her;
-it's [G]time, by God, that [C]we went [G]too;
-it's [D7]time for us to [G]leave her.
+The [D]rats have gone, and [G]we the [D]crew,
+leave her, [A7]Johnny, leave [D]her;
+it's [D]time, by God, that [G]we went [D]too;
+it's [A7]time for us to [D]leave her.
 
 [Estrofa 4]
-Oh, the [G]sails are furled and our [C]work is [G]done,
-leave her, [D7]Johnny, leave [G]her;
-and [G]now on shore we'll [C]have our [G]fun;
-it's [D7]time for us to [G]leave her.`
+Oh, the [D]sails are furled and our [G]work is [D]done,
+leave her, [A7]Johnny, leave [D]her;
+and [D]now on shore we'll [G]have our [D]fun;
+it's [A7]time for us to [D]leave her.`
   },
   {
     slug: 'twinkle-twinkle-little-star', titulo: 'Twinkle, Twinkle, Little Star', fuente: 'Jane Taylor (1806), con la melodía tradicional francesa «Ah! vous dirai-je, maman» (1761)', idioma: 'en', tema: 'infantil', nivel: 1,
     video: 'https://youtu.be/yCjJyiqpAuU',
-    tono: 'G', capo: 0, compas: 4, bpm: 88, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, tranquilos',
-    consejos: ['G, C y D: tres acordes del nivel 1. Cambian cada dos tiempos.', 'La melodía es la misma del abecedario en inglés y de «Estrellita, ¿dónde estás?».', 'Jane Taylor escribió cinco estrofas: casi nadie conoce más que la primera.'],
+    tono: 'A', capo: 4, compas: 4, bpm: 88, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, tranquilos',
+    consejos: ['A, D y E: tres acordes del nivel 1. Cambian cada dos tiempos.', 'La melodía es la misma del abecedario en inglés y de «Estrellita, ¿dónde estás?».', 'Jane Taylor escribió cinco estrofas: casi nadie conoce más que la primera.'],
     cifrado: `[Estrofa 1]
-[G]Twinkle, twinkle, [C]little [G]star,
-[C]how I [G]wonder [D]what you [G]are!
-[G]Up a[C]bove the [G]world so [D]high,
-[G]like a [C]diamond [G]in the [D]sky.
-[G]Twinkle, twinkle, [C]little [G]star,
-[C]how I [G]wonder [D]what you [G]are!
+[A]Twinkle, twinkle, [D]little [A]star,
+[D]how I [A]wonder [E]what you [A]are!
+[A]Up a[D]bove the [A]world so [E]high,
+[A]like a [D]diamond [A]in the [E]sky.
+[A]Twinkle, twinkle, [D]little [A]star,
+[D]how I [A]wonder [E]what you [A]are!
 
 [Estrofa 2]
-[G]When the blazing [C]sun is [G]gone,
-[C]when he [G]nothing [D]shines up[G]on,
-[G]then you [C]show your [G]little [D]light,
-[G]twinkle, [C]twinkle, [G]all the [D]night.
-[G]Twinkle, twinkle, [C]little [G]star,
-[C]how I [G]wonder [D]what you [G]are!
+[A]When the blazing [D]sun is [A]gone,
+[D]when he [A]nothing [E]shines up[A]on,
+[A]then you [D]show your [A]little [E]light,
+[A]twinkle, [D]twinkle, [A]all the [E]night.
+[A]Twinkle, twinkle, [D]little [A]star,
+[D]how I [A]wonder [E]what you [A]are!
 
 [Estrofa 3]
-[G]Then the traveller [C]in the [G]dark
-[C]thanks you [G]for your [D]tiny [G]spark;
-[G]he could [C]not see [G]which way to [D]go,
-[G]if you [C]did not [G]twinkle [D]so.
-[G]Twinkle, twinkle, [C]little [G]star,
-[C]how I [G]wonder [D]what you [G]are!
+[A]Then the traveller [D]in the [A]dark
+[D]thanks you [A]for your [E]tiny [A]spark;
+[A]he could [D]not see [A]which way to [E]go,
+[A]if you [D]did not [A]twinkle [E]so.
+[A]Twinkle, twinkle, [D]little [A]star,
+[D]how I [A]wonder [E]what you [A]are!
 
 [Estrofa 4]
-[G]In the dark blue [C]sky you [G]keep,
-[C]and often [G]through my [D]curtains [G]peep,
-[G]for you [C]never [G]shut your [D]eye
-[G]till the [C]sun is [G]in the [D]sky.
-[G]Twinkle, twinkle, [C]little [G]star,
-[C]how I [G]wonder [D]what you [G]are!
+[A]In the dark blue [D]sky you [A]keep,
+[D]and often [A]through my [E]curtains [A]peep,
+[A]for you [D]never [A]shut your [E]eye
+[A]till the [D]sun is [A]in the [E]sky.
+[A]Twinkle, twinkle, [D]little [A]star,
+[D]how I [A]wonder [E]what you [A]are!
 
 [Estrofa 5]
-[G]As your bright and [C]tiny [G]spark
-[C]lights the [G]traveller [D]in the [G]dark,
-[G]though I [C]know not [G]what you [D]are,
-[G]twinkle, [C]twinkle, [G]little [D]star.
-[G]Twinkle, twinkle, [C]little [G]star,
-[C]how I [G]wonder [D]what you [G]are!`
+[A]As your bright and [D]tiny [A]spark
+[D]lights the [A]traveller [E]in the [A]dark,
+[A]though I [D]know not [A]what you [E]are,
+[A]twinkle, [D]twinkle, [A]little [E]star.
+[A]Twinkle, twinkle, [D]little [A]star,
+[D]how I [A]wonder [E]what you [A]are!`
   },
   {
     slug: 'london-bridge', titulo: 'London Bridge Is Falling Down', fuente: 'Canción de ronda tradicional (Inglaterra, siglo XVIII)', idioma: 'en', tema: 'infantil', nivel: 2,
@@ -1217,42 +1217,42 @@ it's [D7]time for us to [G]leave her.`
   {
     slug: 'oh-dear-what-can-the-matter-be', titulo: 'Oh, Dear, What Can the Matter Be?', fuente: 'Canción tradicional inglesa (siglo XVIII)', idioma: 'en', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/qfCzl1WBCr4',
-    tono: 'G', capo: 0, compas: 6, bpm: 60, patron: 'D__DUU', ritmo: 'En seis, meciéndose',
-    consejos: ['G y D7. El coro alterna un verso en G y uno en D7.', 'Está en 6/8: cuenta «un, dos, tres, cuatro, cinco, seis» con acento en el uno y en el cuatro.', 'La chica espera a Johnny, que se demoró en la feria: el coro es una queja, cántalo con gracia.'],
+    tono: 'C', capo: 0, compas: 6, bpm: 60, patron: 'D__DUU', ritmo: 'En seis, meciéndose',
+    consejos: ['C y G7. El coro alterna un verso en C y uno en G7.', 'Está en 6/8: cuenta «un, dos, tres, cuatro, cinco, seis» con acento en el uno y en el cuatro.', 'La chica espera a Johnny, que se demoró en la feria: el coro es una queja, cántalo con gracia.'],
     cifrado: `[Coro]
-Oh, [G]dear, what can the matter be?
-[D7]Dear, dear, what can the matter be?
-Oh, [G]dear, what can the matter be?
-[D7]Johnny's so long at the [G]fair.
+Oh, [C]dear, what can the matter be?
+[G7]Dear, dear, what can the matter be?
+Oh, [C]dear, what can the matter be?
+[G7]Johnny's so long at the [C]fair.
 
 [Estrofa 1]
-He [G]promised he'd buy me a fairing should please me,
-and [D7]then for a kiss, oh, he vowed he would tease me;
-he [G]promised he'd bring me a bunch of blue ribbons
-to [D7]tie up my bonny brown [G]hair.
+He [C]promised he'd buy me a fairing should please me,
+and [G7]then for a kiss, oh, he vowed he would tease me;
+he [C]promised he'd bring me a bunch of blue ribbons
+to [G7]tie up my bonny brown [C]hair.
 
 [Coro]
-Oh, [G]dear, what can the matter be?
-[D7]Dear, dear, what can the matter be?
-Oh, [G]dear, what can the matter be?
-[D7]Johnny's so long at the [G]fair.
+Oh, [C]dear, what can the matter be?
+[G7]Dear, dear, what can the matter be?
+Oh, [C]dear, what can the matter be?
+[G7]Johnny's so long at the [C]fair.
 
 [Estrofa 2]
-He [G]promised to buy me a basket of posies,
-a [D7]garland of lilies, a garland of roses,
-a [G]little straw hat to set off the blue ribbons
-that [D7]tie up my bonny brown [G]hair.
+He [C]promised to buy me a basket of posies,
+a [G7]garland of lilies, a garland of roses,
+a [C]little straw hat to set off the blue ribbons
+that [G7]tie up my bonny brown [C]hair.
 
 [Coro final]
-Oh, [G]dear, what can the matter be?
-[D7]Dear, dear, what can the matter be?
-Oh, [G]dear, what can the matter be?
-[D7]Johnny's so long at the [G]fair.`
+Oh, [C]dear, what can the matter be?
+[G7]Dear, dear, what can the matter be?
+Oh, [C]dear, what can the matter be?
+[G7]Johnny's so long at the [C]fair.`
   },
   {
     slug: 'row-row-row-your-boat', titulo: 'Row, Row, Row Your Boat', fuente: 'Eliphalet Oram Lyte (1881), canon', idioma: 'en', tema: 'infantil', nivel: 1,
     video: 'https://youtu.be/7otAJa3jui8',
-    tono: 'C', capo: 0, compas: 4, bpm: 88, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, como remos',
+    tono: 'C', capo: 0, compas: 4, bpm: 77, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, como remos',
     consejos: ['Casi todo es C; G solo suena en «life is but a».', 'Es un canon: cuando la primera voz llega a «gently», entra la segunda desde el principio.', 'En «merrily» la melodía baja por las notas de C: escúchala sobre el acorde quieto.'],
     cifrado: `[Canon]
 [C]Row, row, row your boat
@@ -1263,179 +1263,179 @@ Oh, [G]dear, what can the matter be?
   {
     slug: 'bingo', titulo: 'Bingo', fuente: 'Canción infantil tradicional (Inglaterra, siglo XVIII)', idioma: 'en', tema: 'infantil', nivel: 1,
     video: 'https://youtu.be/9mmF8zOlh_g',
-    tono: 'G', capo: 0, compas: 4, bpm: 104, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, con palmas',
-    consejos: ['G, C y D: tres acordes del nivel 1.', 'En cada estrofa se cambia una letra más por una palmada: la guitarra sigue el pulso aunque nadie cante.', 'Deja de rasguear en las palmas solo si el grupo ya sabe contar sin ayuda.'],
+    tono: 'D', capo: 3, compas: 4, bpm: 80, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, con palmas',
+    consejos: ['D, G y A: tres acordes del nivel 1.', 'En cada estrofa se cambia una letra más por una palmada: la guitarra sigue el pulso aunque nadie cante.', 'Deja de rasguear en las palmas solo si el grupo ya sabe contar sin ayuda.'],
     cifrado: `[Estrofa 1]
-There [G]was a farmer [C]had a dog,
-and [G]Bingo was his [D]name-o:
-[G]B-I-N-G-O,
-[C]B-I-N-G-O,
+There [D]was a farmer [G]had a dog,
+and [D]Bingo was his [A]name-o:
 [D]B-I-N-G-O,
-and [D]Bingo was his [G]name-o.
+[G]B-I-N-G-O,
+[A]B-I-N-G-O,
+and [A]Bingo was his [D]name-o.
 
 [Estrofa 2]
-There [G]was a farmer [C]had a dog,
-and [G]Bingo was his [D]name-o:
-[G](palma)-I-N-G-O,
-[C](palma)-I-N-G-O,
+There [D]was a farmer [G]had a dog,
+and [D]Bingo was his [A]name-o:
 [D](palma)-I-N-G-O,
-and [D]Bingo was his [G]name-o.
+[G](palma)-I-N-G-O,
+[A](palma)-I-N-G-O,
+and [A]Bingo was his [D]name-o.
 
 [Estrofa 3]
-There [G]was a farmer [C]had a dog,
-and [G]Bingo was his [D]name-o:
-[G](palma)-(palma)-N-G-O,
-[C](palma)-(palma)-N-G-O,
+There [D]was a farmer [G]had a dog,
+and [D]Bingo was his [A]name-o:
 [D](palma)-(palma)-N-G-O,
-and [D]Bingo was his [G]name-o.
+[G](palma)-(palma)-N-G-O,
+[A](palma)-(palma)-N-G-O,
+and [A]Bingo was his [D]name-o.
 
 [Estrofa 4]
-There [G]was a farmer [C]had a dog,
-and [G]Bingo was his [D]name-o:
-[G](palma)-(palma)-(palma)-G-O,
-[C](palma)-(palma)-(palma)-G-O,
+There [D]was a farmer [G]had a dog,
+and [D]Bingo was his [A]name-o:
 [D](palma)-(palma)-(palma)-G-O,
-and [D]Bingo was his [G]name-o.
+[G](palma)-(palma)-(palma)-G-O,
+[A](palma)-(palma)-(palma)-G-O,
+and [A]Bingo was his [D]name-o.
 
 [Estrofa 5]
-There [G]was a farmer [C]had a dog,
-and [G]Bingo was his [D]name-o:
-[G](palma)-(palma)-(palma)-(palma)-O,
-[C](palma)-(palma)-(palma)-(palma)-O,
+There [D]was a farmer [G]had a dog,
+and [D]Bingo was his [A]name-o:
 [D](palma)-(palma)-(palma)-(palma)-O,
-and [D]Bingo was his [G]name-o.
+[G](palma)-(palma)-(palma)-(palma)-O,
+[A](palma)-(palma)-(palma)-(palma)-O,
+and [A]Bingo was his [D]name-o.
 
 [Estrofa 6]
-There [G]was a farmer [C]had a dog,
-and [G]Bingo was his [D]name-o:
-[G](palma)-(palma)-(palma)-(palma)-(palma),
-[C](palma)-(palma)-(palma)-(palma)-(palma),
+There [D]was a farmer [G]had a dog,
+and [D]Bingo was his [A]name-o:
 [D](palma)-(palma)-(palma)-(palma)-(palma),
-and [D]Bingo was his [G]name-o.`
+[G](palma)-(palma)-(palma)-(palma)-(palma),
+[A](palma)-(palma)-(palma)-(palma)-(palma),
+and [A]Bingo was his [D]name-o.`
   },
   {
     slug: 'yankee-doodle', titulo: 'Yankee Doodle', fuente: 'Canción tradicional (EE. UU., siglo XVIII)', idioma: 'en', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/33gKq--rbJg',
-    tono: 'G', capo: 0, compas: 4, bpm: 112, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Marcha alegre, un golpe por paso',
-    consejos: ['G y D7 en las estrofas; el coro empieza en C.', 'Nació como burla de los soldados ingleses a los colonos, y los colonos la adoptaron como himno propio.', '«Macaroni» era la palabra de la época para alguien a la moda: el chiste es que una pluma no lo vuelve elegante.'],
+    tono: 'A', capo: 1, compas: 4, bpm: 129, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Marcha alegre, un golpe por paso',
+    consejos: ['A y E7 en las estrofas; el coro empieza en D.', 'Nació como burla de los soldados ingleses a los colonos, y los colonos la adoptaron como himno propio.', '«Macaroni» era la palabra de la época para alguien a la moda: el chiste es que una pluma no lo vuelve elegante.'],
     cifrado: `[Estrofa 1]
-[G]Yankee Doodle went to town,
-[D7]a-riding on a pony,
-[G]stuck a feather in his cap
-and [D7]called it maca[G]roni.
+[A]Yankee Doodle went to town,
+[E7]a-riding on a pony,
+[A]stuck a feather in his cap
+and [E7]called it maca[A]roni.
 
 [Coro]
-[C]Yankee Doodle, keep it up,
-[G]Yankee Doodle dandy;
-[C]mind the music and the step,
-and [D7]with the girls be [G]handy.
+[D]Yankee Doodle, keep it up,
+[A]Yankee Doodle dandy;
+[D]mind the music and the step,
+and [E7]with the girls be [A]handy.
 
 [Estrofa 2]
-[G]Father and I went down to camp,
-[D7]along with Captain Gooding,
-and [G]there we saw the men and boys
-as [D7]thick as hasty [G]pudding.
+[A]Father and I went down to camp,
+[E7]along with Captain Gooding,
+and [A]there we saw the men and boys
+as [E7]thick as hasty [A]pudding.
 
 [Coro]
-[C]Yankee Doodle, keep it up,
-[G]Yankee Doodle dandy;
-[C]mind the music and the step,
-and [D7]with the girls be [G]handy.
+[D]Yankee Doodle, keep it up,
+[A]Yankee Doodle dandy;
+[D]mind the music and the step,
+and [E7]with the girls be [A]handy.
 
 [Estrofa 3]
-And [G]there was Captain Washington
-[D7]upon a slapping stallion,
-a-[G]giving orders to his men;
-I [D7]guess there was a [G]million.
+And [A]there was Captain Washington
+[E7]upon a slapping stallion,
+a-[A]giving orders to his men;
+I [E7]guess there was a [A]million.
 
 [Coro final]
-[C]Yankee Doodle, keep it up,
-[G]Yankee Doodle dandy;
-[C]mind the music and the step,
-and [D7]with the girls be [G]handy.`
+[D]Yankee Doodle, keep it up,
+[A]Yankee Doodle dandy;
+[D]mind the music and the step,
+and [E7]with the girls be [A]handy.`
   },
   {
     slug: 'home-sweet-home', titulo: 'Home! Sweet Home!', fuente: 'John Howard Payne (letra) y Henry Bishop (música), 1823', idioma: 'en', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/CELNj5ivVCM',
-    tono: 'G', capo: 0, compas: 4, bpm: 72, patron: 'D_D_D_DU', ritmo: 'Lenta y cálida',
-    consejos: ['G, C y D7. D7 cae siempre antes del último «home» o «where».', 'El coro es corto: en «Home, home, sweet, sweet home» alarga cada palabra.', 'Fue una de las canciones más cantadas del siglo XIX: es buena para cantar en grupo.'],
+    tono: 'E', capo: 1, compas: 4, bpm: 85, patron: 'D_D_D_DU', ritmo: 'Lenta y cálida',
+    consejos: ['E, A y B7. B7 cae siempre antes del último «home» o «where».', 'El coro es corto: en «Home, home, sweet, sweet home» alarga cada palabra.', 'Fue una de las canciones más cantadas del siglo XIX: es buena para cantar en grupo.'],
     cifrado: `[Estrofa 1]
-'Mid [G]pleasures and palaces [C]though we may [G]roam,
-be it [G]ever so humble, there's [D7]no place like [G]home;
-a [G]charm from the skies seems to [C]hallow us [G]there,
-which, [G]seek through the world, is ne'er [D7]met with else[G]where.
+'Mid [E]pleasures and palaces [A]though we may [E]roam,
+be it [E]ever so humble, there's [B7]no place like [E]home;
+a [E]charm from the skies seems to [A]hallow us [E]there,
+which, [E]seek through the world, is ne'er [B7]met with else[E]where.
 
 [Coro]
-[G]Home, [C]home, [G]sweet, sweet [D7]home!
-There's [G]no place like home, oh, there's [D7]no place like [G]home!
+[E]Home, [A]home, [E]sweet, sweet [B7]home!
+There's [E]no place like home, oh, there's [B7]no place like [E]home!
 
 [Estrofa 2]
-An [G]exile from home, splendour [C]dazzles in [G]vain;
-oh, [G]give me my lowly thatched [D7]cottage a[G]gain!
-The [G]birds singing gaily, that [C]came at my [G]call,
-give me [G]them, and the peace of mind, [D7]dearer than [G]all!
+An [E]exile from home, splendour [A]dazzles in [E]vain;
+oh, [E]give me my lowly thatched [B7]cottage a[E]gain!
+The [E]birds singing gaily, that [A]came at my [E]call,
+give me [E]them, and the peace of mind, [B7]dearer than [E]all!
 
 [Coro final]
-[G]Home, [C]home, [G]sweet, sweet [D7]home!
-There's [G]no place like home, oh, there's [D7]no place like [G]home!`
+[E]Home, [A]home, [E]sweet, sweet [B7]home!
+There's [E]no place like home, oh, there's [B7]no place like [E]home!`
   },
   {
     slug: 'my-bonnie', titulo: 'My Bonnie Lies over the Ocean', fuente: 'Canción tradicional escocesa (siglo XIX)', idioma: 'en', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/g2Ilw-qXboI',
-    tono: 'G', capo: 0, compas: 3, bpm: 104, patron: 'D_D_D_', ritmo: 'Vals tranquilo, en tres',
-    consejos: ['G, C, A7 y D7. A7 aparece una vez, en «over the sea», y lleva a D7.', 'En el coro «bring back, bring back» hay un acorde por cada «bring back»: G, luego C.', 'Es un vals: cuenta un, dos, tres con el primero más fuerte.'],
+    tono: 'D', capo: 3, compas: 3, bpm: 132, patron: 'D_D_D_', ritmo: 'Vals tranquilo, en tres',
+    consejos: ['D, G, E7 y A7. E7 aparece una vez, en «over the sea», y lleva a A7.', 'En el coro «bring back, bring back» hay un acorde por cada «bring back»: D, luego G.', 'Es un vals: cuenta un, dos, tres con el primero más fuerte.'],
     cifrado: `[Estrofa 1]
-My [G]Bonnie lies [C]over the [G]ocean,
-my [G]Bonnie lies [A7]over the [D7]sea,
-my [G]Bonnie lies [C]over the [G]ocean,
-oh, [C]bring back my [D7]Bonnie to [G]me.
+My [D]Bonnie lies [G]over the [D]ocean,
+my [D]Bonnie lies [E7]over the [A7]sea,
+my [D]Bonnie lies [G]over the [D]ocean,
+oh, [G]bring back my [A7]Bonnie to [D]me.
 
 [Coro]
-[G]Bring back, [C]bring back,
-oh, [D7]bring back my Bonnie to [G]me, to me;
-[G]bring back, [C]bring back,
-oh, [D7]bring back my Bonnie to [G]me.
+[D]Bring back, [G]bring back,
+oh, [A7]bring back my Bonnie to [D]me, to me;
+[D]bring back, [G]bring back,
+oh, [A7]bring back my Bonnie to [D]me.
 
 [Estrofa 2]
-Last [G]night as I [C]lay on my [G]pillow,
-last [G]night as I [A7]lay on my [D7]bed,
-last [G]night as I [C]lay on my [G]pillow,
-I [C]dreamt that my [D7]Bonnie was [G]dead.
+Last [D]night as I [G]lay on my [D]pillow,
+last [D]night as I [E7]lay on my [A7]bed,
+last [D]night as I [G]lay on my [D]pillow,
+I [G]dreamt that my [A7]Bonnie was [D]dead.
 
 [Coro]
-[G]Bring back, [C]bring back,
-oh, [D7]bring back my Bonnie to [G]me, to me;
-[G]bring back, [C]bring back,
-oh, [D7]bring back my Bonnie to [G]me.
+[D]Bring back, [G]bring back,
+oh, [A7]bring back my Bonnie to [D]me, to me;
+[D]bring back, [G]bring back,
+oh, [A7]bring back my Bonnie to [D]me.
 
 [Estrofa 3]
-Oh, [G]blow, ye winds, [C]over the [G]ocean,
-and [G]blow, ye winds, [A7]over the [D7]sea,
-oh, [G]blow, ye winds, [C]over the [G]ocean,
-and [C]bring back my [D7]Bonnie to [G]me.
+Oh, [D]blow, ye winds, [G]over the [D]ocean,
+and [D]blow, ye winds, [E7]over the [A7]sea,
+oh, [D]blow, ye winds, [G]over the [D]ocean,
+and [G]bring back my [A7]Bonnie to [D]me.
 
 [Coro]
-[G]Bring back, [C]bring back,
-oh, [D7]bring back my Bonnie to [G]me, to me;
-[G]bring back, [C]bring back,
-oh, [D7]bring back my Bonnie to [G]me.
+[D]Bring back, [G]bring back,
+oh, [A7]bring back my Bonnie to [D]me, to me;
+[D]bring back, [G]bring back,
+oh, [A7]bring back my Bonnie to [D]me.
 
 [Estrofa 4]
-The [G]winds have blown [C]over the [G]ocean,
-the [G]winds have blown [A7]over the [D7]sea,
-the [G]winds have blown [C]over the [G]ocean,
-and [C]brought back my [D7]Bonnie to [G]me.
+The [D]winds have blown [G]over the [D]ocean,
+the [D]winds have blown [E7]over the [A7]sea,
+the [D]winds have blown [G]over the [D]ocean,
+and [G]brought back my [A7]Bonnie to [D]me.
 
 [Coro final]
-[G]Bring back, [C]bring back,
-oh, [D7]bring back my Bonnie to [G]me, to me;
-[G]bring back, [C]bring back,
-oh, [D7]bring back my Bonnie to [G]me.`
+[D]Bring back, [G]bring back,
+oh, [A7]bring back my Bonnie to [D]me, to me;
+[D]bring back, [G]bring back,
+oh, [A7]bring back my Bonnie to [D]me.`
   },
   {
     slug: 'down-in-the-valley', titulo: 'Down in the Valley', fuente: 'Canción tradicional (EE. UU., Kentucky)', idioma: 'en', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/zHbE2sywTkM',
-    tono: 'G', capo: 0, compas: 3, bpm: 92, patron: 'D_D_D_', ritmo: 'Vals lento, en tres',
+    tono: 'G', capo: 0, compas: 3, bpm: 82, patron: 'D_D_D_', ritmo: 'Vals lento, en tres',
     consejos: ['G y D7. Cada estrofa repite el mismo dibujo: G, D7, G y otra vez.', 'La segunda mitad de cada estrofa repite la primera con un cambio pequeño: canta como respondiéndote a ti mismo.', 'Es buena para el primer vals: dos acordes y tiempo para cambiar.'],
     cifrado: `[Estrofa 1]
 [G]Down in the valley, the valley so [D7]low,
@@ -1470,66 +1470,66 @@ so I can see him as he rides [G]by.`
   {
     slug: 'skip-to-my-lou', titulo: 'Skip to My Lou', fuente: 'Canción de juego tradicional (EE. UU., siglo XIX)', idioma: 'en', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/GAjiqFEH6Wo',
-    tono: 'G', capo: 0, compas: 4, bpm: 116, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Rápida, para bailar en pareja',
-    consejos: ['G y D7, un acorde por verso.', 'Era un juego de baile: en «lost my partner» cada quien busca nueva pareja.', 'Inventa estrofas: la regla es que rimen con «Lou».'],
+    tono: 'C', capo: 1, compas: 4, bpm: 108, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Rápida, para bailar en pareja',
+    consejos: ['C y G7, un acorde por verso.', 'Era un juego de baile: en «lost my partner» cada quien busca nueva pareja.', 'Inventa estrofas: la regla es que rimen con «Lou».'],
     cifrado: `[Coro]
-[G]Lou, Lou, skip to my Lou,
-[D7]Lou, Lou, skip to my Lou,
-[G]Lou, Lou, skip to my Lou,
-[D7]skip to my Lou, my [G]darling.
+[C]Lou, Lou, skip to my Lou,
+[G7]Lou, Lou, skip to my Lou,
+[C]Lou, Lou, skip to my Lou,
+[G7]skip to my Lou, my [C]darling.
 
 [Estrofa 1]
-[G]Fly's in the buttermilk, shoo, fly, shoo,
-[D7]fly's in the buttermilk, shoo, fly, shoo,
-[G]fly's in the buttermilk, shoo, fly, shoo,
-[D7]skip to my Lou, my [G]darling.
+[C]Fly's in the buttermilk, shoo, fly, shoo,
+[G7]fly's in the buttermilk, shoo, fly, shoo,
+[C]fly's in the buttermilk, shoo, fly, shoo,
+[G7]skip to my Lou, my [C]darling.
 
 [Coro]
-[G]Lou, Lou, skip to my Lou,
-[D7]Lou, Lou, skip to my Lou,
-[G]Lou, Lou, skip to my Lou,
-[D7]skip to my Lou, my [G]darling.
+[C]Lou, Lou, skip to my Lou,
+[G7]Lou, Lou, skip to my Lou,
+[C]Lou, Lou, skip to my Lou,
+[G7]skip to my Lou, my [C]darling.
 
 [Estrofa 2]
-[G]Lost my partner, what'll I do?,
-[D7]lost my partner, what'll I do?,
-[G]lost my partner, what'll I do?,
-[D7]skip to my Lou, my [G]darling.
+[C]Lost my partner, what'll I do?,
+[G7]lost my partner, what'll I do?,
+[C]lost my partner, what'll I do?,
+[G7]skip to my Lou, my [C]darling.
 
 [Coro]
-[G]Lou, Lou, skip to my Lou,
-[D7]Lou, Lou, skip to my Lou,
-[G]Lou, Lou, skip to my Lou,
-[D7]skip to my Lou, my [G]darling.
+[C]Lou, Lou, skip to my Lou,
+[G7]Lou, Lou, skip to my Lou,
+[C]Lou, Lou, skip to my Lou,
+[G7]skip to my Lou, my [C]darling.
 
 [Estrofa 3]
-[G]I'll get another one, prettier than you,
-[D7]I'll get another one, prettier than you,
-[G]I'll get another one, prettier than you,
-[D7]skip to my Lou, my [G]darling.
+[C]I'll get another one, prettier than you,
+[G7]I'll get another one, prettier than you,
+[C]I'll get another one, prettier than you,
+[G7]skip to my Lou, my [C]darling.
 
 [Coro]
-[G]Lou, Lou, skip to my Lou,
-[D7]Lou, Lou, skip to my Lou,
-[G]Lou, Lou, skip to my Lou,
-[D7]skip to my Lou, my [G]darling.
+[C]Lou, Lou, skip to my Lou,
+[G7]Lou, Lou, skip to my Lou,
+[C]Lou, Lou, skip to my Lou,
+[G7]skip to my Lou, my [C]darling.
 
 [Estrofa 4]
-[G]Little red wagon, painted blue,
-[D7]little red wagon, painted blue,
-[G]little red wagon, painted blue,
-[D7]skip to my Lou, my [G]darling.
+[C]Little red wagon, painted blue,
+[G7]little red wagon, painted blue,
+[C]little red wagon, painted blue,
+[G7]skip to my Lou, my [C]darling.
 
 [Coro]
-[G]Lou, Lou, skip to my Lou,
-[D7]Lou, Lou, skip to my Lou,
-[G]Lou, Lou, skip to my Lou,
-[D7]skip to my Lou, my [G]darling.`
+[C]Lou, Lou, skip to my Lou,
+[G7]Lou, Lou, skip to my Lou,
+[C]Lou, Lou, skip to my Lou,
+[G7]skip to my Lou, my [C]darling.`
   },
   {
     slug: 'when-johnny-comes-marching-home', titulo: 'When Johnny Comes Marching Home', fuente: 'Patrick Gilmore (1863)', idioma: 'en', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/RbQK-L5uFl8',
-    tono: 'Em', capo: 0, compas: 6, bpm: 104, compasesPorLinea: 4, patron: 'D__D__', ritmo: 'En seis, como una marcha',
+    tono: 'Em', capo: 3, compas: 6, bpm: 104, compasesPorLinea: 4, patron: 'D__D__', ritmo: 'En seis, como una marcha',
     consejos: ['Em, G, D y B7. B7 prepara la vuelta a Em al final de cada estrofa.', 'Está en 6/8: dos pasos de marcha por compás, con acento en el uno y en el cuatro.', 'Los «hurrah!» se cantan cortos y fuertes, como un grito de bienvenida.'],
     cifrado: `[Estrofa 1]
 When [Em]Johnny comes marching home again, hur[G]rah! Hur[G]rah!
@@ -1562,82 +1562,82 @@ and we'll [G]all feel [B7]gay when [Em]Johnny comes [B7]marching [Em]home.`
   {
     slug: 'mary-had-a-little-lamb', titulo: 'Mary Had a Little Lamb', fuente: 'Sarah Josepha Hale (1830), melodía de Lowell Mason', idioma: 'en', tema: 'infantil', nivel: 1,
     video: 'https://youtu.be/YE7PiTwhTQk',
-    tono: 'G', capo: 0, compas: 4, bpm: 96, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, tranquilos',
-    consejos: ['G y D, dos acordes del nivel 1.', 'Cada verso del poema se canta repitiendo sus últimas palabras: «little lamb, little lamb».', 'Sarah Josepha Hale escribió el poema completo: casi nadie conoce la parte de la escuela.'],
+    tono: 'A', capo: 1, compas: 4, bpm: 139, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, tranquilos',
+    consejos: ['A y E, dos acordes del nivel 1.', 'Cada verso del poema se canta repitiendo sus últimas palabras: «little lamb, little lamb».', 'Sarah Josepha Hale escribió el poema completo: casi nadie conoce la parte de la escuela.'],
     cifrado: `[Estrofa 1]
-[G]Mary had a little lamb,
-[D]little lamb, [G]little lamb;
-[G]Mary had a little lamb,
-its [D]fleece was white as [G]snow.
+[A]Mary had a little lamb,
+[E]little lamb, [A]little lamb;
+[A]Mary had a little lamb,
+its [E]fleece was white as [A]snow.
 
 [Estrofa 2]
-[G]And everywhere that Mary went,
-[D]Mary went, [G]Mary went;
-[G]And everywhere that Mary went,
-the [D]lamb was sure to [G]go.
+[A]And everywhere that Mary went,
+[E]Mary went, [A]Mary went;
+[A]And everywhere that Mary went,
+the [E]lamb was sure to [A]go.
 
 [Estrofa 3]
-[G]It followed her to school one day,
-[D]school one day, [G]school one day;
-[G]It followed her to school one day,
-which [D]was against the [G]rule;
+[A]It followed her to school one day,
+[E]school one day, [A]school one day;
+[A]It followed her to school one day,
+which [E]was against the [A]rule;
 
 [Estrofa 4]
-[G]It made the children laugh and play,
-[D]laugh and play, [G]laugh and play;
-[G]It made the children laugh and play,
-to [D]see a lamb at [G]school.
+[A]It made the children laugh and play,
+[E]laugh and play, [A]laugh and play;
+[A]It made the children laugh and play,
+to [E]see a lamb at [A]school.
 
 [Estrofa 5]
-[G]And so the teacher turned it out,
-[D]turned it out, [G]turned it out;
-[G]And so the teacher turned it out,
-but [D]still it lingered [G]near,
+[A]And so the teacher turned it out,
+[E]turned it out, [A]turned it out;
+[A]And so the teacher turned it out,
+but [E]still it lingered [A]near,
 
 [Estrofa 6]
-[G]And waited patiently about,
-[D]patiently, [G]patiently;
-[G]And waited patiently about,
-till [D]Mary did ap[G]pear.
+[A]And waited patiently about,
+[E]patiently, [A]patiently;
+[A]And waited patiently about,
+till [E]Mary did ap[A]pear.
 
 [Estrofa 7]
-[G]“Why does the lamb love Mary so?”,
-[D]Mary so, [G]Mary so;
-[G]“Why does the lamb love Mary so?”,
-the [D]eager children [G]cry;
+[A]“Why does the lamb love Mary so?”,
+[E]Mary so, [A]Mary so;
+[A]“Why does the lamb love Mary so?”,
+the [E]eager children [A]cry;
 
 [Estrofa 8]
-[G]“Why, Mary loves the lamb, you know,”,
-[D]lamb, you know, [G]lamb, you know;
-[G]“Why, Mary loves the lamb, you know,”,
-the [D]teacher did re[G]ply.`
+[A]“Why, Mary loves the lamb, you know,”,
+[E]lamb, you know, [A]lamb, you know;
+[A]“Why, Mary loves the lamb, you know,”,
+the [E]teacher did re[A]ply.`
   },
   {
     slug: 'itsy-bitsy-spider', titulo: 'The Itsy Bitsy Spider', fuente: 'Canción infantil tradicional (EE. UU., publicada en 1910)', idioma: 'en', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/bne3Ix_tJL8',
-    tono: 'G', capo: 0, compas: 4, bpm: 96, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes, con los dedos haciendo de araña',
-    consejos: ['G, D7 y C. C entra en «out came the sun».', 'Se canta haciendo los gestos: la araña sube, la lluvia cae, el sol sale.', 'Repítela un poco más lenta en la segunda vuelta para que los gestos alcancen.'],
+    tono: 'E', capo: 1, compas: 4, bpm: 110, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes, con los dedos haciendo de araña',
+    consejos: ['E, B7 y A. A entra en «out came the sun».', 'Se canta haciendo los gestos: la araña sube, la lluvia cae, el sol sale.', 'Repítela un poco más lenta en la segunda vuelta para que los gestos alcancen.'],
     cifrado: `[Estrofa]
-The [G]itsy bitsy spider climbed [D7]up the water [G]spout;
-[G]down came the rain and [D7]washed the spider [G]out;
-[C]out came the sun and [G]dried up all the rain,
-and the [G]itsy bitsy spider climbed [D7]up the spout a[G]gain.`
+The [E]itsy bitsy spider climbed [B7]up the water [E]spout;
+[E]down came the rain and [B7]washed the spider [E]out;
+[A]out came the sun and [E]dried up all the rain,
+and the [E]itsy bitsy spider climbed [B7]up the spout a[E]gain.`
   },
   {
     slug: 'polly-put-the-kettle-on', titulo: 'Polly, Put the Kettle On', fuente: 'Canción infantil tradicional (Inglaterra, siglo XVIII)', idioma: 'en', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/aLktKNC7tvI',
-    tono: 'G', capo: 0, compas: 4, bpm: 100, patron: 'D_DUD_DU', ritmo: 'Alegre, en dos',
-    consejos: ['G y D7. D7 cae en el segundo verso y en «all have».', 'Polly prepara el té y Sukey lo quita: cada estrofa es una mitad del juego.', 'Es buena para practicar el cambio G → D7 a tempo.'],
+    tono: 'D', capo: 0, compas: 4, bpm: 100, patron: 'D_DUD_DU', ritmo: 'Alegre, en dos',
+    consejos: ['D y A7. A7 cae en el segundo verso y en «all have».', 'Polly prepara el té y Sukey lo quita: cada estrofa es una mitad del juego.', 'Es buena para practicar el cambio D → A7 a tempo.'],
     cifrado: `[Estrofa 1]
-[G]Polly, put the kettle on,
-[D7]Polly, put the kettle on,
-[G]Polly, put the kettle on,
-[D7]we'll all have [G]tea.
+[D]Polly, put the kettle on,
+[A7]Polly, put the kettle on,
+[D]Polly, put the kettle on,
+[A7]we'll all have [D]tea.
 
 [Estrofa 2]
-[G]Sukey, take it off again,
-[D7]Sukey, take it off again,
-[G]Sukey, take it off again,
-[D7]they've all gone a[G]way.`
+[D]Sukey, take it off again,
+[A7]Sukey, take it off again,
+[D]Sukey, take it off again,
+[A7]they've all gone a[D]way.`
   }
 ];

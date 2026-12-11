@@ -5,7 +5,7 @@ export const CANCIONES_PT = [
   {
     slug: 'ciranda-cirandinha', titulo: 'Ciranda, cirandinha', fuente: 'Ronda tradicional (Brasil)', idioma: 'pt', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/qzEcHMqqcuE',
-    tono: 'C', capo: 0, compas: 4, bpm: 96, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, de mano en mano',
+    tono: 'C', capo: 1, compas: 4, bpm: 127, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Ronda en dos, de mano en mano',
     consejos: ['C y G7. Cada pareja de versos va de C a G7 y vuelve a C.', 'La ciranda es una ronda: en «diga adeus» sale un niño y entra otro.', 'En portugués «cirandar» es girar en la ronda.'],
     cifrado: `[Estrofa 1]
 Ci[C]randa, ciran[G7]dinha,
@@ -28,75 +28,75 @@ diga adeus e vá-se em[C]bora.`
   {
     slug: 'escravos-de-jo', titulo: 'Escravos de Jó', fuente: 'Juego de ronda tradicional (Brasil)', idioma: 'pt', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/C62OscCP5pI',
-    tono: 'C', capo: 0, compas: 4, bpm: 100, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, al ritmo del juego',
-    consejos: ['C y G7. Es un juego de pasar objetos en círculo al ritmo de los golpes.', 'En «tira, põe, deixa ficar» se hace lo que dice: el pulso tiene que ser firme.', 'La segunda vuelta se tararea sin letra: sigue tocando igual.'],
+    tono: 'A', capo: 0, compas: 4, bpm: 130, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, al ritmo del juego',
+    consejos: ['A y E7. Es un juego de pasar objetos en círculo al ritmo de los golpes.', 'En «tira, põe, deixa ficar» se hace lo que dice: el pulso tiene que ser firme.', 'La segunda vuelta se tararea sin letra: sigue tocando igual.'],
     cifrado: `[Estrofa]
-Es[C]cravos de Jó jo[G7]gavam caxan[C]gá;
-tira, [C]põe, deixa fi[G7]car;
-guer[C]reiros com guer[G7]reiros
-fazem zigue-zigue-[C]zá.
+Es[A]cravos de Jó jo[E7]gavam caxan[A]gá;
+tira, [A]põe, deixa fi[E7]car;
+guer[A]reiros com guer[E7]reiros
+fazem zigue-zigue-[A]zá.
 
 [Tarareo]
-Es[C]cravos de Jó jo[G7]gavam caxan[C]gá;
-tira, [C]põe, deixa fi[G7]car;
-guer[C]reiros com guer[G7]reiros
-fazem zigue-zigue-[C]zá.`
+Es[A]cravos de Jó jo[E7]gavam caxan[A]gá;
+tira, [A]põe, deixa fi[E7]car;
+guer[A]reiros com guer[E7]reiros
+fazem zigue-zigue-[A]zá.`
   },
   {
     slug: 'peixe-vivo', titulo: 'Peixe vivo', fuente: 'Tradicional (Minas Gerais, Brasil)', idioma: 'pt', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/a6rT0x4ZSj4',
-    tono: 'C', capo: 0, compas: 4, bpm: 88, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Moda mineira, en dos',
-    consejos: ['C y G7. «Sem a tua» se repite: G7 en la primera vez, C en «companhia».', 'Es la canción favorita de Minas Gerais: se canta en las fiestas y en las serenatas.', 'Cada verso se repite dos veces: aprovecha la segunda para mirar menos la mano.'],
+    tono: 'E', capo: 0, compas: 4, bpm: 97, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Moda mineira, en dos',
+    consejos: ['E y B7. «Sem a tua» se repite: B7 en la primera vez, E en «companhia».', 'Es la canción favorita de Minas Gerais: se canta en las fiestas y en las serenatas.', 'Cada verso se repite dos veces: aprovecha la segunda para mirar menos la mano.'],
     cifrado: `[Estrofa 1]
-Como [C]pode o peixe [G7]vivo
-viver fora da água [C]fria?
-Como [C]pode o peixe [G7]vivo
-viver fora da água [C]fria?
+Como [E]pode o peixe [B7]vivo
+viver fora da água [E]fria?
+Como [E]pode o peixe [B7]vivo
+viver fora da água [E]fria?
 
 [Coro]
-Como pode[C]rei vi[G7]ver,
-como pode[G7]rei vi[C]ver,
-sem a [C]tua, sem a [G7]tua,
-sem a tua compa[C]nhia?
-Sem a [C]tua, sem a [G7]tua,
-sem a tua compa[C]nhia?
+Como pode[E]rei vi[B7]ver,
+como pode[B7]rei vi[E]ver,
+sem a [E]tua, sem a [B7]tua,
+sem a tua compa[E]nhia?
+Sem a [E]tua, sem a [B7]tua,
+sem a tua compa[E]nhia?
 
 [Estrofa 2]
-Os pas[C]tores desta al[G7]deia
-já me fazem zomba[C]ria,
-os pas[C]tores desta al[G7]deia
-já me fazem zomba[C]ria,
+Os pas[E]tores desta al[B7]deia
+já me fazem zomba[E]ria,
+os pas[E]tores desta al[B7]deia
+já me fazem zomba[E]ria,
 
 [Estrofa 3]
-por me [C]verem assim cho[G7]rando
-sem a tua compa[C]nhia,
-por me [C]verem assim cho[G7]rando
-sem a tua compa[C]nhia.
+por me [E]verem assim cho[B7]rando
+sem a tua compa[E]nhia,
+por me [E]verem assim cho[B7]rando
+sem a tua compa[E]nhia.
 
 [Coro final]
-Como pode[C]rei vi[G7]ver,
-como pode[G7]rei vi[C]ver,
-sem a [C]tua, sem a [G7]tua,
-sem a tua compa[C]nhia?
-Sem a [C]tua, sem a [G7]tua,
-sem a tua compa[C]nhia?`
+Como pode[E]rei vi[B7]ver,
+como pode[B7]rei vi[E]ver,
+sem a [E]tua, sem a [B7]tua,
+sem a tua compa[E]nhia?
+Sem a [E]tua, sem a [B7]tua,
+sem a tua compa[E]nhia?`
   },
   {
     slug: 'marcha-soldado', titulo: 'Marcha, soldado', fuente: 'Tradicional (Brasil)', idioma: 'pt', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/9HlFaRIfstE',
-    tono: 'C', capo: 0, compas: 4, bpm: 108, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Marcha: un golpe por paso',
-    consejos: ['C y G7, como una marcha: un golpe abajo por cada paso.', 'Los niños marchan en el sitio: el pulso tiene que ser firme y parejo.', 'En «acode, acode, acode» puedes acelerar un poco, como si hubiera prisa.'],
+    tono: 'D', capo: 0, compas: 4, bpm: 121, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Marcha: un golpe por paso',
+    consejos: ['D y A7, como una marcha: un golpe abajo por cada paso.', 'Los niños marchan en el sitio: el pulso tiene que ser firme y parejo.', 'En «acode, acode, acode» puedes acelerar un poco, como si hubiera prisa.'],
     cifrado: `[Estrofa 1]
-[C]Marcha, soldado,
-cabeça de pa[G7]pel;
-se não marchar di[G7]reito,
-vai preso pro quar[C]tel.
+[D]Marcha, soldado,
+cabeça de pa[A7]pel;
+se não marchar di[A7]reito,
+vai preso pro quar[D]tel.
 
 [Estrofa 2]
-O quar[C]tel pegou fogo,
-a polícia deu si[G7]nal:
-acode, acode, a[G7]code
-a bandeira nacio[C]nal!`
+O quar[D]tel pegou fogo,
+a polícia deu si[A7]nal:
+acode, acode, a[A7]code
+a bandeira nacio[D]nal!`
   },
   {
     slug: 'teresinha-de-jesus', titulo: 'Teresinha de Jesus', fuente: 'Ronda tradicional (Brasil y Portugal)', idioma: 'pt', tema: 'infantil', nivel: 2,
@@ -124,7 +124,7 @@ quero um beijo e um a[C]braço.`
   {
     slug: 'o-cravo-brigou-com-a-rosa', titulo: 'O cravo brigou com a rosa', fuente: 'Ronda tradicional (Brasil y Portugal)', idioma: 'pt', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/DuGjSRO2r4E',
-    tono: 'C', capo: 0, compas: 4, bpm: 88, patron: 'D_DUD_DU', ritmo: 'Ronda tranquila, en dos',
+    tono: 'C', capo: 0, compas: 4, bpm: 130, patron: 'D_DUD_DU', ritmo: 'Ronda tranquila, en dos',
     consejos: ['C y G7. Cada estrofa va de C a G7 en el segundo verso y vuelve a C al final.', 'El clavel y la rosa se pelean y se reconcilian: la segunda estrofa se canta más suave.', 'Es de las primeras rondas que aprenden los niños en Brasil.'],
     cifrado: `[Estrofa 1]
 O [C]cravo brigou com a rosa
@@ -141,62 +141,62 @@ e a rosa pôs-se a cho[C]rar.`
   {
     slug: 'sapo-cururu', titulo: 'Sapo cururu', fuente: 'Canción de cuna tradicional (Brasil)', idioma: 'pt', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/ZrxjmULA9Ug',
-    tono: 'C', capo: 0, compas: 3, bpm: 80, compasesPorLinea: 2, patron: 'D_D_D_', ritmo: 'Arrullo en tres',
-    consejos: ['C y G7. G7 cae en «rio» y en «dentro».', 'Es una nana: rasguea despacio, casi solo con el pulgar.', '«Cururu» es el nombre tupí de un sapo grande de los ríos de Brasil.'],
+    tono: 'G', capo: 0, compas: 3, bpm: 92, compasesPorLinea: 2, patron: 'D_D_D_', ritmo: 'Arrullo en tres',
+    consejos: ['G y D7. D7 cae en «rio» y en «dentro».', 'Es una nana: rasguea despacio, casi solo con el pulgar.', '«Cururu» es el nombre tupí de un sapo grande de los ríos de Brasil.'],
     cifrado: `[Estrofa 1]
-Sapo cu[C]ruru na beira do [G7]rio,
-quando o sapo [G7]canta, ó maninha,
-é que está com [C]frio.
+Sapo cu[G]ruru na beira do [D7]rio,
+quando o sapo [D7]canta, ó maninha,
+é que está com [G]frio.
 
 [Estrofa 2]
-A mulher do [C]sapo deve estar lá [G7]dentro,
-fazendo ren[G7]dinha, ó maninha,
-para o casa[C]mento.`
+A mulher do [G]sapo deve estar lá [D7]dentro,
+fazendo ren[D7]dinha, ó maninha,
+para o casa[G]mento.`
   },
   {
     slug: 'pirulito-que-bate-bate', titulo: 'Pirulito que bate bate', fuente: 'Ronda tradicional (Brasil)', idioma: 'pt', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/-C32uMMc41w',
-    tono: 'C', capo: 0, compas: 4, bpm: 104, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, con palmas',
-    consejos: ['C y G7. G7 cae en «bateu» y vuelve C en «eu».', 'Se juega en pareja, con palmas cruzadas al ritmo de la canción.', 'Repítela varias veces subiendo la velocidad, como en el juego de palmas.'],
+    tono: 'A', capo: 2, compas: 4, bpm: 91, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, con palmas',
+    consejos: ['A y E7. E7 cae en «bateu» y vuelve A en «eu».', 'Se juega en pareja, con palmas cruzadas al ritmo de la canción.', 'Repítela varias veces subiendo la velocidad, como en el juego de palmas.'],
     cifrado: `[Ronda]
-Piru[C]lito que bate, bate,
-piru[G7]lito que já bateu;
-quem [G7]gosta de mim é ela,
-quem gosta dela sou [C]eu.`
+Piru[A]lito que bate, bate,
+piru[E7]lito que já bateu;
+quem [E7]gosta de mim é ela,
+quem gosta dela sou [A]eu.`
   },
   {
     slug: 'cai-cai-balao', titulo: 'Cai, cai, balão', fuente: 'Canción tradicional de las fiestas juninas (Brasil)', idioma: 'pt', tema: 'fiesta', nivel: 2,
     video: 'https://youtu.be/bpvbBzmQK9E',
-    tono: 'C', capo: 0, compas: 4, bpm: 100, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, de fiesta junina',
-    consejos: ['C y G7. G7 cae en el segundo «balão» y en el tercer «não».', 'Se canta en las fiestas de San Juan, en junio, cuando suben los globos de papel.', 'En «não cai, não» marca cada «não» con un golpe.'],
+    tono: 'A', capo: 0, compas: 4, bpm: 115, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, de fiesta junina',
+    consejos: ['A y E7. E7 cae en el segundo «balão» y en el tercer «não».', 'Se canta en las fiestas de San Juan, en junio, cuando suben los globos de papel.', 'En «não cai, não» marca cada «não» con un golpe.'],
     cifrado: `[Ronda]
-Cai, cai, ba[C]lão, cai, cai, ba[G7]lão,
-aqui na minha [C]mão.
-Não cai, não, não cai, não, não [G7]cai, não,
-cai na rua do sa[C]bão.`
+Cai, cai, ba[A]lão, cai, cai, ba[E7]lão,
+aqui na minha [A]mão.
+Não cai, não, não cai, não, não [E7]cai, não,
+cai na rua do sa[A]bão.`
   },
   {
     slug: 'capelinha-de-melao', titulo: 'Capelinha de melão', fuente: 'Canción tradicional de las fiestas juninas (Brasil)', idioma: 'pt', tema: 'fiesta', nivel: 2,
     video: 'https://youtu.be/CnAvG-vo7yE',
-    tono: 'C', capo: 0, compas: 4, bpm: 96, patron: 'D_DUD_DU', ritmo: 'En dos, alrededor de la hoguera',
-    consejos: ['C y G7. G7 cae en «João» y en «não».', 'Es de la fiesta de San Juan: el santo duerme y todos lo llaman para que se despierte.', 'En «acordai, acordai» sube la voz un poco cada vez.'],
+    tono: 'G', capo: 0, compas: 4, bpm: 87, patron: 'D_DUD_DU', ritmo: 'En dos, alrededor de la hoguera',
+    consejos: ['G y D7. D7 cae en «João» y en «não».', 'Es de la fiesta de San Juan: el santo duerme y todos lo llaman para que se despierte.', 'En «acordai, acordai» sube la voz un poco cada vez.'],
     cifrado: `[Estrofa]
-Cape[C]linha de melão é de São Jo[G7]ão;
-é de cravo, é de rosa, é de manjeri[C]cão.
-São João está dor[C]mindo, não me ouve [G7]não;
-acordai, acordai, acordai, Jo[C]ão!`
+Cape[G]linha de melão é de São Jo[D7]ão;
+é de cravo, é de rosa, é de manjeri[G]cão.
+São João está dor[G]mindo, não me ouve [D7]não;
+acordai, acordai, acordai, Jo[G]ão!`
   },
   {
     slug: 'boi-da-cara-preta', titulo: 'Boi da cara preta', fuente: 'Canción de cuna tradicional (Brasil)', idioma: 'pt', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/Oh0Rlj7WWSw',
-    tono: 'C', capo: 0, compas: 3, bpm: 76, compasesPorLinea: 2, patron: 'D_D_D_', ritmo: 'Arrullo en tres',
-    consejos: ['C y G7. G7 cae en «preta» y se queda hasta «careta».', 'El buey de cara negra asusta en la primera estrofa; en la segunda se le pide que no se lleve al niño.', 'Toca despacio y suave: es para dormir.'],
+    tono: 'A', capo: 0, compas: 3, bpm: 76, compasesPorLinea: 2, patron: 'D_D_D_', ritmo: 'Arrullo en tres',
+    consejos: ['A y E7. E7 cae en «preta» y se queda hasta «careta».', 'El buey de cara negra asusta en la primera estrofa; en la segunda se le pide que no se lleve al niño.', 'Toca despacio y suave: es para dormir.'],
     cifrado: `[Estrofa 1]
-Boi, boi, [C]boi, boi da cara [G7]preta,
-pega essa cri[G7]ança que tem medo de ca[C]reta.
+Boi, boi, [A]boi, boi da cara [E7]preta,
+pega essa cri[E7]ança que tem medo de ca[A]reta.
 
 [Estrofa 2]
-Não, não, [C]não, não pega ele [G7]não,
-ele é boni[G7]tinho, ele chora, coita[C]dinho.`
+Não, não, [A]não, não pega ele [E7]não,
+ele é boni[E7]tinho, ele chora, coita[A]dinho.`
   }
 ];

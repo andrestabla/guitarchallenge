@@ -5,252 +5,252 @@ export const CANCIONES_FR = [
   {
     slug: 'frere-jacques', titulo: 'Frère Jacques', fuente: 'Tradicional (Francia, siglo XVIII)', idioma: 'fr', tema: 'infantil', nivel: 1,
     video: 'https://youtu.be/BC6rvbxdywg',
-    tono: 'G', capo: 0, compas: 4, bpm: 88, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, como campanas',
-    consejos: ['Casi todo es G; D solo suena en el «daing» de las campanas.', 'Es un canon: cuando la primera voz llega a «dormez-vous», entra la segunda desde el principio. Con G todo encaja.', 'En español se canta como «Martinillo»: puedes alternar los dos idiomas.'],
+    tono: 'C', capo: 1, compas: 4, bpm: 93, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, como campanas',
+    consejos: ['Casi todo es C; G solo suena en el «daing» de las campanas.', 'Es un canon: cuando la primera voz llega a «dormez-vous», entra la segunda desde el principio. Con C todo encaja.', 'En español se canta como «Martinillo»: puedes alternar los dos idiomas.'],
     cifrado: `[Canon]
-[G]Frère Jacques, frère Jacques,
-[G]dormez-vous ? Dormez-vous ?
-[G]Sonnez les matines, sonnez les matines :
-[G]ding, [D]daing, [G]dong ; ding, [D]daing, [G]dong.`
+[C]Frère Jacques, frère Jacques,
+[C]dormez-vous ? Dormez-vous ?
+[C]Sonnez les matines, sonnez les matines :
+[C]ding, [G]daing, [C]dong ; ding, [G]daing, [C]dong.`
   },
   {
     slug: 'au-clair-de-la-lune', titulo: 'Au clair de la lune', fuente: 'Tradicional (Francia, siglo XVIII)', idioma: 'fr', tema: 'infantil', nivel: 1,
     video: 'https://youtu.be/IYLTc3tGdzc',
-    tono: 'C', capo: 0, compas: 4, bpm: 72, patron: 'D_D_D_D_', ritmo: 'Tranquila, cuatro golpes por compás',
-    consejos: ['C, G y Dm: tres acordes del nivel 1.', 'La tercera frase («Ma chandelle est morte») cambia de color con Dm: es la única parte distinta.', 'Pierrot, Lubin y la vecina se cuentan una historia: cada estrofa sigue la anterior.'],
+    tono: 'D', capo: 0, compas: 4, bpm: 82, patron: 'D_D_D_D_', ritmo: 'Tranquila, cuatro golpes por compás',
+    consejos: ['D, A y Em: tres acordes del nivel 1.', 'La tercera frase («Ma chandelle est morte») cambia de color con Em: es la única parte distinta.', 'Pierrot, Lubin y la vecina se cuentan una historia: cada estrofa sigue la anterior.'],
     cifrado: `[Estrofa 1]
-Au [C]clair de la [G]lune,
-mon a[G]mi Pier[C]rot,
-prête-[C]moi ta [G]plume
-pour é[G]crire un [C]mot.
-Ma chan[Dm]delle est morte,
-je n'ai [G]plus de feu ;
-ouvre-[C]moi ta [G]porte
-pour l'a[G]mour de [C]Dieu.
+Au [D]clair de la [A]lune,
+mon a[A]mi Pier[D]rot,
+prête-[D]moi ta [A]plume
+pour é[A]crire un [D]mot.
+Ma chan[Em]delle est morte,
+je n'ai [A]plus de feu ;
+ouvre-[D]moi ta [A]porte
+pour l'a[A]mour de [D]Dieu.
 
 [Estrofa 2]
-Au [C]clair de la [G]lune,
-Pierrot ré[G]pon[C]dit :
-« Je n'ai [C]pas de [G]plume,
-je suis [G]dans mon [C]lit.
-Va chez [Dm]la voisine,
-je crois [G]qu'elle y est,
-car dans [C]sa cui[G]sine
-on bat [G]le bri[C]quet. »
+Au [D]clair de la [A]lune,
+Pierrot ré[A]pon[D]dit :
+« Je n'ai [D]pas de [A]plume,
+je suis [A]dans mon [D]lit.
+Va chez [Em]la voisine,
+je crois [A]qu'elle y est,
+car dans [D]sa cui[A]sine
+on bat [A]le bri[D]quet. »
 
 [Estrofa 3]
-Au [C]clair de la [G]lune,
-l'aimable Lu[C]bin
-frappe [C]chez la [G]brune ;
-elle ré[G]pond sou[C]dain :
-« Qui frappe [Dm]de la sorte ? »
-Il dit [G]à son tour :
-« Ouvrez [C]votre [G]porte
-pour le [G]dieu d'A[C]mour. »
+Au [D]clair de la [A]lune,
+l'aimable Lu[D]bin
+frappe [D]chez la [A]brune ;
+elle ré[A]pond sou[D]dain :
+« Qui frappe [Em]de la sorte ? »
+Il dit [A]à son tour :
+« Ouvrez [D]votre [A]porte
+pour le [A]dieu d'A[D]mour. »
 
 [Estrofa 4]
-Au [C]clair de la [G]lune,
-on n'y [G]voit qu'un [C]peu.
-On cher[C]cha la [G]plume,
-on cher[G]cha du [C]feu.
-En cher[Dm]chant d'la sorte,
-je n'sais [G]c'qu'on trouva ;
-mais je [C]sais qu'la [G]porte
-sur eux [G]se fer[C]ma.`
+Au [D]clair de la [A]lune,
+on n'y [A]voit qu'un [D]peu.
+On cher[D]cha la [A]plume,
+on cher[A]cha du [D]feu.
+En cher[Em]chant d'la sorte,
+je n'sais [A]c'qu'on trouva ;
+mais je [D]sais qu'la [A]porte
+sur eux [A]se fer[D]ma.`
   },
   {
     slug: 'sur-le-pont-d-avignon', titulo: 'Sur le pont d’Avignon', fuente: 'Tradicional (Francia, siglo XV en adelante)', idioma: 'fr', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/uJKfxtYAt0s',
-    tono: 'C', capo: 0, compas: 4, bpm: 104, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Ronda bailable, en dos',
-    consejos: ['C y G7. G7 cae en «-gnon» y en cada «danse» impar.', 'En «font comme ça» los niños imitan un gesto: para el rasgueo y deja que se vea.', 'Inventa estrofas: «les guitaristes font comme ça».'],
+    tono: 'D', capo: 0, compas: 4, bpm: 90, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Ronda bailable, en dos',
+    consejos: ['D y A7. A7 cae en «-gnon» y en cada «danse» impar.', 'En «font comme ça» los niños imitan un gesto: para el rasgueo y deja que se vea.', 'Inventa estrofas: «les guitaristes font comme ça».'],
     cifrado: `[Coro]
-Sur le [C]pont d'Avi[G7]gnon,
-l'on y [C]danse, l'on y [G7]danse,
-sur le [C]pont d'Avi[G7]gnon,
-l'on y [G7]danse tous en [C]rond.
+Sur le [D]pont d'Avi[A7]gnon,
+l'on y [D]danse, l'on y [A7]danse,
+sur le [D]pont d'Avi[A7]gnon,
+l'on y [A7]danse tous en [D]rond.
 
 [Estrofa 1]
-Les beaux mes[C]sieurs font comme [G7]ça,
-et puis en[G7]core comme [C]ça.
+Les beaux mes[D]sieurs font comme [A7]ça,
+et puis en[A7]core comme [D]ça.
 
 [Coro]
-Sur le [C]pont d'Avi[G7]gnon,
-l'on y [C]danse, l'on y [G7]danse,
-sur le [C]pont d'Avi[G7]gnon,
-l'on y [G7]danse tous en [C]rond.
+Sur le [D]pont d'Avi[A7]gnon,
+l'on y [D]danse, l'on y [A7]danse,
+sur le [D]pont d'Avi[A7]gnon,
+l'on y [A7]danse tous en [D]rond.
 
 [Estrofa 2]
-Les belles [C]dames font comme [G7]ça,
-et puis en[G7]core comme [C]ça.
+Les belles [D]dames font comme [A7]ça,
+et puis en[A7]core comme [D]ça.
 
 [Coro]
-Sur le [C]pont d'Avi[G7]gnon,
-l'on y [C]danse, l'on y [G7]danse,
-sur le [C]pont d'Avi[G7]gnon,
-l'on y [G7]danse tous en [C]rond.
+Sur le [D]pont d'Avi[A7]gnon,
+l'on y [D]danse, l'on y [A7]danse,
+sur le [D]pont d'Avi[A7]gnon,
+l'on y [A7]danse tous en [D]rond.
 
 [Estrofa 3]
-Les musi[C]ciens font comme [G7]ça,
-et puis en[G7]core comme [C]ça.
+Les musi[D]ciens font comme [A7]ça,
+et puis en[A7]core comme [D]ça.
 
 [Coro final]
-Sur le [C]pont d'Avi[G7]gnon,
-l'on y [C]danse, l'on y [G7]danse,
-sur le [C]pont d'Avi[G7]gnon,
-l'on y [G7]danse tous en [C]rond.`
+Sur le [D]pont d'Avi[A7]gnon,
+l'on y [D]danse, l'on y [A7]danse,
+sur le [D]pont d'Avi[A7]gnon,
+l'on y [A7]danse tous en [D]rond.`
   },
   {
     slug: 'a-la-claire-fontaine', titulo: 'À la claire fontaine', fuente: 'Tradicional (Francia y Quebec, siglo XVII)', idioma: 'fr', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/olCl1O1FRuU',
-    tono: 'G', capo: 0, compas: 4, bpm: 72, compasesPorLinea: 1, patron: 'D_D_DUDU', ritmo: 'Tranquila, como agua que corre',
-    consejos: ['G, D7 y C. El estribillo «Il y a longtemps que je t’aime» se canta después de cada estrofa.', 'Es una de las canciones más antiguas de Quebec: cántala sin prisa.', 'Respira en cada coma: los versos son cortos.'],
+    tono: 'D', capo: 0, compas: 4, bpm: 86, compasesPorLinea: 1, patron: 'D_D_DUDU', ritmo: 'Tranquila, como agua que corre',
+    consejos: ['D, A7 y G. El estribillo «Il y a longtemps que je t’aime» se canta después de cada estrofa.', 'Es una de las canciones más antiguas de Quebec: cántala sin prisa.', 'Respira en cada coma: los versos son cortos.'],
     cifrado: `[Estrofa 1]
-À la [G]claire fon[D7]taine
-m'en al[G]lant prome[C]ner,
-j'ai trou[G]vé l'eau si [D7]belle
-que je m'y suis bai[G]gné.
+À la [D]claire fon[A7]taine
+m'en al[D]lant prome[G]ner,
+j'ai trou[D]vé l'eau si [A7]belle
+que je m'y suis bai[D]gné.
 
 [Estribillo]
-Il y a [G]longtemps que je [C]t'aime,
-ja[G]mais je ne [D7]t'oubli[G]erai.
+Il y a [D]longtemps que je [G]t'aime,
+ja[D]mais je ne [A7]t'oubli[D]erai.
 
 [Estrofa 2]
-Sous les [G]feuilles d'un [D7]chêne
-je me [G]suis fait sé[C]cher ;
-sur la [G]plus haute [D7]branche
-un rossignol chan[G]tait.
+Sous les [D]feuilles d'un [A7]chêne
+je me [D]suis fait sé[G]cher ;
+sur la [D]plus haute [A7]branche
+un rossignol chan[D]tait.
 
 [Estribillo]
-Il y a [G]longtemps que je [C]t'aime,
-ja[G]mais je ne [D7]t'oubli[G]erai.
+Il y a [D]longtemps que je [G]t'aime,
+ja[D]mais je ne [A7]t'oubli[D]erai.
 
 [Estrofa 3]
-Chante, [G]rossignol, [D7]chante,
-toi qui [G]as le cœur [C]gai ;
-tu as [G]le cœur à [D7]rire,
-moi je l'ai à pleu[G]rer.
+Chante, [D]rossignol, [A7]chante,
+toi qui [D]as le cœur [G]gai ;
+tu as [D]le cœur à [A7]rire,
+moi je l'ai à pleu[D]rer.
 
 [Estribillo]
-Il y a [G]longtemps que je [C]t'aime,
-ja[G]mais je ne [D7]t'oubli[G]erai.
+Il y a [D]longtemps que je [G]t'aime,
+ja[D]mais je ne [A7]t'oubli[D]erai.
 
 [Estrofa 4]
-J'ai per[G]du mon a[D7]mie
-sans l'a[G]voir méri[C]té,
-pour un [G]bouquet de [D7]roses
-que je lui refu[G]sai.
+J'ai per[D]du mon a[A7]mie
+sans l'a[D]voir méri[G]té,
+pour un [D]bouquet de [A7]roses
+que je lui refu[D]sai.
 
 [Estribillo]
-Il y a [G]longtemps que je [C]t'aime,
-ja[G]mais je ne [D7]t'oubli[G]erai.
+Il y a [D]longtemps que je [G]t'aime,
+ja[D]mais je ne [A7]t'oubli[D]erai.
 
 [Estrofa 5]
-Je vou[G]drais que la [D7]rose
-fût en[G]core au ro[C]sier,
-et que [G]ma douce a[D7]mie
-fût encore à m'ai[G]mer.
+Je vou[D]drais que la [A7]rose
+fût en[D]core au ro[G]sier,
+et que [D]ma douce a[A7]mie
+fût encore à m'ai[D]mer.
 
 [Estribillo final]
-Il y a [G]longtemps que je [C]t'aime,
-ja[G]mais je ne [D7]t'oubli[G]erai.`
+Il y a [D]longtemps que je [G]t'aime,
+ja[D]mais je ne [A7]t'oubli[D]erai.`
   },
   {
     slug: 'alouette', titulo: 'Alouette', fuente: 'Canción tradicional (Canadá francés, siglo XIX)', idioma: 'fr', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/xM0UyNqrS0o',
-    tono: 'C', capo: 0, compas: 4, bpm: 112, patron: 'D_DUD_DU', ritmo: 'Alegre, de pregunta y respuesta',
-    consejos: ['C y G7. Las estrofas se quedan en C y el «oh!» final cae en G7 para volver al estribillo.', 'Es acumulativa: cada estrofa suma una parte y repite las anteriores al revés.', 'Una voz dice cada «et la tête» y el grupo lo repite: es un juego de eco.'],
+    tono: 'E', capo: 0, compas: 4, bpm: 89, patron: 'D_DUD_DU', ritmo: 'Alegre, de pregunta y respuesta',
+    consejos: ['E y B7. Las estrofas se quedan en E y el «oh!» final cae en B7 para volver al estribillo.', 'Es acumulativa: cada estrofa suma una parte y repite las anteriores al revés.', 'Una voz dice cada «et la tête» y el grupo lo repite: es un juego de eco.'],
     cifrado: `[Estribillo]
-Alou[C]ette, gentille alou[G7]ette,
-alou[G7]ette, je te plume[C]rai.
+Alou[E]ette, gentille alou[B7]ette,
+alou[B7]ette, je te plume[E]rai.
 
 [Estrofa 1]
-[C]Je te plumerai la tête, [C]je te plumerai la tête,
-[C]et la tête, et la tête,
-[C]alouette, alouette, [G7]oh!
-Alou[C]ette, gentille alou[G7]ette,
-alou[G7]ette, je te plume[C]rai.
+[E]Je te plumerai la tête, [E]je te plumerai la tête,
+[E]et la tête, et la tête,
+[E]alouette, alouette, [B7]oh!
+Alou[E]ette, gentille alou[B7]ette,
+alou[B7]ette, je te plume[E]rai.
 
 [Estrofa 2]
-[C]Je te plumerai le bec, [C]je te plumerai le bec,
-[C]et le bec, et le bec,
-[C]et la tête, et la tête,
-[C]alouette, alouette, [G7]oh!
-Alou[C]ette, gentille alou[G7]ette,
-alou[G7]ette, je te plume[C]rai.
+[E]Je te plumerai le bec, [E]je te plumerai le bec,
+[E]et le bec, et le bec,
+[E]et la tête, et la tête,
+[E]alouette, alouette, [B7]oh!
+Alou[E]ette, gentille alou[B7]ette,
+alou[B7]ette, je te plume[E]rai.
 
 [Estrofa 3]
-[C]Je te plumerai les yeux, [C]je te plumerai les yeux,
-[C]et les yeux, et les yeux,
-[C]et le bec, et le bec,
-[C]et la tête, et la tête,
-[C]alouette, alouette, [G7]oh!
-Alou[C]ette, gentille alou[G7]ette,
-alou[G7]ette, je te plume[C]rai.
+[E]Je te plumerai les yeux, [E]je te plumerai les yeux,
+[E]et les yeux, et les yeux,
+[E]et le bec, et le bec,
+[E]et la tête, et la tête,
+[E]alouette, alouette, [B7]oh!
+Alou[E]ette, gentille alou[B7]ette,
+alou[B7]ette, je te plume[E]rai.
 
 [Estrofa 4]
-[C]Je te plumerai le cou, [C]je te plumerai le cou,
-[C]et le cou, et le cou,
-[C]et les yeux, et les yeux,
-[C]et le bec, et le bec,
-[C]et la tête, et la tête,
-[C]alouette, alouette, [G7]oh!
-Alou[C]ette, gentille alou[G7]ette,
-alou[G7]ette, je te plume[C]rai.
+[E]Je te plumerai le cou, [E]je te plumerai le cou,
+[E]et le cou, et le cou,
+[E]et les yeux, et les yeux,
+[E]et le bec, et le bec,
+[E]et la tête, et la tête,
+[E]alouette, alouette, [B7]oh!
+Alou[E]ette, gentille alou[B7]ette,
+alou[B7]ette, je te plume[E]rai.
 
 [Estrofa 5]
-[C]Je te plumerai les ailes, [C]je te plumerai les ailes,
-[C]et les ailes, et les ailes,
-[C]et le cou, et le cou,
-[C]et les yeux, et les yeux,
-[C]et le bec, et le bec,
-[C]et la tête, et la tête,
-[C]alouette, alouette, [G7]oh!
-Alou[C]ette, gentille alou[G7]ette,
-alou[G7]ette, je te plume[C]rai.
+[E]Je te plumerai les ailes, [E]je te plumerai les ailes,
+[E]et les ailes, et les ailes,
+[E]et le cou, et le cou,
+[E]et les yeux, et les yeux,
+[E]et le bec, et le bec,
+[E]et la tête, et la tête,
+[E]alouette, alouette, [B7]oh!
+Alou[E]ette, gentille alou[B7]ette,
+alou[B7]ette, je te plume[E]rai.
 
 [Estrofa 6]
-[C]Je te plumerai les pattes, [C]je te plumerai les pattes,
-[C]et les pattes, et les pattes,
-[C]et les ailes, et les ailes,
-[C]et le cou, et le cou,
-[C]et les yeux, et les yeux,
-[C]et le bec, et le bec,
-[C]et la tête, et la tête,
-[C]alouette, alouette, [G7]oh!
-Alou[C]ette, gentille alou[G7]ette,
-alou[G7]ette, je te plume[C]rai.
+[E]Je te plumerai les pattes, [E]je te plumerai les pattes,
+[E]et les pattes, et les pattes,
+[E]et les ailes, et les ailes,
+[E]et le cou, et le cou,
+[E]et les yeux, et les yeux,
+[E]et le bec, et le bec,
+[E]et la tête, et la tête,
+[E]alouette, alouette, [B7]oh!
+Alou[E]ette, gentille alou[B7]ette,
+alou[B7]ette, je te plume[E]rai.
 
 [Estrofa 7]
-[C]Je te plumerai la queue, [C]je te plumerai la queue,
-[C]et la queue, et la queue,
-[C]et les pattes, et les pattes,
-[C]et les ailes, et les ailes,
-[C]et le cou, et le cou,
-[C]et les yeux, et les yeux,
-[C]et le bec, et le bec,
-[C]et la tête, et la tête,
-[C]alouette, alouette, [G7]oh!
-Alou[C]ette, gentille alou[G7]ette,
-alou[G7]ette, je te plume[C]rai.
+[E]Je te plumerai la queue, [E]je te plumerai la queue,
+[E]et la queue, et la queue,
+[E]et les pattes, et les pattes,
+[E]et les ailes, et les ailes,
+[E]et le cou, et le cou,
+[E]et les yeux, et les yeux,
+[E]et le bec, et le bec,
+[E]et la tête, et la tête,
+[E]alouette, alouette, [B7]oh!
+Alou[E]ette, gentille alou[B7]ette,
+alou[B7]ette, je te plume[E]rai.
 
 [Estrofa 8]
-[C]Je te plumerai le dos, [C]je te plumerai le dos,
-[C]et le dos, et le dos,
-[C]et la queue, et la queue,
-[C]et les pattes, et les pattes,
-[C]et les ailes, et les ailes,
-[C]et le cou, et le cou,
-[C]et les yeux, et les yeux,
-[C]et le bec, et le bec,
-[C]et la tête, et la tête,
-[C]alouette, alouette, [G7]oh!
-Alou[C]ette, gentille alou[G7]ette,
-alou[G7]ette, je te plume[C]rai.`
+[E]Je te plumerai le dos, [E]je te plumerai le dos,
+[E]et le dos, et le dos,
+[E]et la queue, et la queue,
+[E]et les pattes, et les pattes,
+[E]et les ailes, et les ailes,
+[E]et le cou, et le cou,
+[E]et les yeux, et les yeux,
+[E]et le bec, et le bec,
+[E]et la tête, et la tête,
+[E]alouette, alouette, [B7]oh!
+Alou[E]ette, gentille alou[B7]ette,
+alou[B7]ette, je te plume[E]rai.`
   },
   {
     slug: 'ah-vous-dirai-je-maman', titulo: 'Ah ! vous dirai-je, maman', fuente: 'Canción tradicional (Francia, 1761)', idioma: 'fr', tema: 'infantil', nivel: 1,
     video: 'https://youtu.be/OLNgMEBTI5o',
-    tono: 'G', capo: 0, compas: 4, bpm: 88, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, tranquilos',
+    tono: 'G', capo: 0, compas: 4, bpm: 68, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, tranquilos',
     consejos: ['G, C y D, igual que «Twinkle, Twinkle»: es la misma melodía.', 'Mozart escribió doce variaciones sobre esta canción.', 'La niña le cuenta a su mamá que los dulces valen más que la razón: cántala con picardía.'],
     cifrado: `[Estrofa]
 [G]Ah ! vous dirai-[C]je, ma[G]man,
@@ -263,33 +263,33 @@ alou[G7]ette, je te plume[C]rai.`
   {
     slug: 'une-souris-verte', titulo: 'Une souris verte', fuente: 'Comptine tradicional (Francia)', idioma: 'fr', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/XvTQJM7mh28',
-    tono: 'C', capo: 0, compas: 4, bpm: 104, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Juguetona, en dos',
-    consejos: ['C y G7. G7 llega en «herbe» y en «huile».', 'Es una «comptine», una canción para contar y escoger quién sale en un juego.', 'En «ça fera un escargot tout chaud» frena un poco: es el remate del chiste.'],
+    tono: 'E', capo: 0, compas: 4, bpm: 116, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Juguetona, en dos',
+    consejos: ['E y B7. B7 llega en «herbe» y en «huile».', 'Es una «comptine», una canción para contar y escoger quién sale en un juego.', 'En «ça fera un escargot tout chaud» frena un poco: es el remate del chiste.'],
     cifrado: `[Estrofa]
-Une [C]souris verte
-qui courait dans l'[G7]herbe,
-je l'at[G7]trape par la queue,
-je la montre à ces mes[C]sieurs.
-Ces mes[C]sieurs me disent :
-« Trempez-la dans l'[G7]huile,
-trempez-[G7]la dans l'eau,
-ça fera un escargot tout [C]chaud. »`
+Une [E]souris verte
+qui courait dans l'[B7]herbe,
+je l'at[B7]trape par la queue,
+je la montre à ces mes[E]sieurs.
+Ces mes[E]sieurs me disent :
+« Trempez-la dans l'[B7]huile,
+trempez-[B7]la dans l'eau,
+ça fera un escargot tout [E]chaud. »`
   },
   {
     slug: 'meunier-tu-dors', titulo: 'Meunier, tu dors', fuente: 'Canción infantil tradicional (Francia)', idioma: 'fr', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/kaOwxEsPvx0',
-    tono: 'C', capo: 0, compas: 4, bpm: 100, patron: 'D_DUD_DU', ritmo: 'En dos, como un molino que gira',
-    consejos: ['C y G7. G7 cae en «vite» y C vuelve en «fort».', 'Se canta cada vez más rápido, como un molino que se acelera.', 'Gira las manos una sobre otra mientras cantas: es el gesto del molino.'],
+    tono: 'D', capo: 1, compas: 4, bpm: 120, patron: 'D_DUD_DU', ritmo: 'En dos, como un molino que gira',
+    consejos: ['D y A7. A7 cae en «vite» y D vuelve en «fort».', 'Se canta cada vez más rápido, como un molino que se acelera.', 'Gira las manos una sobre otra mientras cantas: es el gesto del molino.'],
     cifrado: `[Estrofa]
-Meu[C]nier, tu dors, ton moulin, ton moulin va trop [G7]vite;
-meu[G7]nier, tu dors, ton moulin, ton moulin va trop [C]fort.
-Ton mou[C]lin, ton moulin va trop [G7]vite,
-ton mou[G7]lin, ton moulin va trop [C]fort.`
+Meu[D]nier, tu dors, ton moulin, ton moulin va trop [A7]vite;
+meu[A7]nier, tu dors, ton moulin, ton moulin va trop [D]fort.
+Ton mou[D]lin, ton moulin va trop [A7]vite,
+ton mou[A7]lin, ton moulin va trop [D]fort.`
   },
   {
     slug: 'promenons-nous-dans-les-bois', titulo: 'Promenons-nous dans les bois', fuente: 'Juego de corro tradicional (Francia)', idioma: 'fr', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/KrLuJchq294',
-    tono: 'C', capo: 0, compas: 4, bpm: 100, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, con suspenso',
+    tono: 'C', capo: 0, compas: 4, bpm: 110, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, con suspenso',
     consejos: ['C y G7. La ronda va de C a G7 y vuelve; las preguntas al lobo van en G7.', 'Entre cada respuesta del lobo se repite la ronda: el lobo se viste prenda por prenda.', 'En «j’arrive!» el lobo sale a atrapar a los demás: termina con un golpe fuerte y para.'],
     cifrado: `[Ronda]
 Prome[C]nons-nous dans les bois

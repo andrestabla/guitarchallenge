@@ -20,6 +20,30 @@ Cada canción lleva `video` (YouTube o Vimeo) con una interpretación clara y co
 - Tanda de videos 5: todas las de `en.js` (43), `pt.js` (11) y `fr.js` (9). Inglés: Louis Armstrong, Tabernacle Choir, King's College, The Irish Rovers, Fisk Jubilee Singers, Mahalia Jackson, Burl Ives, Michael Martin Murphey, Dougie MacLean, The Dubliners, The Longest Johns, Karla Bonoff, Playing For Change, Mitch Miller y, para las infantiles, Super Simple Songs, The Countdown Kids, Cedarmont Kids y Little Baby Bum. Portugués: Galinha Pintadinha, Palavra Cantada, Bob Zoom, Os Pequerruchos y Tiquequê. Francés: Comptines et chansons, Didier Jeunesse, Les Patapons, Clipounets y Les Amis de Boubi. «She'll Be Coming 'Round the Mountain» va con Rock 'N Learn porque el video del British Council no se deja insertar. 158 de 158 sirven.
 - Quedan sin video solo 8 de `es.js` (ver arriba).
 
+## «Tocar conmigo» igual que el video
+
+Con cada video se miden la afinación, el tono, el pulso y los ataques. Se baja solo el audio, en el disco externo, y se borra al terminar. Con esas medidas se ajustan `tono`, `capo`, `bpm` y `patron` para que el acompañamiento suene en el mismo tono y a la misma velocidad. Las herramientas están en `/Volumes/EAlgoritmoT/Temporales/guitar-challenge/medir-videos/`: `analizar.py`, `alinear.py`, `proponer.mjs` y `aplicar.mjs`.
+
+- **Tono.** El tono sale de tres medidas: el croma medio, el histograma de acordes con el acorde final, y la hoja completa alineada pulso a pulso contra el audio en los 12 desplazamientos. Se aplica cuando las medidas coinciden con margen. La melodía cantada (pyin con Krumhansl) se probó y se descartó, porque confunde la tónica con la dominante.
+- **Formas de acordes.** Se eligen formas abiertas más una cejilla de 0 a 7, con la menor dificultad posible:
+  - En nivel 1 solo se usan acordes de nivel 1.
+  - Se evitan los acordes con cejilla. Por ejemplo, para que suene en C se toca en A con cejilla 3, en lugar de tocar G con F.
+- **Consejos.** Al cambiar las formas se transponen también los acordes que nombran los consejos. Las indicaciones de digitación se reescribieron a mano.
+- **Videos cambiados.** Seis canciones tenían videos que no dejaban saber el tono, y se les puso uno más claro donde las tres medidas coinciden:
+  - De colores: Magdalena Fleitas.
+  - Arrorró mi niño: Leoncito Alado.
+  - Los pollitos dicen: Gallina Pintadita.
+  - El puente está quebrado: Marta Gómez.
+  - Pajarito que cantas: Leoncito Alado.
+  - O Come All Ye Faithful: Tabernacle Choir.
+  
+  Además, Estaba la pájara pinta se quedó con el video de toycantando, porque el de Joaquín Díaz (Topic) no se reproduce.
+- **Nivel 2.** Los romances de la infantina y de doña Alda pasan a nivel 2, con Em, D, Am y B7 y cejilla. Es la única forma de llegar al tono del video.
+- **Pulso.** Se toma el pulso medido, escogiendo entre la mitad y el doble el más cercano a la guía. Se usa el pulso medido tal cual cuando la guía se alejaba mucho de él.
+- **Rasgueo.** El patrón solo se cambia cuando el video casi no tiene ataques entre pulsos (pasa a negras). El rasgueo exacto de un coro o de una producción infantil no se puede medir.
+- **Pendientes.** Siguen sin ajustar las canciones que el video lleva en tresillos o en swing, porque harían falta compás compuesto o swing en el intérprete: La cucaracha, La loba parda, Romance de la infantina, London Bridge, Teresinha de Jesus, Pirulito que bate bate y Capelinha de melão.
+- **Tono sin confirmar.** En estas canciones las medidas no dieron un tono seguro, y se dejó el de la guía: Tengo tengo tengo, El farolero, Juan pequeño baila, El juego chirimbolo, Alhama, Durandarte, Silent Night, London Bridge, Teresinha de Jesus y O cravo brigou com a rosa.
+
 ## Pendientes
 
 ### Español
