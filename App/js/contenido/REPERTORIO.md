@@ -42,7 +42,24 @@ Con cada video se miden la afinación, el tono, el pulso y los ataques. Se baja 
 - **Pulso.** Se toma el pulso medido, escogiendo entre la mitad y el doble el más cercano a la guía. Se usa el pulso medido tal cual cuando la guía se alejaba mucho de él.
 - **Rasgueo.** El patrón solo se cambia cuando el video casi no tiene ataques entre pulsos (pasa a negras). El rasgueo exacto de un coro o de una producción infantil no se puede medir.
 - **Compás compuesto.** En siete videos los golpes caen en 0, 1/3 y 2/3 del pulso y casi nunca a la mitad: no es swing, es compás compuesto. Esas canciones pasan a 6/8, con el pulso medido como negra con puntillo y el patrón `DDUDDU` (`BRRBRR` en La cucaracha): La loba parda, Romance de la infantina, London Bridge, Teresinha de Jesus, Pirulito que bate bate y Capelinha de melão van con 2 compases por verso, unas dos sílabas por pulso. La cucaracha va con 3, que es el mismo largo de verso que tenía. Para elegir el largo de verso se cruzaron la alineación con el audio, la duración del video y las sílabas por verso. Con el cambio, las siete encajan mejor con su video. La medida está en `swing.py`.
-- **Tono sin confirmar.** En estas nueve canciones las medidas no dieron un tono seguro, y se dejó el de la guía: Tengo tengo tengo, El farolero, Juan pequeño baila, El juego chirimbolo, Alhama, Durandarte, Silent Night, Teresinha de Jesus y O cravo brigou com a rosa. London Bridge quedó confirmada en su tono al alinearla en 6/8.
+- **Tono dudoso, resuelto.** En nueve canciones la alineación no dio un tono seguro: casi siempre dudaba entre la tónica y la dominante. Se desempató con señales que no confunden esas dos:
+  - la nota que distingue una escala de la vecina (por ejemplo F frente a F♯ para C frente a G);
+  - el tono por tramos de 8 a 20 s, para ver si el video modula;
+  - los acordes reconocidos pulso a pulso;
+  - la última nota larga cantada.
+
+  Las medidas están en `desempatar.py`, `desempatar2.py`, `perfil.py`, `variantes*.py` y `ventanas.py`. Resultado:
+  - **Confirmadas en C:** El farolero y El juego chirimbolo (hay F y no F♯, y la alineación ya daba C).
+  - **Cambio de tono:**
+    - Tengo, tengo, tengo pasa a D con A7 (hay C♯ y casi no hay C).
+    - Alhama pasa a Am con G y E: hay F natural y G♯, y lo confirman el E mayor del video y la nota final.
+  - **Modo menor, como el video:**
+    - O cravo brigou com a rosa pasa a Am con E7: el video canta la versión en menor y termina con la sensible.
+    - Teresinha de Jesus pasa a Dm con Am: el video va en re menor natural, sin C♯, así que la dominante es menor.
+  - **Durandarte** se oye en la versión de Luis de Milán, con la tónica en A mayor (hay C♯ y casi no C). Se rearmonizó con A, D y E. Las cuatro grabaciones de Milán que se midieron tienen la tónica mayor: la hoja en Am no correspondía a esa música.
+  - **Videos cambiados:**
+    - Silent Night: el video anterior subía de tono en cada estrofa (A♭, C y E). Ahora va con «Christmas Songs and Carols – Love to Sing», que se queda en B♭ todo el tiempo: formas de G, cejilla 3, 98 ppm. Su letra coincide en un 98 % con la hoja, comparada por palabras con los subtítulos.
+    - Juan Pequeño baila: el video de CantaJuego sube un semitono cada 40 s (F, F♯, G y A♭), y eso no se puede seguir con formas abiertas. Ahora va con VideoKidsTV, que tiene seis vueltas de 8 compases y sube un tono una sola vez, en la cuarta («Con el codo»). La hoja va con cejilla 2: C y G las tres primeras vueltas, y D y A desde el codo. Suena en D y luego en E, a 138 ppm. Ese video no tiene subtítulos: la letra no se pudo comparar, pero la forma (intro, seis vueltas y la duración) coincide.
 
 ## Pendientes
 

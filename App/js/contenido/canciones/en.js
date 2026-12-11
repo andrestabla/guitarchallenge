@@ -710,8 +710,8 @@ and [Em]fades a[C]way like the [D]morning [G]dew.`
   },
   {
     slug: 'silent-night', titulo: 'Silent Night', fuente: 'Franz Gruber y Joseph Mohr (1818) · versión inglesa de John Freeman Young (1859)', idioma: 'en', tema: 'navidad', nivel: 2,
-    video: 'https://youtu.be/Ez9BT-yoDZc',
-    tono: 'G', capo: 0, compas: 3, bpm: 82, patron: 'D_DUDU', ritmo: 'Vals lento',
+    video: 'https://youtu.be/nEH7_2c644Q',
+    tono: 'G', capo: 3, compas: 3, bpm: 98, patron: 'D_DUDU', ritmo: 'Vals lento',
     consejos: ['Es «Noche de paz» en inglés, con los mismos acordes: G, D7 y C.', 'Toca suave; un solo golpe abajo por compás también funciona.', 'El cambio C → G de la mitad de la estrofa se repite dos veces seguidas.'],
     cifrado: `[Estrofa 1]
 [G]Silent night, holy night!

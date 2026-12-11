@@ -906,13 +906,13 @@ debajo de un bo[E]tón, ton, ton!`
   {
     slug: 'tengo-tengo-tengo', titulo: 'Tengo, tengo, tengo', fuente: 'Canción infantil tradicional (España y América)', idioma: 'es', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/5ifOTlKYNK8',
-    tono: 'C', capo: 0, compas: 4, bpm: 129, patron: 'D_DUD_DU', ritmo: 'Alegre, en dos',
-    consejos: ['C y G7. G7 llega en «nada» y en «lana»; C vuelve al final de cada pareja de versos.', 'Es una canción de contar: puedes marcar con los dedos una, otra y otra oveja.', 'Toca suave: es una canción de pastores, no de fiesta.'],
+    tono: 'D', capo: 0, compas: 4, bpm: 129, patron: 'D_DUD_DU', ritmo: 'Alegre, en dos',
+    consejos: ['D y A7. A7 llega en «nada» y en «lana»; D vuelve al final de cada pareja de versos.', 'Es una canción de contar: puedes marcar con los dedos una, otra y otra oveja.', 'Toca suave: es una canción de pastores, no de fiesta.'],
     cifrado: `[Estrofa]
-Tengo, [C]tengo, tengo, tú no tienes [G7]nada;
-tengo tres o[G7]vejas en una ca[C]baña.
-Una me da [C]leche, otra me da [G7]lana,
-y otra me man[G7]tiene toda la se[C]mana.`
+Tengo, [D]tengo, tengo, tú no tienes [A7]nada;
+tengo tres o[A7]vejas en una ca[D]baña.
+Una me da [D]leche, otra me da [A7]lana,
+y otra me man[A7]tiene toda la se[D]mana.`
   },
   {
     slug: 'al-corro-de-la-patata', titulo: 'Al corro de la patata', fuente: 'Ronda tradicional (España)', idioma: 'es', tema: 'infantil', nivel: 2,
@@ -2011,9 +2011,9 @@ Axa y [C]Fátima y Ma[G]ri[Am]én.`
   },
   {
     slug: 'juan-pequeno-baila', titulo: 'Juan Pequeño baila', fuente: 'Canción de juego tradicional (España)', idioma: 'es', tema: 'infantil', nivel: 1,
-    video: 'https://youtu.be/gGwWZfGCgi8',
-    tono: 'C', capo: 0, compas: 4, bpm: 127, patron: 'D_D_D_D_', ritmo: 'De baile, moviendo cada parte del cuerpo',
-    consejos: ['Solo C y G: el baile va en C y la parte del cuerpo cae en G.', 'En cada vuelta se baila con una parte nueva: dedo, pie, rodilla, codo, cabeza… y al final con todo el cuerpo.', 'Sube un poco la velocidad en cada vuelta y frena en la última.'],
+    video: 'https://youtu.be/GK-6HqJxHdg',
+    tono: 'C', capo: 2, compas: 4, bpm: 138, patron: 'D_D_D_D_', ritmo: 'De baile, moviendo cada parte del cuerpo',
+    consejos: ['Con cejilla en el 2.º traste. Las tres primeras vueltas van en C y G; desde el codo la canción sube un tono y pasa a D y A, sin mover la cejilla. El baile va en el primer acorde y la parte del cuerpo cae en el segundo.', 'En cada vuelta se baila con una parte nueva: dedo, pie, rodilla, codo, cabeza… y al final con todo el cuerpo.', 'Sube un poco la velocidad en cada vuelta y frena en la última.'],
     cifrado: `[Intro]
 | C | G | C |
 
@@ -2036,22 +2036,22 @@ con la rodilla, dilla, dilla,
 así baila Juan Pe[C]queño.
 
 [Con el codo]
-Juan Pe[C]queño baila, baila, baila, baila,
-Juan Pe[C]queño baila, baila con el [G]codo,
+Juan Pe[D]queño baila, baila, baila, baila,
+Juan Pe[D]queño baila, baila con el [A]codo,
 con el codo, codo, codo,
-así baila Juan Pe[C]queño.
+así baila Juan Pe[D]queño.
 
 [Con la cabeza]
-Juan Pe[C]queño baila, baila, baila, baila,
-Juan Pe[C]queño baila, baila con la ca[G]beza,
+Juan Pe[D]queño baila, baila, baila, baila,
+Juan Pe[D]queño baila, baila con la ca[A]beza,
 con la cabeza, beza, beza,
-así baila Juan Pe[C]queño.
+así baila Juan Pe[D]queño.
 
 [Con todo el cuerpo]
-Juan Pe[C]queño baila, baila, baila, baila,
-Juan Pe[C]queño baila, baila con el [G]cuerpo,
+Juan Pe[D]queño baila, baila, baila, baila,
+Juan Pe[D]queño baila, baila con el [A]cuerpo,
 con el cuerpo, cuerpo, cuerpo,
-así baila Juan Pe[C]queño.`
+así baila Juan Pe[D]queño.`
   },
   {
     slug: 'el-puente-esta-quebrado', titulo: 'El puente está quebrado', fuente: 'Juego de puente tradicional (Colombia)', idioma: 'es', tema: 'infantil', nivel: 2,
@@ -3315,87 +3315,87 @@ decían amor, a[Am]mor.
   {
     slug: 'romance-de-la-perdida-de-alhama', titulo: 'Romance de la pérdida de Alhama («¡Ay de mi Alhama!»)', fuente: 'Romance fronterizo anónimo (siglo XV; recogido por Ginés Pérez de Hita, 1595)', idioma: 'es', tema: 'folclor', nivel: 1,
     video: 'https://youtu.be/Y0_XPZpb_VY',
-    tono: 'Dm', capo: 0, compas: 4, bpm: 102, patron: 'D_D_DUDU', ritmo: 'Firme y triste, como un lamento que se repite',
-    consejos: ['Dm, C, A y Am. El «¡Ay de mi Alhama!» siempre baja de A a Dm: es el lamento que todos repiten.', 'Cada estrofa son cuatro versos y el estribillo; después del estribillo haz una pausa corta antes de seguir.', 'El romance cuenta una noticia que va empeorando: sube un poco la intensidad en cada estrofa.'],
+    tono: 'Am', capo: 0, compas: 4, bpm: 102, patron: 'D_D_DUDU', ritmo: 'Firme y triste, como un lamento que se repite',
+    consejos: ['Am, G y E. El «¡Ay de mi Alhama!» siempre baja de E a Am: es el lamento que todos repiten.', 'Cada estrofa son cuatro versos y el estribillo; después del estribillo haz una pausa corta antes de seguir.', 'El romance cuenta una noticia que va empeorando: sube un poco la intensidad en cada estrofa.'],
     cifrado: `[Intro]
-| Dm | C | A | Dm |
+| Am | G | E | Am |
 
 [Estrofa 1]
-Paseábase el rey [Dm]moro
-por la ciudad de Gra[C]nada,
-desde la puerta de El[Dm]vira
-hasta la de Viva[A]rrambla.
-¡Ay de mi Al[A]hama! [Dm]
+Paseábase el rey [Am]moro
+por la ciudad de Gra[G]nada,
+desde la puerta de El[Am]vira
+hasta la de Viva[E]rrambla.
+¡Ay de mi Al[E]hama! [Am]
 
 [Estrofa 2]
-Cartas le fueron ve[Dm]nidas
-que Alhama era ga[C]nada:
-las cartas echó en el [Dm]fuego
-y al mensajero ma[A]tara.
-¡Ay de mi Al[A]hama! [Dm]
+Cartas le fueron ve[Am]nidas
+que Alhama era ga[G]nada:
+las cartas echó en el [Am]fuego
+y al mensajero ma[E]tara.
+¡Ay de mi Al[E]hama! [Am]
 
 [Estrofa 3]
-Descabalga de una [Dm]mula
-y en un caballo ca[C]balga;
-por el Zacatín a[Dm]rriba
-subido se había al Al[A]hambra.
-¡Ay de mi Al[A]hama! [Dm]
+Descabalga de una [Am]mula
+y en un caballo ca[G]balga;
+por el Zacatín a[Am]rriba
+subido se había al Al[E]hambra.
+¡Ay de mi Al[E]hama! [Am]
 
 [Estrofa 4]
-Como en el Alhambra es[Dm]tuvo,
-al mismo punto man[C]daba
-que se toquen sus trom[Dm]petas,
-sus añafiles de [A]plata.
-¡Ay de mi Al[A]hama! [Dm]
+Como en el Alhambra es[Am]tuvo,
+al mismo punto man[G]daba
+que se toquen sus trom[Am]petas,
+sus añafiles de [E]plata.
+¡Ay de mi Al[E]hama! [Am]
 
 [Estrofa 5]
-Y que las cajas de [Dm]guerra
-apriesa toquen al [C]arma,
-porque lo oigan sus [Dm]moros,
-los de la Vega y Gra[A]nada.
-¡Ay de mi Al[A]hama! [Dm]
+Y que las cajas de [Am]guerra
+apriesa toquen al [G]arma,
+porque lo oigan sus [Am]moros,
+los de la Vega y Gra[E]nada.
+¡Ay de mi Al[E]hama! [Am]
 
 [Estrofa 6]
-Los moros que el son o[Dm]yeron
-que al sangriento Marte [C]llama,
-uno a uno y dos a [Dm]dos
-juntado se ha gran ba[A]talla.
-¡Ay de mi Al[A]hama! [Dm]
+Los moros que el son o[Am]yeron
+que al sangriento Marte [G]llama,
+uno a uno y dos a [Am]dos
+juntado se ha gran ba[E]talla.
+¡Ay de mi Al[E]hama! [Am]
 
 [Estrofa 7]
-Allí habló un moro [Dm]viejo,
-de esta manera ha[C]blara:
-—¿Para qué nos llamas, [Dm]rey,
-para qué es esta lla[A]mada?
-¡Ay de mi Al[A]hama! [Dm]
+Allí habló un moro [Am]viejo,
+de esta manera ha[G]blara:
+—¿Para qué nos llamas, [Am]rey,
+para qué es esta lla[E]mada?
+¡Ay de mi Al[E]hama! [Am]
 
 [Estrofa 8]
-—Habéis de saber, a[Dm]migos,
-una nueva desdi[C]chada:
-que cristianos de bra[Dm]veza
-ya nos han ganado Al[A]hama.
-¡Ay de mi Al[A]hama! [Dm]
+—Habéis de saber, a[Am]migos,
+una nueva desdi[G]chada:
+que cristianos de bra[Am]veza
+ya nos han ganado Al[E]hama.
+¡Ay de mi Al[E]hama! [Am]
 
 [Estrofa 9]
-Allí habló un alfa[Dm]quí
-de barba crecida y [C]cana:
-—Bien se te emplea, buen [Dm]rey,
-buen rey, bien se te em[A]pleara.
-¡Ay de mi Al[A]hama! [Dm]
+Allí habló un alfa[Am]quí
+de barba crecida y [G]cana:
+—Bien se te emplea, buen [Am]rey,
+buen rey, bien se te em[E]pleara.
+¡Ay de mi Al[E]hama! [Am]
 
 [Estrofa 10]
-Mataste los Bence[Dm]rrajes,
-que eran la flor de Gra[C]nada;
-cogiste los torna[Dm]dizos
-de Córdoba la nom[A]brada.
-¡Ay de mi Al[A]hama! [Dm]
+Mataste los Bence[Am]rrajes,
+que eran la flor de Gra[G]nada;
+cogiste los torna[Am]dizos
+de Córdoba la nom[E]brada.
+¡Ay de mi Al[E]hama! [Am]
 
 [Estrofa 11]
-Por eso mereces, [Dm]rey,
-una pena muy do[C]blada:
-que te pierdas tú y el [Dm]reino,
-y aquí se pierda Gra[A]nada.
-¡Ay de mi Al[A]hama! [Dm]`
+Por eso mereces, [Am]rey,
+una pena muy do[G]blada:
+que te pierdas tú y el [Am]reino,
+y aquí se pierda Gra[E]nada.
+¡Ay de mi Al[E]hama! [Am]`
   },
   {
     slug: 'mis-arreos-son-las-armas', titulo: 'Mis arreos son las armas', fuente: 'Romance viejo anónimo (Cancionero de romances, Amberes, hacia 1550)', idioma: 'es', tema: 'folclor', nivel: 1,
@@ -4008,43 +4008,43 @@ muy caro [D]le costa[G]ría.`
   {
     slug: 'romance-de-durandarte', titulo: 'Romance de Durandarte («Durandarte, Durandarte»)', fuente: 'Romance viejo anónimo (Cancionero general, 1511; lo puso en música Luis de Milán en 1536)', idioma: 'es', tema: 'folclor', nivel: 1,
     video: 'https://youtu.be/OAEApBhwdfY',
-    tono: 'Am', capo: 0, compas: 3, bpm: 102, compasesPorLinea: 2, patron: 'D_D_D_', ritmo: 'Lento y noble, como un reproche cantado',
-    consejos: ['Am, C, G, Dm y E: la misma vuelta en cada estrofa, con el E antes del Am final.', 'Habla primero la dama (tres estrofas) y luego responde Durandarte: cambia un poco el color de la voz.', 'Rasguea suave, nota por golpe, como si fuera una vihuela del siglo XVI.'],
+    tono: 'A', capo: 0, compas: 3, bpm: 102, compasesPorLinea: 2, patron: 'D_D_D_', ritmo: 'Lento y noble, como un reproche cantado',
+    consejos: ['A, D y E, como suena la versión de Luis de Milán del video: la misma vuelta en cada estrofa, con el E antes del A final.', 'Habla primero la dama (tres estrofas) y luego responde Durandarte: cambia un poco el color de la voz.', 'Rasguea suave, nota por golpe, como si fuera una vihuela del siglo XVI.'],
     cifrado: `[Intro]
-| Am | C | G | E | Am |
+| A | A | E | E | A |
 
 [Estrofa 1]
-[Am]—Durandarte, Duran[C]darte,
-[G]buen caballero pro[Am]bado,
-[Dm]yo te ruego que ha[Am]blemos
-[E]en aquel tiempo pa[Am]sado,
+[A]—Durandarte, Duran[A]darte,
+[E]buen caballero pro[A]bado,
+[D]yo te ruego que ha[A]blemos
+[E]en aquel tiempo pa[A]sado,
 
 [Estrofa 2]
-[Am]y dime si se te a[C]cuerda
-[G]cuando fuiste enamo[Am]rado,
-[Dm]cuando en galas e inven[Am]ciones
-[E]publicabas tu cui[Am]dado,
+[A]y dime si se te a[A]cuerda
+[E]cuando fuiste enamo[A]rado,
+[D]cuando en galas e inven[A]ciones
+[E]publicabas tu cui[A]dado,
 
 [Estrofa 3]
-[Am]cuando venciste a los [C]moros
-[G]en campo por mí apla[Am]zado;
-[Dm]agora, desconoc[Am]ido,
-[E]di, ¿por qué me has olvi[Am]dado?
+[A]cuando venciste a los [A]moros
+[E]en campo por mí apla[A]zado;
+[D]agora, desconoc[A]ido,
+[E]di, ¿por qué me has olvi[A]dado?
 
 [Estrofa 4]
-[Am]—Palabras son lison[C]jeras,
-[G]señora, de vuestro [Am]grado,
-[Dm]que si yo mudanza [Am]hice
-[E]vos lo habéis todo cau[Am]sado,
+[A]—Palabras son lison[A]jeras,
+[E]señora, de vuestro [A]grado,
+[D]que si yo mudanza [A]hice
+[E]vos lo habéis todo cau[A]sado,
 
 [Estrofa 5]
-[Am]pues amasteis a Gai[C]feros
-[G]cuando yo fui deste[Am]rrado;
-[Dm]que si amor queréis con[Am]migo
-[E]tenéislo muy mal pen[Am]sado,
+[A]pues amasteis a Gai[A]feros
+[E]cuando yo fui deste[A]rrado;
+[D]que si amor queréis con[A]migo
+[E]tenéislo muy mal pen[A]sado,
 
 [Estrofa 6]
-[Am]que por no sufrir ul[C]traje
-[E]moriré desespe[Am]rado.`
+[A]que por no sufrir ul[A]traje
+[E]moriré desespe[A]rado.`
   }
 ];

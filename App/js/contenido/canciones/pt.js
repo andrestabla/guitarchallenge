@@ -101,42 +101,42 @@ a bandeira nacio[D]nal!`
   {
     slug: 'teresinha-de-jesus', titulo: 'Teresinha de Jesus', fuente: 'Ronda tradicional (Brasil y Portugal)', idioma: 'pt', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/J3U0KbYGQRs',
-    tono: 'C', capo: 0, compas: 6, bpm: 83, patron: 'DDUDDU', ritmo: 'Ronda en seis, suave, como caminando en círculo',
-    consejos: ['C y G7. Cada estrofa va de C a G7 en el segundo verso y vuelve a C en el último.', 'Es una ronda de niñas en círculo: el ritmo es suave, como caminando.', 'La última estrofa es un juego: «quero um beijo e um abraço» se dice a alguien de la ronda.'],
+    tono: 'Dm', capo: 0, compas: 6, bpm: 83, patron: 'DDUDDU', ritmo: 'Ronda en seis, suave, como caminando en círculo',
+    consejos: ['Dm y Am. Cada estrofa va de Dm a Am en el segundo verso y vuelve a Dm en el último.', 'Es una ronda de niñas en círculo: el ritmo es suave, como caminando.', 'La última estrofa es un juego: «quero um beijo e um abraço» se dice a alguien de la ronda.'],
     cifrado: `[Estrofa 1]
-Teresi[C]nha de Jesus
-de uma [G7]queda foi ao chão;
-acudi[G7]ram três cavalheiros,
-todos três, chapéu na [C]mão.
+Teresi[Dm]nha de Jesus
+de uma [Am]queda foi ao chão;
+acudi[Am]ram três cavalheiros,
+todos três, chapéu na [Dm]mão.
 
 [Estrofa 2]
-O pri[C]meiro foi seu pai,
-o se[G7]gundo, seu irmão,
-o ter[G7]ceiro foi aquele
-a quem Teresa deu a [C]mão.
+O pri[Dm]meiro foi seu pai,
+o se[Am]gundo, seu irmão,
+o ter[Am]ceiro foi aquele
+a quem Teresa deu a [Dm]mão.
 
 [Estrofa 3]
-Da la[C]ranja quero um gomo,
-do li[G7]mão quero um pedaço,
-da me[G7]nina mais bonita
-quero um beijo e um a[C]braço.`
+Da la[Dm]ranja quero um gomo,
+do li[Am]mão quero um pedaço,
+da me[Am]nina mais bonita
+quero um beijo e um a[Dm]braço.`
   },
   {
     slug: 'o-cravo-brigou-com-a-rosa', titulo: 'O cravo brigou com a rosa', fuente: 'Ronda tradicional (Brasil y Portugal)', idioma: 'pt', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/DuGjSRO2r4E',
-    tono: 'C', capo: 0, compas: 4, bpm: 130, patron: 'D_DUD_DU', ritmo: 'Ronda tranquila, en dos',
-    consejos: ['C y G7. Cada estrofa va de C a G7 en el segundo verso y vuelve a C al final.', 'El clavel y la rosa se pelean y se reconcilian: la segunda estrofa se canta más suave.', 'Es de las primeras rondas que aprenden los niños en Brasil.'],
+    tono: 'Am', capo: 0, compas: 4, bpm: 130, patron: 'D_DUD_DU', ritmo: 'Ronda tranquila, en dos',
+    consejos: ['Am y E7. Cada estrofa va de Am a E7 en el segundo verso y vuelve a Am al final.', 'El clavel y la rosa se pelean y se reconcilian: la segunda estrofa se canta más suave.', 'Es de las primeras rondas que aprenden los niños en Brasil.'],
     cifrado: `[Estrofa 1]
-O [C]cravo brigou com a rosa
-debaixo de uma sa[G7]cada;
-o [G7]cravo saiu ferido
-e a rosa despeda[C]çada.
+O [Am]cravo brigou com a rosa
+debaixo de uma sa[E7]cada;
+o [E7]cravo saiu ferido
+e a rosa despeda[Am]çada.
 
 [Estrofa 2]
-O [C]cravo ficou doente,
-a rosa foi visi[G7]tar;
-o [G7]cravo teve um desmaio
-e a rosa pôs-se a cho[C]rar.`
+O [Am]cravo ficou doente,
+a rosa foi visi[E7]tar;
+o [E7]cravo teve um desmaio
+e a rosa pôs-se a cho[Am]rar.`
   },
   {
     slug: 'sapo-cururu', titulo: 'Sapo cururu', fuente: 'Canción de cuna tradicional (Brasil)', idioma: 'pt', tema: 'infantil', nivel: 2,
