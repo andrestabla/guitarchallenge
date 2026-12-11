@@ -1189,7 +1189,7 @@ export const NIVEL = {
           'Cuenta en voz alta «1 y 2 y 3 y 4 y» con el clic.',
           'Golpea hacia abajo en cada número y en cada «y».',
           'La mano sube rápido por fuera de las cuerdas después de cada golpe. Mantén la muñeca suelta.',
-          'Si te cansas, golpea más suave y con menos recorrido: no hace falta pasar por las seis cuerdas cada vez.'
+          'Si te cansas, golpea más suave y con menos recorrido: no hace falta pasar por todas las cuerdas cada vez.'
         ] },
         { t: 'tip', x: 'Con los golpes solo hacia abajo, la mano trabaja el doble. En el nivel 2 aprenderás a usar la subida para la «y». Por ahora, todo abajo y parejo.' },
         { t: 'oir', etiqueta: 'A en corcheas a 60 ppm', suena: { ritmo: 'DDDDDDDD', acorde: 'A', bpm: 60, compases: 2 } },
@@ -1212,7 +1212,7 @@ export const NIVEL = {
         'Negras y corcheas: cómo se cuentan.',
         'El golpe corto para no cansarte.',
         'Corcheas con el metrónomo a 50 y a 60 ppm.'
-      ], url: null }
+      ], url: 'https://youtu.be/zRaj0zg4zEI' }
     },
     // ───────────────────────── Oído ─────────────────────────
     {
@@ -1270,12 +1270,12 @@ export const NIVEL = {
         'Pensar que la cuerda de arriba suena más aguda: la 6.ª queda arriba y es la más grave.',
         'Responder sin tararear: tu voz es el mejor medidor. Canta la primera y la última nota.'
       ],
-      video: { titulo: 'Entrena tu oído: agudo y grave', minutos: 3, puntos: [
+      video: { titulo: 'Entrena tu oído: agudo y grave', minutos: 4, puntos: [
         'Qué es agudo y qué es grave en la guitarra.',
         'Melodías que suben, bajan o hacen las dos cosas.',
         'Tararear para comparar.',
         'Notas iguales en cuerdas distintas.'
-      ], url: null }
+      ], url: 'https://youtu.be/ZOXz7e0XmDA' }
     },
     {
       id: '1.26',
@@ -1332,11 +1332,11 @@ export const NIVEL = {
         'Responder rápido: escucha el acorde completo y tararéalo antes de elegir.',
         'Practicar solo con acordes sueltos: compara primero parejas del mismo acorde.'
       ],
-      video: { titulo: 'Mayor o menor: entrena tu oído', minutos: 4, puntos: [
+      video: { titulo: 'Mayor o menor: entrena tu oído', minutos: 5, puntos: [
         'Parejas mayor–menor en la guitarra.',
         'La tercera: la nota que cambia el color.',
         'Un juego de 8 acordes para practicar.'
-      ], url: null }
+      ], url: 'https://youtu.be/mCKcSU8M__g' }
     },
     {
       id: '1.27',
@@ -1395,12 +1395,12 @@ export const NIVEL = {
         'Decidir antes de que suene el segundo acorde: espera el cambio completo.',
         'No comparar en la guitarra: toca las opciones y escucha cuál se parece.'
       ],
-      video: { titulo: '¿A qué acorde cambia? Tres pistas', minutos: 5, puntos: [
+      video: { titulo: '¿A qué acorde cambia? Tres pistas', minutos: 6, puntos: [
         'La pista del bajo.',
         'La pista del color: mayor o menor.',
         'La pista de la tensión: suspenso o reposo.',
         'Siete cambios para practicar.'
-      ], url: null }
+      ], url: 'https://youtu.be/JmcxJ1OAzuw' }
     },
     // ───────────────────────── Primeras canciones ─────────────────────────
     {
@@ -1448,7 +1448,7 @@ export const NIVEL = {
         'La primera frase, despacio.',
         'El ritmo del final de cada frase.',
         'La melodía completa con metrónomo a 60 ppm.'
-      ], url: null }
+      ], url: 'https://youtu.be/CblQzdkGtiI' }
     },
     {
       id: '1.29',
