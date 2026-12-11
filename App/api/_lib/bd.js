@@ -28,6 +28,8 @@ export const preparar = () => (tablasListas ??= (async () => {
       expira     timestamptz NOT NULL
     )`;
   await sql`CREATE INDEX IF NOT EXISTS sesiones_usuario ON sesiones (usuario_id)`;
+  // Última actividad de la sesión: sin actividad en INACTIVIDAD_S (api/_lib/sesion.js) deja de valer
+  await sql`ALTER TABLE sesiones ADD COLUMN IF NOT EXISTS actividad timestamptz NOT NULL DEFAULT now()`;
   await sql`
     CREATE TABLE IF NOT EXISTS avance (
       usuario_id  bigint      NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,

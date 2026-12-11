@@ -1,6 +1,9 @@
 // Sesiones: un token aleatorio de 32 bytes viaja en la cookie gc_sesion (HttpOnly).
 // En la base de datos solo se guarda su SHA-256, con fecha de expiración. No hace falta ningún secreto.
 // La sesión se renueva con el uso (renovarSesion, en GET /api/auth/yo): solo caduca tras 60 días sin entrar.
+// Además se cierra por inactividad: la app la cierra tras 1 hora sin que el usuario haga nada (js/ui/inactividad.js)
+// y el servidor la rechaza tras INACTIVIDAD_S sin peticiones (cubre pestañas cerradas y equipos apagados).
+// Cada petición con sesión anota la actividad (como mucho una escritura por minuto).
 import { randomBytes, createHash } from 'node:crypto';
 import { sql, preparar } from './bd.js';
 import { vigencias } from './legal.js';
@@ -8,6 +11,7 @@ import { vigencias } from './legal.js';
 export const COOKIE = 'gc_sesion';
 export const DURACION_S = 60 * 24 * 60 * 60;        // 60 días
 const RENOVAR_TRAS_S = 24 * 60 * 60;                 // se renueva como mucho una vez al día
+export const INACTIVIDAD_S = 65 * 60;                 // 1 hora de la app más 5 minutos de margen para su aviso periódico
 const TOKEN = /^[A-Za-z0-9_-]{43}$/;                  // 32 bytes en base64url
 
 export const hash = token => createHash('sha256').update(token).digest('hex');
@@ -61,7 +65,8 @@ export async function renovarSesion(req, res) {
   try {
     filas = await sql`
       UPDATE sesiones SET expira = now() + make_interval(secs => ${DURACION_S})
-      WHERE token_hash = ${hash(token)} AND expira > now() AND expira < now() + make_interval(secs => ${DURACION_S - RENOVAR_TRAS_S})
+      WHERE token_hash = ${hash(token)} AND expira > now() AND actividad > now() - make_interval(secs => ${INACTIVIDAD_S})
+        AND expira < now() + make_interval(secs => ${DURACION_S - RENOVAR_TRAS_S})
       RETURNING 1`;
   } catch (e) { console.error('renovarSesion', e?.message); return false; }     // sin renovar, la sesión sigue valiendo
   if (!filas.length) return false;
@@ -87,8 +92,16 @@ export async function usuarioDeSesion(req) {
       (EXISTS (SELECT 1 FROM aceptaciones a WHERE a.usuario_id = u.id AND a.tipo = 'privacidad' AND a.vigente >= ${v.privacidad}::date)
        AND EXISTS (SELECT 1 FROM aceptaciones a WHERE a.usuario_id = u.id AND a.tipo = 'condiciones' AND a.vigente >= ${v.condiciones}::date)) AS politicas_al_dia
     FROM sesiones s JOIN usuarios u ON u.id = s.usuario_id
-    WHERE s.token_hash = ${hash(token)} AND s.expira > now() AND u.estado = 'activo'`;
-  return f ? publico(f) : null;
+    WHERE s.token_hash = ${hash(token)} AND s.expira > now() AND s.actividad > now() - make_interval(secs => ${INACTIVIDAD_S}) AND u.estado = 'activo'`;
+  if (!f) {
+    // ¿Existía pero se cerró por inactividad? La respuesta 401 lo dice, para que la app avise
+    const [inactiva] = await sql`SELECT 1 FROM sesiones WHERE token_hash = ${hash(token)} AND expira > now() AND actividad <= now() - make_interval(secs => ${INACTIVIDAD_S})`;
+    if (inactiva) req.cierreSesion = 'inactividad';
+    return null;
+  }
+  // Anota la actividad, como mucho una vez por minuto
+  await sql`UPDATE sesiones SET actividad = now() WHERE token_hash = ${hash(token)} AND actividad < now() - interval '1 minute'`;
+  return publico(f);
 }
 
 export async function cerrarSesion(req) {

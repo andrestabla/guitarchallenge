@@ -140,6 +140,15 @@ try {
   comprobar('/yo con sesión de hace días → la renueva 60 días (BD y cookie, mismo token)', r.status === 200 && renovada?.larga && cookieDe(r) === cookieA && /Max-Age=5184000/.test(r.headers['set-cookie']), { set: r.headers['set-cookie'], renovada });
   r = await llamar(yo, { headers: conCookie('x'.repeat(43)) });
   comprobar('/yo con cookie inventada → 401', r.status === 401, r);
+  r = await llamar(yo, { headers: conCookie(cookieA2) });
+  comprobar('/yo con actividad reciente → usuario', r.status === 200 && r.body.usuario?.id === idA, r);
+  await sql`UPDATE sesiones SET actividad = now() - interval '66 minutes' WHERE token_hash = ${hash(cookieA2)}`;
+  r = await llamar(progreso, { headers: conCookie(cookieA2) });
+  comprobar('progreso con sesión inactiva más de 65 min → 401', r.status === 401, r);
+  r = await llamar(yo, { headers: conCookie(cookieA2) });
+  comprobar('/yo con sesión inactiva → 401 motivo «inactividad» y cookie borrada', r.status === 401 && r.body.motivo === 'inactividad' && /Max-Age=0/.test(r.headers['set-cookie'] || ''), r);
+  r = await llamar(yo, { headers: conCookie(cookieA2) });
+  comprobar('el aviso de inactividad sale una sola vez', r.status === 401 && r.body.motivo === null, r);
   await sql`UPDATE sesiones SET expira = now() - interval '1 minute' WHERE token_hash = ${hash(cookieA2)}`;
   r = await llamar(yo, { headers: conCookie(cookieA2) });
   comprobar('/yo con sesión caducada → 401', r.status === 401, r);

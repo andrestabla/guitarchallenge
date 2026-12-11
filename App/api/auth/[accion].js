@@ -1,6 +1,7 @@
 // Cuentas: una sola función para todas las rutas de /api/auth/<acción> (Vercel permite 11 funciones en este plan).
 //
 //   GET    yo           → { usuario } con sesión, o 401. Renueva la sesión (otros 60 días) si tiene más de un día
+//                          Sin sesión: 401 { usuario: null, motivo } (motivo 'inactividad' si se cerró por inactividad)
 //   DELETE yo           → borra la cuenta (usuario, sesiones, avance, foto: en cascada)
 //   POST   salir        → cierra la sesión de este navegador
 //   POST   google       { credential }                                   → entra o crea la cuenta con Google
@@ -254,7 +255,12 @@ export default async function handler(req, res) {
       return res.status(200).json(r);
     }
     const yo = await usuarioDeSesion(req);
-    if (!yo) return res.status(401).json(accion === 'yo' ? { usuario: null } : { error: 'Sin sesión' });
+    if (!yo) {
+      if (accion !== 'yo') return res.status(401).json({ error: 'Sin sesión' });
+      // Una sesión cerrada por inactividad se avisa una sola vez: aquí se borra con su cookie
+      if (req.cierreSesion) { await cerrarSesion(req); borrarCookie(req, res); }
+      return res.status(401).json({ usuario: null, motivo: req.cierreSesion || null });
+    }
     if (accion === 'yo' && req.method === 'GET') { await renovarSesion(req, res); return res.status(200).json({ usuario: await usuarioCompleto(yo.id) }); }
     if (accion === 'yo') {
       if (yo.rol === 'admin' && (await sql`SELECT count(*)::int AS n FROM usuarios WHERE rol = 'admin'`)[0].n <= 1)

@@ -3,7 +3,10 @@
 // estado().configurado es false y nada lanza errores.
 //
 //   iniciar()                        → Promise<estado>   pide /api/config y /api/auth/yo (una sola vez)
-//   estado()                         → { usuario, configurado, listo, enLinea, error }
+//   estado()                         → { usuario, configurado, listo, enLinea, error, cierre }
+//                                      cierre: 'inactividad' si la sesión se cerró por inactividad (para avisar), si no null
+//   cerrarPorInactividad()           → Promise<void>   sale y deja cierre = 'inactividad'
+//   olvidarCierre()                  → el aviso ya se mostró
 //   alCambiar(fn)                    → función para dejar de escuchar; fn(estado) en cada cambio
 //   pintarBotonGoogle(el, opciones)  → Promise<boolean>   pinta el botón oficial de Google en el elemento
 //   salir()                          → Promise<void>
@@ -13,12 +16,13 @@
 //     → Promise<datos de la respuesta>; si el servidor responde con error, lanza un Error con su mensaje
 const GSI = 'https://accounts.google.com/gsi/client';
 
-let est = { usuario: null, configurado: false, listo: false, enLinea: false, error: null };
+let est = { usuario: null, configurado: false, listo: false, enLinea: false, error: null, cierre: null };
 let clientId = null, inicio = null, gsi = null, gsiIniciado = false;
 const oyentes = new Set();
 
 function poner(cambios) {
   est = { ...est, ...cambios };
+  if (est.usuario) est.cierre = null;     // con sesión no hay cierre que avisar
   for (const f of [...oyentes]) { try { f(est); } catch (e) { console.error(e); } }
 }
 
@@ -34,7 +38,7 @@ export const alCambiar = fn => { oyentes.add(fn); return () => { oyentes.delete(
 
 export function iniciar() {
   return (inicio ??= (async () => {
-    let configurado = false, enLinea = false, usuario = null;
+    let configurado = false, enLinea = false, usuario = null, cierre = null;
     try {
       const { r, datos } = await pedirJSON('/api/config');
       if (r.ok && datos) { enLinea = true; clientId = typeof datos.googleClientId === 'string' && datos.googleClientId ? datos.googleClientId : null; configurado = !!clientId; }
@@ -43,10 +47,11 @@ export function iniciar() {
       try {
         const { r, datos } = await pedirJSON('/api/auth/yo');
         if (r.ok && datos?.usuario) usuario = datos.usuario;
-        else if (r.status !== 401) enLinea = false;       // 503/500: la API no puede confirmar la sesión
+        else if (r.status === 401) cierre = datos?.motivo === 'inactividad' ? 'inactividad' : null;
+        else enLinea = false;       // 503/500: la API no puede confirmar la sesión
       } catch { enLinea = false; }
     }
-    poner({ usuario, configurado, enLinea, listo: true });
+    poner({ usuario, configurado, enLinea, listo: true, cierre });
     return est;
   })());
 }
@@ -57,7 +62,7 @@ export async function refrescar() {
   try {
     const { r, datos } = await pedirJSON('/api/auth/yo');
     if (r.ok && datos?.usuario) poner({ usuario: datos.usuario, enLinea: true });
-    else if (r.status === 401) poner({ usuario: null, enLinea: true });
+    else if (r.status === 401) poner({ usuario: null, enLinea: true, cierre: datos?.motivo === 'inactividad' ? 'inactividad' : est.cierre });
   } catch {}
   return est;
 }
@@ -109,6 +114,12 @@ export async function salir() {
   try { window.google?.accounts?.id?.disableAutoSelect(); } catch {}
   poner({ usuario: null, error: null });
 }
+
+export async function cerrarPorInactividad() {
+  await salir();
+  poner({ cierre: 'inactividad' });
+}
+export const olvidarCierre = () => { if (est.cierre) poner({ cierre: null }); };
 
 export async function borrarCuenta() {
   try {

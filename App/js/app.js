@@ -12,6 +12,7 @@ import { vistaPerfil, vistaPoliticas } from './ui/perfil.js';
 import { icono } from './ui/iconos.js';
 import * as P from './progreso.js';
 import * as cuenta from './cuenta.js';
+import { vigilarInactividad } from './ui/inactividad.js';
 import * as A from './aportes.js';
 import { vistaAportes, vistaConAporte } from './ui/aportes.js';
 import { cargarIdentidad, registrarVisita } from './sitio.js';
@@ -258,6 +259,7 @@ cuenta.alCambiar(e => {
   }
 });
 pintarCuenta(ranura, cuenta.estado(), ctx);
+vigilarInactividad();     // cierra la sesión tras 1 hora sin actividad y lo avisa
 // Si cambia el acceso (aporte confirmado o vencido), se repinta la ruta o la lección con aporte
 let teniaAcceso;
 A.alCambiar(e => {
