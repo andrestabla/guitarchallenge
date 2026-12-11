@@ -82,10 +82,10 @@ export const NIVEL = {
       },
       errores: [
         'La mano se detiene después del golpe del 1: deja que suba por el aire aunque no toque. El péndulo no para.',
-        'La subida golpea las seis cuerdas y suena más fuerte que la bajada: apunta solo a las tres cuerdas agudas.',
+        'La subida golpea las seis cuerdas y suena más fuerte que la bajada: apunta solo a las tres o cuatro cuerdas agudas.',
         'Aceleras en las subidas: cuenta «1 y 2 y» en voz alta y mira que cada «y» caiga justo entre dos clics.'
       ],
-      video: { titulo: 'Rasgueo abajo y arriba: la mano péndulo', minutos: 4, puntos: ['La regla: abajo en el número, arriba en la «y».', 'La mano en el aire sin tocar.', 'Sumar las subidas del 2 y del 4.', 'Subida suave en cuerdas agudas.'], url: null }
+      video: { titulo: 'Rasgueo abajo y arriba: la mano péndulo', minutos: 4, puntos: ['La regla: abajo en el número, arriba en la «y».', 'La mano en el aire sin tocar.', 'Sumar las subidas del 2 y del 4.', 'Subida suave en cuerdas agudas.'], url: 'https://youtu.be/Od1z4pbk2t0' }
     },
     {
       id: '2.02',

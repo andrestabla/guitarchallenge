@@ -1496,7 +1496,7 @@ export const NIVEL = {
         'El cambio Dm → C: cada dedo en su traste.',
         'La forma: estrofa y coro con los mismos acordes.',
         'La canción completa con la pista a 64 ppm.'
-      ], url: null }
+      ], url: 'https://youtu.be/BJUyEk_T_WY' }
     },
     {
       id: '1.30',
@@ -1544,7 +1544,7 @@ export const NIVEL = {
         'Estrofa y coro: la tabla de acordes.',
         'El regreso de Re a Sol.',
         'La canción completa con la pista.'
-      ], url: null }
+      ], url: 'https://youtu.be/2mAY3ilWnJg' }
     },
     {
       id: '1.31',
@@ -1584,16 +1584,16 @@ export const NIVEL = {
         titulo: 'When the Saints Go Marching In', fuente: 'Tradicional (espiritual afroamericano)'
       },
       errores: [
-        'Cansarse en los cuatro primeros compases: golpe corto y suave, con la muñeca suelta.',
+        'Cansarse en los seis primeros compases: golpe corto y suave, con la muñeca suelta.',
         'Perder el cambio A → E → A de los compases 13 a 15: practícalo aparte, solo esos tres compases.',
         'Tocar la 5.ª y la 6.ª cuerda en D: apunta a las cuatro cuerdas delgadas.'
       ],
-      video: { titulo: 'When the Saints en corcheas', minutos: 5, puntos: [
+      video: { titulo: 'When the Saints en corcheas', minutos: 6, puntos: [
         'La familia de La: A, D y E.',
         'De negras a corcheas sin cansarte.',
         'Los cambios rápidos del final.',
         'La canción completa con la pista a 60 ppm.'
-      ], url: null }
+      ], url: 'https://youtu.be/t8wTNgURc_0' }
     },
     {
       id: '1.32',
@@ -1603,7 +1603,7 @@ export const NIVEL = {
       minutos: 20,
       ensena: [
         { t: 'h', x: 'El reto de la Cuerda de Bronce' },
-        { t: 'p', x: 'Este reto cierra el nivel. Junta lo esencial: dos acordes limpios, cambios a tiempo y un rasgueo parejo con el metrónomo. Si lo apruebas, ganas la insignia **Cuerda de Bronce**.' },
+        { t: 'p', x: 'Este reto cierra el nivel. Junta lo esencial: dos acordes limpios, cambios a tiempo y un rasgueo parejo con el metrónomo. Si lo apruebas y completas las demás lecciones del nivel, ganas la insignia **Cuerda de Bronce**.' },
         { t: 'fig', fig: { acordes: ['Em', 'Am'] } },
         { t: 'fig', fig: { ritmo: 'D_D_D_D_', compas: 4 }, pie: 'Cuatro golpes abajo en cada compás' },
         { t: 'tabla', cab: ['Compás', '1', '2', '3', '4', '5', '6', '7', '8'], filas: [['Acorde', 'Em', 'Am', 'Em', 'Am', 'Em', 'Am', 'Em', 'Am']] },
@@ -1638,7 +1638,7 @@ export const NIVEL = {
         'La preparación: afinar y revisar los acordes.',
         'El reto completo, tocado de principio a fin.',
         'Qué hacer si fallas un cambio.'
-      ], url: null },
+      ], url: 'https://youtu.be/_B9bQKdcgFY' },
       insignia: true
     }
   ]
