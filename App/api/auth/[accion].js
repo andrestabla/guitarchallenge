@@ -1,6 +1,6 @@
 // Cuentas: una sola función para todas las rutas de /api/auth/<acción> (Vercel permite 11 funciones en este plan).
 //
-//   GET    yo           → { usuario } con sesión, o 401
+//   GET    yo           → { usuario } con sesión, o 401. Renueva la sesión (otros 60 días) si tiene más de un día
 //   DELETE yo           → borra la cuenta (usuario, sesiones, avance, foto: en cascada)
 //   POST   salir        → cierra la sesión de este navegador
 //   POST   google       { credential }                                   → entra o crea la cuenta con Google
@@ -16,7 +16,7 @@
 //   POST   clave        { actual?, nueva }                               → cambia (o crea, si entró con Google) la contraseña
 //   POST   foto         { datos: 'data:image/jpeg;base64,…' } · DELETE foto · GET foto?u=<id>
 import { sql, preparar, cuerpo, sinBD, fallo, metodoNoPermitido, anotar } from '../_lib/bd.js';
-import { usuarioDeSesion, crearSesion, ponerCookie, borrarCookie, cerrarSesion, cerrarTodas, origenValido, usuarioPublico, hash } from '../_lib/sesion.js';
+import { usuarioDeSesion, renovarSesion, crearSesion, ponerCookie, borrarCookie, cerrarSesion, cerrarTodas, origenValido, usuarioPublico, hash } from '../_lib/sesion.js';
 import { cargar, permisosDe, SITIO } from '../_lib/ajustes.js';
 import { crearManejadorGoogle } from '../_lib/google.js';
 import { cifrarClave, claveCorrecta, crearEnlace, frenado, anotarIntento, limpiarIntentos, ipDe, TOKEN_ENLACE } from '../_lib/claves.js';
@@ -255,7 +255,7 @@ export default async function handler(req, res) {
     }
     const yo = await usuarioDeSesion(req);
     if (!yo) return res.status(401).json(accion === 'yo' ? { usuario: null } : { error: 'Sin sesión' });
-    if (accion === 'yo' && req.method === 'GET') return res.status(200).json({ usuario: await usuarioCompleto(yo.id) });
+    if (accion === 'yo' && req.method === 'GET') { await renovarSesion(req, res); return res.status(200).json({ usuario: await usuarioCompleto(yo.id) }); }
     if (accion === 'yo') {
       if (yo.rol === 'admin' && (await sql`SELECT count(*)::int AS n FROM usuarios WHERE rol = 'admin'`)[0].n <= 1)
         return res.status(400).json({ error: 'Eres la única cuenta de administración: dale el rol a otra persona antes de borrar la tuya.' });

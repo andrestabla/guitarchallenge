@@ -133,6 +133,11 @@ try {
   comprobar('/yo sin cookie → 401 { usuario: null }', r.status === 401 && r.body.usuario === null, r);
   r = await llamar(yo, { headers: conCookie(cookieA) });
   comprobar('/yo con cookie → usuario', r.status === 200 && r.body.usuario?.id === idA, r);
+  comprobar('/yo con sesión recién creada → no la renueva (sin Set-Cookie)', !r.headers['set-cookie'], r.headers['set-cookie']);
+  await sql`UPDATE sesiones SET expira = now() + interval '3 days' WHERE token_hash = ${hash(cookieA)}`;
+  r = await llamar(yo, { headers: conCookie(cookieA) });
+  const [renovada] = await sql`SELECT expira > now() + interval '59 days' AS larga FROM sesiones WHERE token_hash = ${hash(cookieA)}`;
+  comprobar('/yo con sesión de hace días → la renueva 60 días (BD y cookie, mismo token)', r.status === 200 && renovada?.larga && cookieDe(r) === cookieA && /Max-Age=5184000/.test(r.headers['set-cookie']), { set: r.headers['set-cookie'], renovada });
   r = await llamar(yo, { headers: conCookie('x'.repeat(43)) });
   comprobar('/yo con cookie inventada → 401', r.status === 401, r);
   await sql`UPDATE sesiones SET expira = now() - interval '1 minute' WHERE token_hash = ${hash(cookieA2)}`;

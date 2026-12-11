@@ -1,11 +1,13 @@
 // Sesiones: un token aleatorio de 32 bytes viaja en la cookie gc_sesion (HttpOnly).
 // En la base de datos solo se guarda su SHA-256, con fecha de expiración. No hace falta ningún secreto.
+// La sesión se renueva con el uso (renovarSesion, en GET /api/auth/yo): solo caduca tras 60 días sin entrar.
 import { randomBytes, createHash } from 'node:crypto';
 import { sql, preparar } from './bd.js';
 import { vigencias } from './legal.js';
 
 export const COOKIE = 'gc_sesion';
 export const DURACION_S = 60 * 24 * 60 * 60;        // 60 días
+const RENOVAR_TRAS_S = 24 * 60 * 60;                 // se renueva como mucho una vez al día
 const TOKEN = /^[A-Za-z0-9_-]{43}$/;                  // 32 bytes en base64url
 
 export const hash = token => createHash('sha256').update(token).digest('hex');
@@ -48,6 +50,23 @@ export async function crearSesion(usuarioId) {
   await sql`INSERT INTO sesiones (token_hash, usuario_id, expira)
             VALUES (${hash(token)}, ${usuarioId}, now() + make_interval(secs => ${DURACION_S}))`;
   return token;
+}
+
+// Si a la sesión de esta petición le queda menos de 60 días menos un día, vuelve a durar 60 días: en la base y en la cookie.
+// Devuelve true si la renovó. Una sesión caducada no se renueva.
+export async function renovarSesion(req, res) {
+  const token = leerCookies(req)[COOKIE];
+  if (!token || !TOKEN.test(token)) return false;
+  let filas;
+  try {
+    filas = await sql`
+      UPDATE sesiones SET expira = now() + make_interval(secs => ${DURACION_S})
+      WHERE token_hash = ${hash(token)} AND expira > now() AND expira < now() + make_interval(secs => ${DURACION_S - RENOVAR_TRAS_S})
+      RETURNING 1`;
+  } catch (e) { console.error('renovarSesion', e?.message); return false; }     // sin renovar, la sesión sigue valiendo
+  if (!filas.length) return false;
+  ponerCookie(req, res, token);
+  return true;
 }
 
 export const ROLES = ['estudiante', 'profesor', 'admin'];
