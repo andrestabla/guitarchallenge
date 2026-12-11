@@ -17,7 +17,8 @@ Cada canción lleva `video` (YouTube o Vimeo) con una interpretación clara y co
 - Tanda 26 (canciones nuevas con video): Romance de doña Alda (Sociedad Coral Polifónica de Pontevedra, canal oficial), Romance de Rosafresca (Amancio Prada, canal oficial) y Romance de Durandarte (Ana María Ruimonte, la versión de Luis de Milán). La hija del rey de Francia queda sin video: no hay uno bueno. 79 de 79 sirven.
 - Tanda de videos 4: 16 más de `es.js`. Fuentes: Jordi Savall, CantaJuego (canal oficial), Canti Rondas, Toy Cantando, Alalumbre Folk, Cecilia Echenique, Pro Musica Niños Rosario, José-Luis Orozco (Smithsonian Folkways), El Coro Infantil, Emilio Villalba (La Dézima Musa), García Lorca y La Argentinita, Gabriel Calvo y VideoKidsTV. 95 de 95 sirven.
 - Sin video bueno en `es.js` (8): «Chocolate, molinillo» (los videos son de «El patio de mi casa», otra canción), «Agua de limones», «Tin Marín» y cinco romances (Fontefrida, Misa de amor, Mis arreos, Don Rodrigo, Hija del rey de Francia).
-- Faltan: `en.js`, `pt.js` y `fr.js`.
+- Tanda de videos 5: todas las de `en.js` (43), `pt.js` (11) y `fr.js` (9). Inglés: Louis Armstrong, Tabernacle Choir, King's College, The Irish Rovers, Fisk Jubilee Singers, Mahalia Jackson, Burl Ives, Michael Martin Murphey, Dougie MacLean, The Dubliners, The Longest Johns, Karla Bonoff, Playing For Change, Mitch Miller y, para las infantiles, Super Simple Songs, The Countdown Kids, Cedarmont Kids y Little Baby Bum. Portugués: Galinha Pintadinha, Palavra Cantada, Bob Zoom, Os Pequerruchos y Tiquequê. Francés: Comptines et chansons, Didier Jeunesse, Les Patapons, Clipounets y Les Amis de Boubi. «She'll Be Coming 'Round the Mountain» va con Rock 'N Learn porque el video del British Council no se deja insertar. 158 de 158 sirven.
+- Quedan sin video solo 8 de `es.js` (ver arriba).
 
 ## Pendientes
 

@@ -4,6 +4,7 @@
 export const CANCIONES_EN = [
   {
     slug: 'when-the-saints-go-marching-in', titulo: 'When the Saints Go Marching In', fuente: 'Tradicional (espiritual afroamericano)', idioma: 'en', tema: 'espiritual', nivel: 1,
+    video: 'https://youtu.be/USpYJB6rdRs',
     tono: 'A', capo: 0, compas: 4, bpm: 60, patron: 'DDDDDDDD', ritmo: 'Corcheas: ocho golpes abajo por compás',
     consejos: ['Con tres acordes del nivel 1: A, D y E.', 'El cambio a D llega con «be in that number»: prepárate un compás antes.'],
     cifrado: `[Intro]
@@ -29,6 +30,7 @@ when the [A]saints go [E]marching [A]in.`
   },
   {
     slug: 'oh-susanna', titulo: 'Oh! Susanna', fuente: 'Stephen Foster (1848)', idioma: 'en', tema: 'folclor', nivel: 1,
+    video: 'https://youtu.be/Rvy-AZMk1yY',
     tono: 'G', capo: 0, compas: 4, bpm: 66, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo por compás',
     consejos: ['G, C y D: los tres acordes del círculo en Sol.', 'En el coro, C llega con «Su-»: cámbialo justo al cantar esa sílaba.'],
     cifrado: `[Estrofa 1]
@@ -53,6 +55,7 @@ for I [G]come from Alabama with a [D]banjo on my [G]knee.`
   },
   {
     slug: 'amazing-grace', titulo: 'Amazing Grace', fuente: 'John Newton (1779) · melodía «New Britain» (EE. UU., 1835)', idioma: 'en', tema: 'espiritual', nivel: 2,
+    video: 'https://youtu.be/C2arm5ydeJc',
     tono: 'G', capo: 0, compas: 3, bpm: 72, patron: 'D_DUDU', ritmo: 'Vals: uno, dos y tres y',
     consejos: ['G7 avisa que viene C: el dedo 1 pasa a la 1.ª cuerda, traste 1.', 'Canta despacio: cada acorde dura uno o dos compases.'],
     cifrado: `[Estrofa 1]
@@ -75,6 +78,7 @@ and [G]grace will [D]lead me [G]home.`
   },
   {
     slug: 'drunken-sailor', titulo: 'Drunken Sailor', fuente: 'Tradicional (saloma marinera, siglo XIX)', idioma: 'en', tema: 'mar', nivel: 1,
+    video: 'https://youtu.be/V12FuCX9xJM',
     tono: 'Dm', capo: 0, compas: 4, bpm: 64, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, con fuerza',
     consejos: ['Solo dos acordes: Dm y C. El reto es no perder el pulso al cantar.', 'Marca fuerte el primer golpe de cada compás, como un remo.'],
     cifrado: `[Estrofa 1]
@@ -103,6 +107,7 @@ and [G]grace will [D]lead me [G]home.`
   },
   {
     slug: 'swing-low-sweet-chariot', titulo: 'Swing Low, Sweet Chariot', fuente: 'Espiritual afroamericano tradicional (Wallace Willis, hacia 1865)', idioma: 'en', tema: 'espiritual', nivel: 2,
+    video: 'https://youtu.be/ASUjzszcRws',
     tono: 'G', capo: 0, compas: 4, bpm: 66, patron: 'D_D_DUDU', ritmo: 'Lento y profundo, como un canto de grupo',
     consejos: ['G, C y D7. El C dura poco: cae en «sweet» y vuelve a G en «-ot».', 'Es canto de llamada y respuesta: alguien canta el verso y todos contestan «coming for to carry me home».', 'Toca suave en las estrofas y más lleno en el coro.'],
     cifrado: `[Coro]
@@ -143,6 +148,7 @@ coming for to [D7]carry me [G]home.`
   },
   {
     slug: 'hes-got-the-whole-world', titulo: 'He\'s Got the Whole World in His Hands', fuente: 'Espiritual afroamericano tradicional', idioma: 'en', tema: 'espiritual', nivel: 2,
+    video: 'https://youtu.be/5oSz45MKQxI',
     tono: 'G', capo: 0, compas: 4, bpm: 92, patron: 'D_DUD_DU', ritmo: 'Con palmas en 2 y 4',
     consejos: ['Solo G y D7, siempre en el mismo orden: G, D7, G, D7 → G.', 'D7 llega en «hands» al final del segundo verso; vuelve a G en el tercero.', 'Cada estrofa cambia una sola idea: inventa una más para tu grupo.'],
     cifrado: `[Estrofa 1]
@@ -177,6 +183,7 @@ he's got the [D7]whole world in his [G]hands.`
   },
   {
     slug: 'clementine', titulo: 'Oh My Darling, Clementine', fuente: 'Tradicional (Estados Unidos, hacia 1884)', idioma: 'en', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/k7H-sOrj-Nk',
     tono: 'G', capo: 0, compas: 3, bpm: 104, patron: 'B_R_R_', ritmo: 'Vals de vaqueros: bum, chi, chi',
     consejos: ['G y D7. D7 llega en «mine» y en «lost»; vuelve a G en «-tine».', 'El bajo (B) es la cuerda más grave del acorde: la 6.ª en G y la 4.ª en D7.', 'Es una parodia de la fiebre del oro de 1849: canta la tragedia con cara seria.'],
     cifrado: `[Estrofa 1]
@@ -217,6 +224,7 @@ but I [D7]kissed her little [G]sister, and for[D7]got my Clemen[G]tine.`
   },
   {
     slug: 'camptown-races', titulo: 'Camptown Races', fuente: 'Stephen Foster (1850)', idioma: 'en', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/fwgSrbs0WBE',
     tono: 'G', capo: 0, compas: 4, bpm: 100, patron: 'D_DUD_DU', ritmo: 'Galope alegre',
     consejos: ['G, C y D7. Cada verso va de G a D7 en el «doo-dah» y vuelve a G en «day».', 'Que el grupo conteste «doo-dah! doo-dah!»: es canción de llamada y respuesta.', 'El C del coro dura poco: cae en «all day» y vuelve a G.'],
     cifrado: `[Estrofa 1]
@@ -251,6 +259,7 @@ I'll bet my money on the bob-tail nag, some[D7]body bet on the [G]bay.`
   },
   {
     slug: 'home-on-the-range', titulo: 'Home on the Range', fuente: 'Brewster Higley (letra, 1872) y Daniel Kelley (música)', idioma: 'en', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/cIRI81ZRaw4',
     tono: 'G', capo: 0, compas: 3, bpm: 96, patron: 'B_R_R_', ritmo: 'Vals de vaqueros, abierto y lento',
     consejos: ['G, G7, C y D7. G7 avisa que viene C: dedo 1 a la 1.ª cuerda, traste 1.', 'El coro empieza en D7 («Home, home»): tenlo listo al final de la estrofa.', 'Toca el bajo (B) en la cuerda más grave de cada acorde y deja sonar.'],
     cifrado: `[Estrofa 1]
@@ -291,6 +300,7 @@ and the [G]skies are [D7]not cloudy all [G]day.`
   },
   {
     slug: 'red-river-valley', titulo: 'Red River Valley', fuente: 'Tradicional (Norteamérica, hacia 1870)', idioma: 'en', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/hrCK_EVjcZ0',
     tono: 'G', capo: 0, compas: 4, bpm: 84, patron: 'B_DUB_DU', ritmo: 'Country: bajo y rasgueo',
     consejos: ['G, G7, C y D7. La estrofa solo usa G y D7; el coro suma G7 → C.', 'En el patrón, B es el bajo del acorde y D-U el rasgueo: bum, chi-ca, bum, chi-ca.', 'Canta despacio: es una despedida.'],
     cifrado: `[Estrofa 1]
@@ -331,6 +341,7 @@ and the cowboy who loved you so [G]true.`
   },
   {
     slug: 'auld-lang-syne', titulo: 'Auld Lang Syne', fuente: 'Robert Burns (1788) · melodía tradicional escocesa', idioma: 'en', tema: 'fiesta', nivel: 2,
+    video: 'https://youtu.be/i_eoiRvdp-A',
     tono: 'G', capo: 0, compas: 4, bpm: 72, patron: 'D_D_DUDU', ritmo: 'Lento y abrazado: se canta en ronda al terminar el año',
     consejos: ['G, D7 y C. El verso empieza con «Should» antes del primer golpe: el acorde cae en «auld».', 'Está en escocés: «auld lang syne» es «hace mucho tiempo»; «a cup o’ kindness», un brindis por los amigos.', 'En el último coro todos se toman de las manos cruzadas: baja el rasgueo y deja que canten.'],
     cifrado: `[Estrofa 1]
@@ -377,6 +388,7 @@ for [C]auld [D7]lang [G]syne.`
   },
   {
     slug: 'jingle-bells', titulo: 'Jingle Bells', fuente: 'James Lord Pierpont (1857)', idioma: 'en', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/eZrjtdRkwDA',
     tono: 'G', capo: 0, compas: 4, bpm: 112, patron: 'D_DUD_DU', ritmo: 'Trote de caballo, con cascabeles',
     consejos: ['G, C, D7 y A7. A7 aparece una sola vez en cada coro, en «one-horse open sleigh, hey!».', 'La estrofa termina en D7 («tonight») para lanzar el coro: no vuelvas a G ahí.', 'Si tienes cascabeles, que alguien los toque en los golpes abajo.'],
     cifrado: `[Estrofa 1]
@@ -441,6 +453,7 @@ in a [D7]one-horse open [G]sleigh!`
   },
   {
     slug: 'joy-to-the-world', titulo: 'Joy to the World', fuente: 'Isaac Watts (1719) · melodía «Antioch», arreglo de Lowell Mason (1839)', idioma: 'en', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/w4ksf-MWSwY',
     tono: 'D', capo: 0, compas: 4, bpm: 84, patron: 'D_D_D_DU', ritmo: 'Solemne y alegre, como campanas',
     consejos: ['D, G y A7. La primera frase es una escala que baja: un acorde por palabra fuerte (Joy, world, Lord, come).', 'El final de cada estrofa repite la última frase tres veces: la tercera es la que cierra con A7 → D.', 'Si A7 te cuesta, usa A.'],
     cifrado: `[Estrofa 1]
@@ -477,6 +490,7 @@ and [D]wonders, [G]wonders [D]of [A7]his [D]love.`
   },
   {
     slug: 'we-wish-you-a-merry-christmas', titulo: 'We Wish You a Merry Christmas', fuente: 'Villancico tradicional (Inglaterra, Oeste del país)', idioma: 'en', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/SNXWtunvyjg',
     tono: 'G', capo: 0, compas: 3, bpm: 108, compasesPorLinea: 2, patron: 'D_DUDU', ritmo: 'Vals rápido y alegre',
     consejos: ['G, C, A7, D7, B7 y Em: la frase sube de acorde en acorde y cierra en G.', 'B7 → Em es el cambio nuevo: el dedo 2 de B7 se queda casi donde está para Em.', 'Si un acorde no te sale aún, toca solo el bajo de esa cuerda y sigue.'],
     cifrado: `[Coro]
@@ -517,6 +531,7 @@ and a [C]happy [D7]new [G]year.`
   },
   {
     slug: 'down-by-the-riverside', titulo: 'Down by the Riverside', fuente: 'Espiritual afroamericano tradicional (publicado en 1918)', idioma: 'en', tema: 'espiritual', nivel: 2,
+    video: 'https://youtu.be/nQ1gHm8v3ek',
     tono: 'G', capo: 0, compas: 4, bpm: 104, patron: 'D_DUD_DU', ritmo: 'Con ánimo, palmas en 2 y 4',
     consejos: ['G, D7 y C. La estrofa casi entera es G; D7 llega en el segundo «riverside».', 'El coro empieza en C: «I ain’t gonna study war no more».', 'Inventa estrofas con lo que dejas a la orilla del río: es canción de grupo.'],
     cifrado: `[Estrofa 1]
@@ -563,6 +578,7 @@ I ain't gonna [C]study war no more,
   },
   {
     slug: 'beautiful-dreamer', titulo: 'Beautiful Dreamer', fuente: 'Stephen Foster (1864)', idioma: 'en', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/SENxN_khaDE',
     tono: 'C', capo: 0, compas: 3, bpm: 72, compasesPorLinea: 2, patron: 'B_R_R_', ritmo: 'Serenata lenta, mecida',
     consejos: ['C, Am, Dm, G7, D7, G, C7 y F: la canción más rica en acordes de esta tanda.', 'Dm → G7 → C se repite en las dos primeras frases: apréndelo como un solo movimiento.', 'F puede ser la forma pequeña de cuatro cuerdas. C7 en «gone» prepara a F.'],
     cifrado: `[Estrofa 1]
@@ -589,6 +605,7 @@ e'en as the [D7]morn on the streamlet and [G]sea;[G7]
   },
   {
     slug: 'hard-times-come-again-no-more', titulo: 'Hard Times Come Again No More', fuente: 'Stephen Foster (1854)', idioma: 'en', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/5Fddr0CTflQ',
     tono: 'D', capo: 0, compas: 4, bpm: 66, patron: 'D_D_D_DU', ritmo: 'Lento, como un himno',
     consejos: ['D, G, Em y A7. Cada frase sale de D, pasa por G y vuelve a D.', 'En el coro, «hard times, hard times» se canta largo: deja sonar el acorde.', 'Es una canción sobre los que sufren: tócala con calma, sin adornos.'],
     cifrado: `[Estrofa 1]
@@ -629,6 +646,7 @@ oh, [D]hard times, [A7]come again no [D]more.`
   },
   {
     slug: 'scarborough-fair', titulo: 'Scarborough Fair', fuente: 'Balada tradicional inglesa (letra y melodía de tradición oral)', idioma: 'en', tema: 'folclor', nivel: 1,
+    video: 'https://youtu.be/kGteFmYgNKM',
     tono: 'Am', capo: 0, compas: 3, bpm: 84, patron: 'D_DUDU', ritmo: 'Vals lento y antiguo',
     consejos: ['Am, G, C y D: cuatro acordes del nivel 1. El D mayor le da su color antiguo (modo dórico).', 'Arpegia en vez de rasguear: pulgar en el bajo y luego las tres cuerdas agudas, una por tiempo.', 'Es la letra tradicional; no es el arreglo de Simon & Garfunkel, que tiene partes propias.'],
     cifrado: `[Estrofa 1]
@@ -663,6 +681,7 @@ and gather it [C]all in a bunch of [G]heather,
   },
   {
     slug: 'the-water-is-wide', titulo: 'The Water Is Wide', fuente: 'Tradicional (Inglaterra y Escocia; versión publicada por Cecil Sharp, 1906)', idioma: 'en', tema: 'folclor', nivel: 1,
+    video: 'https://youtu.be/VCR0MllrO-4',
     tono: 'G', capo: 0, compas: 4, bpm: 66, patron: 'D_D_DUDU', ritmo: 'Balada lenta',
     consejos: ['G, Em, C, Am y D: todos del nivel 1.', 'G → Em es un cambio corto: solo cambian dos dedos.', 'Canta largo cada final de verso y deja sonar el acorde un compás entero.'],
     cifrado: `[Estrofa 1]
@@ -691,6 +710,7 @@ and [Em]fades a[C]way like the [D]morning [G]dew.`
   },
   {
     slug: 'silent-night', titulo: 'Silent Night', fuente: 'Franz Gruber y Joseph Mohr (1818) · versión inglesa de John Freeman Young (1859)', idioma: 'en', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/Ez9BT-yoDZc',
     tono: 'G', capo: 0, compas: 3, bpm: 66, patron: 'D_DUDU', ritmo: 'Vals lento',
     consejos: ['Es «Noche de paz» en inglés, con los mismos acordes: G, D7 y C.', 'Toca suave; un solo golpe abajo por compás también funciona.', 'El cambio C → G de la mitad de la estrofa se repite dos veces seguidas.'],
     cifrado: `[Estrofa 1]
@@ -719,6 +739,7 @@ and [Em]fades a[C]way like the [D]morning [G]dew.`
   },
   {
     slug: 'greensleeves', titulo: 'Greensleeves', fuente: 'Balada tradicional inglesa (registrada en 1580)', idioma: 'en', tema: 'folclor', nivel: 1,
+    video: 'https://youtu.be/gNaZFmyycA4',
     tono: 'Am', capo: 0, compas: 6, bpm: 50, patron: 'D__DUU', ritmo: '6/8 lento, como una danza antigua',
     consejos: ['Am, G, E y C: todos del nivel 1. El E mayor (no Em) es el que le da el sabor antiguo.', 'Prueba arpegiar: pulgar en el bajo y tres cuerdas agudas, una por corchea.', 'Cada frase termina en E: deja que quede en el aire antes de volver a Am.'],
     cifrado: `[Estrofa 1]
@@ -759,6 +780,7 @@ and [Am]who but my [E]lady [Am]Greensleeves?`
   },
   {
     slug: 'the-wild-rover', titulo: 'The Wild Rover', fuente: 'Tradicional (Irlanda y Escocia, siglo XIX)', idioma: 'en', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/oDgyPD-HCsw',
     tono: 'G', capo: 0, compas: 3, bpm: 104, patron: 'B_R_R_', ritmo: 'Vals de taberna: bum, chi, chi',
     consejos: ['G, C y D7. Cada estrofa va G → C, G → D7 → G.', 'En el coro, después de «no, nay, never» se dan cuatro palmadas: para el rasgueo y que suenen.', 'Es una canción de arrepentimiento con humor: el último verso promete portarse bien.'],
     cifrado: `[Estrofa 1]
@@ -811,6 +833,7 @@ no [D7]never, no [G]more.`
   },
   {
     slug: 'coming-round-the-mountain', titulo: 'She\'ll Be Coming \'Round the Mountain', fuente: 'Tradicional (Estados Unidos, siglo XIX)', idioma: 'en', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/CeXXT2MRlv8',
     tono: 'G', capo: 0, compas: 4, bpm: 108, patron: 'D_DUD_DU', ritmo: 'Alegre, en dos, como un tren',
     consejos: ['G, D7, G7 y C. D7 llega al final del segundo verso; G7 → C, en el tercero.', 'Cada estrofa cambia solo unas palabras: inventa más con tu grupo.', 'Puedes cantar «yee-haw» o hacer un gesto al final de cada verso, como en el campamento.'],
     cifrado: `[Estrofa 1]
@@ -845,6 +868,7 @@ oh, we'll [D7]all have chicken and dumplings when she [G]comes.`
   },
   {
     slug: 'shenandoah', titulo: 'Shenandoah', fuente: 'Saloma tradicional (EE. UU., siglo XIX)', idioma: 'en', tema: 'mar', nivel: 1,
+    video: 'https://youtu.be/khxx3sCVhtE',
     tono: 'G', capo: 0, compas: 4, bpm: 66, patron: 'D_D_D_D_', ritmo: 'Lenta y amplia, como un río',
     consejos: ['G, C, Em y D: cuatro acordes del nivel 1.', 'Los marineros la cantaban jalando el ancla: no la apures y alarga «away».', 'El último verso baja despacio a G en «Missouri»: deja sonar ese acorde.'],
     cifrado: `[Estrofa 1]
@@ -877,6 +901,7 @@ a[D]way, I'm [G]bound a[Em]way
   },
   {
     slug: 'o-come-all-ye-faithful', titulo: 'O Come, All Ye Faithful', fuente: 'John Francis Wade (hacia 1743), versión inglesa de Frederick Oakeley (1841)', idioma: 'en', tema: 'navidad', nivel: 1,
+    video: 'https://youtu.be/FPteDfK9W2c',
     tono: 'G', capo: 0, compas: 4, bpm: 84, patron: 'D_D_D_DU', ritmo: 'Solemne, en cuatro',
     consejos: ['G, D, C, Em y A, todos del nivel 1. La A aparece en «to Bethlehem», donde la melodía sube.', 'Es el «Adeste fideles»: en español se canta como «Venid, fieles todos».', 'El coro crece tres veces: toca más fuerte en cada «O come, let us adore him».'],
     cifrado: `[Estrofa 1]
@@ -917,6 +942,7 @@ O [G]come, let us a[C]dore [D]him, [G]Christ [D]the [G]Lord.`
   },
   {
     slug: 'hark-the-herald-angels-sing', titulo: 'Hark! The Herald Angels Sing', fuente: 'Charles Wesley (1739); música de Felix Mendelssohn (1840) adaptada por W. H. Cummings (1855)', idioma: 'en', tema: 'navidad', nivel: 1,
+    video: 'https://youtu.be/Ob3AtxjgJZo',
     tono: 'G', capo: 0, compas: 4, bpm: 96, patron: 'D_D_D_DU', ritmo: 'Alegre y firme, en cuatro',
     consejos: ['G, D, C, Em, A y Am: todo del nivel 1.', 'En “Joyful, all ye nations, rise” la canción pasa a D con A: es el momento más brillante.', 'El estribillo se repite al final de cada estrofa: es la parte que todos cantan.'],
     cifrado: `[Estrofa 1]
@@ -957,6 +983,7 @@ Hark! the [C]herald [Am]angels [D]sing,
   },
   {
     slug: 'god-rest-ye-merry-gentlemen', titulo: 'God Rest Ye Merry, Gentlemen', fuente: 'Villancico tradicional inglés (siglo XVIII)', idioma: 'en', tema: 'navidad', nivel: 2,
+    video: 'https://youtu.be/07CSu_IgL5A',
     tono: 'Em', capo: 0, compas: 4, bpm: 100, patron: 'D_D_D_DU', ritmo: 'En cuatro, con paso de villancico antiguo',
     consejos: ['Em, C, B7, Am, G y D. B7 es el único acorde del nivel 2: cae al final de la primera y la segunda frase.', 'Está en menor, pero el estribillo “tidings of comfort and joy” se abre a G: marca ese cambio.', '“God rest ye merry” quiere decir “Dios os guarde alegres”, no “descansen”.'],
     cifrado: `[Estrofa 1]
@@ -1003,6 +1030,7 @@ O [G]tidings of [Em]comfort [B7]and [Em]joy.`
   },
   {
     slug: 'nobody-knows-the-trouble', titulo: "Nobody Knows the Trouble I've Seen", fuente: 'Espiritual tradicional (EE. UU.; publicado en «Slave Songs of the United States», 1867)', idioma: 'en', tema: 'espiritual', nivel: 2,
+    video: 'https://youtu.be/O977l4bkv-U',
     tono: 'G', capo: 0, compas: 4, bpm: 72, patron: 'D_D_D_DU', ritmo: 'Lenta, con peso en cada tiempo',
     consejos: ['G, C y D7. C cae en «trouble» y en «sometimes»; D7 en «Jesus» y en «Lord».', 'Es un espiritual: el coro se canta entre todos y las estrofas las dice una sola voz.', 'En «glory, hallelujah» la voz sube: deja que la guitarra la sostenga sin apurar.'],
     cifrado: `[Coro]
@@ -1037,6 +1065,7 @@ nobody knows but [D7]Jesus;
   },
   {
     slug: 'leave-her-johnny', titulo: 'Leave Her, Johnny', fuente: 'Saloma tradicional (siglo XIX)', idioma: 'en', tema: 'mar', nivel: 2,
+    video: 'https://youtu.be/8Fow61Zsn2s',
     tono: 'G', capo: 0, compas: 4, bpm: 80, patron: 'D_D_D_DU', ritmo: 'Pausada, de fin de viaje',
     consejos: ['G, C y D7. Las respuestas «leave her, Johnny, leave her» y «it’s time for us to leave her» son el coro: las canta todo el grupo.', 'Se cantaba al terminar el viaje, al bombear el barco por última vez: es cansada, no triste.', 'Una voz canta el primer y el tercer verso; el grupo responde los otros dos.'],
     cifrado: `[Estrofa 1]
@@ -1065,6 +1094,7 @@ it's [D7]time for us to [G]leave her.`
   },
   {
     slug: 'twinkle-twinkle-little-star', titulo: 'Twinkle, Twinkle, Little Star', fuente: 'Jane Taylor (1806), con la melodía tradicional francesa «Ah! vous dirai-je, maman» (1761)', idioma: 'en', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/yCjJyiqpAuU',
     tono: 'G', capo: 0, compas: 4, bpm: 88, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, tranquilos',
     consejos: ['G, C y D: tres acordes del nivel 1. Cambian cada dos tiempos.', 'La melodía es la misma del abecedario en inglés y de «Estrellita, ¿dónde estás?».', 'Jane Taylor escribió cinco estrofas: casi nadie conoce más que la primera.'],
     cifrado: `[Estrofa 1]
@@ -1109,6 +1139,7 @@ it's [D7]time for us to [G]leave her.`
   },
   {
     slug: 'london-bridge', titulo: 'London Bridge Is Falling Down', fuente: 'Canción de ronda tradicional (Inglaterra, siglo XVIII)', idioma: 'en', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/pUu0FWlMpgk',
     tono: 'C', capo: 0, compas: 4, bpm: 104, patron: 'D_D_D_D_', ritmo: 'Ronda en cuatro, caminando',
     consejos: ['C y G7. Cada estrofa repite el mismo dibujo: C, G7, C, y G7 → C en «my fair lady».', 'Dos niños hacen el puente con los brazos y el resto pasa por debajo; en «my fair lady» el puente cae.', 'Cada estrofa propone una forma de arreglar el puente y la siguiente explica por qué no sirve.'],
     cifrado: `[Estrofa 1]
@@ -1185,6 +1216,7 @@ it's [D7]time for us to [G]leave her.`
   },
   {
     slug: 'oh-dear-what-can-the-matter-be', titulo: 'Oh, Dear, What Can the Matter Be?', fuente: 'Canción tradicional inglesa (siglo XVIII)', idioma: 'en', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/qfCzl1WBCr4',
     tono: 'G', capo: 0, compas: 6, bpm: 60, patron: 'D__DUU', ritmo: 'En seis, meciéndose',
     consejos: ['G y D7. El coro alterna un verso en G y uno en D7.', 'Está en 6/8: cuenta «un, dos, tres, cuatro, cinco, seis» con acento en el uno y en el cuatro.', 'La chica espera a Johnny, que se demoró en la feria: el coro es una queja, cántalo con gracia.'],
     cifrado: `[Coro]
@@ -1219,6 +1251,7 @@ Oh, [G]dear, what can the matter be?
   },
   {
     slug: 'row-row-row-your-boat', titulo: 'Row, Row, Row Your Boat', fuente: 'Eliphalet Oram Lyte (1881), canon', idioma: 'en', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/7otAJa3jui8',
     tono: 'C', capo: 0, compas: 4, bpm: 88, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, como remos',
     consejos: ['Casi todo es C; G solo suena en «life is but a».', 'Es un canon: cuando la primera voz llega a «gently», entra la segunda desde el principio.', 'En «merrily» la melodía baja por las notas de C: escúchala sobre el acorde quieto.'],
     cifrado: `[Canon]
@@ -1229,6 +1262,7 @@ Oh, [G]dear, what can the matter be?
   },
   {
     slug: 'bingo', titulo: 'Bingo', fuente: 'Canción infantil tradicional (Inglaterra, siglo XVIII)', idioma: 'en', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/9mmF8zOlh_g',
     tono: 'G', capo: 0, compas: 4, bpm: 104, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, con palmas',
     consejos: ['G, C y D: tres acordes del nivel 1.', 'En cada estrofa se cambia una letra más por una palmada: la guitarra sigue el pulso aunque nadie cante.', 'Deja de rasguear en las palmas solo si el grupo ya sabe contar sin ayuda.'],
     cifrado: `[Estrofa 1]
@@ -1281,6 +1315,7 @@ and [D]Bingo was his [G]name-o.`
   },
   {
     slug: 'yankee-doodle', titulo: 'Yankee Doodle', fuente: 'Canción tradicional (EE. UU., siglo XVIII)', idioma: 'en', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/33gKq--rbJg',
     tono: 'G', capo: 0, compas: 4, bpm: 112, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Marcha alegre, un golpe por paso',
     consejos: ['G y D7 en las estrofas; el coro empieza en C.', 'Nació como burla de los soldados ingleses a los colonos, y los colonos la adoptaron como himno propio.', '«Macaroni» era la palabra de la época para alguien a la moda: el chiste es que una pluma no lo vuelve elegante.'],
     cifrado: `[Estrofa 1]
@@ -1321,6 +1356,7 @@ and [D7]with the girls be [G]handy.`
   },
   {
     slug: 'home-sweet-home', titulo: 'Home! Sweet Home!', fuente: 'John Howard Payne (letra) y Henry Bishop (música), 1823', idioma: 'en', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/CELNj5ivVCM',
     tono: 'G', capo: 0, compas: 4, bpm: 72, patron: 'D_D_D_DU', ritmo: 'Lenta y cálida',
     consejos: ['G, C y D7. D7 cae siempre antes del último «home» o «where».', 'El coro es corto: en «Home, home, sweet, sweet home» alarga cada palabra.', 'Fue una de las canciones más cantadas del siglo XIX: es buena para cantar en grupo.'],
     cifrado: `[Estrofa 1]
@@ -1345,6 +1381,7 @@ There's [G]no place like home, oh, there's [D7]no place like [G]home!`
   },
   {
     slug: 'my-bonnie', titulo: 'My Bonnie Lies over the Ocean', fuente: 'Canción tradicional escocesa (siglo XIX)', idioma: 'en', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/g2Ilw-qXboI',
     tono: 'G', capo: 0, compas: 3, bpm: 104, patron: 'D_D_D_', ritmo: 'Vals tranquilo, en tres',
     consejos: ['G, C, A7 y D7. A7 aparece una vez, en «over the sea», y lleva a D7.', 'En el coro «bring back, bring back» hay un acorde por cada «bring back»: G, luego C.', 'Es un vals: cuenta un, dos, tres con el primero más fuerte.'],
     cifrado: `[Estrofa 1]
@@ -1397,6 +1434,7 @@ oh, [D7]bring back my Bonnie to [G]me.`
   },
   {
     slug: 'down-in-the-valley', titulo: 'Down in the Valley', fuente: 'Canción tradicional (EE. UU., Kentucky)', idioma: 'en', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/zHbE2sywTkM',
     tono: 'G', capo: 0, compas: 3, bpm: 92, patron: 'D_D_D_', ritmo: 'Vals lento, en tres',
     consejos: ['G y D7. Cada estrofa repite el mismo dibujo: G, D7, G y otra vez.', 'La segunda mitad de cada estrofa repite la primera con un cambio pequeño: canta como respondiéndote a ti mismo.', 'Es buena para el primer vals: dos acordes y tiempo para cambiar.'],
     cifrado: `[Estrofa 1]
@@ -1431,6 +1469,7 @@ so I can see him as he rides [G]by.`
   },
   {
     slug: 'skip-to-my-lou', titulo: 'Skip to My Lou', fuente: 'Canción de juego tradicional (EE. UU., siglo XIX)', idioma: 'en', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/GAjiqFEH6Wo',
     tono: 'G', capo: 0, compas: 4, bpm: 116, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Rápida, para bailar en pareja',
     consejos: ['G y D7, un acorde por verso.', 'Era un juego de baile: en «lost my partner» cada quien busca nueva pareja.', 'Inventa estrofas: la regla es que rimen con «Lou».'],
     cifrado: `[Coro]
@@ -1489,6 +1528,7 @@ so I can see him as he rides [G]by.`
   },
   {
     slug: 'when-johnny-comes-marching-home', titulo: 'When Johnny Comes Marching Home', fuente: 'Patrick Gilmore (1863)', idioma: 'en', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/RbQK-L5uFl8',
     tono: 'Em', capo: 0, compas: 6, bpm: 104, compasesPorLinea: 4, patron: 'D__D__', ritmo: 'En seis, como una marcha',
     consejos: ['Em, G, D y B7. B7 prepara la vuelta a Em al final de cada estrofa.', 'Está en 6/8: dos pasos de marcha por compás, con acento en el uno y en el cuatro.', 'Los «hurrah!» se cantan cortos y fuertes, como un grito de bienvenida.'],
     cifrado: `[Estrofa 1]
@@ -1521,6 +1561,7 @@ and we'll [G]all feel [B7]gay when [Em]Johnny comes [B7]marching [Em]home.`
   },
   {
     slug: 'mary-had-a-little-lamb', titulo: 'Mary Had a Little Lamb', fuente: 'Sarah Josepha Hale (1830), melodía de Lowell Mason', idioma: 'en', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/YE7PiTwhTQk',
     tono: 'G', capo: 0, compas: 4, bpm: 96, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, tranquilos',
     consejos: ['G y D, dos acordes del nivel 1.', 'Cada verso del poema se canta repitiendo sus últimas palabras: «little lamb, little lamb».', 'Sarah Josepha Hale escribió el poema completo: casi nadie conoce la parte de la escuela.'],
     cifrado: `[Estrofa 1]
@@ -1573,6 +1614,7 @@ the [D]teacher did re[G]ply.`
   },
   {
     slug: 'itsy-bitsy-spider', titulo: 'The Itsy Bitsy Spider', fuente: 'Canción infantil tradicional (EE. UU., publicada en 1910)', idioma: 'en', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/bne3Ix_tJL8',
     tono: 'G', capo: 0, compas: 4, bpm: 96, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes, con los dedos haciendo de araña',
     consejos: ['G, D7 y C. C entra en «out came the sun».', 'Se canta haciendo los gestos: la araña sube, la lluvia cae, el sol sale.', 'Repítela un poco más lenta en la segunda vuelta para que los gestos alcancen.'],
     cifrado: `[Estrofa]
@@ -1583,6 +1625,7 @@ and the [G]itsy bitsy spider climbed [D7]up the spout a[G]gain.`
   },
   {
     slug: 'polly-put-the-kettle-on', titulo: 'Polly, Put the Kettle On', fuente: 'Canción infantil tradicional (Inglaterra, siglo XVIII)', idioma: 'en', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/aLktKNC7tvI',
     tono: 'G', capo: 0, compas: 4, bpm: 100, patron: 'D_DUD_DU', ritmo: 'Alegre, en dos',
     consejos: ['G y D7. D7 cae en el segundo verso y en «all have».', 'Polly prepara el té y Sukey lo quita: cada estrofa es una mitad del juego.', 'Es buena para practicar el cambio G → D7 a tempo.'],
     cifrado: `[Estrofa 1]

@@ -4,6 +4,7 @@
 export const CANCIONES_FR = [
   {
     slug: 'frere-jacques', titulo: 'Frère Jacques', fuente: 'Tradicional (Francia, siglo XVIII)', idioma: 'fr', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/BC6rvbxdywg',
     tono: 'G', capo: 0, compas: 4, bpm: 88, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, como campanas',
     consejos: ['Casi todo es G; D solo suena en el «daing» de las campanas.', 'Es un canon: cuando la primera voz llega a «dormez-vous», entra la segunda desde el principio. Con G todo encaja.', 'En español se canta como «Martinillo»: puedes alternar los dos idiomas.'],
     cifrado: `[Canon]
@@ -14,6 +15,7 @@ export const CANCIONES_FR = [
   },
   {
     slug: 'au-clair-de-la-lune', titulo: 'Au clair de la lune', fuente: 'Tradicional (Francia, siglo XVIII)', idioma: 'fr', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/IYLTc3tGdzc',
     tono: 'C', capo: 0, compas: 4, bpm: 72, patron: 'D_D_D_D_', ritmo: 'Tranquila, cuatro golpes por compás',
     consejos: ['C, G y Dm: tres acordes del nivel 1.', 'La tercera frase («Ma chandelle est morte») cambia de color con Dm: es la única parte distinta.', 'Pierrot, Lubin y la vecina se cuentan una historia: cada estrofa sigue la anterior.'],
     cifrado: `[Estrofa 1]
@@ -58,6 +60,7 @@ sur eux [G]se fer[C]ma.`
   },
   {
     slug: 'sur-le-pont-d-avignon', titulo: 'Sur le pont d’Avignon', fuente: 'Tradicional (Francia, siglo XV en adelante)', idioma: 'fr', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/uJKfxtYAt0s',
     tono: 'C', capo: 0, compas: 4, bpm: 104, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Ronda bailable, en dos',
     consejos: ['C y G7. G7 cae en «-gnon» y en cada «danse» impar.', 'En «font comme ça» los niños imitan un gesto: para el rasgueo y deja que se vea.', 'Inventa estrofas: «les guitaristes font comme ça».'],
     cifrado: `[Coro]
@@ -98,6 +101,7 @@ l'on y [G7]danse tous en [C]rond.`
   },
   {
     slug: 'a-la-claire-fontaine', titulo: 'À la claire fontaine', fuente: 'Tradicional (Francia y Quebec, siglo XVII)', idioma: 'fr', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/olCl1O1FRuU',
     tono: 'G', capo: 0, compas: 4, bpm: 72, compasesPorLinea: 1, patron: 'D_D_DUDU', ritmo: 'Tranquila, como agua que corre',
     consejos: ['G, D7 y C. El estribillo «Il y a longtemps que je t’aime» se canta después de cada estrofa.', 'Es una de las canciones más antiguas de Quebec: cántala sin prisa.', 'Respira en cada coma: los versos son cortos.'],
     cifrado: `[Estrofa 1]
@@ -152,6 +156,7 @@ ja[G]mais je ne [D7]t'oubli[G]erai.`
   },
   {
     slug: 'alouette', titulo: 'Alouette', fuente: 'Canción tradicional (Canadá francés, siglo XIX)', idioma: 'fr', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/xM0UyNqrS0o',
     tono: 'C', capo: 0, compas: 4, bpm: 112, patron: 'D_DUD_DU', ritmo: 'Alegre, de pregunta y respuesta',
     consejos: ['C y G7. Las estrofas se quedan en C y el «oh!» final cae en G7 para volver al estribillo.', 'Es acumulativa: cada estrofa suma una parte y repite las anteriores al revés.', 'Una voz dice cada «et la tête» y el grupo lo repite: es un juego de eco.'],
     cifrado: `[Estribillo]
@@ -244,6 +249,7 @@ alou[G7]ette, je te plume[C]rai.`
   },
   {
     slug: 'ah-vous-dirai-je-maman', titulo: 'Ah ! vous dirai-je, maman', fuente: 'Canción tradicional (Francia, 1761)', idioma: 'fr', tema: 'infantil', nivel: 1,
+    video: 'https://youtu.be/OLNgMEBTI5o',
     tono: 'G', capo: 0, compas: 4, bpm: 88, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, tranquilos',
     consejos: ['G, C y D, igual que «Twinkle, Twinkle»: es la misma melodía.', 'Mozart escribió doce variaciones sobre esta canción.', 'La niña le cuenta a su mamá que los dulces valen más que la razón: cántala con picardía.'],
     cifrado: `[Estrofa]
@@ -256,6 +262,7 @@ alou[G7]ette, je te plume[C]rai.`
   },
   {
     slug: 'une-souris-verte', titulo: 'Une souris verte', fuente: 'Comptine tradicional (Francia)', idioma: 'fr', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/XvTQJM7mh28',
     tono: 'C', capo: 0, compas: 4, bpm: 104, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Juguetona, en dos',
     consejos: ['C y G7. G7 llega en «herbe» y en «huile».', 'Es una «comptine», una canción para contar y escoger quién sale en un juego.', 'En «ça fera un escargot tout chaud» frena un poco: es el remate del chiste.'],
     cifrado: `[Estrofa]
@@ -270,6 +277,7 @@ trempez-[G7]la dans l'eau,
   },
   {
     slug: 'meunier-tu-dors', titulo: 'Meunier, tu dors', fuente: 'Canción infantil tradicional (Francia)', idioma: 'fr', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/kaOwxEsPvx0',
     tono: 'C', capo: 0, compas: 4, bpm: 100, patron: 'D_DUD_DU', ritmo: 'En dos, como un molino que gira',
     consejos: ['C y G7. G7 cae en «vite» y C vuelve en «fort».', 'Se canta cada vez más rápido, como un molino que se acelera.', 'Gira las manos una sobre otra mientras cantas: es el gesto del molino.'],
     cifrado: `[Estrofa]
@@ -280,6 +288,7 @@ ton mou[G7]lin, ton moulin va trop [C]fort.`
   },
   {
     slug: 'promenons-nous-dans-les-bois', titulo: 'Promenons-nous dans les bois', fuente: 'Juego de corro tradicional (Francia)', idioma: 'fr', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/KrLuJchq294',
     tono: 'C', capo: 0, compas: 4, bpm: 100, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, con suspenso',
     consejos: ['C y G7. La ronda va de C a G7 y vuelve; las preguntas al lobo van en G7.', 'Entre cada respuesta del lobo se repite la ronda: el lobo se viste prenda por prenda.', 'En «j’arrive!» el lobo sale a atrapar a los demás: termina con un golpe fuerte y para.'],
     cifrado: `[Ronda]

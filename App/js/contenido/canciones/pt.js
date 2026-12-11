@@ -4,6 +4,7 @@
 export const CANCIONES_PT = [
   {
     slug: 'ciranda-cirandinha', titulo: 'Ciranda, cirandinha', fuente: 'Ronda tradicional (Brasil)', idioma: 'pt', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/qzEcHMqqcuE',
     tono: 'C', capo: 0, compas: 4, bpm: 96, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, de mano en mano',
     consejos: ['C y G7. Cada pareja de versos va de C a G7 y vuelve a C.', 'La ciranda es una ronda: en «diga adeus» sale un niño y entra otro.', 'En portugués «cirandar» es girar en la ronda.'],
     cifrado: `[Estrofa 1]
@@ -26,6 +27,7 @@ diga adeus e vá-se em[C]bora.`
   },
   {
     slug: 'escravos-de-jo', titulo: 'Escravos de Jó', fuente: 'Juego de ronda tradicional (Brasil)', idioma: 'pt', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/C62OscCP5pI',
     tono: 'C', capo: 0, compas: 4, bpm: 100, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Cuatro golpes abajo, al ritmo del juego',
     consejos: ['C y G7. Es un juego de pasar objetos en círculo al ritmo de los golpes.', 'En «tira, põe, deixa ficar» se hace lo que dice: el pulso tiene que ser firme.', 'La segunda vuelta se tararea sin letra: sigue tocando igual.'],
     cifrado: `[Estrofa]
@@ -42,6 +44,7 @@ fazem zigue-zigue-[C]zá.`
   },
   {
     slug: 'peixe-vivo', titulo: 'Peixe vivo', fuente: 'Tradicional (Minas Gerais, Brasil)', idioma: 'pt', tema: 'folclor', nivel: 2,
+    video: 'https://youtu.be/a6rT0x4ZSj4',
     tono: 'C', capo: 0, compas: 4, bpm: 88, compasesPorLinea: 1, patron: 'D_DUD_DU', ritmo: 'Moda mineira, en dos',
     consejos: ['C y G7. «Sem a tua» se repite: G7 en la primera vez, C en «companhia».', 'Es la canción favorita de Minas Gerais: se canta en las fiestas y en las serenatas.', 'Cada verso se repite dos veces: aprovecha la segunda para mirar menos la mano.'],
     cifrado: `[Estrofa 1]
@@ -80,6 +83,7 @@ sem a tua compa[C]nhia?`
   },
   {
     slug: 'marcha-soldado', titulo: 'Marcha, soldado', fuente: 'Tradicional (Brasil)', idioma: 'pt', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/9HlFaRIfstE',
     tono: 'C', capo: 0, compas: 4, bpm: 108, compasesPorLinea: 1, patron: 'D_D_D_D_', ritmo: 'Marcha: un golpe por paso',
     consejos: ['C y G7, como una marcha: un golpe abajo por cada paso.', 'Los niños marchan en el sitio: el pulso tiene que ser firme y parejo.', 'En «acode, acode, acode» puedes acelerar un poco, como si hubiera prisa.'],
     cifrado: `[Estrofa 1]
@@ -96,6 +100,7 @@ a bandeira nacio[C]nal!`
   },
   {
     slug: 'teresinha-de-jesus', titulo: 'Teresinha de Jesus', fuente: 'Ronda tradicional (Brasil y Portugal)', idioma: 'pt', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/J3U0KbYGQRs',
     tono: 'C', capo: 0, compas: 4, bpm: 84, patron: 'D_DUD_DU', ritmo: 'Ronda tranquila, en dos',
     consejos: ['C y G7. Cada estrofa va de C a G7 en el segundo verso y vuelve a C en el último.', 'Es una ronda de niñas en círculo: el ritmo es suave, como caminando.', 'La última estrofa es un juego: «quero um beijo e um abraço» se dice a alguien de la ronda.'],
     cifrado: `[Estrofa 1]
@@ -118,6 +123,7 @@ quero um beijo e um a[C]braço.`
   },
   {
     slug: 'o-cravo-brigou-com-a-rosa', titulo: 'O cravo brigou com a rosa', fuente: 'Ronda tradicional (Brasil y Portugal)', idioma: 'pt', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/DuGjSRO2r4E',
     tono: 'C', capo: 0, compas: 4, bpm: 88, patron: 'D_DUD_DU', ritmo: 'Ronda tranquila, en dos',
     consejos: ['C y G7. Cada estrofa va de C a G7 en el segundo verso y vuelve a C al final.', 'El clavel y la rosa se pelean y se reconcilian: la segunda estrofa se canta más suave.', 'Es de las primeras rondas que aprenden los niños en Brasil.'],
     cifrado: `[Estrofa 1]
@@ -134,6 +140,7 @@ e a rosa pôs-se a cho[C]rar.`
   },
   {
     slug: 'sapo-cururu', titulo: 'Sapo cururu', fuente: 'Canción de cuna tradicional (Brasil)', idioma: 'pt', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/ZrxjmULA9Ug',
     tono: 'C', capo: 0, compas: 3, bpm: 80, compasesPorLinea: 2, patron: 'D_D_D_', ritmo: 'Arrullo en tres',
     consejos: ['C y G7. G7 cae en «rio» y en «dentro».', 'Es una nana: rasguea despacio, casi solo con el pulgar.', '«Cururu» es el nombre tupí de un sapo grande de los ríos de Brasil.'],
     cifrado: `[Estrofa 1]
@@ -148,6 +155,7 @@ para o casa[C]mento.`
   },
   {
     slug: 'pirulito-que-bate-bate', titulo: 'Pirulito que bate bate', fuente: 'Ronda tradicional (Brasil)', idioma: 'pt', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/-C32uMMc41w',
     tono: 'C', capo: 0, compas: 4, bpm: 104, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, con palmas',
     consejos: ['C y G7. G7 cae en «bateu» y vuelve C en «eu».', 'Se juega en pareja, con palmas cruzadas al ritmo de la canción.', 'Repítela varias veces subiendo la velocidad, como en el juego de palmas.'],
     cifrado: `[Ronda]
@@ -158,6 +166,7 @@ quem gosta dela sou [C]eu.`
   },
   {
     slug: 'cai-cai-balao', titulo: 'Cai, cai, balão', fuente: 'Canción tradicional de las fiestas juninas (Brasil)', idioma: 'pt', tema: 'fiesta', nivel: 2,
+    video: 'https://youtu.be/bpvbBzmQK9E',
     tono: 'C', capo: 0, compas: 4, bpm: 100, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, de fiesta junina',
     consejos: ['C y G7. G7 cae en el segundo «balão» y en el tercer «não».', 'Se canta en las fiestas de San Juan, en junio, cuando suben los globos de papel.', 'En «não cai, não» marca cada «não» con un golpe.'],
     cifrado: `[Ronda]
@@ -168,6 +177,7 @@ cai na rua do sa[C]bão.`
   },
   {
     slug: 'capelinha-de-melao', titulo: 'Capelinha de melão', fuente: 'Canción tradicional de las fiestas juninas (Brasil)', idioma: 'pt', tema: 'fiesta', nivel: 2,
+    video: 'https://youtu.be/CnAvG-vo7yE',
     tono: 'C', capo: 0, compas: 4, bpm: 96, patron: 'D_DUD_DU', ritmo: 'En dos, alrededor de la hoguera',
     consejos: ['C y G7. G7 cae en «João» y en «não».', 'Es de la fiesta de San Juan: el santo duerme y todos lo llaman para que se despierte.', 'En «acordai, acordai» sube la voz un poco cada vez.'],
     cifrado: `[Estrofa]
@@ -178,6 +188,7 @@ acordai, acordai, acordai, Jo[C]ão!`
   },
   {
     slug: 'boi-da-cara-preta', titulo: 'Boi da cara preta', fuente: 'Canción de cuna tradicional (Brasil)', idioma: 'pt', tema: 'infantil', nivel: 2,
+    video: 'https://youtu.be/Oh0Rlj7WWSw',
     tono: 'C', capo: 0, compas: 3, bpm: 76, compasesPorLinea: 2, patron: 'D_D_D_', ritmo: 'Arrullo en tres',
     consejos: ['C y G7. G7 cae en «preta» y se queda hasta «careta».', 'El buey de cara negra asusta en la primera estrofa; en la segunda se le pide que no se lleve al niño.', 'Toca despacio y suave: es para dormir.'],
     cifrado: `[Estrofa 1]
