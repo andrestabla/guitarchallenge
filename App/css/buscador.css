@@ -355,7 +355,6 @@
 .cif-tab { margin: .3em 0 .8em; padding: 12px 14px; border-radius: 6px; background: var(--fondo-2); font-family: var(--mono); font-size: .72em; line-height: 1.45; overflow-x: auto; }
 .cif-fin { margin-top: 10px; padding-top: 14px; border-top: 5px double var(--tinta); font-weight: 700; color: var(--tinta-2); }
 .cif-aviso { padding: 14px 16px; border-radius: 6px; background: var(--campo); color: var(--campo-tinta); font-weight: 600; }
-.cif-lado { position: sticky; top: 150px; max-height: calc(100dvh - 170px); overflow-y: auto; }
 .can-diag.marcado .can-diag-boton { border-color: var(--acento); background: var(--fondo-2); }
 .cif-ritmo { margin-top: 6px; font-weight: 700; }
 .cif-lado .btn { margin-top: 12px; }
@@ -381,9 +380,6 @@
 .cif-aviso-form { min-height: 1.4em; font-weight: 700; color: var(--acento); }
 .cif-privado { max-width: 70ch; }
 
-@media (max-width: 980px) {
-  .cif-lado { position: static; max-height: none; overflow: visible; }
-}
 @media (max-width: 760px) {
   .cif-barra-herr { position: static; gap: 10px 14px; padding: 12px; }
   .cif-valor { min-width: 7.5em; }

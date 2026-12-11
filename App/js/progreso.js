@@ -3,7 +3,9 @@
 //   - cada avance (abrir una parte, practicar, aprobar el reto) se envía al momento; si falla, queda pendiente
 //     y se reintenta (al volver la conexión, al cabo de unos segundos y al recargar);
 //   - al entrar, el avance hecho sin sesión en este navegador se une a la cuenta y luego se trae el de la cuenta;
-//   - al salir, la copia local de la cuenta se borra de este navegador (sigue guardada en la cuenta).
+//   - al salir, la copia local de la cuenta se borra de este navegador (sigue guardada en la cuenta). Lo que el
+//     servidor aún no había confirmado (por ejemplo, un reto aprobado justo cuando la sesión caducó) no se pierde:
+//     queda aparte, sin mostrarse, y se envía cuando esa misma cuenta vuelve a entrar.
 // Sin sesión, o sin API, funciona solo con localStorage.
 // Qué cuenta como parte hecha y cuándo una lección está superada: js/progreso-reglas.js.
 import * as cuenta from './cuenta.js';
@@ -11,7 +13,7 @@ import * as R from './progreso-reglas.js';
 import { leccion } from './contenido/indice.js';
 import { videoDe, alIdentidad } from './sitio.js';
 
-const CLAVE = 'gc-progreso', CLAVE_DUENO = 'gc-progreso-dueno', CLAVE_PEND = 'gc-progreso-pendiente', LOTE = 200;
+const CLAVE = 'gc-progreso', CLAVE_DUENO = 'gc-progreso-dueno', CLAVE_PEND = 'gc-progreso-pendiente', CLAVE_APARTE = 'gc-progreso-sin-enviar', LOTE = 200;
 const leerJSON = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? def; } catch { return def; } };
 function leerLocal() {
   const p = leerJSON(CLAVE, {}), out = {};
@@ -22,6 +24,16 @@ const guardarLocal = p => { try { localStorage.setItem(CLAVE, JSON.stringify(p))
 const leerDueno = () => { try { return localStorage.getItem(CLAVE_DUENO); } catch { return null; } };
 const ponerDueno = id => { try { id ? localStorage.setItem(CLAVE_DUENO, id) : localStorage.removeItem(CLAVE_DUENO); } catch {} };
 const leerPend = () => { const v = leerJSON(CLAVE_PEND, []); return new Set(Array.isArray(v) ? v.filter(x => typeof x === 'string') : []); };
+// Avance sin confirmar de una cuenta que salió: { dueno, lecciones }
+const leerAparte = () => { const v = leerJSON(CLAVE_APARTE, null); return v && typeof v.dueno === 'string' && v.lecciones && typeof v.lecciones === 'object' ? v : null; };
+const guardarAparte = v => { try { v ? localStorage.setItem(CLAVE_APARTE, JSON.stringify(v)) : localStorage.removeItem(CLAVE_APARTE); } catch {} };
+function apartarPendientes() {
+  const dueno = leerDueno(), ids = [...pendientes].filter(id => progreso[id]);
+  if (!dueno || !ids.length) return;
+  const ant = leerAparte(), lecciones = ant?.dueno === dueno ? { ...ant.lecciones } : {};
+  for (const id of ids) lecciones[id] = R.fusionar(lecciones[id], progreso[id]);
+  guardarAparte({ dueno, lecciones });
+}
 const guardarPend = () => { try { pendientes.size ? localStorage.setItem(CLAVE_PEND, JSON.stringify([...pendientes])) : localStorage.removeItem(CLAVE_PEND); } catch {} };
 
 let progreso = leerLocal(), remoto = null;      // remoto: true si la última operación con el servidor salió bien
@@ -124,6 +136,15 @@ if (typeof window !== 'undefined') {
 async function unir(id) {
   const dueno = leerDueno();
   if (dueno && dueno !== id) { progreso = {}; guardarLocal(progreso); pendientes.clear(); guardarPend(); ponerDueno(id); avisar(null); }   // era de otra cuenta
+  // Lo que esta cuenta dejó sin enviar al salir vuelve y se envía con lo demás
+  const aparte = leerAparte();
+  if (aparte?.dueno === id) {
+    for (const [lec, d] of Object.entries(aparte.lecciones)) {
+      const m = R.ID_LECCION.test(lec) && R.normalizar(d);
+      if (m) { progreso = { ...progreso, [lec]: R.fusionar(progreso[lec], m) }; pendientes.add(lec); }
+    }
+    guardarLocal(progreso); guardarPend(); ponerDueno(id); guardarAparte(null); avisar(null);
+  }
   try {
     const entradas = Object.entries(progreso);
     for (let i = 0; i < entradas.length; i += LOTE) {
@@ -160,7 +181,7 @@ function alinear(e, forzar = false) {
   if (!id) {
     remoto = null;
     // Al salir, o si el servidor dice que la sesión ya no vale, la copia de la cuenta no se queda en este navegador
-    if (leerDueno() && (previo || e.enLinea)) { progreso = {}; guardarLocal(progreso); pendientes.clear(); guardarPend(); ponerDueno(null); avisar(null); }
+    if (leerDueno() && (previo || e.enLinea)) { apartarPendientes(); progreso = {}; guardarLocal(progreso); pendientes.clear(); guardarPend(); ponerDueno(null); avisar(null); }
     return null;
   }
   const t = (tarea = unir(id).finally(() => { if (tarea === t) tarea = null; }));
