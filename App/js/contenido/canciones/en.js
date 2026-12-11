@@ -1140,7 +1140,7 @@ it's [A7]time for us to [D]leave her.`
   {
     slug: 'london-bridge', titulo: 'London Bridge Is Falling Down', fuente: 'Canción de ronda tradicional (Inglaterra, siglo XVIII)', idioma: 'en', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/pUu0FWlMpgk',
-    tono: 'C', capo: 0, compas: 4, bpm: 104, patron: 'D_D_D_D_', ritmo: 'Ronda en cuatro, caminando',
+    tono: 'C', capo: 0, compas: 6, bpm: 101, patron: 'DDUDDU', ritmo: 'Ronda en seis, saltando: tres golpes en cada pulso',
     consejos: ['C y G7. Cada estrofa repite el mismo dibujo: C, G7, C, y G7 → C en «my fair lady».', 'Dos niños hacen el puente con los brazos y el resto pasa por debajo; en «my fair lady» el puente cae.', 'Cada estrofa propone una forma de arreglar el puente y la siguiente explica por qué no sirve.'],
     cifrado: `[Estrofa 1]
 [C]London Bridge is falling down,

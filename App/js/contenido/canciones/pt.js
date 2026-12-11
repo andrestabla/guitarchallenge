@@ -101,7 +101,7 @@ a bandeira nacio[D]nal!`
   {
     slug: 'teresinha-de-jesus', titulo: 'Teresinha de Jesus', fuente: 'Ronda tradicional (Brasil y Portugal)', idioma: 'pt', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/J3U0KbYGQRs',
-    tono: 'C', capo: 0, compas: 4, bpm: 84, patron: 'D_DUD_DU', ritmo: 'Ronda tranquila, en dos',
+    tono: 'C', capo: 0, compas: 6, bpm: 83, patron: 'DDUDDU', ritmo: 'Ronda en seis, suave, como caminando en círculo',
     consejos: ['C y G7. Cada estrofa va de C a G7 en el segundo verso y vuelve a C en el último.', 'Es una ronda de niñas en círculo: el ritmo es suave, como caminando.', 'La última estrofa es un juego: «quero um beijo e um abraço» se dice a alguien de la ronda.'],
     cifrado: `[Estrofa 1]
 Teresi[C]nha de Jesus
@@ -156,7 +156,7 @@ para o casa[G]mento.`
   {
     slug: 'pirulito-que-bate-bate', titulo: 'Pirulito que bate bate', fuente: 'Ronda tradicional (Brasil)', idioma: 'pt', tema: 'infantil', nivel: 2,
     video: 'https://youtu.be/-C32uMMc41w',
-    tono: 'A', capo: 2, compas: 4, bpm: 91, patron: 'D_DUD_DU', ritmo: 'Ronda en dos, con palmas',
+    tono: 'A', capo: 2, compas: 6, bpm: 91, patron: 'DDUDDU', ritmo: 'Ronda en seis, con una palmada en cada pulso',
     consejos: ['A y E7. E7 cae en «bateu» y vuelve A en «eu».', 'Se juega en pareja, con palmas cruzadas al ritmo de la canción.', 'Repítela varias veces subiendo la velocidad, como en el juego de palmas.'],
     cifrado: `[Ronda]
 Piru[A]lito que bate, bate,
@@ -178,7 +178,7 @@ cai na rua do sa[A]bão.`
   {
     slug: 'capelinha-de-melao', titulo: 'Capelinha de melão', fuente: 'Canción tradicional de las fiestas juninas (Brasil)', idioma: 'pt', tema: 'fiesta', nivel: 2,
     video: 'https://youtu.be/CnAvG-vo7yE',
-    tono: 'G', capo: 0, compas: 4, bpm: 87, patron: 'D_DUD_DU', ritmo: 'En dos, alrededor de la hoguera',
+    tono: 'G', capo: 0, compas: 6, bpm: 87, patron: 'DDUDDU', ritmo: 'En seis, alrededor de la hoguera',
     consejos: ['G y D7. D7 cae en «João» y en «não».', 'Es de la fiesta de San Juan: el santo duerme y todos lo llaman para que se despierte.', 'En «acordai, acordai» sube la voz un poco cada vez.'],
     cifrado: `[Estrofa]
 Cape[G]linha de melão é de São Jo[D7]ão;

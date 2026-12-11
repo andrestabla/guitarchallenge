@@ -5,7 +5,7 @@ export const CANCIONES_ES = [
   {
     slug: 'la-cucaracha', titulo: 'La cucaracha', fuente: 'Tradicional (México)', idioma: 'es', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/G3aliChMiiA',
-    tono: 'C', capo: 0, compas: 3, bpm: 108, compasesPorLinea: 2, patron: 'B_R_R_', ritmo: 'Ranchera: bum, chi, chi',
+    tono: 'C', capo: 0, compas: 6, bpm: 108, compasesPorLinea: 3, patron: 'BRRBRR', ritmo: 'Ranchera en seis: bajo y dos rasgueos en cada pulso',
     consejos: ['El bajo (B) es la cuerda más grave del acorde; el «chi, chi» es el resto del acorde, corto.', 'El cambio difícil es G7 → C → F: ensáyalo solo antes de cantar.'],
     cifrado: `[Intro]
 | C | C | G7 | C |
@@ -2100,7 +2100,7 @@ solo queda[C]rá. ¡Hey!`
   {
     slug: 'la-loba-parda', titulo: 'La loba parda', fuente: 'Romance tradicional (Extremadura y Castilla)', idioma: 'es', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/VS3gsK63DY8',
-    tono: 'Am', capo: 5, compas: 4, bpm: 96, patron: 'D_D_D_DU', ritmo: 'Romance de pastores, contado con calma',
+    tono: 'Am', capo: 5, compas: 6, bpm: 97, patron: 'DDUDDU', ritmo: 'Romance en seis, con vaivén: abajo, abajo, arriba en cada pulso',
     consejos: ['Todas las estrofas usan la misma vuelta: Am y E7 en la primera mitad, G y C en la segunda, y E7 de vuelta a Am.', 'Es una historia con personajes: el pastor, la loba y los perros. Cambia la voz cuando habla cada uno.', 'Toma aire al final de cada estrofa: el último verso cae en Am y ahí descansas.'],
     cifrado: `[Intro]
 | Am | E7 | Am |
@@ -3707,7 +3707,7 @@ quedan llo[Em]rando.`
   {
     slug: 'romance-de-la-infantina', titulo: 'Romance de la infantina («A cazar va el caballero»)', fuente: 'Romance viejo anónimo (Primavera y flor de romances, 1856, sobre pliegos del siglo XVI)', idioma: 'es', tema: 'folclor', nivel: 2,
     video: 'https://youtu.be/aIUxk8k1QIw',
-    tono: 'Em', capo: 3, compas: 4, bpm: 91, patron: 'D_D_DUDU', ritmo: 'Narrado y sin prisa, como un cuento antiguo',
+    tono: 'Em', capo: 3, compas: 6, bpm: 91, patron: 'DDUDDU', ritmo: 'En seis, narrado y sin prisa, como un cuento antiguo',
     consejos: ['Em, D, Am y B7, todos abiertos. Las cuatro líneas de cada estrofa repiten la misma vuelta y el B7 siempre cae antes del Em final.', 'Palabras viejas: «fadas» son hadas, «montiña» es monte, «grima» es miedo y «desque» quiere decir «desde que».', 'El final es la sentencia del caballero contra sí mismo: cántalo más lento y deja sonar el Em.'],
     cifrado: `[Intro]
 | Em | D | Am | B7 | Em |
