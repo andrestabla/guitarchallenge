@@ -51,7 +51,9 @@ node pruebas/medir-tomas.mjs <carpeta> # tomas de guitarra real grabadas en el L
   - No se validan acentos ni volumen.
   - El comprobador de canción no tiene en cuenta la cejilla.
   - No se detecta el trasteo (la cuerda que zumba contra un traste): hace falta grabarlo con guitarra real para modelarlo.
-  - Los golpes hacia arriba se oyen peor que los de abajo; pesan la mitad y no se castiga un golpe de más cerca de ellos.
+  - En canción y pulso cada golpe del patrón cuenta igual, también las subidas: tocar solo las bajadas no aprueba. Con guitarra sintetizada, las subidas se oyen todas (también con micrófono de celular, eco y ruido), pero una subida muy suave (cada cuerda 9 dB por debajo de la bajada) a veces no se oye, y con un compás de subidas así la 2.01, la 2.03 y la 2.05 quedan en 79 %. En el bambuco (6/8, B_DXDU) el detector oye pocas subidas después de una bajada fuerte; como son 1 de 5 golpes, el reto se aprueba sin ellas. Falta medir las subidas con tomas reales del Lab.
+  - Los huecos (`_`, la mano pasa por el aire) se vigilan: un ataque que cae en un hueco es un hueco tocado y se aceptan hasta un 25 % de los huecos.
+  - El golpe apagado (`X`) cuenta solo si suena seco: entre 70 y 150 ms después, el sonido tiene que quedar por debajo de la mitad del que había antes. Comprobado con guitarra sintetizada (también con micrófono de celular y eco); falta medirlo con un chasquido real.
   - En canción y pulso se aceptan golpes fuera del patrón hasta un 25 % de los golpes del patrón. Un ataque que cae dentro de la ventana de un golpe ya contado no cuenta como de más: suele ser el mismo sonido oído dos veces (pulsación doble o el clic del parlante en el micrófono). El clic del parlante todavía puede contar como golpe a tiempo si el estudiante no toca: falta medirlo con tomas reales.
 
 ## Cancionero

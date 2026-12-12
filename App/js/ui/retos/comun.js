@@ -6,8 +6,14 @@ import { tocar } from '../reproductor.js';
 import { azar } from '../../dsp/sintesis.js';
 
 // Modo de prueba (solo QA, desde la consola con gc.qa; no está en la interfaz): cómo toca la aplicación
-// los retos cuando la fuente es «sim»: 'bien' | 'errores' | 'no'
+// los retos cuando la fuente es «sim»: 'bien' | 'errores' | 'no', y en los retos de rasgueo (canción y pulso) los
+// errores típicos: 'sin-subidas' (solo las bajadas), 'huecos' (toca donde la mano pasa por el aire) y 'liso' (X con notas)
 export const simulada = { modo: 'bien' };
+const RASGUEO = {
+  'sin-subidas': p => p.replaceAll('U', '_'),
+  huecos: p => [...p].map((l, s) => (l === '_' ? (s % 2 ? 'U' : 'D') : l)).join(''),
+  liso: p => p.replaceAll('X', 'D')
+};
 
 // Versión con errores de una partitura: golpes tarde, notas equivocadas, golpes que faltan
 export function conErrores(part, semilla = Date.now() % 1000) {
@@ -34,7 +40,8 @@ export async function arrancar(sonido, reto, o = {}) {
   const t0 = sonido.ahora + 0.35 + (m ? cuenta * m.dBar : 0.3);
   let part = null;
   if (demo || (sonido.fuente === 'sim' && simulada.modo !== 'no')) {
-    part = partitura(reto);
+    const variar = !demo && RASGUEO[simulada.modo] && reto.patron && ['cancion', 'pulso'].includes(reto.comprobador) ? RASGUEO[simulada.modo] : null;
+    part = partitura(variar ? { ...reto, patron: variar(reto.patron) } : reto);
     if (!demo && simulada.modo === 'errores') part = conErrores(part);
   }
   const vacia = { eventos: [], duracion: m ? (Array.isArray(reto.compases) ? reto.compases.length : reto.compases ?? 0) * m.dBar : 0 };

@@ -62,7 +62,9 @@ export function montarCancion(caja, { cfg, momento, sonido, alResultado }) {
       const el = golpeSlot(g); if (!el) return;
       el.classList.toggle('ok', g.estado === 'ok'); el.classList.toggle('falta', g.estado === 'falta');
       el.classList.toggle('tarde', g.estado === 'falta' && g.error > 0); el.classList.toggle('antes', g.estado === 'falta' && g.error < 0);
+      el.classList.toggle('notas', !!g.conNotas);
     });
+    e.huecos?.forEach(x => barras[x.b]?.slots[x.s]?.classList.toggle('tocado', x.tocado));
     if (conAcordes) {
       const porBarra = new Map();
       e.segmentos.forEach(sg => { if (sg.ok != null) (porBarra.get(sg.b) || porBarra.set(sg.b, []).get(sg.b)).push(sg); });
@@ -78,8 +80,12 @@ export function montarCancion(caja, { cfg, momento, sonido, alResultado }) {
     const r = e.resultado, total = e.golpes.length;
     detener();
     const tarde = e.golpes.filter(g => g.estado === 'falta' && g.error > 0).length, antes = e.golpes.filter(g => g.estado === 'falta' && g.error < 0).length;
+    const uR = cfg.umbralRitmo ?? cfg.umbral ?? 0.8;
     const lineas = [
-      `Golpes a tiempo: ${r.golpesOk} de ${total} (${pct(r.ritmo)}). Se necesita ${pct(cfg.umbralRitmo ?? cfg.umbral ?? 0.8)}.`,
+      `Golpes a tiempo: ${r.golpesOk} de ${total} (${pct(r.ritmo)}). Se necesita ${pct(uR)}.`,
+      r.totalSubidas && r.subidasOk < r.totalSubidas * uR ? `Subidas oídas: ${r.subidasOk} de ${r.totalSubidas}. Cada subida cuenta como un golpe: rózalas con la púa en las cuerdas agudas, sin detener la mano.` : null,
+      r.huecosTocados > r.huecosMax ? `Tocaste ${r.huecosTocados} de los ${r.totalHuecos} huecos (se aceptan hasta ${r.huecosMax}). En los huecos la mano pasa por el aire sin tocar las cuerdas.` : null,
+      r.conNotas ? `${r.conNotas} de ${r.totalChasquidos} chasquidos sonaron con notas${r.chasquidosOk < r.totalChasquidos * r.chasquidosMin ? `; al menos la mitad tiene que sonar seca` : ''}. Apaga las cuerdas: afloja la mano izquierda o apoya la palma.` : null,
       conAcordes ? `Acorde correcto en ${r.acordesOk} de ${r.totalAcordes} tramos (${pct(r.acordes)}). Se necesita ${pct(cfg.umbralAcordes ?? 0.75)}.` : null,
       tarde >= total / 2 ? `Casi todos los golpes llegaron tarde. Si usas audífonos o parlante inalámbricos, mide la latencia en Laboratorio.` : tarde >= 3 && tarde > antes ? `${tarde} golpes llegaron tarde: prepara el cambio de acorde antes del «uno».` : null,
       antes >= 3 && antes > tarde ? `${antes} golpes llegaron antes del pulso: escucha el clic y no te adelantes.` : null,
@@ -94,7 +100,7 @@ export function montarCancion(caja, { cfg, momento, sonido, alResultado }) {
   }
   async function empezar() {
     detener(); ui.final.replaceChildren(); ultimaBarra = -1;
-    barras.forEach(b => { b.el.classList.remove('bien', 'mal'); b.oido.textContent = ''; b.slots.forEach(s => s.classList.remove('ok', 'falta', 'tarde', 'antes')); });
+    barras.forEach(b => { b.el.classList.remove('bien', 'mal'); b.oido.textContent = ''; b.slots.forEach(s => s.classList.remove('ok', 'falta', 'tarde', 'antes', 'notas', 'tocado')); });
     carril.scrollTo({ top: 0 });
     arr = await arrancar(sonido, cfg, { momento });
     ch = new ComprobadorCancion(sonido.motor, { ...cfg, latencia: arr.latencia }, pintar); ch.iniciar(arr.cuadro0);

@@ -312,6 +312,11 @@ div.op { cursor: default; }
 .slot.tarde::after, .slot.antes::after { font-size: 9px; font-weight: 800; color: var(--mal); }
 .slot.tarde::after { content: 'tarde'; }
 .slot.antes::after { content: 'antes'; }
+.slot.notas { background: color-mix(in srgb, var(--mal) 18%, transparent); }
+.slot.notas i { color: var(--mal); }
+.slot.notas::after { content: 'con notas'; font-size: 9px; font-weight: 800; color: var(--mal); }
+.slot.tocado { background: color-mix(in srgb, var(--mal) 18%, transparent); }
+.slot.tocado::after { content: 'aire'; font-size: 9px; font-weight: 800; color: var(--mal); }
 
 /* Melodía y tablatura */
 .svgfig svg { width: 100%; height: auto; display: block; }

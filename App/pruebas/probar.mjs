@@ -16,6 +16,7 @@ import { tocar, rasgueo, alimentar } from './sim.mjs';
 import { consejoLejos } from '../js/ui/afinador.js';
 import { escribirWav, leerWav } from '../js/dsp/wav.js';
 import { repetirToma } from './tomas.mjs';
+import { NIVEL as NIVEL_2 } from '../js/contenido/nivel-2.js';
 
 let fallas = 0, total = 0;
 const ok = (cond, texto) => { total++; if (!cond) fallas++; console.log((cond ? '  ✓ ' : '  ✗ ') + texto); };
@@ -115,6 +116,14 @@ for (const sr of process.argv.includes('--rapido') ? [48000] : [48000, 44100]) {
     const corcheas = Array.from({ length: 32 }, (_, k) => 1 + k * 30 / 76);
     at = contar(corcheas.flatMap((t, k) => rasgueo(t, 'Em', { arriba: k % 2 === 1, gan: k % 2 ? 0.14 : 0.2 })), 15);
     console.log(`  · informativo: corcheas abajo-arriba a 76 pulsos/min → ${at.length} de 32 ataques (lo usará el nivel Plata)`);
+    // Golpe apagado del sintetizador: calla las cuerdas que sonaban y suena a la par de una bajada
+    const { eventos } = partitura({ comprobador: 'pulso', bpm: 80, compas: 4, patron: 'D_X_____', compases: 1, acorde: 'G' });
+    const y = tocar(eventos.map(x => ({ ...x, t: x.t + 0.5 })), sr, 2, { ruido: 0 });
+    const pico = (a, b) => { let m = 0; for (let i = Math.round(a * sr); i < Math.round(b * sr); i++) m = Math.max(m, Math.abs(y[i])); return m; };
+    const rms = (a, b) => { let q = 0, n = 0; for (let i = Math.round(a * sr); i < Math.round(b * sr); i++) { q += y[i] * y[i]; n++; } return Math.sqrt(q / n); };
+    const db = v => 20 * Math.log10(v), tX = 0.5 + 2 * 0.375;   // el X cae en la 3.ª corchea
+    const caida = db(rms(tX + 0.07, tX + 0.15) / rms(tX - 0.06, tX - 0.01)), dif = db(pico(tX, tX + 0.05) / pico(0.5, 0.56));
+    ok(caida < -30 && Math.abs(dif) <= 4, `X después de un Sol: el acorde cae ${caida.toFixed(0)} dB y el chasquido queda a ${dif.toFixed(1)} dB del pico de la bajada`);
   }
 
   titulo('5. Comprobador Canción: reto 1.7 (negras, Em y Am)');
@@ -155,9 +164,10 @@ for (const sr of process.argv.includes('--rapido') ? [48000] : [48000, 44100]) {
 
   // Toca la partitura de un reto (tal como la genera la app) y la pasa por su comprobador
   const desplazar = (ev, t0) => ev.map(x => ({ ...x, t: x.t + t0 }));
+  // o.toca: patrón que toca el estudiante, si no es el del reto (un error de rasgueo)
   const correrReto = (Clase, reto, o = {}) => {
     const t0 = 1.2, rand = azar(o.semilla ?? 5);
-    const p = partitura(reto, { desvio: o.desvio ? () => o.desvio(rand) : null });
+    const p = partitura(o.toca ? { ...reto, patron: o.toca } : reto, { desvio: o.desvio ? () => o.desvio(rand) : null });
     let ev = desplazar(p.eventos, t0);
     if (o.cambiar) ev = o.cambiar(ev);
     const m = new Motor(sr), ch = new Clase(m, { latencia: 0, ...reto });
@@ -198,6 +208,29 @@ for (const sr of process.argv.includes('--rapido') ? [48000] : [48000, 44100]) {
     ok(r(e).aprobado && r(e).extras === 0, `1.05 con un segundo ataque a 100 ms en cada pulgar → aprueba: ritmo ${Math.round(r(e).ritmo * 100)} %, sobran ${r(e).extras}`);
     e = correrReto(ComprobadorCancion, r105, { cambiar: () => Array.from({ length: 120 }, (_, k) => ({ t: 0.9 + k * 0.15, cuerda: k % 6, midi: 40 + (k % 6) * 5, gan: 0.15 })) });
     ok(!r(e).aprobado && r(e).extras > r(e).extrasMax, `1.05 rasgueando sin parar cada 0,15 s → no aprueba: ritmo ${Math.round(r(e).ritmo * 100)} %, sobran ${r(e).extras} (se aceptan ${r(e).extrasMax})`);
+  }
+
+  titulo('6b. Rasgueos del nivel 2: subidas, huecos y golpe apagado (retos 2.01 a 2.05)');
+  {
+    const r = e => e.resultado;
+    const fmt = e => `ritmo ${Math.round(r(e).ritmo * 100)} %, subidas ${r(e).subidasOk}/${r(e).totalSubidas}, huecos tocados ${r(e).huecosTocados} (se aceptan ${r(e).huecosMax})` + (r(e).totalChasquidos ? `, chasquidos secos ${r(e).chasquidosOk}/${r(e).totalChasquidos}` : '');
+    const reto = id => NIVEL_2.lecciones.find(l => l.id === id).reto;
+    const temblor = rand => (rand() - 0.5) * 0.05;
+    // El error de hueco de cada lección: tocar donde la mano pasa por el aire, una vez en cada compás
+    const enElHueco = { '2.01': 'DUDUD_DU', '2.02': 'D_DUDUDU', '2.03': 'DUDUDUD_', '2.04': 'D_XUDUXU', '2.05': 'DUDUD_DU' };
+    for (const id of ['2.01', '2.02', '2.03', '2.04', '2.05']) {
+      const rt = reto(id);
+      let e = correrReto(ComprobadorCancion, rt, { desvio: temblor });
+      ok(r(e).aprobado && r(e).huecosTocados <= r(e).huecosMax, `${id} ${rt.patron} tocado bien → aprueba: ${fmt(e)}`);
+      e = correrReto(ComprobadorCancion, rt, { desvio: temblor, toca: rt.patron.replaceAll('U', '_') });
+      ok(!r(e).aprobado && r(e).subidasOk <= r(e).totalSubidas * 0.1, `${id} solo con las bajadas → no aprueba: ${fmt(e)}`);
+      e = correrReto(ComprobadorCancion, rt, { desvio: temblor, toca: enElHueco[id] });
+      ok(!r(e).aprobado && r(e).huecosTocados > r(e).huecosMax, `${id} tocando en el hueco (${enElHueco[id]}) → no aprueba: ${fmt(e)}`);
+    }
+    let e = correrReto(ComprobadorCancion, reto('2.04'), { desvio: temblor, toca: 'D_DU_UDU' });
+    ok(!r(e).aprobado && r(e).conNotas >= 6, `2.04 con el comodín liso (golpes con notas en lugar de chasquidos) → no aprueba: ${fmt(e)}`);
+    e = correrReto(ComprobadorCancion, reto('2.04'), { desvio: temblor, pasaAltos: 150, sala: 0.3 });
+    ok(r(e).aprobado && r(e).chasquidosOk === r(e).totalChasquidos, `2.04 bien, con micrófono de celular y eco de cuarto → aprueba: ${fmt(e)}`);
   }
 
   titulo('7. Comprobador Melodía: escalas, arpegios y riffs');

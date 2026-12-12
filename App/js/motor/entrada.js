@@ -171,7 +171,18 @@ export class Sonido {
     return src;
   }
   nota(midi, o = {}) { return this.sonar(this.buferNota(midi, o.cents || 0), o); }
-  apagada(o = {}) { return this.sonar(this.bufer('apagada', () => cuerdaApagada(this.ctx.sampleRate, { gan: 0.25 })), o); }
+  // Golpe apagado. o.corta: la mano cae sobre las cuerdas y calla las que sonaban en ese bus
+  apagada(o = {}) {
+    if (o.corta) {
+      const c = this.ctx, t = Math.max(o.en ?? c.currentTime, c.currentTime), pre = o.sim ? 's' : 'r';
+      for (const k of Object.keys(this.voces).filter(k => k[0] === pre)) {
+        const v = this.voces[k];
+        try { v.g.gain.setValueAtTime(v.gan, t); v.g.gain.linearRampToValueAtTime(0, t + 0.006); v.src.stop(t + 0.02); } catch {}
+        delete this.voces[k];
+      }
+    }
+    return this.sonar(this.bufer('apagada', () => cuerdaApagada(this.ctx.sampleRate, { gan: 0.25 })), o);
+  }
   rasgueo(acorde, o = {}) {
     const notas = notasDeAcorde(acorde).map((midi, cuerda) => (midi == null ? null : { midi, cuerda })).filter(Boolean);
     const t = Math.max(o.en ?? this.ahora, this.ahora);
