@@ -1,6 +1,7 @@
 // Intérprete: convierte el reto de una lección en una lista de eventos de sonido.
 // Lo usan la demostración («se muestra»), el modo de prueba de QA y las pruebas automáticas.
-// Evento: { t (s), cuerda (0 = 6.ª … 5 = 1.ª) , midi, gan, apagada?, palma?, armonico?, curva?, dur?, golpes? }
+// Evento: { t (s), cuerda (0 = 6.ª … 5 = 1.ª) , midi, gan, apagada?, corta?, palma?, armonico?, curva?, dur?, golpes? }
+// corta: el golpe apagado calla todas las cuerdas que sonaban
 import { leerNotas, leerCompases, notasDeAcorde, AIRE } from '../dsp/notas.js';
 
 // Medidas de tiempo de un patrón: L letras por compás
@@ -11,34 +12,41 @@ export function medidas(cfg) {
 }
 const cuerdasDe = k => notasDeAcorde(k).map((midi, cuerda) => (midi == null ? null : { cuerda, midi })).filter(Boolean);
 
-// Un golpe de mano derecha sobre un acorde
-export function golpe(acorde, letra, t, o = {}) {
-  const c = cuerdasDe(acorde || 'Em'), g = o.gan ?? 1;
+// Un golpe de mano derecha sobre unas notas: [{ midi, cuerda }] de la 6.ª a la 1.ª (la forma no tiene que estar en ACORDES).
+// X (golpe apagado): la mano cae sobre las cuerdas, así que calla las que sonaban (corta) y queda solo el chasquido,
+// con un pico parejo al de una bajada (gan 0,75, ×3 la cuerda apagada).
+export function golpeDeNotas(c, letra, t, o = {}) {
+  const g = o.gan ?? 1;
   switch (letra) {
     case 'D': return c.map((n, k) => ({ t: t + k * 0.012, ...n, gan: 0.2 * g }));
     case 'U': return c.slice(-4).reverse().map((n, k) => ({ t: t + k * 0.011, ...n, gan: 0.14 * g }));
-    case 'X': return [{ t, apagada: true, gan: 0.25 * g }];
-    case 'B': return [{ t, ...c[0], gan: 0.25 * g }];
+    case 'X': return [{ t, apagada: true, corta: true, gan: 0.75 * g }];
+    case 'B': return c.length ? [{ t, ...c[0], gan: 0.25 * g }] : [];
     case 'R': return c.slice(1).map((n, k) => ({ t: t + k * 0.015, ...n, gan: 0.17 * g }));
     default: return [];
   }
 }
-// Rejilla de una canción o un pulso: golpes esperados y segmentos de acorde, en segundos desde el primer tiempo
+// Un golpe de mano derecha sobre un acorde de ACORDES
+export const golpe = (acorde, letra, t, o = {}) => golpeDeNotas(cuerdasDe(acorde || 'Em'), letra, t, o);
+// Rejilla de una canción o un pulso, en segundos desde el primer tiempo: golpes esperados, huecos (casillas «_», donde
+// la mano pasa por el aire) y segmentos de acorde. pesoAcorde: cuánto pesa el sonido del golpe al reconocer el acorde
+// (la subida toca solo las cuerdas agudas; el golpe apagado no tiene notas).
 export function rejilla(cfg) {
   const m = medidas(cfg);
   const barras = Array.isArray(cfg.compases) ? leerCompases(cfg.compases) : Array.from({ length: cfg.compases }, () => [null]);
-  const golpes = [], segmentos = [];
+  const golpes = [], huecos = [], segmentos = [];
   barras.forEach((acs, b) => {
     const t0 = b * m.dBar;
     acs.forEach((k, j) => segmentos.push({ b, acorde: k, desde: t0 + j * m.dBar / acs.length, hasta: t0 + (j + 1) * m.dBar / acs.length }));
     if (!acs.length) return;
     [...cfg.patron].forEach((letra, s) => {
-      if (letra === '_') return;
-      const t = t0 + s * m.dSlot, acorde = acs[Math.min(acs.length - 1, Math.floor(s / (m.L / acs.length)))];
-      golpes.push({ k: golpes.length, b, s, t, letra, acorde, peso: letra === 'U' ? 0.5 : 1 });
+      const t = t0 + s * m.dSlot;
+      if (letra === '_') { huecos.push({ b, s, t }); return; }
+      const acorde = acs[Math.min(acs.length - 1, Math.floor(s / (m.L / acs.length)))];
+      golpes.push({ k: golpes.length, b, s, t, letra, acorde, pesoAcorde: letra === 'U' ? 0.5 : letra === 'X' ? 0 : 1 });
     });
   });
-  return { ...m, barras, golpes, segmentos, duracion: barras.length * m.dBar };
+  return { ...m, barras, golpes, huecos, segmentos, duracion: barras.length * m.dBar };
 }
 
 const ARMONICO = { 12: 12, 7: 19, 19: 19, 5: 24, 4: 28, 9: 28 };

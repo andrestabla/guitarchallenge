@@ -23,6 +23,7 @@ const sonido = new Sonido();
 window.gc = { sonido };              // a mano en la consola, para calibrar
 // Modo de prueba, solo para QA y desde la consola: la aplicación toca los retos por ti.
 // No aparece en la interfaz y ningún estudiante lo puede elegir. gc.qa.simular('bien' | 'errores' | 'no'), gc.qa.salir()
+// En canción y pulso, también 'sin-subidas', 'huecos' y 'liso' (ver js/ui/retos/comun.js).
 window.gc.qa = {
   async simular(modo = 'bien') { simulada.modo = modo; await sonido.usarSimulada(); pintarFuente(); ir(); return `modo de prueba: ${modo}`; },
   modo(m) { simulada.modo = m; return m; },

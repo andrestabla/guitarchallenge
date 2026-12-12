@@ -2,14 +2,14 @@
 // Programa los sonidos poco a poco (1,5 s por delante) sobre el reloj del AudioContext.
 import { cuerdaCurva, cuerdaPalma, armonico } from '../dsp/sintesis.js';
 import { midiAFrec, notasDeAcorde, leerNotas } from '../dsp/notas.js';
-import { partitura, medidas } from '../motor/interprete.js';
+import { partitura, medidas, golpeDeNotas } from '../motor/interprete.js';
 
 const ADELANTE = 1.5;
 
 // Un solo evento de partitura. sim: true lo manda al bus que escucha el motor.
 function sonarEvento(s, e, en, sim) {
   const gan = (e.gan ?? 0.25) / 0.25, sr = s.ctx.sampleRate;
-  if (e.apagada) return s.apagada({ en, sim, gan });
+  if (e.apagada) return s.apagada({ en, sim, gan, corta: e.corta });
   if (e.curva) {
     const datos = cuerdaCurva(midiAFrec(e.midi), e.curva, sr, { gan: 0.25, dur: e.dur, golpes: e.golpes });
     const b = s.ctx.createBuffer(1, datos.length, sr); b.copyToChannel(datos, 0);
@@ -43,16 +43,7 @@ export function clicsMetronomo(cfg, desde, pulsos) {
 
 // Un golpe del patrón con las notas de una forma cualquiera (no hace falta que el acorde esté en ACORDES).
 // notas: [{ midi, cuerda }] de la 6.ª a la 1.ª, como las da notasDeForma
-export function golpeConForma(notas, letra, t) {
-  switch (letra) {
-    case 'D': return notas.map((n, k) => ({ t: t + k * 0.012, ...n, gan: 0.2 }));
-    case 'U': return notas.slice(-4).reverse().map((n, k) => ({ t: t + k * 0.011, ...n, gan: 0.14 }));
-    case 'X': return [{ t, apagada: true, gan: 0.25 }];
-    case 'B': return notas.length ? [{ t, ...notas[0], gan: 0.25 }] : [];
-    case 'R': return notas.slice(1).map((n, k) => ({ t: t + k * 0.015, ...n, gan: 0.17 }));
-    default: return [];
-  }
-}
+export const golpeConForma = (notas, letra, t) => golpeDeNotas(notas, letra, t);
 
 // Toca una partitura que empieza en t0. o: { sim, metronomo: cfg de tiempo, cuenta: compases de cuenta atrás }
 export function tocar(s, part, t0, o = {}) {
