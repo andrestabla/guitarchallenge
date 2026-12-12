@@ -121,7 +121,7 @@ export const NIVEL = {
         'Paras la mano en el hueco y luego corres: la mano sigue bajando en el 3, solo que sin tocar.',
         'La subida de la «y» del 3 llega antes: cuenta en voz alta «y» justo a mitad de camino entre el 3 y el 4.'
       ],
-      video: { titulo: 'El rasgueo comodín, paso a paso', minutos: 5, puntos: ['De ocho golpes a seis.', 'El hueco del 3.', 'Contar con sílabas.', 'El comodín sobre una canción.'], url: null }
+      video: { titulo: 'El rasgueo comodín, paso a paso', minutos: 5, puntos: ['De ocho golpes a seis.', 'El hueco del 3.', 'Contar con sílabas.', 'El comodín sobre una canción.'], url: 'https://youtu.be/Jh6ZmSrWOGY' }
     },
     {
       id: '2.03',
@@ -154,7 +154,7 @@ export const NIVEL = {
         'Rellenas el silencio con una subida: aleja la púa de las cuerdas en la «y» del 2 y del 4.',
         'Los tres golpes salen apurados: el «ta-ca» tiene que durar lo mismo que dos corcheas, no menos.'
       ],
-      video: { titulo: 'El galope: el rasgueo con empuje', minutos: 3, puntos: ['Golpes agrupados de a tres.', 'El silencio en la «y» del 2 y del 4.', 'Dónde usarlo en una canción.'], url: null }
+      video: { titulo: 'El galope: el rasgueo con empuje', minutos: 3, puntos: ['Golpes agrupados de a tres.', 'El silencio en la «y» del 2 y del 4.', 'Dónde usarlo en una canción.'], url: 'https://youtu.be/_eOJNRb1GAo' }
     },
     {
       id: '2.04',
@@ -169,7 +169,7 @@ export const NIVEL = {
         { t: 'p', x: 'El golpe apagado (lo escribimos **X**) es un chasquido seco, sin notas. Se hace así: justo antes del golpe, los dedos de la mano izquierda **aflojan** la presión sin soltar las cuerdas. La púa golpea y suena «tchk».' },
         { t: 'pasos', x: [
           'Arma Sol y rasguea abajo. Escucha cómo suena.',
-          'Afloja los dedos hasta que solo toquen las cuerdas. Rasguea: debe sonar un chasquido sin notas.',
+          'Afloja los dedos hasta que solo toquen las cuerdas y deja que la parte plana del índice se apoye sobre las cuerdas al aire. Rasguea: debe sonar un chasquido sin notas.',
           'Alterna: golpe normal en el 1, chasquido en el 2, normal en el 3, chasquido en el 4.',
           'Ahora llévalo al comodín: los chasquidos van en el 2 y en el 4.',
           'Vuelve a presionar enseguida para que la subida que sigue suene con notas.'
@@ -192,7 +192,7 @@ export const NIVEL = {
         'Sueltas el acorde y la subida siguiente suena apagada: vuelve a presionar justo después del chasquido.',
         'Golpeas el chasquido tan fuerte que te atrasas: el acento sale del peso de la mano, no de la fuerza del brazo.'
       ],
-      video: { titulo: 'Golpe apagado y acentos: el 2 y el 4', minutos: 5, puntos: ['Qué es un acento y qué es la dinámica.', 'El chasquido con la mano izquierda.', 'El chasquido con la palma derecha.', 'El comodín con chasquido.', 'Verso suave, coro fuerte.'], url: null }
+      video: { titulo: 'Golpe apagado y acentos: el 2 y el 4', minutos: 5, puntos: ['Qué es un acento y qué es la dinámica.', 'El chasquido con la mano izquierda.', 'El chasquido con la palma derecha.', 'El comodín con chasquido.', 'Verso suave, coro fuerte.'], url: 'https://youtu.be/hgcINVcc3VI' }
     },
     {
       id: '2.05',
@@ -210,9 +210,9 @@ export const NIVEL = {
           'Haz lo mismo de vuelta y luego con Sol–Re y Mi menor–Sol.'
         ] },
         { t: 'tabla', cab: ['Cambio', 'Dedo guía', 'Qué hace'], filas: [
-          ['La menor → Do', 'Índice y medio', 'Se quedan en su sitio; solo el anular baja de la 3.ª a la 5.ª cuerda'],
+          ['La menor → Do', 'Índice y medio', 'Se quedan en su sitio; solo el anular pasa del traste 2 de la 3.ª al traste 3 de la 5.ª cuerda'],
           ['Sol → Re', 'Anular', 'Se desliza del traste 3 de la 1.ª al traste 3 de la 2.ª'],
-          ['Mi menor → Sol', 'Medio', 'Pasa de la 5.ª a la 6.ª cuerda; el índice cae en la 5.ª']
+          ['Mi menor → Sol', 'Medio', 'Pasa del traste 2 de la 5.ª al traste 3 de la 6.ª; el índice cae en el traste 2 de la 5.ª']
         ] },
         { t: 'fig', fig: { acordes: ['Am', 'C', 'G', 'D', 'Em'] }, pie: 'Las tres parejas del ejercicio' },
         { t: 'oir', etiqueta: 'Cambios cada compás a 70 ppm', suena: { progresion: ['Am', 'C', 'G', 'D'], bpm: 70, patron: 'D_DUD_DU' } },
@@ -232,10 +232,10 @@ export const NIVEL = {
       },
       errores: [
         'Paras la mano derecha mientras cambias: sigue rasgueando aunque la última subida suene al aire.',
-        'Levantas todos los dedos aunque no haga falta: deja quietos los dedos guía.',
+        'Levantas todos los dedos aunque no haga falta: deja quietos los que no cambian y mueve el dedo guía sin alejarlo de las cuerdas.',
         'Llegas tarde al 1: empieza a mover la mano izquierda en la «y» del 4, no en el 1.'
       ],
-      video: { titulo: 'Cambiar de acorde sin perder el tiempo', minutos: 5, puntos: ['La mano derecha nunca para.', 'Soltar en la última subida.', 'Dedos guía en tres parejas.', 'Mirar el acorde que viene.'], url: null }
+      video: { titulo: 'Cambiar de acorde sin perder el tiempo', minutos: 5, puntos: ['La mano derecha nunca para.', 'Soltar en la última subida.', 'Dedos guía en tres parejas.', 'Mirar el acorde que viene.'], url: 'https://youtu.be/b3NWb-w-0mk' }
     },
 
     // ───────────────────────── Acordes de séptima y color ─────────────────────────
@@ -256,7 +256,7 @@ export const NIVEL = {
         { t: 'fig', fig: { acordes: ['E7', 'A7', 'D7'] } },
         { t: 'pasos', x: [
           'Arma E y levanta el anular. Toca cuerda por cuerda: las seis suenan.',
-          'Arma A y levanta el medio de la 3.ª cuerda. La 6.ª no se toca.',
+          'Arma A7: medio en el traste 2 de la 4.ª y anular en el traste 2 de la 2.ª; la 3.ª suena al aire. La 6.ª no se toca.',
           'Arma D7: medio en el traste 2 de la 3.ª, índice en el traste 1 de la 2.ª, anular en el traste 2 de la 1.ª. Solo cuatro cuerdas.',
           'Toca cada acorde cuerda por cuerda y corrige la que no suene.'
         ] },
@@ -274,10 +274,10 @@ export const NIVEL = {
       },
       errores: [
         'En A7 tocas la 6.ª cuerda: empieza el rasgueo en la 5.ª.',
-        'En D7 el índice apaga la 1.ª cuerda: arquea el dedo y pisa con la punta.',
+        'En D7 el medio o el anular rozan la 2.ª cuerda y la apagan: arquea los dedos y pisa con la punta.',
         'En E7 el medio roza la 4.ª al aire: inclina el dedo para que no la toque.'
       ],
-      video: { titulo: 'Tus primeros acordes de séptima: E7, A7 y D7', minutos: 4, puntos: ['Qué es la séptima y por qué crea tensión.', 'E7 y A7 salen de E y de A.', 'La forma de D7.', 'Séptima que resuelve: E7 → A.'], url: null }
+      video: { titulo: 'Tus primeros acordes de séptima: E7, A7 y D7', minutos: 4, puntos: ['Qué es la séptima y por qué crea tensión.', 'E7 y A7 salen de E y de A.', 'La forma de D7.', 'Séptima que resuelve: E7 → A.'], url: 'https://youtu.be/0n492TXexLQ' }
     },
     {
       id: '2.07',
