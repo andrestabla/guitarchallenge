@@ -11,6 +11,18 @@ Lista de trabajo de los cifrados sin letra de `cifrados.js`. El formato y las re
 5. Revisión de un abogado de derechos de autor antes de publicar el primero. Hasta entonces cada cifrado lleva `borrador: true`, que solo se ve en `localhost` o con `localStorage.setItem('gc-borradores', '1')`.
 6. Medir: las visitas de cada `#/cancionero/cifrado/<slug>` (consulta en `ESQUEMA.md`) dicen cuáles vale la pena licenciar con letra (cartas en `Licencias/`).
 
+## Shorts de YouTube de estas canciones
+
+Decisión del usuario (13 de diciembre de 2026): los Shorts de canciones comerciales siguen el mismo modelo que estos cifrados.
+
+- **Solo canciones que ya estén aquí**, transcritas de oído y publicadas (sin `borrador`, con la revisión del abogado).
+- **En pantalla**: título, artista, diagramas, la progresión por secciones y la animación del rasgueo. Nunca la letra, la melodía, el riff ni una tablatura de la canción.
+- **Audio**: solo la guitarra del sintetizador de la app tocando la progresión con el patrón. Nunca la grabación original, ni unos segundos, ni la voz cantando.
+- **Descripción**: artista y autores, «cifrado del equipo de Guitar Challenge, sin letra», el enlace al video oficial y el de `guitarchallenge.org/#/cancionero/cifrado/<slug>`. Así el Short lleva tráfico al cancionero y las visitas de esa ruta miden la demanda.
+- **Content ID**: una progresión sola no suele coincidir con la grabación, pero si llega un reclamo se anota en la bitácora del canal y no se disputa sin revisarlo con el usuario.
+
+Las reglas de los Shorts viven en la skill `contenido-canal-gc`, que hoy dice «nunca una canción protegida». Hay que actualizarla desde la sesión principal (las sesiones laterales no escriben en `.claude/`).
+
 ## Propuesta de muestra (pendiente de aprobación)
 
 Canciones conocidas en Colombia y Latinoamérica, que se suelen tocar con acordes abiertos. El tono, los acordes, los autores exactos y el video oficial se confirman al transcribir.
