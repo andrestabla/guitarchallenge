@@ -23,19 +23,41 @@ Decisión del usuario (13 de diciembre de 2026): los Shorts de canciones comerci
 
 Las reglas de los Shorts viven en la skill `contenido-canal-gc`, que hoy dice «nunca una canción protegida». Hay que actualizarla desde la sesión principal (las sesiones laterales no escriben en `.claude/`).
 
-## Propuesta de muestra (pendiente de aprobación)
+## Las cinco de muestra (aprobadas el 13 de diciembre de 2026)
 
-Canciones conocidas en Colombia y Latinoamérica, que se suelen tocar con acordes abiertos. El tono, los acordes, los autores exactos y el video oficial se confirman al transcribir.
+El usuario aprobó la lista. Faltan los acordes, que se transcriben de oído (paso 1 de arriba): ni esta sesión ni ningún agente los escribe de memoria, porque lo que «recuerda» un modelo sale de los sitios de cifrados. El video es el oficial: el canal del artista o el de su sello (`VEVO` o `- Topic`). Se comprobó con el oEmbed de YouTube que existe, es público y se deja incrustar.
 
-| # | Canción | Artista | Género | Por qué |
-|---|---|---|---|---|
-| 1 | Lamento boliviano | Enanitos Verdes | rock-es | Pocos acordes y un rasgueo constante: de las más pedidas para empezar. |
-| 2 | Rayando el sol | Maná | rock-es | Rock en español de ritmo medio, para practicar cambios a tiempo. |
-| 3 | Antología | Shakira | balada | Balada colombiana, buena para el bajo con rasgueo (`B_R_`). |
-| 4 | Eres | Café Tacvba | balada | Balada pop de tempo lento, cambios cómodos. |
-| 5 | Bésame mucho | Consuelo Velázquez | bolero | El bolero más conocido; en tono menor se acerca a los abiertos del nivel 1 y 2. |
+| # | slug | Canción | Artista | Autores | Género | Video oficial (canal) |
+|---|---|---|---|---|---|---|
+| 1 | `lamento-boliviano` | Lamento boliviano | Enanitos Verdes (1994) | Natalio Faingold y Raúl Federico Gómez «Dimi Bass» (Alcohol Etílico, años 80) | rock-es | https://youtu.be/hReAuaAuJOE (EnanitosVerdesVEVO) |
+| 2 | `rayando-el-sol` | Rayando el sol | Maná (1990) | Fher Olvera y Alex González | rock-es | https://youtu.be/8lbsQyMhMT8 (OficialMana) |
+| 3 | `antologia` | Antología | Shakira (1995) | Shakira y Luis Fernando Ochoa | balada | https://youtu.be/pWgVRK_Ggww (shakiraVEVO) |
+| 4 | `eres` | Eres | Café Tacvba (2003) | Emmanuel del Real | balada | https://youtu.be/98Akpf1ph2o (CafeTacubaVEVO) |
+| 5 | `besame-mucho` | Bésame mucho | Trío Los Panchos | Consuelo Velázquez (1940) | bolero | https://youtu.be/kjYyblq-hX4 (Los Panchos - Topic) |
 
-Suplentes: «Labios compartidos» (Maná), «De música ligera» (Soda Stereo), «Contigo aprendí» (Armando Manzanero), «Sabor a mí» (Álvaro Carrillo), «La flaca» (Jarabe de Palo).
+Notas para quien transcribe:
+
+- **Antología** no tiene video de estudio: el oficial de shakiraVEVO es en vivo. El tono y el tempo pueden no ser los del disco. Se transcribe la versión del video, porque los minutos de cada parte son de ese video.
+- **Bésame mucho** es de 1940 y no tiene un video oficial de su autora. Se toma la grabación de Los Panchos que publica su sello (canal Topic, solo audio con portada).
+- **Autores**: los de Antología salen de listas de Wikipedia que no coinciden del todo. Confírmalos en los créditos del disco o en la sociedad de autores (SAYCO, SACM) antes de publicar.
+- **Lamento boliviano** es una versión: el aviso nombra a los autores, no a Enanitos Verdes.
+
+Plantilla para llenar al escuchar cada una (va en `CIFRADOS` de `cifrados.js`, con `borrador: true` hasta la revisión del abogado):
+
+```js
+{ slug: 'lamento-boliviano', borrador: true,
+  titulo: 'Lamento boliviano', artista: 'Enanitos Verdes', autores: 'Natalio Faingold y Raúl Federico Gómez',
+  genero: 'rock-es', idioma: 'es', nivel: ?, tono: '?', capo: ?, compas: 4, bpm: ?, patron: '????????', ritmo: '…',
+  video: 'https://youtu.be/hReAuaAuJOE', transcrito: '2026-12',
+  consejos: ['…', '…'],
+  secciones: [
+    { nombre: 'Intro', inicio: '0:00', compases: [ … ] },
+    { nombre: 'Verso 1', inicio: '?:??', compases: [ … ] },
+    { nombre: 'Coro', inicio: '?:??', compases: [ … ] },
+    … ] }
+```
+
+Si es más cómodo, dicta las secciones en el chat de una sesión de plataforma (por ejemplo «Intro desde 0:00: G, %, D, %», más tono, tempo y patrón) y ella las escribe, valida y muestra.
 
 ## Hechos
 
