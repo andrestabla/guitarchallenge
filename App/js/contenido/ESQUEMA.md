@@ -108,7 +108,7 @@ En `saber` y `oido`, un ítem con `toca` (en lugar de `op` y `ok`) se responde e
 - Cada lección enseña una sola cosa nueva y su reto valida exactamente eso. La dificultad sube de forma gradual.
 - Los retos tienen que ser comprobables por el micrófono con el comprobador elegido. **Prioridad: que se resuelvan tocando.** Si lo que se enseña suena (una nota, una cuerda, un acorde, un cambio), el reto lo pide en la guitarra: un comprobador que toca, `ubicar`, o ítems con `toca` en `saber` y `oido`. La opción múltiple queda para lo que no se oye (postura, cuidado de la guitarra, nombres y cifrado, qué dedo pisa). `validar-contenido.mjs` cuenta por nivel cuántos retos se resuelven tocando.
 - Velocidades realistas para cada nivel: Bronce 50 a 70 ppm, Plata 60 a 90, Oro 70 a 110, Platino libre.
-- **Repertorio**: solo melodías y canciones de dominio público (tradicionales, clásicos de compositores fallecidos hace más de 100 años) o ejercicios originales escritos para el curso. Se anota `fuente` ('Tradicional', 'Beethoven (1824)', 'Original Guitar Challenge'). **Letras, solo de canciones de dominio público** (tradicionales o de autores fallecidos hace más de 100 años, con la versión de la letra también libre) y solo en `js/contenido/canciones.js`. Nunca letras ni cifrados de canciones protegidas: para esas, el estudiante pega su propio cifrado en el cancionero y se queda en su navegador. Las progresiones de acordes genéricas (I–V–vi–IV, blues) son libres.
+- **Repertorio**: solo melodías y canciones de dominio público (tradicionales, clásicos de compositores fallecidos hace más de 100 años) o ejercicios originales escritos para el curso. Se anota `fuente` ('Tradicional', 'Beethoven (1824)', 'Original Guitar Challenge'). **Letras, solo de canciones de dominio público** (tradicionales o de autores fallecidos hace más de 100 años, con la versión de la letra también libre) y solo en `js/contenido/canciones.js`. Nunca letras de canciones protegidas. De una canción protegida solo se publica su cifrado por secciones, sin letra, transcrito de oído por el equipo y con el video oficial, en `js/contenido/cifrados.js` (ver «Cifrados de canciones comerciales»); para el resto, el estudiante pega su propio cifrado en el cancionero y se queda en su navegador. Las progresiones de acordes genéricas (I–V–vi–IV, blues) son libres.
 - El video de cada lección: 2 a 6 minutos, un tema puntual, 3 a 5 puntos que el video muestra. `url: null` hasta que se publique.
 
 ## Canciones completas del cancionero
@@ -129,6 +129,54 @@ Cada canción vive en el archivo de su idioma, `js/contenido/canciones/<idioma>.
 | `cifrado` | El texto de la canción con los acordes entre corchetes (ChordPro: `La cu[C]caracha`), las partes entre corchetes en su propia línea (`[Coro]`, `[Estrofa 1]`) y las líneas de solo acordes como `\| G \| D7 \|`. Lo lee `js/dsp/cifrado.js`, el mismo lector de los cifrados pegados, que también entiende el formato de acordes encima de la letra. |
 
 `node pruebas/probar-cifrado.mjs` comprueba que cada canción tiene partes con nombre, al menos cuatro líneas de letra, acordes con forma en el buscador, el patrón del largo del compás, el primer acorde en el tono, al menos dos consejos, un nivel cuyos acordes alcanzan (nivel 1: solo los ocho abiertos) y un idioma de `IDIOMAS` que coincide con su archivo y un tema de `TEMAS`.
+
+## Cifrados de canciones comerciales
+
+`js/contenido/cifrados.js` exporta `CIFRADOS` y `GENEROS`: canciones con derechos (rock en español, baladas, boleros…) que el cancionero muestra **solo con sus acordes por secciones, sin letra**, con el video oficial (modelo tipo Chordify). La página es la misma guía de las canciones completas (transponer, cejilla, simplificar, ritmo animado, «Tocar conmigo» con el sintetizador), con un aviso de derechos y el minuto del video donde empieza cada parte. Dirección: `#/cancionero/cifrado/<slug>`. En la portada salen como «Cifrado» (las de dominio público, como «Canción completa») y se filtran por género.
+
+Reglas que no se rompen:
+
+- **Nada de letra.** Ni versos, ni primeras palabras, ni la melodía, ni tablaturas. El tipo no tiene campo para letra (`cifrado`, `letra`, `notas`, `tab`… son error) y los nombres de las secciones salen de una lista cerrada.
+- **Los acordes los transcribe el equipo de oído.** No se copian de LaCuerda, Cifra Club ni Ultimate Guitar. **No se descarga ni se analiza el audio de los videos comerciales** (los términos de YouTube lo prohíben): el tono y el tempo se deciden escuchando el video oficial y se verifican con la app (tocando con «Tocar conmigo» y el metrónomo junto al video).
+- **El video es el oficial** del artista o de su sello, en YouTube o Vimeo, público e incrustable (`node pruebas/probar-videos.mjs`).
+- Antes de publicar el primero, lo revisa un abogado de derechos de autor. Mientras tanto, cada cifrado lleva `borrador: true`.
+
+| Campo | Qué es |
+|---|---|
+| `slug` | Dirección, en minúsculas y con guiones. Única entre los cifrados. |
+| `titulo`, `artista`, `autores` | `artista`: quien la canta. `autores`: quienes la compusieron, con el año («Consuelo Velázquez (1940)»); el aviso dice que la obra es suya. |
+| `genero`, `idioma`, `nivel` | `genero`: una clave de `GENEROS` ('rock-es', 'balada', 'bolero', 'pop-latino', 'vallenato', 'trova'); la portada muestra un botón por cada género que tenga cifrados. `idioma`: 'es', 'en', 'pt' o 'fr'. `nivel`: el del curso cuyos acordes alcanzan (nivel 1: solo los ocho abiertos). |
+| `tono`, `capo`, `compas`, `bpm`, `patron`, `ritmo` | Como en las canciones completas. El primer acorde es el del tono. El tono y el tempo se deciden de oído. |
+| `video` | El video oficial (`https://youtu.be/…`). Obligatorio. |
+| `transcrito` | Mes de la transcripción, `'2026-12'`. El aviso lo muestra. |
+| `consejos` | De 2 a 5 frases sobre la guitarra («el cambio de D a Em del coro»), de hasta 160 caracteres. **Sin comillas**: no citan la canción. |
+| `secciones` | Lista en el orden en que suena la canción. Cada una: `{ nombre, inicio?, compases, veces? }` o `{ nombre, inicio?, igual }`. |
+| `borrador?` | `true`: solo se ve en `localhost` o con `localStorage.setItem('gc-borradores', '1')` (para revisarlo en la vista previa de una rama). |
+
+**Secciones**:
+
+- `nombre`: Intro, Verso, Pre-coro, Coro, Puente, Solo, Interludio, Instrumental o Final, con un número opcional («Verso 2»).
+- `compases`: un acorde por compás, como en el comprobador `cancion`: `['G', '%', 'D', 'Em+C']`. `'%'` repite el compás anterior (así se lee cuánto dura cada acorde) y `'Em+C'` es medio compás cada uno. Acordes con forma en el buscador (los símbolos, no las claves `_c`).
+- `veces`: la sección es esa progresión repetida (2 a 8 veces, de hasta 8 compases). Se muestra en una línea con «(x2)» y «Tocar conmigo» la repite.
+- `igual: 'Verso 1'`: los mismos compases (y veces) de una sección anterior con ese nombre. Para el segundo verso o el coro que vuelve.
+- `inicio`: minuto del video oficial donde empieza la sección, `'1:05'`, en orden. Opcional. La guía pone un botón «▶ 1:05» que carga el video desde ahí, para tocar junto al video oficial. Se toma mirando el video, nunca analizando su audio.
+
+Ejemplo (el de `cifrados.js`, sin canción real):
+
+```js
+{ slug: 'ejemplo-del-formato', borrador: true, titulo: 'Ejemplo del formato', artista: 'Guitar Challenge', autores: 'Guitar Challenge (2026)',
+  genero: 'balada', idioma: 'es', nivel: 1, tono: 'G', capo: 0, compas: 4, bpm: 76, patron: 'D_DU_UDU', ritmo: 'Balada tranquila…',
+  video: 'https://youtu.be/…', transcrito: '2026-12', consejos: ['…', '…'],
+  secciones: [
+    { nombre: 'Intro', inicio: '0:00', compases: ['G', '%', 'D', '%'] },
+    { nombre: 'Verso 1', inicio: '0:09', compases: ['G', 'D', 'Em', 'C'], veces: 2 },
+    { nombre: 'Coro', inicio: '0:34', compases: ['C', 'G', 'D', 'Em', 'C', 'G', 'D', 'D'] },
+    { nombre: 'Verso 2', inicio: '0:59', igual: 'Verso 1' } ] }
+```
+
+Las reglas viven en `problemasDeCifrado` de `cifrados.js` (una sola definición): las aplican `node pruebas/validar-contenido.mjs` y `node pruebas/probar-cifrado.mjs`. Además comprueban que el texto que se genera para la guía no tenga letra y que «Tocar conmigo» toque exactamente los compases de la canción.
+
+**Visitas**: la analítica propia guarda una fila por ruta en `visitas`, así que cada cifrado se cuenta aparte en `#/cancionero/cifrado/<slug>`. El panel muestra las 12 rutas más vistas; para ver todos los cifrados, en la base: `SELECT ruta, count(*) AS vistas, count(DISTINCT visitante) AS visitantes FROM visitas WHERE ruta LIKE '#/cancionero/cifrado/%' GROUP BY ruta ORDER BY vistas DESC`. Esa lista dice qué canciones vale la pena licenciar con letra.
 
 ## Edición desde el panel
 

@@ -1,6 +1,7 @@
 // Canciones completas del cancionero: letra con acordes, de principio a fin, para tocarlas con la guitarra.
 // Solo obras tradicionales o de dominio público (letra y música). Nunca una canción protegida: esas se buscan
 // en los cancioneros de la red o el estudiante pega su propio cifrado (se queda en su navegador).
+// De algunas canciones protegidas el cancionero muestra solo los acordes, sin letra: eso vive en cifrados.js.
 //
 // Las canciones viven en js/contenido/canciones/<idioma>.js; este archivo las reúne. Para sumar un idioma:
 // crea canciones/<código>.js con su lista y agrégala abajo. Candidatas y descartadas (con el motivo): REPERTORIO.md.

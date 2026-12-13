@@ -191,7 +191,8 @@ export function conBemoles(referencia, n) {
 // ---------- Tiempo: la hoja como compases, para tocarla de principio a fin ----------
 // La letra no dice cuánto dura cada verso: cada línea de letra dura `porLinea` compases y sus acordes caen en el
 // compás más cercano a la sílaba donde están (dos en el mismo compás lo parten en mitades). Las líneas de solo acordes
-// valen un compás por acorde, o un compás por casilla si llevan barras «| C | G7 |». Una línea sin acorde sigue con el
+// valen un compás por acorde, o un compás por casilla si llevan barras «| C | G7 |»; con barras, «%» repite el compás
+// anterior y una repetición al final de la línea («| C | G | (x2)») la hace sonar esas veces. Una línea sin acorde sigue con el
 // que venía sonando. Las tablaturas, las notas («(x2)») y los espacios no suman tiempo.
 // Devuelve [{ acordes: [símbolo…], segs: [índice del segmento o ficha…], parte, bloque }], un elemento por compás.
 export function compasesDeHoja(hoja, { porLinea = 2 } = {}) {
@@ -219,13 +220,21 @@ export function compasesDeHoja(hoja, { porLinea = 2 } = {}) {
         const conBarras = b.fichas.some(f => f.barra);
         let celda = null;
         const cerrar = () => { if (celda?.acordes.length) { salida.push({ ...celda, parte, bloque }); actual = celda.acordes.at(-1); } celda = null; };
+        const desde = salida.length;
         b.fichas.forEach((f, i) => {
           if (f.barra) { cerrar(); return; }
+          // «| G | % |»: la casilla con «%» repite el compás anterior
+          if (conBarras && f.texto === '%' && !celda && actual) { celda = { acordes: [actual], segs: [i] }; return; }
           if (!f.acorde) return;
           if (!conBarras) { salida.push({ acordes: [f.acorde], segs: [i], parte, bloque }); actual = f.acorde; return; }
           (celda ??= { acordes: [], segs: [] }).acordes.push(f.acorde); celda.segs.push(i);
         });
         cerrar();
+        // «| G | D | (x2)»: una línea con barras y una repetición al final suena esas veces
+        const rep = conBarras ? b.fichas.map(f => /^\(?\s*[x×]\s*(\d)\s*\)?$|^\(?(\d)\s*[x×]\)?$/i.exec(f.texto || '')).find(Boolean) : null;
+        const veces = rep ? Math.min(8, Number(rep[1] || rep[2])) : 1;
+        const vuelta = salida.slice(desde);
+        for (let v = 1; v < veces; v++) salida.push(...vuelta.map(c => ({ ...c })));
       } else if (b.tipo === 'texto' && cantada && actual && !/^\(?\s*(x\s*\d+|\d+\s*x|bis)\s*\)?$/i.test(b.texto.trim()) && b.texto.trim().length > 2) {
         sinAcorde(parte, bloque);
       }

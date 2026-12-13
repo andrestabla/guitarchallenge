@@ -6,13 +6,16 @@
 // «Tocar conmigo» abre el acompañante flotante (js/ui/acompanante.js), que toca la canción entera y marca lo que suena:
 // cada línea lleva data-pb="parte-bloque" y cada acorde data-seg para que el acompañante los encuentre.
 // «Mis cifrados» se guardan solo en este navegador (localStorage): no se publican ni se envían.
+// Los cifrados comerciales (js/contenido/cifrados.js, d.comercial) usan la misma guía sin letra: solo líneas de acordes
+// por secciones, el aviso de derechos con el enlace al video oficial y, si hay dato, el minuto del video donde empieza
+// cada parte (un botón que lo carga desde ahí).
 import { h, vaciar, diagramaAcorde, botonSonido } from './piezas.js';
 import { ACORDES } from '../dsp/notas.js';
 import { leerAcorde, voicings, transponer, clavesDe, notasDeForma } from '../dsp/voicings.js';
 import { leerCifrado, mostrarAcorde, conBemoles, compasesDeHoja, compasesPorLineaDe } from '../dsp/cifrado.js';
 import { metronomo, reproducir } from './reproductor.js';
 import { animacion, animacionDeRitmo } from './animacion.js';
-import { videoCancion, leerVideo } from './video.js';
+import { videoCancion, leerVideo, enlaceVideo } from './video.js';
 import { acompanante } from './acompanante.js';
 import { rutaAcorde, bonito } from './buscador.js';
 
@@ -59,7 +62,8 @@ export function patronDibujo(patron, compas) {
 
 // ---------- Página ----------
 // d: { titulo, fuente, tono?, capo?, compas?, bpm?, patron?, ritmo?, consejos?, texto, nivel?, idioma?,
-//      propia?: { id } (mi cifrado), curso?: { slug, id } (pieza del curso con el mismo título) }
+//      propia?: { id } (mi cifrado), curso?: { slug, id } (pieza del curso con el mismo título),
+//      comercial?: { autores, genero, transcrito, inicios: [segundos o null por parte] } (cifrado comercial, sin letra) }
 export function paginaGuia(ctx, d) {
   const s = ctx?.sonido;
   const hoja = leerCifrado(d.texto);
@@ -92,6 +96,9 @@ export function paginaGuia(ctx, d) {
     marcarDiagrama(sim);
   }
 
+  // Video (se arma antes de la hoja: los botones de minuto de cada parte lo usan)
+  const video = d.video ? videoCancion(d.video, d.titulo) : null;
+
   // ----- Hoja -----
   const hojaEl = h('div.cif-hoja', { style: `--cif-tam:${tam}` });
   const partesEls = [];
@@ -115,11 +122,17 @@ export function paginaGuia(ctx, d) {
   function pintarHoja() {
     vaciar(hojaEl); partesEls.length = 0;
     hoja.partes.forEach((pt, k) => {
-      const sec = h('section.cif-parte', { 'aria-label': pt.nombre || `Parte ${k + 1}` }, pt.nombre ? h('h3.cif-parte-nombre', pt.nombre) : null);
+      const ini = d.comercial?.inicios?.[k];
+      const nombre = pt.nombre ? h('h3.cif-parte-nombre', pt.nombre) : null;
+      const sec = h('section.cif-parte', { 'aria-label': pt.nombre || `Parte ${k + 1}` },
+        ini != null && video ? h('div.cif-parte-cab', nombre, botonMinuto(ini, pt.nombre)) : nombre);
       for (const [j, b] of pt.bloques.entries()) {
         const pb = `${k}-${j}`;   // lo usa el acompañante para marcar lo que suena
         if (b.tipo === 'letra') sec.append(linea(b, pb));
-        else if (b.tipo === 'acordes') sec.append(h('p.cif-solo-acordes', { 'data-pb': pb }, b.fichas.map((f, i) => f.acorde ? botonAcorde(f.acorde, i) : f.barra ? h('span.cif-barra', { 'aria-hidden': 'true' }, '|') : h('span.cif-nota', f.texto))));
+        else if (b.tipo === 'acordes') sec.append(h('p.cif-solo-acordes', { 'data-pb': pb }, b.fichas.map((f, i) => f.acorde ? botonAcorde(f.acorde, i)
+          : f.barra ? h('span.cif-barra', { 'aria-hidden': 'true' }, '|')
+          : f.texto === '%' ? h('span.cif-nota.cif-repite', { 'data-seg': i, title: 'Repite el compás anterior', 'aria-label': 'repite el compás anterior' }, '%')
+          : h('span.cif-nota', f.texto))));
         else if (b.tipo === 'tab') sec.append(h('pre.cif-tab', { tabindex: 0, 'aria-label': 'Tablatura' }, b.lineas.join('\n')));
         else if (b.tipo === 'texto') sec.append(h('p.cif-texto', { 'data-pb': pb }, b.texto));
         else sec.append(h('div.cif-espacio', { 'aria-hidden': 'true' }));
@@ -128,11 +141,19 @@ export function paginaGuia(ctx, d) {
     });
   }
 
+  // Minuto del video oficial donde empieza una parte (cifrados comerciales)
+  const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+  function botonMinuto(t, nombre) {
+    return h('button.cif-minuto', { type: 'button', 'aria-label': `Ver ${nombre || 'esta parte'} en el video oficial, desde ${mmss(t)}`, title: 'Ver en el video desde aquí', onclick: () => video?.ir(t) },
+      h('span', { 'aria-hidden': 'true' }, '▶ '), mmss(t));
+  }
+
   // ----- Partes (estructura) -----
   const estructura = h('ol.cif-estructura', { 'aria-label': 'Partes de la canción' });
   function pintarEstructura() {
     vaciar(estructura);
-    hoja.partes.forEach((pt, k) => { if (pt.nombre) estructura.append(h('li', h('button.cif-ir', { type: 'button', onclick: () => (acomp?.activo() ? acomp.irAParte(k) : partesEls[k]?.scrollIntoView({ block: 'start', behavior: 'smooth' })) }, pt.nombre))); });
+    hoja.partes.forEach((pt, k) => { if (pt.nombre) estructura.append(h('li', h('button.cif-ir', { type: 'button', onclick: () => (acomp?.activo() ? acomp.irAParte(k) : partesEls[k]?.scrollIntoView({ block: 'start', behavior: 'smooth' })) }, pt.nombre,
+      d.comercial?.inicios?.[k] != null ? h('small.cif-ir-min', mmss(d.comercial.inicios[k])) : null))); });
     estructura.hidden = !estructura.children.length;
   }
 
@@ -238,7 +259,8 @@ export function paginaGuia(ctx, d) {
   pintarBpm();
 
   const ancho = typeof matchMedia === 'function' && matchMedia('(min-width: 761px)').matches;
-  const mas = h('details.cif-mas', ancho ? { open: true } : null, h('summary', 'Letra, desplazamiento y metrónomo'));
+  const sinLetra = !!d.comercial, tamTxt = sinLetra ? 'Tamaño' : 'Letra';
+  const mas = h('details.cif-mas', ancho ? { open: true } : null, h('summary', `${tamTxt}, desplazamiento y metrónomo`));
   const barra = h('div.cif-barra-herr', { role: 'toolbar', 'aria-label': 'Herramientas de la canción' },
     h('div.cif-grupo', h('span.cif-etiqueta', 'Tono'), btnMenos, tonoTxt, btnMas),
     h('label.cif-grupo', h('span.cif-etiqueta', 'Cejilla'), capoSel),
@@ -247,9 +269,9 @@ export function paginaGuia(ctx, d) {
     mas);
   // En el teléfono, lo que no se usa a cada rato queda plegado
   mas.append(h('div.cif-mas-grupos',
-    h('div.cif-grupo', { 'aria-label': 'Tamaño de la letra' }, h('span.cif-etiqueta', 'Letra'),
-      h('button.btn.mini.can-paso', { type: 'button', 'aria-label': 'Letra más pequeña', onclick: () => cambiarTam(-0.1) }, 'A−'),
-      h('button.btn.mini.can-paso', { type: 'button', 'aria-label': 'Letra más grande', onclick: () => cambiarTam(0.1) }, 'A+')),
+    h('div.cif-grupo', { 'aria-label': sinLetra ? 'Tamaño del cifrado' : 'Tamaño de la letra' }, h('span.cif-etiqueta', tamTxt),
+      h('button.btn.mini.can-paso', { type: 'button', 'aria-label': sinLetra ? 'Cifrado más pequeño' : 'Letra más pequeña', onclick: () => cambiarTam(-0.1) }, 'A−'),
+      h('button.btn.mini.can-paso', { type: 'button', 'aria-label': sinLetra ? 'Cifrado más grande' : 'Letra más grande', onclick: () => cambiarTam(0.1) }, 'A+')),
     h('div.cif-grupo', btnDesplazar,
       h('button.btn.mini.can-paso', { type: 'button', 'aria-label': 'Más lento', onclick: () => cambiarVel(-1) }, '−'), velTxt,
       h('button.btn.mini.can-paso', { type: 'button', 'aria-label': 'Más rápido', onclick: () => cambiarVel(1) }, '+')),
@@ -294,6 +316,17 @@ export function paginaGuia(ctx, d) {
   });
   limpiar.push(() => acomp.desmontar());
 
+  // Aviso de los cifrados comerciales: quién transcribió, que la letra no se publica y de quién es la obra
+  function avisoDerechos() {
+    const url = enlaceVideo(d.video), mes = /^(\d{4})-(\d{2})$/.exec(d.comercial.transcrito || '');
+    const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    return h('aside.cif-derechos', { 'aria-label': 'Derechos de la canción' },
+      h('p', h('b', 'Cifrado del equipo de Guitar Challenge, transcrito de oído'), mes ? ` (${MESES[Number(mes[2]) - 1]} de ${mes[1]})` : '', '. ',
+        'Aquí no se publica la letra: escúchala en el video oficial. ',
+        `«${d.titulo}» es obra de ${d.comercial.autores || d.fuente}; todos los derechos son de sus autores.`),
+      url ? h('p', h('a', { href: url, target: '_blank', rel: 'noopener' }, 'Ver el video oficial', h('span.bus-oculto', ' (abre en otra pestaña)'))) : null);
+  }
+
   // ----- Armado -----
   pintarHerramientas(); pintarHoja(); pintarEstructura(); pintarDiagramas(); pintarRitmo();
   const sinAcordes = !hoja.acordes.length;
@@ -308,10 +341,13 @@ export function paginaGuia(ctx, d) {
   const cabecera = h('section.bus-banda.bus-cabecera.can-cabecera.can-cab-cancion' + (d.nivel ? `.metal-${['bronce', 'plata', 'oro', 'platino'][d.nivel - 1]}` : '.metal-bronce'), { 'aria-labelledby': 'cif-titulo' },
     h('div.ancho',
       h('a.can-volver', { href: '#/cancionero' }, '← Cancionero'),
-      h('p.bus-antetitulo', d.propia ? 'Mi cifrado · guardado solo en este navegador' : `Canción completa con letra${d.nivel ? ` · para el nivel ${d.nivel}` : ''}`),
+      h('p.bus-antetitulo', d.propia ? 'Mi cifrado · guardado solo en este navegador'
+        : d.comercial ? `Cifrado sin letra${d.comercial.genero ? ` · ${d.comercial.genero}` : ''}${d.nivel ? ` · para el nivel ${d.nivel}` : ''}`
+        : `Canción completa con letra${d.nivel ? ` · para el nivel ${d.nivel}` : ''}`),
       h('h1', { id: 'cif-titulo' }, d.titulo),
       d.fuente ? h('p.can-fuente', d.fuente) : null,
       datos,
+      d.comercial ? avisoDerechos() : null,
       h('div.fila.can-cab-acciones',
         d.curso ? h('a.btn.primario', { href: `#/l/${d.curso.id}/valida` }, 'Valídala con mi guitarra') : null,
         d.curso ? h('a.btn', { href: `#/cancionero/${d.curso.slug}` }, 'Ensáyala compás por compás') : null,
@@ -319,7 +355,6 @@ export function paginaGuia(ctx, d) {
         d.propia ? h('button.btn.suave', { type: 'button', onclick: () => { if (confirm(`¿Borrar «${d.titulo}» de tus cifrados? No se puede deshacer.`)) { borrarCifrado(d.propia.id); location.hash = '#/cancionero'; } } }, 'Borrar') : null)));
 
   // Video: arriba de la columna derecha en escritorio; en el celular, antes del ritmo (la columna queda al final)
-  const video = d.video ? videoCancion(d.video, d.titulo) : null;
   const ranuraLado = h('div.cif-ranura-video'), ranuraArriba = h('div.cif-ranura-video');
   if (video) {
     const mq = typeof matchMedia === 'function' ? matchMedia('(min-width: 761px)') : null;
@@ -329,7 +364,7 @@ export function paginaGuia(ctx, d) {
   }
   const lado = h('aside.can-lado.cif-lado',
     video ? ranuraLado : null,
-    h('div.can-bloque', h('h2.can-h2', 'Acordes'), h('p.nota', s ? 'Toca un acorde, en la letra o aquí, para oírlo.' : 'Elige con qué vas a sonar para oír los acordes.'), diagramas),
+    h('div.can-bloque', h('h2.can-h2', 'Acordes'), h('p.nota', s ? `Toca un acorde, en ${d.comercial ? 'el cifrado' : 'la letra'} o aquí, para oírlo.` : 'Elige con qué vas a sonar para oír los acordes.'), diagramas),
     d.consejos?.length ? h('div.can-bloque', h('h2.can-h2', 'Consejos'), h('ul.cif-consejos', d.consejos.map(c => h('li', c)))) : null);
 
   const cuerpo = h('section.bus-banda.can-cuerpo',
@@ -351,7 +386,7 @@ export function paginaGuia(ctx, d) {
         lado),
       btnFlotante));
 
-  vista = h('div.bus-vista.can-vista.cif-vista', cabecera, cuerpo, acomp.el);
+  vista = h('div.bus-vista.can-vista.cif-vista' + (d.comercial ? '.cif-comercial' : ''), cabecera, cuerpo, acomp.el);
   return { el: vista, desmontar: () => limpiar.forEach(f => { try { f(); } catch {} }) };
 }
 

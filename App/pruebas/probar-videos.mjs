@@ -1,9 +1,11 @@
-// Comprueba que el video de cada canción del cancionero existe, es público y se deja incrustar.
+// Comprueba que el video de cada canción del cancionero (y el oficial de cada cifrado comercial) existe, es público y se deja incrustar.
 // Usa el oEmbed de YouTube y de Vimeo (sin clave): 200 = sirve; 401/403 = el dueño no deja incrustarlo; 404 = no existe o es privado.
 // Necesita red, por eso va aparte de probar-cifrado.mjs. Uso: node pruebas/probar-videos.mjs [slug…]
-import { CANCIONES } from '../js/contenido/canciones.js';
+import { CANCIONES as COMPLETAS } from '../js/contenido/canciones.js';
+import { CIFRADOS } from '../js/contenido/cifrados.js';
 import { leerVideo } from '../js/ui/video.js';
 
+const CANCIONES = [...COMPLETAS, ...CIFRADOS];
 const pedidos = process.argv.slice(2);
 const lista = CANCIONES.filter(c => c.video && (!pedidos.length || pedidos.includes(c.slug)));
 const sinVideo = CANCIONES.filter(c => !c.video).length;

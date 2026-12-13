@@ -2,6 +2,7 @@
 import { ACORDES, leerNotas, leerCompases, ESCALAS, esTonica } from '../js/dsp/notas.js';
 import { FOTOS } from '../js/contenido/fotos.js';
 import { animacionDe } from '../js/ui/animacion.js';
+import { CIFRADOS, problemasDeCifrado, totalCompases } from '../js/contenido/cifrados.js';
 
 const niveles = process.argv.slice(2).length ? process.argv.slice(2).map(Number) : [1, 2, 3, 4];
 let errores = 0, avisos = 0;
@@ -202,6 +203,17 @@ for (const n of niveles) {
   const tocan = L.filter(l => !['saber', 'oido', 'senalar'].includes(l.reto.comprobador) || itemsDe(l.reto).every(q => q.toca)).length;
   const mixtos = L.filter(l => ['saber', 'oido'].includes(l.reto.comprobador) && itemsDe(l.reto).some(q => q.toca) && !itemsDe(l.reto).every(q => q.toca)).length;
   console.log(`  se resuelven tocando: ${tocan} de ${L.length} retos${mixtos ? ` y ${mixtos} en parte` : ''}`);
+}
+// Cifrados de canciones comerciales (js/contenido/cifrados.js): sin letra, con video oficial. Las reglas viven en cifrados.js
+if (!process.argv.slice(2).length) {
+  const publicados = CIFRADOS.filter(c => !c.borrador).length;
+  console.log(`\nCifrados comerciales · ${CIFRADOS.length} (${publicados} publicados, ${CIFRADOS.length - publicados} en borrador)`);
+  const vistos = new Set();
+  for (const c of CIFRADOS) {
+    problemasDeCifrado(c, vistos).forEach(m => mal(`cifrado ${c.slug}`, m));
+    vistos.add(c.slug);
+    console.log(`  ${c.titulo} · ${c.artista}: ${c.secciones.length} secciones, ${totalCompases(c)} compases${c.borrador ? ' (borrador)' : ''}`);
+  }
 }
 console.log(errores ? `\n${errores} errores, ${avisos} avisos.` : `\nSin errores. ${avisos} avisos.`);
 process.exit(errores ? 1 : 0);

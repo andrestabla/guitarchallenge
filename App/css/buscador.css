@@ -361,8 +361,25 @@
 .cif-consejos { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 8px; font-size: 15px; }
 .cif-flotante { display: none; }
 
+/* Cifrados comerciales: sin letra, con el minuto del video oficial y el aviso de derechos */
+.cif-parte-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.cif-parte-cab .cif-parte-nombre { margin-bottom: .45em; }
+.cif-minuto { min-height: 32px; padding: 0 10px; border-radius: 4px; border: 1.5px solid var(--linea-2); background: var(--superficie); color: var(--tinta-2);
+  font: inherit; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; }
+.cif-minuto:hover, .cif-minuto:focus-visible { border-color: var(--acento); color: var(--acento); }
+.cif-ir-min { margin-left: 6px; font-weight: 600; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.cif-repite { padding: 0 .2em; border-radius: 3px; }
+.cif-repite.cif-acorde-sonando { background: color-mix(in srgb, var(--ambar) 34%, transparent); color: var(--tinta); }
+/* Compases a lo ancho parejo, como una rejilla: se lee cuánto dura cada acorde */
+.cif-comercial .cif-solo-acordes { gap: .3em .5em; }
+.cif-comercial .cif-solo-acordes .cif-acorde, .cif-comercial .cif-repite { min-width: 2.6em; text-align: center; }
+.cif-derechos { margin-top: 16px; padding: 12px 16px; max-width: 62ch; border-left: 4px solid var(--acento); border-radius: 0 6px 6px 0; background: var(--fondo-2); font-size: 15px; display: grid; gap: 6px; }
+.cif-derechos p { margin: 0; }
+
 /* Índice: canciones con letra y mis cifrados */
 .can-tarjeta-letra { font-size: 14px; font-weight: 700; color: var(--acento); }
+.can-tarjeta-tipo { justify-self: start; padding: 2px 8px; border-radius: 3px; font-size: 12px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; background: var(--fondo-2); color: var(--tinta-2); }
+.can-tarjeta-tipo.cifrado { background: var(--tinta); color: var(--fondo); }
 .cif-cab-acciones { margin-top: 18px; align-items: center; gap: 12px 18px; }
 .cif-cab-acciones .bus-al-cancionero { margin: 0; flex: 1 1 320px; }
 .cif-mios { margin: 26px 0 0; padding: 20px 22px; border-radius: 6px; border: 1.5px dashed var(--linea-2); display: grid; gap: 4px; }

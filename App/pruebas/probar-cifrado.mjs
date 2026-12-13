@@ -5,6 +5,7 @@ import { leerAcorde, voicings } from '../js/dsp/voicings.js';
 import { CANCIONES, IDIOMAS, TEMAS } from '../js/contenido/canciones.js';
 import { readdirSync, readFileSync } from 'node:fs';
 import { leerVideo } from '../js/ui/video.js';
+import { CIFRADOS, problemasDeCifrado, textoDeCifrado, seccionesDe, segundos, totalCompases } from '../js/contenido/cifrados.js';
 
 let bien = 0, mal = 0;
 const ok = (c, t) => { if (c) { bien++; console.log('  ✓ ' + t); } else { mal++; console.log('  ✗ ' + t); } };
@@ -84,6 +85,15 @@ titulo('5c. Compases para «Tocar conmigo»');
   ok(compasesPorLineaDe(3) === 4 && compasesPorLineaDe(4) === 2 && compasesPorLineaDe(4, 1) === 1, 'por omisión: 4 compases por línea en 3/4 y 2 en 4/4; el dato de la canción manda');
 }
 
+titulo('5d. «%» y repeticiones en líneas con barras');
+{
+  const cs = compasesDeHoja(leerCifrado('[Intro]\n| G | % | D | % |\n\n[Verso]\n| G | D Em | (x3)\n\n[Coro]\nC G (x2)'));
+  const ver = c => c.acordes.join('+');
+  ok(cs.slice(0, 4).map(ver).join(' ') === 'G G D D' && cs[1].segs[0] === 3, `«%» repite el compás anterior y marca su casilla: ${cs.slice(0, 4).map(ver).join(' ')}`);
+  ok(cs.filter(c => c.parte === 1).map(ver).join(' ') === 'G D+Em G D+Em G D+Em', `«(x3)» al final de una línea con barras la toca tres veces: ${cs.filter(c => c.parte === 1).map(ver).join(' ')}`);
+  ok(cs.filter(c => c.parte === 2).length === 2, 'sin barras, «(x2)» sigue sin sumar compases');
+}
+
 titulo('6. Canciones completas');
 {
   const ABIERTOS = new Set(['C', 'D', 'E', 'G', 'A', 'Am', 'Em', 'Dm']);   // los ocho acordes abiertos del nivel 1
@@ -121,6 +131,34 @@ titulo('6. Canciones completas');
     slugs.add(c.slug);
     ok(!problemas.length, `${c.titulo}: ${r.partes.length} partes, ${lineas.length} líneas, acordes ${r.acordes.join(' ')}${problemas.length ? ' — ' + problemas.join('; ') : ''}`);
   }
+}
+
+titulo('7. Cifrados de canciones comerciales (sin letra)');
+{
+  const vistos = new Set();
+  for (const c of CIFRADOS) {
+    const pr = problemasDeCifrado(c, vistos);
+    vistos.add(c.slug);
+    ok(!pr.length, `${c.titulo}${c.borrador ? ' (borrador)' : ''}: ${c.secciones.length} secciones, ${totalCompases(c)} compases${pr.length ? ' — ' + pr.join('; ') : ''}`);
+  }
+  // Un cifrado mínimo que cumple, y variaciones que no
+  const base = { slug: 'prueba', titulo: 'Prueba', artista: 'Artista', autores: 'Autora (1990)', genero: 'bolero', idioma: 'es', nivel: 1, tono: 'Am', capo: 0,
+    compas: 4, bpm: 70, patron: 'B_R_B_R_', video: 'https://youtu.be/HT38kN7eBAA', transcrito: '2026-12', consejos: ['Uno sobre la guitarra.', 'Otro sobre el cambio.'],
+    secciones: [{ nombre: 'Intro', inicio: '0:00', compases: ['Am', '%'] }, { nombre: 'Verso 1', inicio: '0:08', compases: ['Am', 'Dm', 'E', 'Am'], veces: 2 }, { nombre: 'Coro', inicio: '0:40', compases: ['Dm', 'Am', 'E+Am', 'Am'] }, { nombre: 'Verso 2', igual: 'Verso 1' }] };
+  const con = cambio => ({ ...base, ...cambio });
+  ok(!problemasDeCifrado(base).length, `un cifrado bien hecho no tiene problemas: ${problemasDeCifrado(base).join('; ') || 'ninguno'}`);
+  ok(textoDeCifrado(base).split('\n')[4] === '| Am | Dm | E | Am | (x2)' && textoDeCifrado(base).includes('| Dm | Am | E Am | Am |'), 'el texto generado: una línea con «(x2)» y el medio compás en una casilla');
+  ok(seccionesDe(base)[3].veces === 2 && seccionesDe(base)[3].compases.join(' ') === 'Am Dm E Am', '«igual» copia los compases y las veces de la sección');
+  ok(totalCompases(base) === 2 + 8 + 4 + 8 && segundos('1:05') === 65 && segundos('65') === null, 'compases totales con repeticiones; inicios en m:ss');
+  const falla = (cambio, quePide, texto) => ok(problemasDeCifrado(con(cambio)).some(m => quePide.test(m)), texto);
+  falla({ cifrado: '[Verso]\n[Am]Una letra' }, /no llevan letra/, 'un campo de letra no se acepta');
+  falla({ secciones: [...base.secciones, { nombre: 'Primera línea del coro', compases: ['Am'] }] }, /nombre que no es una parte/, 'el nombre de una sección no puede ser texto de la canción');
+  falla({ consejos: ['Canta «una frase» suave.', 'Otro.'] }, /comillas/, 'los consejos no citan la canción');
+  falla({ secciones: [{ nombre: 'Intro', compases: ['Am', 'Xm7'] }, ...base.secciones.slice(1)] }, /acorde sin forma/, 'un acorde que no existe no pasa');
+  falla({ video: '' }, /video oficial/, 'sin video oficial no pasa');
+  falla({ secciones: [{ nombre: 'Intro', inicio: '0:30', compases: ['Am'] }, { nombre: 'Coro', inicio: '0:10', compases: ['Dm', 'Am', 'E', 'Am'] }, { nombre: 'Final', compases: ['Am', 'E', 'Am', '%'] }] }, /inicio no va después/, 'los minutos del video van en orden');
+  falla({ nivel: 1, secciones: [{ nombre: 'Intro', compases: ['Am', 'F'] }, ...base.secciones.slice(1)] }, /nivel 1/, 'nivel 1 solo con los ocho abiertos');
+  falla({ secciones: [{ nombre: 'Intro', compases: ['%', 'Am'] }, ...base.secciones.slice(1)] }, /primer compás/, '«%» no abre una sección');
 }
 
 console.log(`\n${bien} de ${bien + mal} comprobaciones pasaron.`);

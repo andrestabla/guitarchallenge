@@ -15,23 +15,29 @@ export function leerVideo(url) {
   return vm ? { fuente: 'vimeo', id: vm[1] } : null;
 }
 
-const incrustar = v => (v.fuente === 'youtube'
-  ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
-  : `https://player.vimeo.com/video/${v.id}?autoplay=1&dnt=1`);
+// desde: segundo donde empieza (los cifrados comerciales llevan el minuto de cada parte)
+const incrustar = (v, desde = 0) => (v.fuente === 'youtube'
+  ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1${desde ? `&start=${desde}` : ''}`
+  : `https://player.vimeo.com/video/${v.id}?autoplay=1&dnt=1${desde ? `#t=${desde}s` : ''}`);
 const enlace = v => (v.fuente === 'youtube' ? `https://www.youtube.com/watch?v=${v.id}` : `https://vimeo.com/${v.id}`);
+// Dirección pública del video (para enlazarlo sin incrustarlo); null si no es de YouTube ni de Vimeo
+export const enlaceVideo = url => { const v = leerVideo(url); return v ? enlace(v) : null; };
 
 // Bloque del video. url: la dirección guardada; titulo: el de la canción. Devuelve null si la dirección no sirve.
+// El bloque tiene ir(segundos): carga el video (si no estaba) desde ese segundo y lo trae a la vista.
 export function videoCancion(url, titulo) {
   const v = leerVideo(url);
   if (!v) return null;
   const marco = h('div.vid-marco');
-  const cargar = () => {
-    marco.replaceChildren(h('iframe', { src: incrustar(v), title: `Video de «${titulo}» en ${NOMBRE[v.fuente]}`,
+  const cargar = (desde = 0) => {
+    marco.replaceChildren(h('iframe', { src: incrustar(v, desde), title: `Video de «${titulo}» en ${NOMBRE[v.fuente]}`,
       allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' }));
   };
-  marco.append(h('button.vid-portada', { type: 'button', onclick: cargar, 'aria-label': `Ver el video de «${titulo}» en ${NOMBRE[v.fuente]}` },
+  marco.append(h('button.vid-portada', { type: 'button', onclick: () => cargar(0), 'aria-label': `Ver el video de «${titulo}» en ${NOMBRE[v.fuente]}` },
     h('span.vid-play', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' }),
     h('span.vid-texto', h('b', 'Ver el video'), h('span', `${NOMBRE[v.fuente]} · se carga al tocar`))));
-  return h('figure.vid-cancion', marco,
+  const fig = h('figure.vid-cancion', marco,
     h('figcaption.nota', `Al reproducirlo, ${NOMBRE[v.fuente]} recibe tu visita. `, h('a', { href: enlace(v), target: '_blank', rel: 'noopener' }, `Abrir en ${NOMBRE[v.fuente]}`)));
+  fig.ir = segundos => { cargar(Math.max(0, Math.round(segundos || 0))); fig.scrollIntoView?.({ block: 'center', behavior: 'smooth' }); };
+  return fig;
 }

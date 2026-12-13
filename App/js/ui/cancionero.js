@@ -1,6 +1,10 @@
-// Cancionero público: #/cancionero, #/cancionero/<slug>, #/cancionero/pegar[/<id>] y #/cancionero/mio/<id>.
+// Cancionero público: #/cancionero, #/cancionero/<slug>, #/cancionero/cifrado/<slug>, #/cancionero/pegar[/<id>] y #/cancionero/mio/<id>.
 // - Canciones completas (js/contenido/canciones.js): letra con acordes de principio a fin, solo dominio público.
-//   Se dibujan con la guía de cancion-guia.js.
+//   Se dibujan con la guía de cancion-guia.js. En el índice: «Canción completa».
+// - Cifrados comerciales (js/contenido/cifrados.js): canciones con derechos, solo los acordes por secciones, sin letra,
+//   con el video oficial y el aviso de derechos. La misma guía, en #/cancionero/cifrado/<slug> (así la analítica los cuenta
+//   aparte). En el índice: «Cifrado», con filtro por género. Los que llevan borrador: true solo se ven en localhost o con
+//   localStorage gc-borradores = 1 (para revisarlos en la vista previa de una rama).
 // - Piezas del curso (retos de canción o melodía con título): cifrado por compases o tablatura, sin letra.
 //   Si una pieza del curso se llama igual que una canción completa, su dirección termina en «-curso».
 // - Mis cifrados: lo que el estudiante pega, convertido en guía. Se queda en su navegador.
@@ -13,6 +17,7 @@ import { tocar, golpeConForma as golpeForma } from './reproductor.js';
 import { partitura, rejilla, medidas } from '../motor/interprete.js';
 import { asegurarEstilos, rutaAcorde, bonito } from './buscador.js';
 import { CANCIONES, IDIOMAS, TEMAS, cancionCompleta } from '../contenido/canciones.js';
+import { CIFRADOS, GENEROS, textoDeCifrado, seccionesDe, segundos, acordesDe } from '../contenido/cifrados.js';
 import { paginaGuia, vistaPegar, misCifrados, miCifrado, patronDibujo, LEYENDA } from './cancion-guia.js';
 import { leerCifrado } from '../dsp/cifrado.js';
 
@@ -68,18 +73,33 @@ function fichasGuia() {
   return guias;
 }
 
+// Cifrados comerciales que se ven: los borradores solo en localhost o con gc-borradores = 1
+const verBorradores = () => { try { return ['localhost', '127.0.0.1'].includes(location.hostname) || localStorage.getItem('gc-borradores') === '1'; } catch { return false; } };
+const cifradosVisibles = () => CIFRADOS.filter(c => !c.borrador || verBorradores());
+const cifradoVisible = slug => cifradosVisibles().find(c => c.slug === slug) ?? null;
+function fichasCifrado() {
+  return cifradosVisibles().map(g => {
+    const nivel = NIVELES[(g.nivel || 1) - 1];
+    return { slug: 'cifrado/' + g.slug, titulo: g.titulo, fuente: g.artista, nivel: g.nivel || 1, metal: nivel?.metal || 'bronce', insignia: nivel?.insignia || '',
+      tipo: 'cifrado', bpm: g.bpm ?? null, compas: g.compas ?? 4, patron: g.patron ?? null, ritmo: g.ritmo || '', idioma: g.idioma, genero: g.genero,
+      acordes: acordesDe(g), borrador: !!g.borrador };
+  });
+}
+
 // Texto en el que busca el índice: título, fuente, acordes y ritmo
 function pajar(c) {
   const ritmo = [c.patron || '', c.compas ? compasTxt(c.compas) : '', c.compas === 3 ? 'vals ternario' : '', c.compas === 6 ? 'seis por ocho' : '',
     /B/.test(c.patron || '') ? 'bajo arpegio' : '', /X/.test(c.patron || '') ? 'chasquido apagado' : '', /U/.test(c.patron || '') ? 'rasgueo arriba' : '',
-    c.tipo === 'melodia' ? 'melodia punteo tablatura' : c.tipo === 'completa' ? `letra cancion completa ${c.ritmo} ${IDIOMAS[c.idioma] || ''} ${TEMAS[c.tema] || ''}` : 'acompanamiento rasgueo cifrado'].join(' ');
+    c.tipo === 'melodia' ? 'melodia punteo tablatura' : c.tipo === 'completa' ? `letra cancion completa ${c.ritmo} ${IDIOMAS[c.idioma] || ''} ${TEMAS[c.tema] || ''}`
+      : c.tipo === 'cifrado' ? `cifrado sin letra video oficial ${c.ritmo} ${IDIOMAS[c.idioma] || ''} ${GENEROS[c.genero] || ''}` : 'acompanamiento rasgueo cifrado'].join(' ');
   return normal([c.titulo, c.fuente, c.acordes.join(' '), c.acordes.map(a => leerAcorde(a)?.simbolo || a).join(' '), ritmo, `nivel ${c.nivel}`, c.insignia].join(' '));
 }
 
 // ---------- Índice ----------
 function indice(ctx) {
-  const todas = [...fichasGuia(), ...canciones()];
-  const estado = { q: '', nivel: 0, tipo: '', idioma: '', tema: '' };
+  const cifrados = fichasCifrado();
+  const todas = [...fichasGuia(), ...cifrados, ...canciones()];
+  const estado = { q: '', nivel: 0, tipo: '', idioma: '', tema: '', genero: '' };
   const lista = h('ul.can-lista'), cuenta = h('p.can-cuenta', { 'aria-live': 'polite' }), externos = h('div.can-externos');
   const pajares = new Map(todas.map(c => [c.slug, pajar(c)]));
   const campo = h('input.campo.bus-campo', { type: 'search', id: 'can-buscar', placeholder: 'Canción, artista, acorde (Am) o ritmo (bolero)', autocomplete: 'off', enterkeyhint: 'search',
@@ -87,12 +107,13 @@ function indice(ctx) {
   const chipsNivel = [[0, 'Todos'], ...NIVELES.map(n => [n.n, (n.insignia || `Nivel ${n.n}`).replace(/^Cuerda de /, '')])].map(([n, t]) => h('button.can-filtro' + (n ? `.metal-${NIVELES[n - 1].metal}` : ''), {
     type: 'button', 'aria-pressed': String(n === 0), onclick: () => { estado.nivel = n; pintar(); }
   }, n ? h('i.can-punto', { 'aria-hidden': 'true' }) : null, t));
-  const TIPOS = [['', 'Todo'], ['completa', 'Con letra'], ['acompanamiento', 'Acompañamiento'], ['melodia', 'Melodía']];
+  // «Canción completa»: dominio público, con letra. «Cifrado»: canción comercial, solo acordes y el video oficial
+  const TIPOS = [['', 'Todo'], ['completa', 'Canción completa'], ...(cifrados.length ? [['cifrado', 'Cifrado']] : []), ['acompanamiento', 'Acompañamiento'], ['melodia', 'Melodía']];
   const chipsTipo = TIPOS.map(([k, t]) => h('button.can-filtro', {
     type: 'button', 'aria-pressed': String(k === ''), onclick: () => { estado.tipo = k; pintar(); }
   }, t));
-  // Idioma de la letra: solo las canciones completas lo tienen, así que elegir uno deja fuera las piezas del curso
-  const LENGUAS = [['', 'Todos los idiomas'], ...Object.entries(IDIOMAS).filter(([k]) => CANCIONES.some(g => g.idioma === k))];
+  // Idioma de la canción: solo las canciones completas y los cifrados lo tienen, así que elegir uno deja fuera las piezas del curso
+  const LENGUAS = [['', 'Todos los idiomas'], ...Object.entries(IDIOMAS).filter(([k]) => CANCIONES.some(g => g.idioma === k) || cifrados.some(g => g.idioma === k))];
   const chipsIdioma = LENGUAS.map(([k, t]) => h('button.can-filtro', {
     type: 'button', 'aria-pressed': String(k === ''), onclick: () => { estado.idioma = k; pintar(); }
   }, t));
@@ -101,31 +122,40 @@ function indice(ctx) {
   const chipsTema = TEMAS_HAY.map(([k, t]) => h('button.can-filtro', {
     type: 'button', 'aria-pressed': String(k === ''), onclick: () => { estado.tema = k; pintar(); }
   }, t));
+  // Género (rock en español, balada, bolero…): solo lo tienen los cifrados comerciales
+  const GENEROS_HAY = [['', 'Todos los géneros'], ...Object.entries(GENEROS).filter(([k]) => cifrados.some(g => g.genero === k))];
+  const chipsGenero = GENEROS_HAY.map(([k, t]) => h('button.can-filtro', {
+    type: 'button', 'aria-pressed': String(k === ''), onclick: () => { estado.genero = k; pintar(); }
+  }, t));
   const tarjeta = c => h('li', h('a.can-tarjeta.metal-' + c.metal, { href: '#/cancionero/' + c.slug },
     h('span.can-tarjeta-nivel', `Nivel ${c.nivel} · ${c.insignia}`),
+    c.tipo === 'completa' ? h('span.can-tarjeta-tipo', 'Canción completa') : c.tipo === 'cifrado' ? h('span.can-tarjeta-tipo.cifrado', c.borrador ? 'Cifrado · borrador' : 'Cifrado') : null,
     h('h3', c.titulo),
     h('p.can-tarjeta-fuente', c.fuente),
     c.tipo === 'completa' ? h('p.can-tarjeta-letra', 'Letra y acordes, de principio a fin') : null,
+    c.tipo === 'cifrado' ? h('p.can-tarjeta-letra', 'Acordes por secciones y video oficial, sin letra') : null,
     c.tipo !== 'melodia'
       ? h('p.can-tarjeta-acordes', c.acordes.slice(0, 7).map(a => h('span', bonito(leerAcorde(a)?.simbolo || a))), c.acordes.length > 7 ? h('span.mas', `+${c.acordes.length - 7}`) : null)
       : h('p.can-tarjeta-acordes.melodia', h('span', 'Melodía en tablatura')),
     h('p.can-tarjeta-pie', c.bpm ? `${c.bpm} ppm` : 'A tu ritmo', c.tipo !== 'melodia' ? ` · ${compasTxt(c.compas)}` : '',
-      c.tipo === 'completa' ? (c.pieza ? ` · lección ${c.pieza.id}` : '') : ` · lección ${c.id}`)));
+      c.tipo === 'completa' ? (c.pieza ? ` · lección ${c.pieza.id}` : '') : c.tipo === 'cifrado' ? ` · ${GENEROS[c.genero] || ''}` : ` · lección ${c.id}`)));
   function pintar() {
     chipsNivel.forEach((b, k) => b.setAttribute('aria-pressed', String((k === 0 ? 0 : NIVELES[k - 1].n) === estado.nivel)));
     chipsTipo.forEach((b, k) => b.setAttribute('aria-pressed', String(TIPOS[k][0] === estado.tipo)));
     chipsIdioma.forEach((b, k) => b.setAttribute('aria-pressed', String(LENGUAS[k][0] === estado.idioma)));
     chipsTema.forEach((b, k) => b.setAttribute('aria-pressed', String(TEMAS_HAY[k][0] === estado.tema)));
+    chipsGenero.forEach((b, k) => b.setAttribute('aria-pressed', String(GENEROS_HAY[k][0] === estado.genero)));
     // Una palabra que es un acorde escrito con mayúscula (Am, G7, F#m) busca ese acorde; las demás buscan texto
     const palabras = estado.q.trim().split(/\s+/).filter(Boolean).map(p => {
       const a = /^[A-G]/.test(p) ? leerAcorde(p) : null;
       return a ? { acorde: a.simbolo } : { texto: normal(p) };
     });
     const cumple = (c, p) => (p.acorde ? c.acordes.some(k => leerAcorde(k)?.simbolo === p.acorde) : pajares.get(c.slug).includes(p.texto));
-    const vistas = todas.filter(c => (!estado.nivel || c.nivel === estado.nivel) && (!estado.tipo || c.tipo === estado.tipo) && (!estado.idioma || c.idioma === estado.idioma) && (!estado.tema || c.tema === estado.tema) && palabras.every(p => cumple(c, p)));
+    const vistas = todas.filter(c => (!estado.nivel || c.nivel === estado.nivel) && (!estado.tipo || c.tipo === estado.tipo) && (!estado.idioma || c.idioma === estado.idioma) && (!estado.tema || c.tema === estado.tema) && (!estado.genero || c.genero === estado.genero) && palabras.every(p => cumple(c, p)));
     vaciar(lista).append(...vistas.map(tarjeta));
-    const nG = vistas.filter(c => c.tipo === 'completa').length, nP = vistas.length - nG;
-    cuenta.textContent = vistas.length ? [nG ? `${nG} canci${nG > 1 ? 'ones' : 'ón'} con letra` : '', nP ? `${nP} pieza${nP > 1 ? 's' : ''} del curso` : ''].filter(Boolean).join(' y ') : '';
+    const nG = vistas.filter(c => c.tipo === 'completa').length, nC = vistas.filter(c => c.tipo === 'cifrado').length, nP = vistas.length - nG - nC;
+    const cuantas = [nG ? `${nG} canci${nG > 1 ? 'ones' : 'ón'} completa${nG > 1 ? 's' : ''}` : '', nC ? `${nC} cifrado${nC > 1 ? 's' : ''}` : '', nP ? `${nP} pieza${nP > 1 ? 's' : ''} del curso` : ''].filter(Boolean);
+    cuenta.textContent = cuantas.length > 1 ? `${cuantas.slice(0, -1).join(', ')} y ${cuantas.at(-1)}` : cuantas.join('');
     if (!vistas.length) lista.append(h('li.can-vacio', h('p', 'Ninguna canción del cancionero coincide con esa búsqueda.'), h('p.nota', 'Prueba con un acorde (Am, G7), un ritmo (vals, bolero, cumbia), quita algún filtro, búscala en los sitios de arriba o ', h('a', { href: '#/cancionero/pegar' }, 'pega su cifrado'), '.')));
     pintarMios();
     pintarExternos(estado.q.trim());
@@ -172,9 +202,12 @@ function indice(ctx) {
           h('div.can-filtro-grupo', { role: 'group', 'aria-label': 'Nivel' }, chipsNivel),
           h('div.can-filtro-grupo', { role: 'group', 'aria-label': 'Tipo' }, chipsTipo),
           h('div.can-filtro-grupo', { role: 'group', 'aria-label': 'Idioma de la letra' }, chipsIdioma),
-          h('div.can-filtro-grupo', { role: 'group', 'aria-label': 'Tema' }, chipsTema)),
+          h('div.can-filtro-grupo', { role: 'group', 'aria-label': 'Tema' }, chipsTema),
+          GENEROS_HAY.length > 1 ? h('div.can-filtro-grupo', { role: 'group', 'aria-label': 'Género' }, chipsGenero) : null),
         mios, cuenta, externos, lista,
-        h('p.can-legal', 'Las canciones con letra son tradicionales o de dominio público, y las piezas del curso, de dominio público o escritas para el curso. Aquí no se publican obras protegidas: búscalas en los cancioneros de la red o pega su cifrado, que se queda en tu navegador y no se publica.'))));
+        h('p.can-legal', 'Las canciones completas, con letra, son tradicionales o de dominio público, y las piezas del curso, de dominio público o escritas para el curso. ',
+          cifrados.length ? 'De las canciones con derechos solo mostramos el cifrado, transcrito de oído por el equipo, sin letra y con el enlace a su video oficial: la obra es de sus autores. ' : 'Aquí no se publican obras protegidas. ',
+          'Para otras canciones, búscalas en los cancioneros de la red o pega su cifrado, que se queda en tu navegador y no se publica.'))));
 }
 
 // ---------- Página de una canción ----------
@@ -475,6 +508,14 @@ export function vistaCancionero(ruta = '', ctx = {}) {
     const m = miCifrado(slug.slice(4));
     if (!m) return { el: noEncontrada(slug) };
     const p = paginaGuia(ctx, { titulo: m.titulo, fuente: m.artista, video: m.video, texto: m.texto, propia: { id: m.id } });
+    return { el: p.el, desmontar() { p.desmontar(); callar(); } };
+  }
+  if (slug.startsWith('cifrado/')) {
+    const c = cifradoVisible(slug.slice(8));
+    if (!c) return { el: noEncontrada(slug) };
+    const ss = seccionesDe(c);
+    const p = paginaGuia(ctx, { ...c, fuente: c.artista, texto: textoDeCifrado(c),
+      comercial: { autores: c.autores, genero: GENEROS[c.genero], transcrito: c.transcrito, inicios: ss.map(x => segundos(x.inicio)) } });
     return { el: p.el, desmontar() { p.desmontar(); callar(); } };
   }
   const g = cancionCompleta(slug);
