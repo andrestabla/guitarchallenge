@@ -45,11 +45,11 @@ export const ACORDES = {
   A7sus4: { es: 'La séptima con cuarta', t: [-1, 0, 2, 0, 3, 0], d: [0, 0, 2, 0, 3, 0] },
   // Suspendidos y añadidos
   Asus2: { es: 'La con segunda', t: [-1, 0, 2, 2, 0, 0], d: [0, 0, 1, 2, 0, 0] },
-  Asus4: { es: 'La con cuarta', t: [-1, 0, 2, 2, 3, 0], d: [0, 0, 1, 2, 3, 0] },
+  Asus4: { es: 'La con cuarta', t: [-1, 0, 2, 2, 3, 0], d: [0, 0, 1, 2, 4, 0] },
   Dsus2: { es: 'Re con segunda', t: [-1, -1, 0, 2, 3, 0], d: [0, 0, 0, 1, 3, 0] },
   Dsus4: { es: 'Re con cuarta', t: [-1, -1, 0, 2, 3, 3], d: [0, 0, 0, 1, 3, 4] },
   Esus4: { es: 'Mi con cuarta', t: [0, 2, 2, 2, 0, 0], d: [0, 2, 3, 4, 0, 0] },
-  Cadd9: { es: 'Do con novena', t: [-1, 3, 2, 0, 3, 0], d: [0, 2, 1, 0, 3, 0] },
+  Cadd9: { es: 'Do con novena', t: [-1, 3, 2, 0, 3, 0], d: [0, 3, 2, 0, 4, 0] },
   // Con bajo cambiado
   'C/G': { es: 'Do con bajo en Sol', t: [3, 3, 2, 0, 1, 0], d: [3, 4, 2, 0, 1, 0] },
   'D/F#': { es: 'Re con bajo en Fa♯', t: [2, -1, 0, 2, 3, 2], d: [1, 0, 0, 2, 4, 3] },

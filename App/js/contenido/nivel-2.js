@@ -317,7 +317,7 @@ export const NIVEL = {
         'En C7 el meñique apaga la 2.ª cuerda: ponlo bien vertical, justo detrás del traste.',
         'En G7 el índice de la 1.ª cuerda queda débil: acércalo al traste y aprieta con el pulgar detrás del mástil.'
       ],
-      video: { titulo: 'G7, C7 y B7: las séptimas que llevan a casa', minutos: 5, puntos: ['G7 desde Sol.', 'C7 desde Do con el meñique.', 'B7 dedo por dedo.', 'Resoluciones: G7 → C y B7 → Em.'], url: null }
+      video: { titulo: 'G7, C7 y B7: las séptimas que llevan a casa', minutos: 5, puntos: ['G7 desde Sol.', 'C7 desde Do con el meñique.', 'B7 dedo por dedo.', 'Resoluciones: G7 → C y B7 → Em.'], url: 'https://youtu.be/9VFpPKLAp4A' }
     },
     {
       id: '2.08',
@@ -334,7 +334,7 @@ export const NIVEL = {
         { t: 'tabla', cab: ['Acorde', 'Viene de', 'Qué cambia'], filas: [
           ['Am7', 'Am', 'Levantas el anular de la 3.ª: suena Sol al aire'],
           ['Em7', 'Em', 'Levantas el anular de la 4.ª: suena Re al aire. Queda un solo dedo'],
-          ['Dm7', 'Dm', 'El índice se aplana en el traste 1 sobre la 2.ª y la 1.ª']
+          ['Dm7', 'Dm', 'Levantas el anular de la 2.ª y aplanas el índice en el traste 1 sobre la 2.ª y la 1.ª: suena Do, la séptima']
         ] },
         { t: 'fig', fig: { acordes: ['Am7', 'Em7', 'Dm7'] } },
         { t: 'oir', etiqueta: 'Am y luego Am7', suena: { progresion: ['Am', 'Am7'], bpm: 70, patron: 'D_D_D_D_' } },
@@ -353,7 +353,7 @@ export const NIVEL = {
         'Tocas la 5.ª cuerda en Fmini o en Dm7: empieza el golpe en la 4.ª.',
         'En Am7 tocas la 6.ª cuerda: empieza en la 5.ª.'
       ],
-      video: { titulo: 'Fa sin cejilla y los menores con séptima', minutos: 5, puntos: ['Fmini con el índice aplanado.', 'Am7 y Em7: quitar un dedo.', 'Dm7 con minicejilla.', 'Comparar menor y menor séptima.'], url: null }
+      video: { titulo: 'Fa sin cejilla y los menores con séptima', minutos: 5, puntos: ['Fmini con el índice aplanado.', 'Am7 y Em7: quitar un dedo.', 'Dm7 con minicejilla.', 'Comparar menor y menor séptima.'], url: 'https://youtu.be/VsFsaJcNJOs' }
     },
     {
       id: '2.09',
@@ -391,7 +391,7 @@ export const NIVEL = {
         'En Cadd9 dejas el índice en la 2.ª traste 1: ese dedo se levanta y el meñique toma su lugar en el traste 3.',
         'En Dsus4 el meñique empuja la cuerda hacia un lado: pisa con la punta, recto.'
       ],
-      video: { titulo: 'Sus y add: acordes que adornan', minutos: 4, puntos: ['Qué es un acorde suspendido.', 'Sus2 y sus4 en La y en Re.', 'Esus4 y Cadd9.', 'El adorno D → Dsus4 → D → Dsus2.'], url: null }
+      video: { titulo: 'Sus y add: acordes que adornan', minutos: 4, puntos: ['Qué es un acorde suspendido.', 'Sus2 y sus4 en La y en Re.', 'Esus4 y Cadd9.', 'El adorno D → Dsus4 → D → Dsus2.'], url: 'https://youtu.be/yjVOubatN08' }
     },
     {
       id: '2.10',
@@ -419,7 +419,7 @@ export const NIVEL = {
       ],
       muestra: { texto: 'Mira un ejemplo resuelto: escucha el acorde, pregúntate si suena terminado o si pide moverse, y compara con la respuesta.' },
       practica: {
-        texto: 'Responde las preguntas. Escucha cada acorde las veces que quieras y canta su nota más aguda antes de elegir.',
+        texto: 'Responde las preguntas. Escucha cada acorde las veces que quieras antes de elegir.',
         ajustes: {
           items: [
             { suena: { acorde: 'G' }, p: '¿Este acorde es mayor, menor o séptima?', op: ['Mayor', 'Menor', 'Séptima'], ok: 0, por: 'Es Sol mayor: suena terminado, así que no es séptima, y tiene luz, así que es mayor.' },
@@ -453,7 +453,7 @@ export const NIVEL = {
         'Confundes séptima con mayor: no te fijes solo en si suena alegre; pregúntate si suena terminado.',
         'Respondes antes de que el acorde termine de sonar: deja que se apague y decide.'
       ],
-      video: { titulo: 'Mayor, menor o séptima: entrena el oído', minutos: 3, puntos: ['Tres colores sobre la misma raíz.', 'La pregunta clave: ¿terminado o inquieto?', 'Luz o sombra.', 'Un juego de diez acordes.'], url: null }
+      video: { titulo: 'Mayor, menor o séptima: entrena el oído', minutos: 4, puntos: ['Tres colores sobre la misma raíz.', 'La pregunta clave: ¿terminado o inquieto?', 'Luz o sombra.', 'Un juego de diez acordes.'], url: 'https://youtu.be/faToCut1jPQ' }
     },
 
     // ───────────────────────── Progresiones ─────────────────────────
@@ -482,7 +482,7 @@ export const NIVEL = {
         { t: 'fig', fig: { acordes: ['G', 'C', 'D'] }, pie: 'I–IV–V en Sol' },
         { t: 'oir', etiqueta: 'I–IV–V–I en Sol', suena: { progresion: ['G', 'C', 'D', 'G'], bpm: 76, patron: 'D_DUD_DU' } },
         { t: 'oir', etiqueta: 'I–IV–V–I en Mi', suena: { progresion: ['E', 'A', 'B7', 'E'], bpm: 76, patron: 'D_DUD_DU' } },
-        { t: 'tip', x: 'En Mi el V es B7 y no B: B mayor lleva cejilla. La séptima, además, empuja más fuerte hacia la casa.' }
+        { t: 'tip', x: 'En Mi el V (Si) se toca como B7 y no como B: B mayor lleva cejilla. La séptima, además, empuja más fuerte hacia la casa.' }
       ],
       muestra: { texto: 'Escucha la misma progresión en las cinco tonalidades. Cambia la altura, pero el viaje es el mismo: casa, salida, pregunta, casa.' },
       practica: { texto: 'Toca las cinco tonalidades a 60 ppm. Si Fmini llega tarde, ensaya antes la tonalidad de Do por separado hasta que salga a tiempo.', ajustes: { bpm: 60 } },
@@ -501,7 +501,7 @@ export const NIVEL = {
         'Fmini llega tarde: practica solo el cambio C → Fmini → G hasta que salga sin mirar.',
         'Confundes el IV y el V: cuenta las notas de la escala desde la tónica; no adivines.'
       ],
-      video: { titulo: 'I–IV–V: la progresión madre en cinco tonalidades', minutos: 6, puntos: ['Qué son los grados.', 'Cómo encontrar el IV y el V.', 'Las cinco tonalidades abiertas.', 'Por qué en Mi usamos B7.'], url: null }
+      video: { titulo: 'I–IV–V: la progresión madre en cinco tonalidades', minutos: 6, puntos: ['Qué son los grados.', 'Cómo encontrar el IV y el V.', 'Las cinco tonalidades abiertas.', 'Por qué en Mi usamos B7.'], url: 'https://youtu.be/0ZU7IwsZCAA' }
     },
     {
       id: '2.12',
