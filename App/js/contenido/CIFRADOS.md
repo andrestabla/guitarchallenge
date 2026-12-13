@@ -4,12 +4,15 @@ Lista de trabajo de los cifrados sin letra de `cifrados.js`. El formato y las re
 
 ## Cómo se hace uno
 
-1. **Escuchar el video oficial** (el del artista o su sello) y decidir de oído el tono, la cejilla y el tempo. No se descarga ni se analiza el audio, y no se miran LaCuerda, Cifra Club ni Ultimate Guitar.
-2. **Escribir las secciones** con el acorde de cada compás (`'%'` cuando se repite) y el minuto del video donde empieza cada una, mirando el reproductor.
-3. **Verificar con la app**: abrir `#/cancionero/cifrado/<slug>` en `localhost`, tocar «Tocar conmigo» y el video a la vez desde el mismo minuto, y corregir lo que no coincida. Transponer si el tono no calza.
-4. `node pruebas/validar-contenido.mjs`, `node pruebas/probar-cifrado.mjs` y `node pruebas/probar-videos.mjs <slug>` (que el video oficial se deje incrustar).
-5. Revisión de un abogado de derechos de autor antes de publicar el primero. Hasta entonces cada cifrado lleva `borrador: true`, que solo se ve en `localhost` o con `localStorage.setItem('gc-borradores', '1')`.
-6. Medir: las visitas de cada `#/cancionero/cifrado/<slug>` (consulta en `ESQUEMA.md`) dicen cuáles vale la pena licenciar con letra (cartas en `Licencias/`).
+Lo hace Claude con la skill `transcribir-cifrados-gc`. El detalle está en la skill; en corto:
+
+1. **El audio, de una fuente legal que tiene el usuario**: una compra, un CD o su propia grabación. Vive en `/Volumes/EAlgoritmoT/Temporales/guitar-challenge/cifrados/audio/`, nunca en el repositorio. **Nunca audio de YouTube ni de otro streaming** (sus términos lo prohíben), y no se miran LaCuerda, Cifra Club ni Ultimate Guitar.
+2. **El análisis**: `node pruebas/transcribir-cifrado.mjs <audio>` saca el tempo, el compás, los acordes de cada compás, el tono y la cejilla con el motor de la app. `node pruebas/probar-transcripcion.mjs` es su prueba de ida y vuelta con el sintetizador.
+3. **Las secciones**, con el minuto del video oficial donde empieza cada una (el minuto del análisis más el desfase entre el audio y el video). La entrada va a `cifrados.js` con `borrador: true`.
+4. **La revisión de oído**: alguien abre `#/cancionero/cifrado/<slug>` en `localhost`, pone el video desde cada sección, toca o escucha «Tocar conmigo» encima y dice qué compases no coinciden. Corregido, se anota `revisado` con la fecha.
+5. `node pruebas/validar-contenido.mjs`, `node pruebas/probar-cifrado.mjs` y `node pruebas/probar-videos.mjs <slug>`.
+6. Revisión de un abogado de derechos de autor antes de publicar el primero. Quitar `borrador` es decisión del usuario.
+7. Medir: las visitas de cada `#/cancionero/cifrado/<slug>` (consulta en `ESQUEMA.md`) dicen cuáles vale la pena licenciar con letra (cartas en `Licencias/`).
 
 ## Shorts de YouTube de estas canciones
 
@@ -25,7 +28,7 @@ Las reglas de los Shorts viven en la skill `contenido-canal-gc`, que hoy dice «
 
 ## Las cinco de muestra (aprobadas el 13 de diciembre de 2026)
 
-El usuario aprobó la lista. Faltan los acordes, que se transcriben de oído (paso 1 de arriba): ni esta sesión ni ningún agente los escribe de memoria, porque lo que «recuerda» un modelo sale de los sitios de cifrados. El video es el oficial: el canal del artista o el de su sello (`VEVO` o `- Topic`). Se comprobó con el oEmbed de YouTube que existe, es público y se deja incrustar.
+El usuario aprobó la lista. Faltan los acordes: hace falta el audio de cada una, de una fuente legal (paso 1 de arriba). Ningún agente los escribe de memoria, porque lo que «recuerda» un modelo sale de los sitios de cifrados. El video es el oficial: el canal del artista o el de su sello (`VEVO` o `- Topic`). Se comprobó con el oEmbed de YouTube que existe, es público y se deja incrustar.
 
 | # | slug | Canción | Artista | Autores | Género | Video oficial (canal) |
 |---|---|---|---|---|---|---|
@@ -57,7 +60,7 @@ Plantilla para llenar al escuchar cada una (va en `CIFRADOS` de `cifrados.js`, c
     … ] }
 ```
 
-Si es más cómodo, dicta las secciones en el chat de una sesión de plataforma (por ejemplo «Intro desde 0:00: G, %, D, %», más tono, tempo y patrón) y ella las escribe, valida y muestra.
+También se pueden dictar a mano en el chat (por ejemplo «Intro desde 0:00: G, %, D, %», más tono, tempo y patrón), si alguien las saca de oído.
 
 ## Hechos
 

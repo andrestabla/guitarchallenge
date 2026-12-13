@@ -8,8 +8,10 @@
 // Reglas que no se rompen (las comprueba problemasDeCifrado, que usan validar-contenido.mjs y probar-cifrado.mjs):
 // - Nada de letra: ni versos, ni primeras palabras, ni la melodía, ni tablaturas. Los únicos textos libres son
 //   ritmo y consejos, y hablan de la guitarra («el cambio de G a Em del coro»), nunca citan la canción.
-// - Los acordes los transcribe el equipo de oído. No se copian de LaCuerda, Cifra Club ni Ultimate Guitar,
-//   y no se descarga ni se analiza el audio del video (los términos de YouTube lo prohíben).
+// - Los acordes los saca el equipo: la skill transcribir-cifrados-gc analiza un audio que el usuario tiene legalmente
+//   (compra, CD, su grabación; pruebas/transcribir-cifrado.mjs) y alguien revisa el borrador de oído contra el video
+//   oficial. No se copian de LaCuerda, Cifra Club ni Ultimate Guitar, y nunca se descarga ni se analiza el audio de
+//   YouTube ni de otro streaming (sus términos lo prohíben). Sin `revisado` (la fecha de esa escucha) no se publica.
 // - video: el oficial del artista o de su sello, en YouTube o Vimeo.
 // Formato completo: ESQUEMA.md, «Cifrados de canciones comerciales».
 import { leerAcorde, voicings } from '../dsp/voicings.js';
@@ -105,6 +107,8 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
   no(!c.patron || c.patron.length !== LARGO[c.compas] || !/^[DUXBR_]+$/.test(c.patron), `patrón que no cabe en el compás: ${c.patron}`);
   no(!/^(https:\/\/(www\.)?(youtube\.com|youtu\.be|vimeo\.com)\/)/.test(c.video || ''), 'sin video oficial de YouTube o Vimeo');
   no(!/^\d{4}-\d{2}$/.test(c.transcrito || ''), 'sin mes de transcripción (transcrito: «2026-12»)');
+  no(c.revisado != null && !/^\d{4}-\d{2}-\d{2}$/.test(c.revisado), 'revisado es la fecha de la escucha: «2026-12-20»');
+  no(!c.borrador && !c.revisado, 'publicado sin revisión de oído: pon revisado con la fecha o déjalo en borrador');
   // Lo único que se escribe a mano: el ritmo y los consejos. Hablan de la guitarra, no citan la canción.
   const libres = [c.ritmo || '', ...(c.consejos || [])];
   no(!(c.consejos?.length >= 2 && c.consejos.length <= 5), 'de dos a cinco consejos');

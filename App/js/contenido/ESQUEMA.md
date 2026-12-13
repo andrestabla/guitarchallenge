@@ -137,7 +137,7 @@ Cada canción vive en el archivo de su idioma, `js/contenido/canciones/<idioma>.
 Reglas que no se rompen:
 
 - **Nada de letra.** Ni versos, ni primeras palabras, ni la melodía, ni tablaturas. El tipo no tiene campo para letra (`cifrado`, `letra`, `notas`, `tab`… son error) y los nombres de las secciones salen de una lista cerrada.
-- **Los acordes los transcribe el equipo de oído.** No se copian de LaCuerda, Cifra Club ni Ultimate Guitar. **No se descarga ni se analiza el audio de los videos comerciales** (los términos de YouTube lo prohíben): el tono y el tempo se deciden escuchando el video oficial y se verifican con la app (tocando con «Tocar conmigo» y el metrónomo junto al video).
+- **Los acordes los saca el equipo.** La skill `transcribir-cifrados-gc` analiza un audio que el usuario tiene legalmente (una compra, un CD, su propia grabación) con `node pruebas/transcribir-cifrado.mjs` y deja un borrador. Alguien lo revisa de oído contra el video oficial y anota la fecha en `revisado`: sin ella no se publica. No se copian de LaCuerda, Cifra Club ni Ultimate Guitar. **Nunca se descarga ni se analiza el audio de YouTube ni de otro servicio de streaming** (sus términos lo prohíben).
 - **El video es el oficial** del artista o de su sello, en YouTube o Vimeo, público e incrustable (`node pruebas/probar-videos.mjs`).
 - Antes de publicar el primero, lo revisa un abogado de derechos de autor. Mientras tanto, cada cifrado lleva `borrador: true`.
 
@@ -149,6 +149,7 @@ Reglas que no se rompen:
 | `tono`, `capo`, `compas`, `bpm`, `patron`, `ritmo` | Como en las canciones completas. El primer acorde es el del tono. El tono y el tempo se deciden de oído. |
 | `video` | El video oficial (`https://youtu.be/…`). Obligatorio. |
 | `transcrito` | Mes de la transcripción, `'2026-12'`. El aviso lo muestra. |
+| `revisado` | Fecha en que alguien lo escuchó contra el video oficial y lo corrigió, `'2026-12-20'`. Obligatorio para quitar `borrador`. |
 | `consejos` | De 2 a 5 frases sobre la guitarra («el cambio de D a Em del coro»), de hasta 160 caracteres. **Sin comillas**: no citan la canción. |
 | `secciones` | Lista en el orden en que suena la canción. Cada una: `{ nombre, inicio?, compases, veces? }` o `{ nombre, inicio?, igual }`. |
 | `borrador?` | `true`: solo se ve en `localhost` o con `localStorage.setItem('gc-borradores', '1')` (para revisarlo en la vista previa de una rama). |
@@ -159,7 +160,7 @@ Reglas que no se rompen:
 - `compases`: un acorde por compás, como en el comprobador `cancion`: `['G', '%', 'D', 'Em+C']`. `'%'` repite el compás anterior (así se lee cuánto dura cada acorde) y `'Em+C'` es medio compás cada uno. Acordes con forma en el buscador (los símbolos, no las claves `_c`).
 - `veces`: la sección es esa progresión repetida (2 a 8 veces, de hasta 8 compases). Se muestra en una línea con «(x2)» y «Tocar conmigo» la repite.
 - `igual: 'Verso 1'`: los mismos compases (y veces) de una sección anterior con ese nombre. Para el segundo verso o el coro que vuelve.
-- `inicio`: minuto del video oficial donde empieza la sección, `'1:05'`, en orden. Opcional. La guía pone un botón «▶ 1:05» que carga el video desde ahí, para tocar junto al video oficial. Se toma mirando el video, nunca analizando su audio.
+- `inicio`: minuto del video oficial donde empieza la sección, `'1:05'`, en orden. Opcional. La guía pone un botón «▶ 1:05» que carga el video desde ahí, para tocar junto al video oficial. Sale del minuto del análisis más el desfase entre el audio y el video (en qué segundo del video empieza a sonar la canción), y se confirma mirando el video, nunca analizando su audio.
 
 Ejemplo (el de `cifrados.js`, sin canción real):
 

@@ -143,7 +143,7 @@ titulo('7. Cifrados de canciones comerciales (sin letra)');
   }
   // Un cifrado mínimo que cumple, y variaciones que no
   const base = { slug: 'prueba', titulo: 'Prueba', artista: 'Artista', autores: 'Autora (1990)', genero: 'bolero', idioma: 'es', nivel: 1, tono: 'Am', capo: 0,
-    compas: 4, bpm: 70, patron: 'B_R_B_R_', video: 'https://youtu.be/HT38kN7eBAA', transcrito: '2026-12', consejos: ['Uno sobre la guitarra.', 'Otro sobre el cambio.'],
+    compas: 4, bpm: 70, patron: 'B_R_B_R_', video: 'https://youtu.be/HT38kN7eBAA', transcrito: '2026-12', revisado: '2026-12-20', consejos: ['Uno sobre la guitarra.', 'Otro sobre el cambio.'],
     secciones: [{ nombre: 'Intro', inicio: '0:00', compases: ['Am', '%'] }, { nombre: 'Verso 1', inicio: '0:08', compases: ['Am', 'Dm', 'E', 'Am'], veces: 2 }, { nombre: 'Coro', inicio: '0:40', compases: ['Dm', 'Am', 'E+Am', 'Am'] }, { nombre: 'Verso 2', igual: 'Verso 1' }] };
   const con = cambio => ({ ...base, ...cambio });
   ok(!problemasDeCifrado(base).length, `un cifrado bien hecho no tiene problemas: ${problemasDeCifrado(base).join('; ') || 'ninguno'}`);
@@ -156,6 +156,8 @@ titulo('7. Cifrados de canciones comerciales (sin letra)');
   falla({ consejos: ['Canta «una frase» suave.', 'Otro.'] }, /comillas/, 'los consejos no citan la canción');
   falla({ secciones: [{ nombre: 'Intro', compases: ['Am', 'Xm7'] }, ...base.secciones.slice(1)] }, /acorde sin forma/, 'un acorde que no existe no pasa');
   falla({ video: '' }, /video oficial/, 'sin video oficial no pasa');
+  falla({ revisado: undefined }, /sin revisión de oído/, 'no se publica sin la fecha de la revisión de oído');
+  ok(!problemasDeCifrado(con({ revisado: undefined, borrador: true })).length, 'en borrador puede faltar la revisión');
   falla({ secciones: [{ nombre: 'Intro', inicio: '0:30', compases: ['Am'] }, { nombre: 'Coro', inicio: '0:10', compases: ['Dm', 'Am', 'E', 'Am'] }, { nombre: 'Final', compases: ['Am', 'E', 'Am', '%'] }] }, /inicio no va después/, 'los minutos del video van en orden');
   falla({ nivel: 1, secciones: [{ nombre: 'Intro', compases: ['Am', 'F'] }, ...base.secciones.slice(1)] }, /nivel 1/, 'nivel 1 solo con los ocho abiertos');
   falla({ secciones: [{ nombre: 'Intro', compases: ['%', 'Am'] }, ...base.secciones.slice(1)] }, /primer compás/, '«%» no abre una sección');

@@ -206,7 +206,7 @@ function indice(ctx) {
           GENEROS_HAY.length > 1 ? h('div.can-filtro-grupo', { role: 'group', 'aria-label': 'Género' }, chipsGenero) : null),
         mios, cuenta, externos, lista,
         h('p.can-legal', 'Las canciones completas, con letra, son tradicionales o de dominio público, y las piezas del curso, de dominio público o escritas para el curso. ',
-          cifrados.length ? 'De las canciones con derechos solo mostramos el cifrado, transcrito de oído por el equipo, sin letra y con el enlace a su video oficial: la obra es de sus autores. ' : 'Aquí no se publican obras protegidas. ',
+          cifrados.length ? 'De las canciones con derechos solo mostramos el cifrado, hecho y revisado de oído por el equipo, sin letra y con el enlace a su video oficial: la obra es de sus autores. ' : 'Aquí no se publican obras protegidas. ',
           'Para otras canciones, búscalas en los cancioneros de la red o pega su cifrado, que se queda en tu navegador y no se publica.'))));
 }
 
