@@ -1255,10 +1255,10 @@ export const NIVEL = {
         criterio: 'Aprueba con 6 de 8 respuestas correctas.',
         minimo: 6,
         items: [
-          { suena: { intervalo: ['6-0', '1-0'] }, p: 'Suenan dos notas. ¿Cómo es la segunda?', op: ['Más aguda', 'Más grave', 'Igual'], ok: 0, por: 'Es la 1.ª cuerda, la más delgada: la más aguda de la guitarra.' },
+          { suena: { intervalo: ['5-0', '2-0'] }, p: 'Suenan dos notas. ¿Cómo es la segunda?', op: ['Más aguda', 'Más grave', 'Igual'], ok: 0, por: 'Primero suena La, la 5.ª cuerda al aire, y luego Si, la 2.ª, mucho más delgada: la segunda es más aguda.' },
           { suena: { intervalo: ['2-3', '2-0'] }, p: 'Empieza en Re (2.ª cuerda, traste 3). La segunda nota está en la misma cuerda: encuéntrala y tócala.', toca: { nota: '2-0' }, por: 'Baja de Re a Si: es la 2.ª cuerda al aire.' },
-          { suena: { intervalo: ['6-5', '5-0'] }, p: 'Suenan dos notas. ¿Cómo es la segunda?', op: ['Más aguda', 'Más grave', 'Igual'], ok: 2, por: 'El traste 5 de la 6.ª es La, la misma nota de la 5.ª al aire.' },
-          { suena: { notas: '3-0 3-2 2-0 2-1 2-3', bpm: 70 }, p: '¿Qué hace esta melodía?', op: ['Sube', 'Baja', 'Sube y baja'], ok: 0, por: 'Sol, La, Si, Do, Re: cada nota es más aguda que la anterior.' },
+          { suena: { intervalo: ['3-4', '2-0'] }, p: 'Suenan dos notas. ¿Cómo es la segunda?', op: ['Más aguda', 'Más grave', 'Igual'], ok: 2, por: 'El traste 4 de la 3.ª es Si, la misma nota de la 2.ª al aire: es la excepción de la afinación de oído.' },
+          { suena: { notas: '4-0 3-0 3-2 2-3 1-1', bpm: 70 }, p: '¿Qué hace esta melodía?', op: ['Sube', 'Baja', 'Sube y baja'], ok: 0, por: 'Re, Sol, La, Re, Fa: cada nota es más aguda que la anterior.' },
           { suena: { notas: '1-3 1-1 1-0 2-3 2-1', bpm: 70 }, p: '¿Qué hace esta melodía?', op: ['Sube', 'Baja', 'Sube y baja'], ok: 1, por: 'Sol, Fa, Mi, Re, Do: cada nota es más grave.' },
           { suena: { notas: '2-1 2-3 1-0 2-3 2-1', bpm: 70 }, p: '¿Qué hace esta melodía?', op: ['Sube', 'Baja', 'Sube y baja'], ok: 2, por: 'Do, Re, Mi y de vuelta: Re, Do. Sube y luego baja.' },
           { suena: { intervalo: ['3-0', '3-2'] }, p: 'Empieza en Sol (3.ª cuerda al aire). La segunda nota está en la misma cuerda: encuéntrala y tócala.', toca: { nota: '3-2' }, por: 'Sube de Sol a La: 3.ª cuerda, traste 2.' },
@@ -1384,10 +1384,10 @@ export const NIVEL = {
           { suena: { progresion: ['Em', 'Am'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en Mi menor. ¿A qué acorde cambia? Rasguéalo en tu guitarra.', toca: { acorde: 'Am', entre: ['Am', 'E', 'G', 'Em'] }, por: 'El bajo se mueve y el color sigue oscuro: La menor.' },
           { suena: { progresion: ['Em', 'E'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en Mi menor. ¿A qué acorde cambia?', op: ['La menor', 'Mi mayor', 'Sol'], ok: 1, por: 'El bajo se queda y el color se aclara: Mi mayor.' },
           { suena: { progresion: ['A', 'D'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en La. ¿A qué acorde cambia?', op: ['Re', 'Mi', 'La menor'], ok: 0, por: 'El bajo sube y el acorde suena tranquilo, más agudo: Re.' },
-          { suena: { progresion: ['A', 'E'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en La. ¿A qué acorde cambia? Rasguéalo en tu guitarra.', toca: { acorde: 'E', entre: ['D', 'E', 'Am', 'A'] }, por: 'El bajo baja a la 6.ª cuerda y el acorde pide volver a La: Mi.' },
-          { suena: { progresion: ['A', 'Am'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en La. ¿A qué acorde cambia?', op: ['Re', 'Mi', 'La menor'], ok: 2, por: 'El bajo no se mueve; el color se oscurece: La menor.' },
-          { suena: { progresion: ['G', 'D'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en Sol. ¿A qué acorde cambia?', op: ['Do', 'Re', 'Mi menor'], ok: 1, por: 'Queda en suspenso, pidiendo volver a Sol: Re.' },
-          { suena: { progresion: ['G', 'C'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en Sol. ¿A qué acorde cambia? Rasguéalo en tu guitarra.', toca: { acorde: 'C', entre: ['C', 'D', 'Em', 'G'] }, por: 'Suena tranquilo y mayor: Do.' }
+          { suena: { progresion: ['Dm', 'A'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en Re menor. ¿A qué acorde cambia? Rasguéalo en tu guitarra.', toca: { acorde: 'A', entre: ['Am', 'A', 'E', 'Dm'] }, por: 'El bajo baja de Re a La, el color se aclara y queda en suspenso, pidiendo volver a Re menor: La.' },
+          { suena: { progresion: ['A', 'Em'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en La. ¿A qué acorde cambia?', op: ['Mi mayor', 'La menor', 'Mi menor'], ok: 2, por: 'El bajo baja de La a Mi y el color se oscurece: Mi menor. Con La menor, el bajo se habría quedado en La.' },
+          { suena: { progresion: ['G', 'E'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en Sol. ¿A qué acorde cambia?', op: ['Mi menor', 'Mi mayor', 'Do'], ok: 1, por: 'El bajo baja un poco, de Sol a Mi, y el color sigue claro: Mi mayor. Con Mi menor se oscurecería.' },
+          { suena: { progresion: ['E', 'C'], bpm: 60, patron: 'D_D_D_D_' }, p: 'Empieza en Mi. ¿A qué acorde cambia? Rasguéalo en tu guitarra.', toca: { acorde: 'C', entre: ['G', 'C', 'Am', 'E'] }, por: 'El bajo sube de Mi a Do y el color sigue claro: Do.' }
         ]
       },
       errores: [
