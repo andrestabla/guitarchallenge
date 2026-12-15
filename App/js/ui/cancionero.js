@@ -13,7 +13,7 @@ import { tocar, golpeConForma as golpeForma } from './reproductor.js';
 import { partitura, rejilla, medidas } from '../motor/interprete.js';
 import { asegurarEstilos, rutaAcorde, bonito } from './buscador.js';
 import { CANCIONES, IDIOMAS, TEMAS, cancionCompleta } from '../contenido/canciones.js';
-import { paginaGuia, vistaPegar, misCifrados, miCifrado, patronDibujo, LEYENDA } from './cancion-guia.js';
+import { paginaGuia, vistaPegar, misCifrados, miCifrado, patronDibujo, LEYENDA, enlacePegado, pegarDesdeEnlace, avisoEnlace } from './cancion-guia.js';
 import { leerCifrado } from '../dsp/cifrado.js';
 
 const sinTildes = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -81,6 +81,9 @@ function indice(ctx) {
   const todas = [...fichasGuia(), ...canciones()];
   const estado = { q: '', nivel: 0, tipo: '', idioma: '', tema: '' };
   const lista = h('ul.can-lista'), cuenta = h('p.can-cuenta', { 'aria-live': 'polite' }), externos = h('div.can-externos');
+  // Un enlace pegado en el buscador no es una búsqueda: se explica qué hacer con él, debajo de la caja
+  const enlaceAviso = h('div.can-enlace-caja', { 'aria-live': 'polite' });
+  const llevarEnlace = () => pegarDesdeEnlace(enlacePegado(estado.q));
   const pajares = new Map(todas.map(c => [c.slug, pajar(c)]));
   const campo = h('input.campo.bus-campo', { type: 'search', id: 'can-buscar', placeholder: 'Canción, artista, acorde (Am) o ritmo (bolero)', autocomplete: 'off', enterkeyhint: 'search',
     oninput: e => { estado.q = e.target.value; pintar(); } });
@@ -116,6 +119,13 @@ function indice(ctx) {
     chipsTipo.forEach((b, k) => b.setAttribute('aria-pressed', String(TIPOS[k][0] === estado.tipo)));
     chipsIdioma.forEach((b, k) => b.setAttribute('aria-pressed', String(LENGUAS[k][0] === estado.idioma)));
     chipsTema.forEach((b, k) => b.setAttribute('aria-pressed', String(TEMAS_HAY[k][0] === estado.tema)));
+    const enlace = enlacePegado(estado.q);
+    vaciar(enlaceAviso);
+    if (enlace) {
+      enlaceAviso.append(avisoEnlace(enlace, { conPegar: true, alPegar: llevarEnlace }));
+      vaciar(lista); cuenta.textContent = ''; pintarMios(); pintarExternos('');
+      return;
+    }
     // Una palabra que es un acorde escrito con mayúscula (Am, G7, F#m) busca ese acorde; las demás buscan texto
     const palabras = estado.q.trim().split(/\s+/).filter(Boolean).map(p => {
       const a = /^[A-G]/.test(p) ? leerAcorde(p) : null;
@@ -164,8 +174,9 @@ function indice(ctx) {
         h('form.bus-form', { role: 'search', onsubmit: e => e.preventDefault() },
           h('label.bus-oculto', { for: 'can-buscar' }, 'Busca en el cancionero'),
           h('div.bus-caja', campo)),
-        h('div.fila.cif-cab-acciones', h('a.btn.primario', { href: '#/cancionero/pegar' }, 'Pega tu cifrado'),
-          h('p.bus-al-cancionero', '¿Tienes una canción de LaCuerda o Cifra Club? Pégala y tócala aquí con todas las herramientas. ¿Buscas un acorde suelto? ', h('a', { href: '#/acordes' }, 'Abre el buscador de acordes'), '.')))),
+        enlaceAviso,
+        h('div.fila.cif-cab-acciones', h('a.btn.primario', { href: '#/cancionero/pegar', onclick: llevarEnlace }, 'Pega tu cifrado'),
+          h('p.bus-al-cancionero', '¿Tienes una canción de LaCuerda o Cifra Club? Copia su texto con los acordes, pégalo aquí y tócala con todas las herramientas. ¿Buscas un acorde suelto? ', h('a', { href: '#/acordes' }, 'Abre el buscador de acordes'), '.')))),
     h('section.bus-banda.can-indice',
       h('div.ancho',
         h('div.can-filtros',

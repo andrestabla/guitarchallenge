@@ -378,6 +378,12 @@
 .cif-form-fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
 .cif-pegado.campo { min-height: 360px; font-family: var(--mono); font-size: 14px; line-height: 1.45; white-space: pre; overflow-wrap: normal; overflow-x: auto; resize: vertical; }
 .cif-aviso-form { min-height: 1.4em; font-weight: 700; color: var(--acento); }
+/* Un enlace pegado en lugar de la canción */
+.can-enlace { margin-top: 14px; padding: 16px 18px; border-radius: 6px; border: 2px solid var(--tinta); background: var(--superficie); color: var(--tinta); display: grid; gap: 12px; max-width: 900px; }
+.can-enlace p { margin: 0; font-size: 16px; line-height: 1.45; }
+.can-enlace .fila { gap: 10px; flex-wrap: wrap; }
+.cif-guia-enlace:empty { display: none; }
+.cif-guia-enlace .can-enlace { margin-top: 0; }
 .cif-privado { max-width: 70ch; }
 
 @media (max-width: 760px) {
