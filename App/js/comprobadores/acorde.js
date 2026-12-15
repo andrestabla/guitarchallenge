@@ -6,7 +6,7 @@ import { notasDeAcorde, nombreNota } from '../dsp/notas.js';
 import { notaNueva } from '../dsp/nota-nueva.js';
 import { N_FFT } from '../motor/nucleo.js';
 import { revisarRasgueo } from '../dsp/rasgueo.js';
-import { oirRasgueo } from './comun.js';
+import { oirRasgueo, esPreparacion, sonidoNuevo, TRAS_ATAQUE, ROCE } from './comun.js';
 
 export class ComprobadorAcorde {
   // cfg: { acordes: ['Em','Am'], racha: 4, pausa: 2.5 (s), rasgueo?: true, modo: 'validar' | 'practica', energiaMin, purezaMin }
@@ -32,10 +32,13 @@ export class ComprobadorAcorde {
     if (this.e.terminado || a.cuadro < this.e.pausaHasta) return;
     this.vistos.push(a.cuadro); if (this.vistos.length > 40) this.vistos.shift();
     if (this.cfg.rasgueo) {
-      // un rasgueo por acorde: los golpes que siguen de cerca (la vuelta de la mano, el rebote) no cuentan
-      if (a.cuadro - (this.ultimoGolpe ?? -1e12) < 0.6 * this.m.sr) return;
-      this.ultimoGolpe = a.cuadro;
-      return this.m.en(a.cuadro + 0.45 * this.m.sr, () => this.analizarRasgueo(a));
+      // un rasgueo por acorde: los golpes que siguen de cerca (la vuelta de la mano, el rebote) no cuentan.
+      // Un roce (la mano que se acomoda) tampoco, ni le quita el turno al rasgueo que viene enseguida.
+      return this.m.en(a.cuadro + TRAS_ATAQUE * this.m.sr, () => {
+        if (a.cuadro - (this.ultimoGolpe ?? -1e12) < 0.6 * this.m.sr || sonidoNuevo(this.m, a.cuadro) < ROCE) return;
+        this.ultimoGolpe = a.cuadro;
+        this.m.en(a.cuadro + 0.45 * this.m.sr, () => this.analizarRasgueo(a));
+      });
     }
     this.m.en(a.cuadro + 0.37 * this.m.sr, () => this.analizar(a));
   }
@@ -47,13 +50,14 @@ export class ComprobadorAcorde {
     const iniPost = a.cuadro + 0.04 * sr;
     let finPost = iniPost + 0.30 * sr;
     const sig = this.vistos.find(q => q > a.cuadro);
+    if (esPreparacion(this.m, a.cuadro, sig)) return;        // el dedo o la púa se apoyó antes de pulsar: no es un intento
     if (sig && sig - 0.01 * sr < finPost) finPost = sig - 0.01 * sr;
     if (finPost - iniPost < 0.12 * sr) { e.ultimo = { estado: 'rapido' }; return this.alCambiar(e); }
     const antes = this.m.espectro(a.cuadro - 0.02 * sr, 0.30 * sr);
     const despues = this.m.espectro(finPost, finPost - iniPost);
     const r = notaNueva(antes, despues, sr, N_FFT);
     let estado;
-    if (r.midi == null || r.energia < (c.energiaMin ?? 0.004) || r.pureza < (c.purezaMin ?? 0.45)) estado = 'apagada';
+    if (r.midi == null || r.energia < (c.energiaMin ?? 0.004) / this.m.ataques.escala || r.pureza < (c.purezaMin ?? 0.45)) estado = 'apagada';
     else if (r.midi === esperada.midi) estado = 'ok';
     else estado = 'otra';
     e.ultimo = { estado, cuerda: esperada.cuerda, sono: r.midi, nombre: r.midi != null ? nombreNota(r.midi) : null, medida: r };
@@ -67,7 +71,7 @@ export class ComprobadorAcorde {
     if (e.terminado || a.cuadro < e.pausaHasta) return;
     const r = oirRasgueo(this.m, a.cuadro, this.vistos.find(q => q > a.cuadro + 0.15 * sr));
     if (r.rapido) { e.ultimo = { estado: 'rapido-rasgueo' }; return this.alCambiar(e); }
-    if (r.energia < (this.cfg.energiaMin ?? 0.004)) return;
+    if (r.energia < (this.cfg.energiaMin ?? 0.004) / this.m.ataques.escala) return;
     const rv = revisarRasgueo(r.notas, e.acorde);
     e.cuerdas = rv.cuerdas.map(c => ({ ...c, sono: c.sono ?? null }));
     this.limpio = rv.limpio;

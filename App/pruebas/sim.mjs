@@ -61,3 +61,40 @@ export function rasgueo(t, acorde, o = {}) {
 export function alimentar(motor, y, inicio = 0, trozo = 1024) {
   for (let i = 0; i < y.length; i += trozo) motor.empujar(y.subarray(i, Math.min(y.length, i + trozo)), inicio + i);
 }
+
+// ── Lo que además suena cuando toca una persona ──
+// El dedo o la púa se apoya en la cuerda entre 90 y 190 ms antes de pulsarla: calla la cuerda y hace un ruido corto.
+// grupos: [{ t, ev }] golpes ordenados. Devuelve los eventos con las cuerdas calladas y sumar(y, sr), que pone los ruidos.
+export function conApoyos(eventos, grupos, rand, gan) {
+  const ev = [...eventos], ruidos = [];
+  grupos.forEach((g, i) => {
+    if (i && g.t - grupos[i - 1].t < 0.26) return;                       // muy seguido: la mano no alcanza a prepararse
+    const t = g.t - (0.09 + 0.1 * rand());
+    ruidos.push({ t, gan: gan * (0.5 + rand()) });
+    g.ev.filter(e => e.cuerda != null).slice(0, 1 + Math.floor(rand() * 2)).forEach(e => ev.push({ t, cuerda: e.cuerda, midi: 40, gan: 1e-7 }));
+  });
+  return { eventos: ev, sumar(y, sr) {
+    for (const q of ruidos) {
+      const n = Math.round((0.01 + 0.015 * rand()) * sr), i0 = Math.round(q.t * sr); let lp = 0;
+      for (let i = 0; i < n; i++) { lp += 0.35 * (rand() * 2 - 1 - lp); y[i0 + i] += q.gan * lp * Math.sin(Math.PI * i / n); }
+    }
+  } };
+}
+// Una voz que cuenta «1 y 2 y 3 y 4 y» con cada casilla del patrón: vocales con sus formantes y las consonantes que explotan
+const FORMANTES = { u: [350, 800, 2300], o: [500, 900, 2400], i: [300, 2200, 2900], e: [480, 1900, 2600], a: [750, 1250, 2500] };
+const CUENTA_VOZ = [['u', 'o'], ['i'], ['o'], ['i'], ['e'], ['i'], ['a', 'o'], ['i']];
+export function conVoz(y, sr, t0, dur, casilla, gan, rand, f0 = 125) {
+  for (let k = 0; k * casilla < dur; k++) {
+    const vs = CUENTA_VOZ[k % 8], t = t0 + k * casilla + (rand() - 0.5) * 0.08, largo = Math.min(0.25, casilla * 0.8) / vs.length;
+    if (k % 2 === 0) { const i0 = Math.round((t - 0.03) * sr), n = Math.round(0.012 * sr); for (let i = 0; i < n; i++) y[i0 + i] += gan * 0.25 * (rand() * 2 - 1) * (1 - i / n); }
+    vs.forEach((v, j) => {
+      const n = Math.round(largo * sr), i0 = Math.round((t + j * largo) * sr), F = FORMANTES[v]; let fase = 0;
+      const pesos = Array.from({ length: Math.floor(4500 / f0) }, (_, h) => F.reduce((s, q, x) => s + (x < 2 ? 1 : 0.35) / (1 + (((h + 1) * f0 - q) / 90) ** 2), 0) / Math.sqrt(h + 1));
+      for (let i = 0; i < n && i0 + i < y.length; i++) {
+        fase += 2 * Math.PI * f0 * (1 + 0.06 * Math.sin(3 * i / n)) / sr;
+        let s = 0; for (let h = 0; h < pesos.length; h++) if (pesos[h] > 0.01) s += pesos[h] * Math.sin((h + 1) * fase);
+        y[i0 + i] += gan * 0.5 * s * Math.min(1, i / (0.03 * sr)) * Math.min(1, (n - i) / (0.06 * sr));
+      }
+    });
+  }
+}

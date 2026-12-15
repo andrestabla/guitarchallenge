@@ -121,6 +121,13 @@ svg.mapa .tope { fill: #f2b33d; }
 .lec-titulo h1 { font-size: clamp(28px, 4vw, 46px); }
 .objetivo { font-size: 17px; color: var(--tinta-2); margin-top: 8px; max-width: 60ch; }
 .lec-datos .puas .pua { width: 15px; height: 15px; }
+.guardado { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: var(--tinta-2); }
+.guardado[hidden] { display: none; }
+.guardado::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--tinta-3); }
+.guardado[data-s="guardado"]::before { background: var(--ok); }
+.guardado[data-s="pendiente"], .guardado[data-s="retenido"], .guardado[data-s="local"] { color: var(--aviso); }
+.guardado[data-s="pendiente"]::before, .guardado[data-s="retenido"]::before, .guardado[data-s="local"]::before { background: var(--aviso); }
+.insignia-ganada .guardado { color: inherit; }
 .momentos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 8px; }
 .momentos a { display: flex; align-items: center; gap: 10px; padding: 14px 4px 14px 0; border-bottom: 3px solid transparent; text-decoration: none; color: var(--tinta-3); font-weight: 700; font-size: 15px; min-width: 0; }
 .momentos a i { font-style: normal; display: grid; place-items: center; flex: none; --icono-nota: currentColor; }

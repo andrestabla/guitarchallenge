@@ -4,6 +4,7 @@
 import { Motor } from './nucleo.js';
 import { cuerdaPulsada, cuerdaApagada } from '../dsp/sintesis.js';
 import { midiAFrec, notasDeAcorde } from '../dsp/notas.js';
+import { medirRetraso, FREC_CLIC } from '../dsp/retraso.js';
 
 const esperar = ms => new Promise(r => setTimeout(r, ms));
 const MAX_TOMA = 600;   // segundos: tope de una toma de calibración (unos 115 MB en memoria a 48 kHz)
@@ -43,7 +44,7 @@ export class Sonido {
   soltar() {
     this.conectarMic(false); this.conectarSim(false);
     if (this.flujo) this.flujo.getTracks().forEach(t => t.stop());
-    this.mic = null; this.flujo = null; this.fuente = null;
+    this.mic = null; this.flujo = null; this.fuente = null; this.medida = null;
   }
   async usarMicrofono() {
     await this.preparar(); this.soltar();
@@ -51,6 +52,12 @@ export class Sonido {
     this.mic = this.ctx.createMediaStreamSource(this.flujo);
     this.fuente = 'mic';
     if (!this.enDemo) this.conectarMic(true);
+  }
+  // El sistema puede cortar el micrófono (una llamada, otra aplicación, desconectar los audífonos) sin avisar a la página:
+  // se comprueba al arrancar cada reto y se vuelve a abrir, para no validar silencio
+  async revivirMicrofono() {
+    const pista = this.flujo?.getAudioTracks()[0];
+    if (this.fuente === 'mic' && pista?.readyState === 'ended') await this.usarMicrofono();
   }
   async usarSimulada() {
     await this.preparar(); this.soltar();
@@ -70,8 +77,19 @@ export class Sonido {
     const c = this.ctx, ent = this.flujo?.getAudioTracks()[0]?.getSettings?.().latency || 0;
     return (c.outputLatency || 0) + (c.baseLatency || 0) + ent;
   }
-  // Segundos entre que suena el clic y que el motor recibe un golpe dado justo encima
-  get latencia() { return this.enDemo || this.fuente !== 'mic' ? 0 : this.ajuste != null ? this.ajuste / 1000 : this.latenciaEstimada; }
+  // Segundos entre que suena el clic y que el motor recibe un golpe dado justo encima. Manda la fijada a mano en el Lab;
+  // si no, la medida con el clic de la última cuenta atrás (medida), y si el clic no se oyó, la que estima el navegador.
+  get latencia() { return this.enDemo || this.fuente !== 'mic' ? 0 : this.ajuste != null ? this.ajuste / 1000 : this.medida ?? this.latenciaEstimada; }
+  // Mide la latencia con los clics ya sonados de una cuenta atrás (cuadros en que se programaron). Devuelve la que hay que usar.
+  // Solo lee los últimos segundos que el motor ya tiene en memoria: no graba nada.
+  latenciaConClics(cuadros) {
+    if (this.enDemo || this.fuente !== 'mic') return 0;
+    const m = this.motor, largo = Math.min(m.tam, Math.round(5.4 * m.sr)), ini = m.fin - largo;
+    const r = medirRetraso(m.ventana(m.fin, largo), m.sr, cuadros.map(c => c - ini));
+    if (r != null) this.medida = r;
+    this.marcar({ tipo: 'latencia', medida: r, estimada: this.latenciaEstimada, ajuste: this.ajuste, latencia: this.latencia });
+    return this.latencia;
+  }
   fijarAjuste(ms) { this.ajuste = ms; if (ms == null) localStorage.removeItem('gc-latencia'); else localStorage.setItem('gc-latencia', String(Math.round(ms))); }
 
   // ── Tomas de calibración (solo desde el Lab y a pedido) ──
@@ -115,9 +133,11 @@ export class Sonido {
       setTimeout(() => {
         quitar();
         const r = m.ataques.finMedida();
-        const rms = Math.sqrt(niveles.reduce((s, v) => s + v * v, 0) / Math.max(1, niveles.length));
-        m.ruido = rms; m.rmsMin = Math.max(0.0015, 3 * rms);
-        if (r) m.ataques.piso = Math.max(2e-7, 10 * r.media, 3 * r.max);
+        // Con la mediana, un golpe o una palabra mientras se mide no deja el motor sordo. El mínimo es bajo
+        // porque hay micrófonos que entregan la guitarra muy suave en un cuarto igual de silencioso.
+        const rms = niveles.sort((a, b) => a - b)[niveles.length >> 1] ?? 0;
+        m.ruido = rms; m.rmsMin = Math.max(0.0005, 3 * rms);
+        if (r) m.ataques.piso = Math.max(2e-8, 10 * r.mediana, 3 * r.alto);
         resolver({ rms, piso: m.ataques.piso, cuadros: niveles.length });
       }, seg * 1000);
     });
@@ -196,7 +216,7 @@ export class Sonido {
   // Clic agudo (7500 Hz): el detector de golpes no lo oye aunque salga por el parlante
   clic(en, acento) {
     const c = this.ctx, o = c.createOscillator(), g = c.createGain();
-    o.frequency.value = 7500;
+    o.frequency.value = FREC_CLIC;
     g.gain.setValueAtTime(0, en); g.gain.linearRampToValueAtTime(acento ? 0.5 : 0.28, en + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, en + 0.03);
     o.connect(g); g.connect(this.busRef); o.start(en); o.stop(en + 0.04);
     this.vivas.add(o); o.onended = () => this.vivas.delete(o);

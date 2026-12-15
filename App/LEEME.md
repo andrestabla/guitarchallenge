@@ -32,6 +32,8 @@ Los estudiantes solo suenan con el micrófono. Para QA hay un **modo de prueba**
 ```bash
 node pruebas/probar.mjs              # motor y comprobadores con guitarra sintetizada (48 y 44,1 kHz)
 node pruebas/probar.mjs --rapido     # solo 48 kHz
+node pruebas/banco.mjs               # confiabilidad: todos los retos tocados bien y mal en condiciones reales (varios minutos)
+node pruebas/probar-progreso.mjs     # guardado del avance en el navegador: sin conexión, servidor caído, dos pestañas, salir
 node pruebas/validar-contenido.mjs 1 # contenido del nivel 1 (también 2, 3 y 4)
 node pruebas/probar-voicings.mjs     # formas de acordes del buscador
 node pruebas/probar-cifrado.mjs      # lector de cifrados y canciones completas del cancionero
@@ -43,12 +45,18 @@ node pruebas/medir-tomas.mjs <carpeta> # tomas de guitarra real grabadas en el L
 
 - El motor pasa el banco de pruebas con guitarra sintetizada.
 - Los retos se recorrieron en el navegador con el modo de prueba de QA (la aplicación toca por ti).
-- Todavía no se ha probado con una guitarra real ni con el micrófono. Los umbrales de `js/comprobadores/` son valores de partida que habrá que calibrar con tomas del Lab (`pruebas/medir-tomas.mjs`).
+- Con guitarra real hay una sola prueba: el reto de la 1.05 oyó 26 de 32 golpes a tiempo y 33 de más. Los de más eran los roces del dedo al apoyarse antes de pulsar, y ya no cuentan; falta repetirla con esa guitarra. Los umbrales de `js/comprobadores/` son valores de partida que habrá que calibrar con tomas del Lab (`pruebas/medir-tomas.mjs`).
 - El banco sintético incluye condiciones duras: cuarto con eco, ruido y micrófono de celular sin graves (`sala`, `ruido` y `pasaAltos` en `pruebas/sim.mjs`).
+- **Roces y voz**: apoyar el dedo o la púa antes de pulsar, y contar en voz alta, no cuentan como golpes de más. Un golpe de más tiene que dejar sonido nuevo en la cuerda 30 a 60 ms después (`sonidoNuevo` y `ROCE` en `js/comprobadores/comun.js`). `pruebas/banco.mjs` toca así todos los retos que se validan tocando, y además desfasado y sin parar, para ver que eso siga sin aprobar.
+- **Micrófonos que captan poco**: el detector de golpes se ajusta al nivel de entrada (hasta 16 veces). Con guitarra sintetizada oye todos los golpes con el sonido al 2,5 % del nivel normal.
+- **Retraso del equipo**: se mide en cada reto con los clics de la cuenta atrás que vuelven por el micrófono (`js/dsp/retraso.js`). Con audífonos no se oyen y se usa la estimación del navegador, que con Bluetooth puede quedarse corta. Falta medirlo en celulares reales.
+- **Guardado del avance**: nada sale de la lista de pendientes hasta que el servidor confirma que lo guardó, y la lección dice siempre en qué va («Guardado en tu cuenta», «Sin conexión: guardado en este equipo»…). Comprobado con `probar-progreso.mjs`, con `probar-cuentas.mjs` y en el navegador contra una base de prueba.
 - Acorde rasgueado (`js/dsp/rasgueo.js`): con guitarra sintetizada no rechaza rasgueos limpios y encuentra la cuerda apagada, el traste equivocado y la cuerda con X que suena. Con un micrófono de celular que casi no capta graves, a veces no nota la 6.ª o la 5.ª apagada. Una cuerda cuya nota es la octava de otra más grave del acorde no se puede comprobar sola.
 - Límites conocidos:
   - Los patrones de rasgueo no tienen swing.
   - No se validan acentos ni volumen.
+  - Tampoco el bajo de un acorde: C y C/G tienen las mismas notas y valen el uno por el otro.
+  - En un arpegio muy rápido (la 3.20, con 3,5 notas por segundo), un dedo que golpea la cuerda casi tan fuerte como la nota, en un cuarto con mucho eco, puede dejar el reto en 83 % (pide 85 %).
   - El comprobador de canción no tiene en cuenta la cejilla.
   - No se detecta el trasteo (la cuerda que zumba contra un traste): hace falta grabarlo con guitarra real para modelarlo.
   - En canción y pulso cada golpe del patrón cuenta igual, también las subidas: tocar solo las bajadas no aprueba. Con guitarra sintetizada, las subidas se oyen todas (también con micrófono de celular, eco y ruido), pero una subida muy suave (cada cuerda 9 dB por debajo de la bajada) a veces no se oye, y con un compás de subidas así la 2.01, la 2.03 y la 2.05 quedan en 79 %. En el bambuco (6/8, B_DXDU) el detector oye pocas subidas después de una bajada fuerte; como son 1 de 5 golpes, el reto se aprueba sin ellas. Falta medir las subidas con tomas reales del Lab.

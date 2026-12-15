@@ -1,5 +1,6 @@
 // Comprobador Ubicar: toca en tu guitarra la parte por la que se pregunta (una cuerda, un traste, un marcador, una clavija).
 // No exige guitarra afinada: la cuerda se reconoce por su registro y el traste se mide contra la cuerda al aire.
+import { sonidoNuevo, TRAS_ATAQUE, ROCE } from './comun.js';
 import { AIRE, ORDINAL, midiAFrec, frecAMidi, centsEntre, leerNotas } from '../dsp/notas.js';
 
 const CLARIDAD = 0.82, ESTABLE = 0.35, CUERDA_MAX = 230, TRASTE_MARGEN = 0.5, GIRO = 40;
@@ -29,11 +30,16 @@ export class ComprobadorUbicar {
   iniciar() {
     this.m.emitir('reto', { comprobador: 'ubicar', item: this.item, cuadro0: this.m.fin });
     this.atacado = false; this.reiniciar();
-    this.quitar = [this.m.on('altura', p => this.alAltura(p)), this.m.on('ataque', () => { this.atacado = true; this.reiniciar(); })];
+    this.quitar = [this.m.on('altura', p => this.alAltura(p)), this.m.on('ataque', a => this.alAtaque(a))];
     this.alCambiar(this.e);
   }
   detener() { this.quitar?.forEach(q => q()); this.quitar = null; }
   reiniciar() { this.hist = []; this.firme = 0; this.dicho = false; }
+  // Solo abre un intento un ataque que deja sonido nuevo: un roce haría juzgar la cuerda que todavía suena de antes
+  alAtaque(a) {
+    this.reiniciar(); const paso = this.e.paso;
+    this.m.en(a.cuadro + TRAS_ATAQUE * this.m.sr, () => { if (!this.e.terminado && this.e.paso === paso && sonidoNuevo(this.m, a.cuadro) >= ROCE) this.atacado = true; });
+  }
 
   alAltura(p) {
     const e = this.e, sr = this.m.sr;

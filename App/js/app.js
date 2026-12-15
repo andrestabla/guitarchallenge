@@ -267,6 +267,7 @@ A.alCambiar(e => {
   if (!e.cargado) return;
   const ahora = !!e.acceso?.activo, primera = teniaAcceso === undefined, cambio = !primera && ahora !== teniaAcceso;
   teniaAcceso = ahora;
+  if (cambio && ahora) P.reofrecer();
   const hs = location.hash, lec = /^#\/l\/([\d.]+)/.exec(hs);
   if ((/^#\/(ruta|nivel)/.test(hs) && (primera || cambio)) || (cambio && lec && !A.esLibre(lec[1]))) ir();
 });

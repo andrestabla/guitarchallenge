@@ -12,11 +12,16 @@ import { ComprobadorCreacion } from '../js/comprobadores/creacion.js';
 import { ComprobadorEco } from '../js/comprobadores/eco.js';
 import { golpe } from '../js/motor/interprete.js';
 import { partitura } from '../js/motor/interprete.js';
-import { tocar, rasgueo, alimentar } from './sim.mjs';
+import { ComprobadorUbicar } from '../js/comprobadores/ubicar.js';
+import { medirRetraso } from '../js/dsp/retraso.js';
+import { tocar, rasgueo, alimentar, conApoyos } from './sim.mjs';
+import { BIEN, probarReto } from './banco.mjs';
 import { consejoLejos } from '../js/ui/afinador.js';
 import { escribirWav, leerWav } from '../js/dsp/wav.js';
 import { repetirToma } from './tomas.mjs';
+import { NIVEL as NIVEL_1 } from '../js/contenido/nivel-1.js';
 import { NIVEL as NIVEL_2 } from '../js/contenido/nivel-2.js';
+import { NIVEL as NIVEL_4 } from '../js/contenido/nivel-4.js';
 
 let fallas = 0, total = 0;
 const ok = (cond, texto) => { total++; if (!cond) fallas++; console.log((cond ? '  ✓ ' : '  ✗ ') + texto); };
@@ -400,6 +405,56 @@ for (const sr of process.argv.includes('--rapido') ? [48000] : [48000, 44100]) {
     ok(ch.e.terminado && ch.e.resultado?.aprobado, `afinar las seis cuerdas → aprueba (peor ${ch.e.resultado?.peor?.toFixed(1)} cents)`);
     const e = correrReto(ComprobadorCancion, { comprobador: 'cancion', bpm: 70, compas: 4, patron: 'D_D_D_D_', compases: ['G', 'C', 'G', 'D', 'G', 'C', 'D', 'G'], tolerancia: 0.1, umbralRitmo: 0.8, umbralAcordes: 0.75 }, { ...duro, desvio: rand => (rand() - 0.5) * 0.06 });
     ok(e.resultado?.aprobado, `canción con G, C y D → aprueba: ritmo ${Math.round(e.resultado.ritmo * 100)} %, acordes ${e.resultado.acordesOk}/${e.resultado.totalAcordes}`);
+  }
+
+  titulo('16. Lo que pasa con una mano de verdad: apoyar el dedo, contar en voz alta, micrófonos que captan poco');
+  {
+    // La 1.05 rechazaba a quien tocaba bien: cada roce del dedo al apoyarse contaba como un golpe de más
+    const reto = NIVEL_1.lecciones.find(l => l.id === '1.05').reto;
+    for (const [nombre, o] of Object.entries(BIEN)) {
+      const r = probarReto(reto, o, sr);
+      ok(r.aprobado && r.extras <= 2, `1.05, ${nombre} → aprueba (${r.aciertos ?? Math.round(r.ritmo * r.total)} a tiempo, ${r.extras} de más)`);
+    }
+    const r = probarReto(reto, { relleno: true }, sr);
+    ok(!r.aprobado && r.extras > 8, `1.05, rasguear sin parar → sigue sin aprobar (${r.extras} golpes de más)`);
+    ok(!probarReto(reto, { tarde: 0.5 }, sr).aprobado, '1.05, todo a destiempo → sigue sin aprobar');
+    // C y C/G tienen las mismas notas: antes el segundo siempre se contaba mal
+    const bajo = probarReto({ comprobador: 'cancion', bpm: 76, compas: 4, patron: 'B_R_B_RU', compases: ['C', 'C/G', 'G', 'G/B'], tolerancia: 0.1 }, {}, sr);
+    const maj = NIVEL_4.lecciones.find(l => l.id === '4.27').reto, celular = probarReto(maj, { pasaAltos: 150 }, sr);
+    ok(celular.acordesOk >= celular.totalAcordes - 1, `4.27 con micrófono de celular: Do no se confunde con Cmaj7 (${celular.acordesOk} de ${celular.totalAcordes})`);
+    ok(bajo.acordesOk === 4, `acordes con otro bajo (C/G, G/B) → cuentan (${bajo.acordesOk} de 4)`);
+
+    const roce = (t, cuerda, midi) => conApoyos([], [{ t: t + 0.18, ev: [{ t: t + 0.18, cuerda, midi, gan: 0.25 }] }], azar(3), 0.25);
+    const suena = [{ t: 0.2, cuerda: 2, midi: 50, gan: 0.25 }];            // una cuerda que todavía suena de antes
+    const con = (ev, ruidos, dur) => { const y = tocar(ev, sr, dur); ruidos.forEach(x => x.sumar(y, sr)); return y; };
+    {
+      const m = new Motor(sr), resp = [], ch = new ComprobadorEco(m, { nota: '5-2' }, { alIntento: x => resp.push(x) });
+      m.en(0.7 * sr, () => ch.iniciar());
+      alimentar(m, con(suena, [roce(0.8, 1, 47)], 2.5));
+      ok(resp.length === 0, 'responder tocando: apoyar el dedo no cuenta como respuesta');
+    }
+    {
+      const m = new Motor(sr), resp = [], ch = new ComprobadorUbicar(m, { meta: '1-0' }, { alIntento: x => resp.push(x) });
+      m.en(0.7 * sr, () => ch.iniciar());
+      alimentar(m, con(suena, [roce(0.8, 5, 64)], 2.5));
+      ok(resp.length === 0, 'ubicar: apoyar el dedo no cuenta como respuesta');
+    }
+  }
+
+  titulo('17. Retraso del equipo, medido con los clics de la cuenta');
+  {
+    const medir = (lat, gan, n = 4, extra = [], sala) => {
+      const clics = Array.from({ length: n }, (_, k) => 0.5 + k), fin = 0.5 + n - 0.25;
+      const y = tocar([...clics.map((t, k) => ({ t: t + lat, clic: true, gan: (k ? 0.28 : 0.5) * gan })), ...extra], sr, fin + 0.01, { ruido: 0.002, sala });
+      return medirRetraso(y.subarray(0, Math.round(fin * sr)), sr, clics.map(t => t * sr));
+    };
+    const ms = x => (x == null ? 'sin medida' : `${Math.round(x * 1000)} ms`);
+    const guitarra = [...rasgueo(1.3, 'Em'), ...rasgueo(2.1, 'G')];
+    for (const lat of [0.03, 0.18]) {
+      let x = medir(lat, 0.2); ok(Math.abs(x - lat) < 0.01, `retraso de ${lat * 1000} ms → mide ${ms(x)}`);
+      x = medir(lat, 0.2, 4, guitarra, 0.3); ok(Math.abs(x - lat) < 0.01, `igual con eco y la guitarra sonando encima → mide ${ms(x)}`);
+    }
+    ok(medir(0.1, 0) === null && medir(0.1, 0, 4, guitarra) === null, 'con audífonos (el clic no se oye) no inventa una medida, ni con la guitarra sonando');
   }
 }
 titulo('10. Afinador: qué hacer cuando la cuerda suena lejos de su nota');

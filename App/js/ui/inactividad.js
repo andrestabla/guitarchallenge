@@ -5,7 +5,10 @@
 // rechaza por su lado las sesiones sin peticiones en 65 minutos (api/_lib/sesion.js): así también se cierran las de
 // una pestaña cerrada o un equipo apagado. Cuando eso pasa, /api/auth/yo responde motivo 'inactividad' y sale el mismo aviso.
 //
+// Tocar también es actividad: cada ronda terminada la cuenta la lección (quien practica con la guitarra no toca la pantalla).
+//
 //   vigilarInactividad()   se llama una vez, al arrancar la app
+//   actividad()            anota que el usuario está aquí
 import * as cuenta from '../cuenta.js';
 import { h, vaciar } from './piezas.js';
 
@@ -18,7 +21,7 @@ const escribir = t => { try { localStorage.setItem(CLAVE, String(t)); } catch {}
 
 let guardado = 0, avisoServidor = Date.now(), cerrando = false, mostrado = false;
 
-function actividad() {
+export function actividad() {
   const t = Date.now();
   if (t - guardado < GUARDAR_MS) return;
   guardado = t; escribir(t);

@@ -4,7 +4,7 @@ import { clasesDeAcorde, clasesDeEscala, frecAMidi, ACORDES } from '../dsp/notas
 import { croma, compararAcordes } from '../dsp/croma.js';
 import { N_FFT } from '../motor/nucleo.js';
 import { medidas } from '../motor/interprete.js';
-import { puasDe, margenSobre } from './comun.js';
+import { puasDe, margenSobre, sonidoNuevo, TRAS_ATAQUE, ROCE, conLatencia } from './comun.js';
 
 const COMUNES = ['C', 'D', 'E', 'F', 'G', 'A', 'Bb', 'B', 'Am', 'Bm', 'Cm', 'C#m', 'Dm', 'Em', 'Fm', 'F#m', 'Gm', 'A7', 'B7', 'C7', 'D7', 'E7', 'G7', 'Am7', 'Dm7', 'Em7', 'Cmaj7', 'Fmaj7', 'Gmaj7', 'Dmaj7', 'Amaj7', 'Eb', 'Ab', 'F#7'].filter(k => k in ACORDES);
 
@@ -22,17 +22,24 @@ export class ComprobadorCreacion {
   }
   iniciar(cuadro0) {
     this.m.emitir('reto', { comprobador: 'creacion', cfg: this.cfg, cuadro0: cuadro0 ?? this.m.fin });
+    this.t0 = cuadro0 ?? this.m.fin;
+    conLatencia(this.m, this.cfg.latencia, this.t0, lat => { this.lat = lat; if (!this.e.terminado) this.escuchar(); });
+    this.alCambiar(this.e);
+  }
+  escuchar() {
     const m = this.m, sr = m.sr, md = this.md;
-    this.t0 = cuadro0 ?? m.fin; this.lat = this.cfg.latencia ?? 0;
     const desde = this.t0 + this.lat * sr, hasta = desde + this.cfg.compases * md.dBar * sr;
     this.desde = desde; this.hasta = hasta;
     const maxGrab = Math.ceil((hasta - desde) + 0.5 * sr);
     this.quitar = [
       m.on('ataque', a => {
         if (this.e.terminado || a.cuadro < desde - 0.1 * sr || a.cuadro > hasta) return;
-        const t = (a.cuadro - desde) / sr, b = Math.min(this.cfg.compases - 1, Math.max(0, Math.floor(t / md.dBar)));
-        this.e.ataques.push(t); this.e.compases[b].ataques++;
-        this.alCambiar(this.e);
+        m.en(a.cuadro + TRAS_ATAQUE * sr, () => {                 // un roce no es un golpe: no cuenta ni a favor ni en contra
+          if (this.e.terminado || sonidoNuevo(m, a.cuadro) < ROCE) return;
+          const t = (a.cuadro - desde) / sr, b = Math.min(this.cfg.compases - 1, Math.max(0, Math.floor(t / md.dBar)));
+          this.e.ataques.push(t); this.e.compases[b].ataques++;
+          this.alCambiar(this.e);
+        });
       }),
       m.on('altura', p => {
         if (this.e.terminado || p.cuadro < desde || p.cuadro > hasta || !p.frec || p.claridad < 0.85) return;
@@ -57,7 +64,6 @@ export class ComprobadorCreacion {
       });
     }
     m.en(hasta + 0.4 * sr, () => this.terminar());
-    this.alCambiar(this.e);
   }
   detener() { this.quitar?.forEach(q => q()); this.e.terminado = true; }
   cerrar(b) {

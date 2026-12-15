@@ -87,11 +87,11 @@ export function montarCancion(caja, { cfg, momento, sonido, alResultado }) {
       r.huecosTocados > r.huecosMax ? `Tocaste ${r.huecosTocados} de los ${r.totalHuecos} huecos (se aceptan hasta ${r.huecosMax}). En los huecos la mano pasa por el aire sin tocar las cuerdas.` : null,
       r.conNotas ? `${r.conNotas} de ${r.totalChasquidos} chasquidos sonaron con notas${r.chasquidosOk < r.totalChasquidos * r.chasquidosMin ? `; al menos la mitad tiene que sonar seca` : ''}. Apaga las cuerdas: afloja la mano izquierda o apoya la palma.` : null,
       conAcordes ? `Acorde correcto en ${r.acordesOk} de ${r.totalAcordes} tramos (${pct(r.acordes)}). Se necesita ${pct(cfg.umbralAcordes ?? 0.75)}.` : null,
-      tarde >= total / 2 ? `Casi todos los golpes llegaron tarde. Si usas audífonos o parlante inalámbricos, mide la latencia en Laboratorio.` : tarde >= 3 && tarde > antes ? `${tarde} golpes llegaron tarde: prepara el cambio de acorde antes del «uno».` : null,
+      tarde >= total / 2 ? `Casi todos los golpes llegaron tarde. Si usas audífonos inalámbricos, prueba con cable o con el parlante del equipo: así la aplicación mide su retraso con los clics de la cuenta.` : tarde >= 3 && tarde > antes ? `${tarde} golpes llegaron tarde: prepara el cambio de acorde antes del «uno».` : null,
       antes >= 3 && antes > tarde ? `${antes} golpes llegaron antes del pulso: escucha el clic y no te adelantes.` : null,
       r.golpesOk >= 4 && Math.abs(r.sesgo) >= 0.03 ? `En los golpes buenos llegas, en promedio, ${ms(r.sesgo)} ${r.sesgo > 0 ? 'tarde' : 'antes'}.` : null,
       r.extras > r.extrasMax ? (r.ritmo >= (cfg.umbralRitmo ?? cfg.umbral ?? 0.8) && r.acordes >= (conAcordes ? cfg.umbralAcordes ?? 0.75 : 0)
-        ? `Los golpes a tiempo alcanzan, pero sonaron ${r.extras} golpes fuera del patrón y se aceptan hasta ${r.extrasMax}: por eso no se aprueba. Toca solo en las flechas. Si tocaste limpio, el micrófono puede estar oyendo el clic del parlante o tu voz: usa audífonos y cuenta en silencio.`
+        ? `Los golpes a tiempo alcanzan, pero sonaron ${r.extras} golpes fuera del patrón y se aceptan hasta ${r.extrasMax}: por eso no se aprueba. Toca solo en las flechas y deja que la mano pase por el aire en los huecos.`
         : `Sonaron ${r.extras} golpes fuera del patrón (se aceptan hasta ${r.extrasMax}).`) : null
     ];
     ui.final.replaceChildren(tarjeta({ aprobado: r.aprobado, n: r.puas, momento, titulo: momento === 'muestra' ? 'Así se valida' : r.aprobado ? '¡A tiempo!' : 'Todavía no', lineas,

@@ -7,6 +7,7 @@
 //                                      cierre: 'inactividad' si la sesión se cerró por inactividad (para avisar), si no null
 //   cerrarPorInactividad()           → Promise<void>   sale y deja cierre = 'inactividad'
 //   olvidarCierre()                  → el aviso ya se mostró
+//   antesDeSalir(fn)                 → fn se espera antes de cerrar la sesión (el progreso envía lo que le falta)
 //   alCambiar(fn)                    → función para dejar de escuchar; fn(estado) en cada cambio
 //   pintarBotonGoogle(el, opciones)  → Promise<boolean>   pinta el botón oficial de Google en el elemento
 //   salir()                          → Promise<void>
@@ -36,24 +37,37 @@ async function pedirJSON(url, opciones = {}) {
 export const estado = () => est;
 export const alCambiar = fn => { oyentes.add(fn); return () => { oyentes.delete(fn); }; };
 
-export function iniciar() {
-  return (inicio ??= (async () => {
-    let configurado = false, enLinea = false, usuario = null, cierre = null;
+export function iniciar() { return (inicio ??= comprobar()); }
+async function comprobar() {
+  let configurado = false, enLinea = false, usuario = null, cierre = null;
+  try {
+    const { r, datos } = await pedirJSON('/api/config');
+    if (r.ok && datos) { enLinea = true; clientId = typeof datos.googleClientId === 'string' && datos.googleClientId ? datos.googleClientId : null; configurado = !!clientId; }
+  } catch {}
+  if (enLinea) {
     try {
-      const { r, datos } = await pedirJSON('/api/config');
-      if (r.ok && datos) { enLinea = true; clientId = typeof datos.googleClientId === 'string' && datos.googleClientId ? datos.googleClientId : null; configurado = !!clientId; }
-    } catch {}
-    if (enLinea) {
-      try {
-        const { r, datos } = await pedirJSON('/api/auth/yo');
-        if (r.ok && datos?.usuario) usuario = datos.usuario;
-        else if (r.status === 401) cierre = datos?.motivo === 'inactividad' ? 'inactividad' : null;
-        else enLinea = false;       // 503/500: la API no puede confirmar la sesión
-      } catch { enLinea = false; }
-    }
-    poner({ usuario, configurado, enLinea, listo: true, cierre });
-    return est;
-  })());
+      const { r, datos } = await pedirJSON('/api/auth/yo');
+      if (r.ok && datos?.usuario) usuario = datos.usuario;
+      else if (r.status === 401) cierre = datos?.motivo === 'inactividad' ? 'inactividad' : null;
+      else enLinea = false;       // 503/500: la API no puede confirmar la sesión
+    } catch { enLinea = false; }
+  }
+  if (est.usuario && !enLinea) return est;            // un reintento sin respuesta no toca una sesión abierta entretanto
+  poner({ usuario, configurado: configurado || est.configurado, enLinea, listo: true, cierre });
+  if (!enLinea) reintentar();
+  return est;
+}
+// Si al abrir la página el servidor no respondió, se vuelve a preguntar: si no, la sesión (y con ella el guardado del
+// avance en la cuenta) quedaría apagada hasta recargar. Seis intentos cada vez más espaciados, y al volver la conexión.
+let intentos = 0, espera = 0;
+function reintentar() {
+  clearTimeout(espera);
+  if (intentos < 6) espera = setTimeout(comprobarOtraVez, 3000 * 2 ** intentos++);
+}
+function comprobarOtraVez() { clearTimeout(espera); if (est.listo && !est.enLinea && !est.usuario) comprobar(); }
+if (typeof window !== 'undefined') {
+  window.addEventListener('online', comprobarOtraVez);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') comprobarOtraVez(); });
 }
 
 // Vuelve a preguntar al servidor quién es el usuario (por ejemplo, si una petición respondió 401)
@@ -109,7 +123,10 @@ export async function pintarBotonGoogle(elemento, opciones = {}) {
   }
 }
 
+const previos = new Set();
+export const antesDeSalir = fn => { previos.add(fn); };
 export async function salir() {
+  for (const fn of previos) { try { await fn(); } catch (e) { console.error(e); } }
   try { await pedirJSON('/api/auth/salir', { method: 'POST' }); } catch {}
   try { window.google?.accounts?.id?.disableAutoSelect(); } catch {}
   poner({ usuario: null, error: null });
