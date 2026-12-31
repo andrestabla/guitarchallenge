@@ -37,12 +37,16 @@ El usuario aprobó la lista. Faltan los acordes: hace falta el audio de cada una
 | 3 | `antologia` | Antología | Shakira (1995) | Shakira y Luis Fernando Ochoa | balada | https://youtu.be/pWgVRK_Ggww (shakiraVEVO) |
 | 4 | `eres` | Eres | Café Tacvba (2003) | Emmanuel del Real | balada | https://youtu.be/98Akpf1ph2o (CafeTacubaVEVO) |
 | 5 | `besame-mucho` | Bésame mucho | Trío Los Panchos | Consuelo Velázquez (1940) | bolero | https://youtu.be/kjYyblq-hX4 (Los Panchos - Topic) |
+| 6 | `de-musica-ligera` | De Música Ligera | Soda Stereo (1990) | Gustavo Cerati y Zeta Bosio | rock-es | https://youtu.be/T_FkEw27XJ0 (SodaStereoVEVO) |
+| 7 | `perfect` | Perfect | Ed Sheeran (2017) | Ed Sheeran | balada | https://youtu.be/2Vv-BfVoq4g (Ed Sheeran) |
 
 Notas para quien transcribe:
 
 - **Antología** no tiene video de estudio: el oficial de shakiraVEVO es en vivo. El tono y el tempo pueden no ser los del disco. Se transcribe la versión del video, porque los minutos de cada parte son de ese video.
 - **Bésame mucho** es de 1940 y no tiene un video oficial de su autora. Se toma la grabación de Los Panchos que publica su sello (canal Topic, solo audio con portada).
 - **Autores**: los de Antología salen de listas de Wikipedia que no coinciden del todo. Confírmalos en los créditos del disco o en la sociedad de autores (SAYCO, SACM) antes de publicar.
+- **De Música Ligera** la pidió el usuario el 31 de diciembre de 2026. El video oficial dura 3:31: es la versión de estudio de Canción Animal (3:32 en iTunes), no las que se venden en vivo. Autores según Wikipedia: confírmalos en los créditos del disco o en SADAIC antes de publicar.
+- **Perfect** la pidió el usuario el 31 de diciembre de 2026. Falta el audio: la versión de estudio de ÷ (4:23 en iTunes), no la acústica, el dúo, la de en vivo ni los remixes. Autor según Wikipedia: confírmalo en los créditos del disco antes de publicar.
 - **Lamento boliviano** es una versión: el aviso nombra a los autores, no a Enanitos Verdes.
 
 Plantilla para llenar al escuchar cada una (va en `CIFRADOS` de `cifrados.js`, con `borrador: true` hasta la revisión del abogado):
@@ -64,4 +68,17 @@ También se pueden dictar a mano en el chat (por ejemplo «Intro desde 0:00: G, 
 
 ## Hechos
 
-Ninguno todavía. `ejemplo-del-formato` es la plantilla (borrador, sin canción real).
+Ninguno publicado todavía. `ejemplo-del-formato` es la plantilla (borrador, sin canción real).
+
+**Revisados de oído, en borrador hasta la revisión del abogado:**
+
+- `lamento-boliviano` (revisado el 31 de diciembre de 2026 por el usuario; audio comprado en iTunes: Grandes Éxitos, 3:43). Suena en Em a 123 ppm, 114 compases. Se escribió con cejilla en el 7 (Am, Em, Dm, E), que deja todo en acordes abiertos; el analizador sugería la 2, con Gm. Un ciclo de 8 compases explica 100 de los 114; el Final es distinto.
+  - Se corrigió al escuchar: el rasgueo pasó de `D_DU_UDU` a `D_XU_UXU` (abajo, chasquido, arriba, arriba, chasquido, arriba).
+  - Se confirmó sin cambios: el Final, los minutos y los nombres de las secciones.
+  - Simplificado a propósito: un F de paso en la segunda mitad del cuarto compás del Final quedó solo en los consejos, para no subir la canción al nivel 3.
+- `de-musica-ligera` (revisado el 31 de diciembre de 2026 por el usuario; audio comprado en iTunes: Canción Animal, 3:32). Suena en Bm a 124 ppm, 104 compases. Con cejilla en el 7 (Em, C, G, D) todo queda en acordes abiertos. Una vuelta de dos compases, con dos acordes por compás, cubre los 96 primeros.
+  - Se corrigió al escuchar: el rasgueo, que pasó por `D_D_DUD_`, `D_DUDDD_` y `DDXxggD_` hasta `D___D__UD_D_D___` (dos bajadas, una subida una semicorchea antes del 3 y tres bajadas). En ocho casillas esa subida no cabía.
+  - Se confirmó sin cambios: el Final, los minutos y los nombres de las secciones.
+  - Sin medir: si el primer acorde es Bm o una quinta sin tercera, porque la distorsión no lo deja ver. Se dejó como menor.
+
+**En borrador, por revisar de oído:** ninguno.

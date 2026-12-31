@@ -146,7 +146,7 @@ Reglas que no se rompen:
 | `slug` | Dirección, en minúsculas y con guiones. Única entre los cifrados. |
 | `titulo`, `artista`, `autores` | `artista`: quien la canta. `autores`: quienes la compusieron, con el año («Consuelo Velázquez (1940)»); el aviso dice que la obra es suya. |
 | `genero`, `idioma`, `nivel` | `genero`: una clave de `GENEROS` ('rock-es', 'balada', 'bolero', 'pop-latino', 'vallenato', 'trova'); la portada muestra un botón por cada género que tenga cifrados. `idioma`: 'es', 'en', 'pt' o 'fr'. `nivel`: el del curso cuyos acordes alcanzan (nivel 1: solo los ocho abiertos). |
-| `tono`, `capo`, `compas`, `bpm`, `patron`, `ritmo` | Como en las canciones completas. El primer acorde es el del tono. El tono y el tempo se deciden de oído. |
+| `tono`, `capo`, `compas`, `bpm`, `patron`, `ritmo` | Como en las canciones completas; en 4/4, `patron` puede tener 16 golpes en vez de 8, para los ritmos con semicorcheas (`'D___D__UD_D_D___'`: se dibujan las corcheas y las semicorcheas que suenan). El primer acorde es el del tono. El tono y el tempo se deciden de oído. |
 | `video` | El video oficial (`https://youtu.be/…`). Obligatorio. |
 | `transcrito` | Mes de la transcripción, `'2026-12'`. El aviso lo muestra. |
 | `revisado` | Fecha en que alguien lo escuchó contra el video oficial y lo corrigió, `'2026-12-20'`. Obligatorio para quitar `borrador`. |

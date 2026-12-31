@@ -5,7 +5,7 @@
 // Sale de la demostración de la lección (retoPara(l, 'muestra')) más el parámetro opcional `animacion`
 // de la lección (ver ESQUEMA.md). Con «reducir movimiento» no arranca sola: queda quieta y se puede reproducir.
 import { h } from './piezas.js';
-import { CUENTA, ICONO_GOLPE, CLASE_GOLPE } from './figuras.js';
+import { CUENTA, ICONO_GOLPE, CLASE_GOLPE, casillas } from './figuras.js';
 import { ACORDES, leerNotas } from '../dsp/notas.js';
 import { rejilla } from '../motor/interprete.js';
 import { retoPara } from '../contenido/indice.js';
@@ -84,14 +84,14 @@ function lineaRitmo(cfg, dedos) {
     izq.push({ t: s.desde, mano: manoDeAcorde(k) });
     rotulos.push({ t: s.desde, texto: nombreAcorde(k) });
   }
-  const cuenta = CUENTA[r.compas] || CUENTA[4];
   let m = 0;
-  const celdas = [...cfg.patron].map((l, i) => (dedos.length && l !== '_' ? celda('D', cuenta[i], `<b>${dedos[m++ % dedos.length].dedo}</b>`) : celda(l, cuenta[i])));
+  const vistas = casillas(cfg.patron, r.compas);
+  const celdas = vistas.map(({ letra: l, cuenta }) => (dedos.length && l !== '_' ? celda('D', cuenta, `<b>${dedos[m++ % dedos.length].dedo}</b>`) : celda(l, cuenta)));
   const trastes = izq.flatMap(x => x.mano.dedos.map(d => d.traste));
   return {
     dur: r.duracion, golpes, pulsos, izq, rotulos, trastes,
     vaiven: conDedos ? null : { dSlot: r.dSlot, L: r.L, patron: cfg.patron },
-    cuenta: { dSlot: r.dSlot, L: r.L, celdas },
+    cuenta: { dSlot: r.dSlot, L: r.L, celdas, en: vistas.map(x => x.s) },
     descripcion: `Animación del patrón ${cfg.patron}${fijo || r.golpes[0]?.acorde ? ` sobre ${(r.golpes[0]?.acorde ?? fijo).replace('_c', '')}` : ''}`
   };
 }
@@ -307,7 +307,15 @@ export function animacion(spec, o = {}) {
     }
     for (const c in cuerdas) cuerdas[c].setAttribute('class', 'an-cuerda' + (estado[c] ? ' ' + estado[c] : ''));
     // Mano derecha
-    if (spec.vaiven) {
+    const enSemis = spec.vaiven?.L === 16 && spec.vaiven.patron[Math.floor(τ / spec.vaiven.dSlot) % 16] === '_';
+    if (enSemis) {
+      // Semicorcheas: entre golpes la púa no va y viene; espera donde quedó o vuelve por el aire a donde empieza el siguiente
+      const { dSlot, patron } = spec.vaiven, x = τ / dSlot, s = Math.floor(x);
+      let a = s, z = s; while (patron[((a % 16) + 16) % 16] === '_') a--; while (patron[z % 16] === '_') z++;
+      const yA = g.y(6) - 16, yB = g.y(1) + 16, de = patron[((a % 16) + 16) % 16] === 'U' ? yA : yB, hasta = patron[z % 16] === 'U' ? yB : yA;
+      const p = suave((x - a - 1) / (z - a - 1)), vuelve = de !== hasta;
+      mover(marcas.pua, g.xB + (vuelve ? 34 * Math.sin(Math.PI * p) : 0), lerp(de, hasta, p), vuelve);
+    } else if (spec.vaiven) {
       const { dSlot, L, patron } = spec.vaiven, s = Math.floor(τ / dSlot), letra = patron[s % L] ?? '_';
       const p = suave(Math.min(1, (τ - s * dSlot) / Math.min(BARRIDO * 1.6, dSlot * 0.8))), abajo = letra === '_' ? s % 2 === 0 : letra !== 'U';
       const yA = g.y(6) - 16, yB = g.y(1) + 16, aire = letra === '_';
@@ -328,7 +336,7 @@ export function animacion(spec, o = {}) {
       }
     }
     if (fila) {
-      const i = Math.floor(τ / spec.cuenta.dSlot) % spec.cuenta.L;
+      const s = Math.floor(τ / spec.cuenta.dSlot) % spec.cuenta.L, en = spec.cuenta.en, i = en ? en.findLastIndex(x => x <= s) : s;
       [...fila.children].forEach((el, k) => el.classList.toggle('aqui', k === i));
     }
     const r = spec.rotulos.length ? ultimo(spec.rotulos, τ).texto : '';
@@ -356,7 +364,7 @@ export function animacion(spec, o = {}) {
   const partes = ['Así la ves al tocar: la 6.ª cuerda arriba.'];
   if (spec.izq.some(x => x.mano.dedos.length || x.mano.mov)) partes.push('Los números son los dedos de la mano izquierda.');
   if (manos.some(m => m !== 'pua')) partes.push('p, i, m y a son pulgar, índice, medio y anular de la mano derecha.');
-  if (spec.vaiven && /_/.test(spec.vaiven.patron)) partes.push('La púa no se detiene: cuando pasa por fuera de las cuerdas, no suena.');
+  if (spec.vaiven && /_/.test(spec.vaiven.patron)) partes.push(spec.vaiven.L === 16 ? 'Entre golpes, la púa vuelve por fuera de las cuerdas o espera al siguiente.' : 'La púa no se detiene: cuando pasa por fuera de las cuerdas, no suena.');
   const el = h('figure.animacion',
     h('div.an-cab', h('h3', 'Así se mueve'), rotulo, o.reloj ? null : h('div.fila', btnLento, btnPausa)),
     lienzo, fila, h('figcaption.an-pie', partes.join(' ')));

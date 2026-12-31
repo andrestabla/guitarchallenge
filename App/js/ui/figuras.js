@@ -81,11 +81,16 @@ export function escala({ tonica, tipo, desde = 0, hasta = 12 }) {
 
 // Patrón de rasgueo con flechas y la cuenta
 export const CUENTA = { 4: ['1', 'y', '2', 'y', '3', 'y', '4', 'y'], 3: ['1', 'y', '2', 'y', '3', 'y'], 6: ['1', '2', '3', '4', '5', '6'] };
+// Casillas que se dibujan: [{ s, letra, cuenta }]. Con 16 letras (semicorcheas) se ven las corcheas y, entre ellas, solo las
+// semicorcheas que suenan, con su cuenta: «1 e y a»
+export function casillas(patron, compas = 4) {
+  if (patron.length !== 16) return [...patron].map((letra, s) => ({ s, letra, cuenta: (CUENTA[compas] || CUENTA[4])[s] ?? '' }));
+  return [...patron].map((letra, s) => ({ s, letra, cuenta: s % 2 ? (s % 4 === 1 ? 'e' : 'a') : CUENTA[4][s / 2] })).filter(x => x.s % 2 === 0 || x.letra !== '_');
+}
 export function ritmo(patron, compas) {
-  compas = compas ?? (patron.length === 8 ? 4 : 3);
-  const cuenta = CUENTA[compas] || CUENTA[4];
-  return h('div.fig-ritmo', { role: 'img', 'aria-label': `Patrón ${patron}` }, [...patron].map((l, i) => h('div.golpe-r.' + (CLASE_GOLPE[l] || 'nada'),
-    h('i', { html: ICONO_GOLPE[l] || '' }), h('span', cuenta[i] ?? ''))));
+  compas = compas ?? (patron.length >= 8 ? 4 : 3);
+  return h('div.fig-ritmo', { role: 'img', 'aria-label': `Patrón ${patron}` }, casillas(patron, compas).map(({ letra: l, cuenta }) => h('div.golpe-r.' + (CLASE_GOLPE[l] || 'nada'),
+    h('i', { html: ICONO_GOLPE[l] || '' }), h('span', cuenta))));
 }
 export const CLASE_GOLPE = { D: 'abajo', U: 'arriba', X: 'apagado', B: 'bajo', R: 'resto', _: 'nada' };
 const flecha = abajo => `<svg viewBox="0 0 24 40" aria-hidden="true"><path d="${abajo ? 'M12 3v28M4 24l8 10 8-10' : 'M12 37V9M4 16l8-10 8 10'}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;

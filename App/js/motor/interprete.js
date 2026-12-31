@@ -4,9 +4,9 @@
 // corta: el golpe apagado calla todas las cuerdas que sonaban
 import { leerNotas, leerCompases, notasDeAcorde, AIRE } from '../dsp/notas.js';
 
-// Medidas de tiempo de un patrón: L letras por compás
+// Medidas de tiempo de un patrón: L letras por compás. En 4/4 son 8 (corcheas) o 16 (semicorcheas), según el largo del patrón
 export function medidas(cfg) {
-  const compas = cfg.compas ?? 4, L = compas === 4 ? 8 : 6;
+  const compas = cfg.compas ?? 4, L = compas === 4 ? (cfg.patron?.length === 16 ? 16 : 8) : 6;
   const dBar = compas === 6 ? 2 * 60 / cfg.bpm : compas * 60 / cfg.bpm;
   return { compas, L, dBar, dSlot: dBar / L, pulsosPorCompas: compas === 6 ? 2 : compas, pulso: 60 / cfg.bpm };
 }

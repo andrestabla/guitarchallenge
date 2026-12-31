@@ -5,6 +5,8 @@ import { leerAcorde, voicings } from '../js/dsp/voicings.js';
 import { CANCIONES, IDIOMAS, TEMAS } from '../js/contenido/canciones.js';
 import { readdirSync, readFileSync } from 'node:fs';
 import { leerVideo } from '../js/ui/video.js';
+import { rejilla } from '../js/motor/interprete.js';
+import { casillas } from '../js/ui/figuras.js';
 import { CIFRADOS, problemasDeCifrado, textoDeCifrado, seccionesDe, segundos, totalCompases } from '../js/contenido/cifrados.js';
 
 let bien = 0, mal = 0;
@@ -161,6 +163,14 @@ titulo('7. Cifrados de canciones comerciales (sin letra)');
   falla({ secciones: [{ nombre: 'Intro', inicio: '0:30', compases: ['Am'] }, { nombre: 'Coro', inicio: '0:10', compases: ['Dm', 'Am', 'E', 'Am'] }, { nombre: 'Final', compases: ['Am', 'E', 'Am', '%'] }] }, /inicio no va después/, 'los minutos del video van en orden');
   falla({ nivel: 1, secciones: [{ nombre: 'Intro', compases: ['Am', 'F'] }, ...base.secciones.slice(1)] }, /nivel 1/, 'nivel 1 solo con los ocho abiertos');
   falla({ secciones: [{ nombre: 'Intro', compases: ['%', 'Am'] }, ...base.secciones.slice(1)] }, /primer compás/, '«%» no abre una sección');
+  // Patrón en semicorcheas: 16 letras en 4/4
+  const P16 = 'D___D__UD_D_D___', r16 = rejilla({ bpm: 120, compas: 4, patron: P16, compases: ['Em+C'] });
+  ok(!problemasDeCifrado(con({ patron: P16 })).length, 'el patrón puede ir en semicorcheas (16 golpes en 4/4)');
+  falla({ patron: 'D_DU' }, /patrón que no cabe/, 'un patrón de otro largo no pasa');
+  ok(r16.dBar === 2 && r16.golpes.map(g => g.t).join() === '0,0.5,0.875,1,1.25,1.5', 'cada semicorchea cae en su tiempo y el compás dura lo mismo');
+  ok(r16.golpes.map(g => g.acorde).join() === 'Em,Em,Em,C,C,C', 'la subida antes del 3 toca todavía el primer acorde');
+  ok(casillas(P16, 4).map(x => x.cuenta).join('') === '1y2ya3y4y', 'se dibujan las corcheas y solo las semicorcheas que suenan');
+  ok(casillas('D_DU_UDU', 4).length === 8 && casillas('D_DUDU', 3).length === 6, 'los patrones en corcheas se dibujan igual que antes');
 }
 
 console.log(`\n${bien} de ${bien + mal} comprobaciones pasaron.`);

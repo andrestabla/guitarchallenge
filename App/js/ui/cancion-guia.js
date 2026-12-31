@@ -10,6 +10,7 @@
 // por secciones, el aviso de derechos con el enlace al video oficial y, si hay dato, el minuto del video donde empieza
 // cada parte (un botón que lo carga desde ahí).
 import { h, vaciar, diagramaAcorde, botonSonido } from './piezas.js';
+import { casillas } from './figuras.js';
 import { ACORDES } from '../dsp/notas.js';
 import { leerAcorde, voicings, transponer, clavesDe, notasDeForma } from '../dsp/voicings.js';
 import { leerCifrado, mostrarAcorde, conBemoles, compasesDeHoja, compasesPorLineaDe } from '../dsp/cifrado.js';
@@ -52,12 +53,12 @@ const ICONO = {
 const NOMBRE_GOLPE = { D: 'abajo', U: 'arriba', X: 'golpe apagado', B: 'bajo del acorde', R: 'resto del acorde', _: 'la mano pasa sin tocar' };
 export const LEYENDA = [['D', '↓', 'abajo'], ['U', '↑', 'arriba'], ['X', '✕', 'golpe apagado'], ['B', 'B', 'bajo del acorde'], ['R', 'R', 'resto del acorde']];
 export function patronDibujo(patron, compas) {
-  const L = patron.length, cuentas = compas === 6 ? ['1', '2', '3', '4', '5', '6'] : Array.from({ length: L }, (_, k) => (k % 2 ? 'y' : String(k / 2 + 1)));
+  const ver = casillas(patron, compas);
   return h('ol.can-patron', { 'aria-label': 'Patrón de rasgueo: ' + [...patron].map(x => NOMBRE_GOLPE[x] || x).join(', ') },
-    [...patron].map((x, k) => h('li.can-golpe' + (x === '_' ? '.nada' : '') + (k % (compas === 6 ? 3 : 2) === 0 ? '.tiempo' : ''), { 'aria-hidden': 'true' },
+    ver.map(({ letra: x, s: k, cuenta }) => h('li.can-golpe' + (x === '_' ? '.nada' : '') + (k % (compas === 6 ? 3 : patron.length === 16 ? 4 : 2) === 0 ? '.tiempo' : ''), { 'aria-hidden': 'true' },
       h('span.can-golpe-ico', x === 'D' || x === 'U' || x === 'R' ? { html: ICONO[x] } : null, x === 'X' ? '✕' : x === 'B' ? 'B' : x === '_' ? '·' : null),
       x === 'R' ? h('span.can-golpe-letra', 'R') : null,
-      h('span.can-golpe-cuenta', cuentas[k] ?? ''))));
+      h('span.can-golpe-cuenta', cuenta))));
 }
 
 // ---------- Página ----------

@@ -43,6 +43,66 @@ export const CIFRADOS = [
       { nombre: 'Puente', inicio: '1:49', compases: ['Em', '%', 'C', '%', 'G', '%', 'D', '%'] },
       { nombre: 'Final', inicio: '2:14', compases: ['C', 'G', 'D', 'G'] }
     ]
+  },
+  // Transcrito del audio comprado por el usuario (Grandes Éxitos, 3:43). Suena en Em: con cejilla en el 7, Am Em Dm E.
+  // Todas las vueltas son el mismo ciclo de 8 compases; solo el Final cambia. El usuario confirmó
+  // de oído el rasgueo, el Final, los minutos y los nombres de las secciones. Sigue en borrador hasta la revisión del abogado.
+  {
+    slug: 'lamento-boliviano', borrador: true,
+    titulo: 'Lamento boliviano', artista: 'Enanitos Verdes', autores: 'Natalio Faingold y Raúl Federico Gómez',
+    genero: 'rock-es', idioma: 'es', nivel: 1,
+    tono: 'Am', capo: 7, compas: 4, bpm: 123, patron: 'D_XU_UXU',
+    ritmo: 'Balada rock a 123 ppm: bajada en el 1, chasquido en el 2 y en el 4, y las subidas ligeras entre ellos.',
+    video: 'https://youtu.be/hReAuaAuJOE', transcrito: '2026-12', revisado: '2026-12-31',
+    consejos: [
+      'Toda la canción es una vuelta de ocho compases, menos el Final: Am, Em, Dm, y al cierre un compás de Am y uno de E.',
+      'Para el chasquido, baja con la púa y apoya a la vez el canto de la mano: suena seco y corta el acorde.',
+      'El cambio que más se escapa es el de Am a E al final de la vuelta: es la misma forma de la mano, una cuerda más hacia las graves.',
+      'Con la cejilla en el traste 7 todos los acordes son abiertos. Sin cejilla son Em, Bm, Am y B, y dos llevan cejilla con el dedo.',
+      'En el Final los acordes duran menos. Si ya tocas el F, ponlo en la segunda mitad del cuarto compás, antes del Dm.'
+    ],
+    secciones: [
+      { nombre: 'Intro', inicio: '0:00', compases: ['Am', '%', 'Em', '%', 'Dm', '%', 'Am', 'E'] },
+      { nombre: 'Verso 1', inicio: '0:15', igual: 'Intro', veces: 2 },
+      { nombre: 'Pre-coro', inicio: '0:46', igual: 'Intro' },
+      { nombre: 'Coro', inicio: '1:02', igual: 'Intro', veces: 2 },
+      { nombre: 'Verso 2', inicio: '1:33', igual: 'Intro', veces: 2 },
+      { nombre: 'Pre-coro', inicio: '2:04', igual: 'Intro' },
+      { nombre: 'Coro', inicio: '2:20', igual: 'Intro', veces: 4 },
+      { nombre: 'Final', inicio: '3:22', compases: ['Am+G', 'Em', 'Am+G', 'Em', 'Dm', 'Em', 'Am+G', 'E', 'E', '%'] }
+    ]
+  },
+  // Transcrito del audio comprado por el usuario (Canción Animal, 3:32; el video oficial dura 3:31). Suena en Bm: con
+  // cejilla en el 7, Em C G D. Los primeros 96 compases son la misma vuelta de dos; solo el Final cambia. Los nombres de
+  // las secciones salen de comparar los bloques entre sí, y el patrón, de los ataques medidos en semicorcheas. Todo confirmado de oído por el usuario.
+  {
+    slug: 'de-musica-ligera', borrador: true,
+    titulo: 'De Música Ligera', artista: 'Soda Stereo', autores: 'Gustavo Cerati y Zeta Bosio',
+    genero: 'rock-es', idioma: 'es', nivel: 1,
+    tono: 'Em', capo: 7, compas: 4, bpm: 124, patron: 'D___D__UD_D_D___',
+    ritmo: 'Rock directo a 124 ppm: dos bajadas en el primer acorde, una subida rápida justo antes del cambio y tres bajadas en el segundo.',
+    video: 'https://youtu.be/T_FkEw27XJ0', transcrito: '2026-12', revisado: '2026-12-31',
+    consejos: [
+      'Hay dos acordes por compás: cambia en el 1 y en el 3. La vuelta Em, C, G, D se repite hasta el Final.',
+      'La subida va pegada al 3, casi como un solo gesto con la bajada que sigue: subes con un acorde y bajas con el otro.',
+      'Si pisas el Em con los dedos 1 y 2, el 2 se queda quieto al pasar a C.',
+      'Sin cejilla son Bm, G, D y A. La grabación lleva distorsión, así que también suenan bien los acordes de quinta.',
+      'En algunos remates la grabación empieza el compás de G con un B en el bajo: 5.ª cuerda, segundo traste desde la cejilla.'
+    ],
+    secciones: [
+      { nombre: 'Intro', inicio: '0:00', compases: ['Em+C', 'G+D'], veces: 6 },
+      { nombre: 'Interludio 1', inicio: '0:23', igual: 'Intro', veces: 4 },
+      { nombre: 'Verso 1', inicio: '0:38', igual: 'Intro', veces: 4 },
+      { nombre: 'Coro', inicio: '0:54', igual: 'Intro', veces: 4 },
+      { nombre: 'Interludio 2', inicio: '1:09', igual: 'Intro', veces: 4 },
+      { nombre: 'Verso 2', inicio: '1:25', igual: 'Intro', veces: 4 },
+      { nombre: 'Coro', inicio: '1:40', igual: 'Intro', veces: 4 },
+      { nombre: 'Solo', inicio: '1:55', igual: 'Intro', veces: 8 },
+      { nombre: 'Coro', inicio: '2:26', igual: 'Intro', veces: 4 },
+      { nombre: 'Puente', inicio: '2:42', igual: 'Intro', veces: 2 },
+      { nombre: 'Instrumental', inicio: '2:50', igual: 'Intro', veces: 4 },
+      { nombre: 'Final', inicio: '3:05', compases: ['Em', '%', '%', 'G+D', 'C+G', 'G', '%', '%'] }
+    ]
   }
 ];
 
@@ -104,7 +164,7 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
   no(!Number.isInteger(c.capo) || c.capo < 0 || c.capo > 9, 'cejilla fuera de 0 a 9');
   no(!LARGO[c.compas], `compás raro: ${c.compas}`);
   no(!(c.bpm >= 40 && c.bpm <= 200), `tempo fuera de 40 a 200 ppm: ${c.bpm}`);
-  no(!c.patron || c.patron.length !== LARGO[c.compas] || !/^[DUXBR_]+$/.test(c.patron), `patrón que no cabe en el compás: ${c.patron}`);
+  no(!c.patron || (c.patron.length !== LARGO[c.compas] && !(c.compas === 4 && c.patron.length === 16)) || !/^[DUXBR_]+$/.test(c.patron), `patrón que no cabe en el compás: ${c.patron}`);
   no(!/^(https:\/\/(www\.)?(youtube\.com|youtu\.be|vimeo\.com)\/)/.test(c.video || ''), 'sin video oficial de YouTube o Vimeo');
   no(!/^\d{4}-\d{2}$/.test(c.transcrito || ''), 'sin mes de transcripción (transcrito: «2026-12»)');
   no(c.revisado != null && !/^\d{4}-\d{2}-\d{2}$/.test(c.revisado), 'revisado es la fecha de la escucha: «2026-12-20»');
