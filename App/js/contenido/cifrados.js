@@ -10,7 +10,7 @@
 //   ritmo y consejos, y hablan de la guitarra («el cambio de G a Em del coro»), nunca citan la canción.
 // - Los acordes los saca el equipo: la skill transcribir-cifrados-gc analiza un audio que el usuario tiene legalmente
 //   (compra, CD, su grabación; pruebas/transcribir-cifrado.mjs) y alguien revisa el borrador de oído contra el video
-//   oficial. No se copian de LaCuerda, Cifra Club ni Ultimate Guitar, y nunca se descarga ni se analiza el audio de
+//   oficial. No se copian de ningún sitio de cifrados, y nunca se descarga ni se analiza el audio de
 //   YouTube ni de otro streaming (sus términos lo prohíben). Sin `revisado` (la fecha de esa escucha) no se publica.
 // - video: el oficial del artista o de su sello, en YouTube o Vimeo.
 // Formato completo: ESQUEMA.md, «Cifrados de canciones comerciales».
@@ -48,7 +48,7 @@ export const CIFRADOS = [
   // Todas las vueltas son el mismo ciclo de 8 compases; solo el Final cambia. El usuario confirmó
   // de oído el rasgueo, el Final, los minutos y los nombres de las secciones. Sigue en borrador hasta la revisión del abogado.
   {
-    slug: 'lamento-boliviano', borrador: true,
+    slug: 'lamento-boliviano',
     titulo: 'Lamento boliviano', artista: 'Enanitos Verdes', autores: 'Natalio Faingold y Raúl Federico Gómez',
     genero: 'rock-es', idioma: 'es', nivel: 1,
     tono: 'Am', capo: 7, compas: 4, bpm: 123, patron: 'D_XU_UXU',
@@ -76,7 +76,7 @@ export const CIFRADOS = [
   // cejilla en el 7, Em C G D. Los primeros 96 compases son la misma vuelta de dos; solo el Final cambia. Los nombres de
   // las secciones salen de comparar los bloques entre sí, y el patrón, de los ataques medidos en semicorcheas. Todo confirmado de oído por el usuario.
   {
-    slug: 'de-musica-ligera', borrador: true,
+    slug: 'de-musica-ligera',
     titulo: 'De Música Ligera', artista: 'Soda Stereo', autores: 'Gustavo Cerati y Zeta Bosio',
     genero: 'rock-es', idioma: 'es', nivel: 1,
     tono: 'Em', capo: 7, compas: 4, bpm: 124, patron: 'D___D__UD_D_D___',

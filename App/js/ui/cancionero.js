@@ -166,7 +166,7 @@ function indice(ctx) {
     const nG = vistas.filter(c => c.tipo === 'completa').length, nC = vistas.filter(c => c.tipo === 'cifrado').length, nP = vistas.length - nG - nC;
     const cuantas = [nG ? `${nG} canci${nG > 1 ? 'ones' : 'ón'} completa${nG > 1 ? 's' : ''}` : '', nC ? `${nC} cifrado${nC > 1 ? 's' : ''}` : '', nP ? `${nP} pieza${nP > 1 ? 's' : ''} del curso` : ''].filter(Boolean);
     cuenta.textContent = cuantas.length > 1 ? `${cuantas.slice(0, -1).join(', ')} y ${cuantas.at(-1)}` : cuantas.join('');
-    if (!vistas.length) lista.append(h('li.can-vacio', h('p', 'Ninguna canción del cancionero coincide con esa búsqueda.'), h('p.nota', 'Prueba con un acorde (Am, G7), un ritmo (vals, bolero, cumbia), quita algún filtro, búscala en los sitios de arriba o ', h('a', { href: '#/cancionero/pegar' }, 'pega su cifrado'), '.')));
+    if (!vistas.length) lista.append(h('li.can-vacio', h('p', 'Ninguna canción del cancionero coincide con esa búsqueda.'), h('p.nota', 'Prueba con un acorde (Am, G7), un ritmo (vals, bolero, cumbia), quita algún filtro, búscala en el sitio de arriba o ', h('a', { href: '#/cancionero/pegar' }, 'pega su cifrado'), '.')));
     pintarMios();
     pintarExternos(estado.q.trim());
   }
@@ -185,13 +185,11 @@ function indice(ctx) {
     if (!q) return;
     const e = encodeURIComponent(q), con = true;
     const fuentes = [
-      ['LaCuerda.net', 'Acordes y tablaturas en español', `https://acordes.lacuerda.net/busca.php?exp=${e}`, 'https://lacuerda.net/'],
-      ['Ultimate Guitar', 'El archivo de acordes más grande, en inglés', `https://www.ultimate-guitar.com/search.php?search_type=title&value=${e}`, 'https://www.ultimate-guitar.com/'],
-      ['Cifra Club', 'Cifrados con video y afinación', `https://www.google.com/search?q=${encodeURIComponent('site:cifraclub.com ' + q)}`, 'https://www.cifraclub.com/']
+      ['Ultimate Guitar', 'El archivo de acordes más grande, en inglés', `https://www.ultimate-guitar.com/search.php?search_type=title&value=${e}`, 'https://www.ultimate-guitar.com/']
     ];
     vaciar(externos).append(
-      h('div.can-ext-cab', h('h2', con ? `«${q}» en otros cancioneros` : 'Busca cualquier canción en otros cancioneros'),
-        h('p.nota', con ? 'Abre la búsqueda con sus acordes completos en sitios especializados.' : 'Escribe arriba el título o el artista y te llevamos a sus acordes completos en sitios especializados.')),
+      h('div.can-ext-cab', h('h2', con ? `«${q}» en otro cancionero` : 'Busca cualquier canción en otros cancioneros'),
+        h('p.nota', con ? 'Abre la búsqueda con sus acordes completos en un sitio especializado.' : 'Escribe arriba el título o el artista y te llevamos a sus acordes completos en sitios especializados.')),
       h('ul.can-ext-lista', fuentes.map(([n, d, url, raiz]) => h('li', h('a.can-ext' + (con ? '' : '.sin-q'), { href: con ? url : raiz, target: '_blank', rel: 'noopener noreferrer' },
         h('b', n), h('span', d), h('span.ico-caja', { html: icono('externo', { clase: 's' }) }))))));
   }
@@ -206,7 +204,7 @@ function indice(ctx) {
           h('div.bus-caja', campo)),
         enlaceAviso,
         h('div.fila.cif-cab-acciones', h('a.btn.primario', { href: '#/cancionero/pegar', onclick: llevarEnlace }, 'Pega tu cifrado'),
-          h('p.bus-al-cancionero', '¿Tienes una canción de LaCuerda o Cifra Club? Copia su texto con los acordes, pégalo aquí y tócala con todas las herramientas. ¿Buscas un acorde suelto? ', h('a', { href: '#/acordes' }, 'Abre el buscador de acordes'), '.')))),
+          h('p.bus-al-cancionero', '¿Tienes una canción con sus acordes? Copia el texto, pégalo aquí y tócala con todas las herramientas. ¿Buscas un acorde suelto? ', h('a', { href: '#/acordes' }, 'Abre el buscador de acordes'), '.')))),
     h('section.bus-banda.can-indice',
       h('div.ancho',
         h('div.can-filtros',

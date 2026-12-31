@@ -1,4 +1,4 @@
-// Video de una canción del cancionero (YouTube o Vimeo), como en Cifra Club, pero sin rastreo hasta que se pide:
+// Video de una canción del cancionero (YouTube o Vimeo), sin rastreo hasta que se pide:
 // la página no carga nada de YouTube ni de Vimeo (ni la miniatura) hasta que el estudiante toca «Ver el video».
 // Entonces se incrusta youtube-nocookie.com o Vimeo con dnt=1. La dirección se guarda tal cual en el campo `video`
 // de la canción (js/contenido/canciones/<idioma>.js) o del cifrado pegado.

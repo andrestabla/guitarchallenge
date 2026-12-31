@@ -2,7 +2,7 @@
 // transponer y simplificar. Lo usan las canciones completas del cancionero y «Pega tu cifrado».
 //
 // Entiende los formatos de los cancioneros de la red:
-//   - Acordes en una línea y la letra en la de abajo (LaCuerda, Cifra Club, Ultimate Guitar).
+//   - Acordes en una línea y la letra en la de abajo (lo más común en los sitios de cifrados).
 //   - Acordes entre corchetes dentro de la letra (ChordPro): «La cu[C]caracha».
 //   - Partes: «[Intro]», «[Coro]», «Estribillo:», «CORO», «[Primeira Parte]», «Verse 2». Tras «[Intro]» pueden ir acordes.
 //   - Compases con barras: «| C | G7 | C |». Repeticiones: «(x2)».

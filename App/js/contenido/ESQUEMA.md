@@ -137,7 +137,7 @@ Cada canción vive en el archivo de su idioma, `js/contenido/canciones/<idioma>.
 Reglas que no se rompen:
 
 - **Nada de letra.** Ni versos, ni primeras palabras, ni la melodía, ni tablaturas. El tipo no tiene campo para letra (`cifrado`, `letra`, `notas`, `tab`… son error) y los nombres de las secciones salen de una lista cerrada.
-- **Los acordes los saca el equipo.** La skill `transcribir-cifrados-gc` analiza un audio que el usuario tiene legalmente (una compra, un CD, su propia grabación) con `node pruebas/transcribir-cifrado.mjs` y deja un borrador. Alguien lo revisa de oído contra el video oficial y anota la fecha en `revisado`: sin ella no se publica. No se copian de LaCuerda, Cifra Club ni Ultimate Guitar. **Nunca se descarga ni se analiza el audio de YouTube ni de otro servicio de streaming** (sus términos lo prohíben).
+- **Los acordes los saca el equipo.** La skill `transcribir-cifrados-gc` analiza un audio que el usuario tiene legalmente (una compra, un CD, su propia grabación) con `node pruebas/transcribir-cifrado.mjs` y deja un borrador. Alguien lo revisa de oído contra el video oficial y anota la fecha en `revisado`: sin ella no se publica. No se copian de ningún sitio de cifrados. **Nunca se descarga ni se analiza el audio de YouTube ni de otro servicio de streaming** (sus términos lo prohíben).
 - **El video es el oficial** del artista o de su sello, en YouTube o Vimeo, público e incrustable (`node pruebas/probar-videos.mjs`).
 - Antes de publicar el primero, lo revisa un abogado de derechos de autor. Mientras tanto, cada cifrado lleva `borrador: true`.
 

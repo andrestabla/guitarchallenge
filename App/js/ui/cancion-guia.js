@@ -45,8 +45,8 @@ export function borrarCifrado(id) { guardarTodos(misCifrados().filter(c => c.id 
 // La app no abre otras páginas: la letra de una canción nunca pasa por Guitar Challenge. De la dirección solo saca
 // el sitio y, cuando se puede, el artista y la canción, para que el estudiante la abra, la copie y la pegue.
 const SITIOS = [
-  [/(^|\.)cifraclub\.com(\.br)?$/, 'Cifra Club', p => p.slice(0, 2)],
-  [/(^|\.)lacuerda\.net$/, 'LaCuerda', p => p.slice(0, 2).map((s, i) => (i ? s.replace(/\.s?html?$/, '').replace(/-\d+$/, '') : s))],
+  [/(^|\.)cifraclub\.com(\.br)?$/, '', p => p.slice(0, 2)],
+  [/(^|\.)lacuerda\.net$/, '', p => p.slice(0, 2).map((s, i) => (i ? s.replace(/\.s?html?$/, '').replace(/-\d+$/, '') : s))],
   [/(^|\.)ultimate-guitar\.com$/, 'Ultimate Guitar', p => (p[0] === 'tab' ? p.slice(1, 3) : p.slice(0, 2))
     .map((s, i) => (i ? s.replace(/-(chords|tabs?|ukulele|bass|power)(-\d+)?$/, '').replace(/-\d+$/, '') : s))]
 ];
@@ -487,7 +487,7 @@ export function vistaPegar(id) {
     h('section.bus-banda.bus-cabecera.can-cabecera', h('div.ancho',
       h('a.can-volver', { href: '#/cancionero' }, '← Cancionero'),
       h('h1', previo ? 'Editar mi cifrado' : 'Pega tu cifrado'),
-      h('p.bus-lema', 'Copia una canción con sus acordes de LaCuerda, Cifra Club, Ultimate Guitar o tu cuaderno y pégala aquí. La app la convierte en guía: transponer, cejilla, diagramas que suenan, metrónomo y desplazamiento automático.'))),
+      h('p.bus-lema', 'Copia una canción con sus acordes de tu cuaderno o de otra página y pégala aquí. La app la convierte en guía: transponer, cejilla, diagramas que suenan, metrónomo y desplazamiento automático.'))),
     h('section.bus-banda', h('div.ancho',
       h('form.cif-form', { onsubmit: enviar },
         h('div.cif-form-fila',

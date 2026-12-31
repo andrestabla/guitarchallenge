@@ -15,7 +15,7 @@ const titulo = t => console.log('\n' + t);
 const bloques = r => r.partes.flatMap(p => p.bloques);
 const letra = segs => segs.map(s => s.texto).join('');
 
-titulo('1. Acordes encima de la letra (LaCuerda, Cifra Club)');
+titulo('1. Acordes encima de la letra');
 {
   const r = leerCifrado('[Verso]\nAm            F\nCamino por la orilla del río\nC                  G\nbuscando la canción que perdí');
   const [a, b] = bloques(r);

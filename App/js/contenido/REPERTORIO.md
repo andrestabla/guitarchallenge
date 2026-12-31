@@ -2,7 +2,7 @@
 
 Lista de trabajo del agente que suma canciones completas a `canciones/<idioma>.js`. Cada vuelta toma las primeras pendientes, las escribe y las pasa a «Hechas». La regla de derechos está en `ESQUEMA.md` (Reglas de contenido): solo dominio público, letra **y** música, y la versión concreta de la letra también libre. Ante la duda, a «Descartadas» con el motivo.
 
-Los arreglos de acordes se escriben aquí desde la melodía; nunca se copian de LaCuerda, Cifra Club ni otros sitios de cifrados.
+Los arreglos de acordes se escriben aquí desde la melodía; nunca se copian de sitios de cifrados.
 
 ## Videos
 

@@ -115,7 +115,7 @@ export function vistaInicio() {
         ['¿El micrófono graba lo que toco?', 'No. El navegador analiza el sonido en tu propio equipo para reconocer notas, acordes y golpes. Ningún audio se guarda ni se envía.'],
         ['¿Necesito saber algo de música?', 'No. El nivel 1 empieza por las partes de la guitarra, cómo sentarte y cómo afinar. Llegarás a componer en el nivel 4.'],
         ['¿Qué guitarra necesito?', 'Cualquiera: acústica, clásica o eléctrica. Con una eléctrica sin amplificador, acerca el micrófono a las cuerdas o usa el amplificador a volumen bajo.'],
-        ['¿Por qué el cancionero no tiene letras?', 'Por respeto a los derechos de autor mostramos solo el cifrado de piezas de dominio público y ejercicios originales. Para otras canciones te enlazamos a sitios especializados.'],
+        ['¿Por qué algunas canciones no tienen letra?', 'Por respeto a los derechos de autor. Las canciones de dominio público van completas, con letra y acordes. De las protegidas mostramos solo los acordes, sacados de oído por el equipo, junto a su video oficial.'],
         ['¿Funciona en el celular?', 'Sí, en el navegador de cualquier celular, tableta o computador con micrófono. En un lugar silencioso funciona mejor.']
       ].map(([q, r]) => h('details.pregunta', h('summary', q, h('span.ico-caja', { html: icono('mas', { clase: 's' }) })), h('p', r))))));
   return { el };
