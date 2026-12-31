@@ -8,19 +8,29 @@
 //   sonido debe quedar por debajo de la mitad del que había antes (o de la mitad del propio golpe): un golpe con notas
 //   sigue sonando y no cuenta. Hace falta al menos la mitad de los chasquidos secos.
 // - Golpes fuera del patrón y lejos de todo golpe: hasta un 25 % de los golpes (frena el rasgueo sin parar).
+//   Para contar, lo que cae fuera del patrón o en un hueco tiene que ser un golpe: dejar cuerdas sonando (sonidoNuevo en
+//   comun.js) con una fuerza parecida a la de los golpes buenos. El dedo que se apoya antes de pulsar, la mano que
+//   cae en la caja o la voz que cuenta en voz alta, como piden las lecciones, no son golpes de más.
+// La latencia puede ser un número o una función que la dice justo antes del primer tiempo (la mide la cuenta atrás).
 // El acorde de cada compás se elige entre los de la canción y los ocho abiertos del nivel 1 (OTROS): así un acorde
 // ajeno (Sol donde va Mi menor) gana como él mismo y no cuenta, en lugar de parecerse al acorde de la canción más cercano.
+// Dos acordes con las mismas notas y otro bajo (C y C/G, G y G/B) suenan igual para la croma: valen el uno por el otro.
+// Los armónicos de un Do bien tocado traen algo de Si: si gana por muy poco el acorde con una nota más (Cmaj7), vale el Do.
 import { clasesDeAcorde } from '../dsp/notas.js';
 import { croma, compararAcordes } from '../dsp/croma.js';
 import { N_FFT } from '../motor/nucleo.js';
 import { rejilla } from '../motor/interprete.js';
-import { puasDe, margenSobre, Ataques } from './comun.js';
+import { puasDe, margenSobre, Ataques, sonidoNuevo, TRAS_ATAQUE, ROCE, conLatencia } from './comun.js';
 
 const OTROS = ['C', 'D', 'Dm', 'E', 'Em', 'G', 'A', 'Am'];
 const EXTRAS = 0.25;   // golpes fuera del patrón que se aceptan, como fracción de los golpes del patrón (frena el rasgueo sin parar)
+const FUERZA = 0.3;    // fuerza mínima de un golpe de más, como fracción de la de los golpes buenos (mediana)
 const HUECOS = 0.25;   // huecos tocados que se aceptan, como fracción de los huecos del patrón
 const SECO = 0.5;      // un chasquido es seco si lo que suena después queda por debajo de esta fracción de lo de antes
 const CHASQUIDOS = 0.5; // fracción mínima de chasquidos secos, si el patrón los tiene
+
+const contiene = (a, b) => b.every(x => a.includes(x));
+const ARMONICOS = 0.03; // ventaja que se atribuye a los armónicos. Medido: tríada bien tocada hasta 0,02; la séptima tocada de verdad, casi siempre más de 0,05
 
 export class ComprobadorCancion {
   // cfg: { bpm, compas, patron, compases, tolerancia, latencia, umbralRitmo|umbral, umbralAcordes }
@@ -42,11 +52,16 @@ export class ComprobadorCancion {
   iniciar(cuadro0) {
     this.m.emitir('reto', { comprobador: 'cancion', cfg: this.cfg, cuadro0 });
     const sr = this.m.sr, c = this.cfg;
-    this.t0 = cuadro0; this.tol = c.tolerancia ?? 0.1; this.lat = c.latencia ?? 0;
+    this.t0 = cuadro0; this.tol = c.tolerancia ?? 0.1;
     this.vHueco = Math.min(this.tol, this.rj.dSlot * 0.45);   // ventana de un hueco: no llega a la de sus vecinos
-    this.ats = new Ataques();
-    this.quitar = this.m.on('ataque', a => this.alAtaque(a));
-    const cuadroDe = t => this.t0 + t * sr;
+    this.ats = new Ataques(); this.sueltos = []; this.fuerzas = [];
+    const oir = [this.m.on('ataque', a => this.alAtaque(a)), this.m.on('repique', a => this.alAtaque(a))];
+    this.quitar = () => oir.forEach(q => q());
+    conLatencia(this.m, c.latencia, cuadro0, lat => { this.lat = lat; if (!this.e.terminado) this.programar(); });
+    this.alCambiar(this.e);
+  }
+  programar() {
+    const sr = this.m.sr, cuadroDe = t => this.t0 + t * sr;
     this.e.golpes.forEach(g => this.m.en(cuadroDe(g.t + this.tol + this.lat + 0.06), () => {
       if (this.e.terminado) return;
       if (g.estado === 'pendiente') g.estado = 'falta';
@@ -54,19 +69,19 @@ export class ComprobadorCancion {
     }));
     this.e.segmentos.forEach((s, i) => this.m.en(cuadroDe(s.hasta + this.lat + 0.6), () => { if (!this.e.terminado) { this.cerrar(i); this.alCambiar(this.e); } }));
     this.m.en(cuadroDe(this.rj.duracion + this.lat + 0.9), () => this.terminar());
-    this.alCambiar(this.e);
   }
   detener() { this.quitar?.(); this.e.terminado = true; }
   alAtaque(a) {
     const e = this.e, sr = this.m.sr;
-    if (e.terminado) return;
+    if (e.terminado || this.lat == null) return;          // todavía en la cuenta atrás
     const t = (a.cuadro - this.t0) / sr - this.lat;
     if (t < -this.tol * 2 || t > this.rj.duracion + this.tol) return;
-    this.ats.sumar(a.cuadro);
+    if (!a.repique) this.ats.sumar(a.cuadro);
     let mejor = null, dist = Infinity;
     for (const g of e.golpes) { const d = Math.abs(t - g.t); if (d < dist && g.estado !== 'ok') { dist = d; mejor = g; } }
     if (mejor && dist <= this.tol) {
       mejor.estado = 'ok'; mejor.error = t - mejor.t;
+      this.m.en(a.cuadro + TRAS_ATAQUE * sr, () => { this.fuerzas.push(sonidoNuevo(this.m, a.cuadro)); });
       if (mejor.letra === 'X') this.revisarChasquido(mejor, a.cuadro);
       const seg = e.segmentos.findIndex(s => t >= s.desde - this.tol && t < s.hasta - this.tol);
       if (seg >= 0 && this.conAcordes && mejor.pesoAcorde > 0) {
@@ -79,12 +94,25 @@ export class ComprobadorCancion {
       // o una subida, que el detector oye mal. Solo sobra lo que cae lejos de todo golpe del patrón.
       // Lo que cae en un hueco no es un golpe de más sino un hueco tocado: la mano debía pasar por el aire.
       const cerca = e.golpes.some(g => (g.letra === 'U' || g.estado === 'ok') && Math.abs(t - g.t) <= this.tol);
-      const hueco = cerca ? null : e.huecos.find(x => Math.abs(t - x.t) <= this.vHueco);
-      if (hueco) hueco.tocado = true;
-      else if (!cerca) e.extras++;
+      if (!cerca && !a.repique) this.m.en(a.cuadro + TRAS_ATAQUE * sr, () => this.juzgarSuelto(t, sonidoNuevo(this.m, a.cuadro)));
+      // Si el golpe ya contado fue un roce previo, la hora buena es la del ataque que cayó más cerca del pulso
+      const dado = e.golpes.find(g => g.estado === 'ok' && g.letra !== 'X' && Math.abs(t - g.t) < Math.abs(g.error));
+      if (dado) dado.error = t - dado.t;
       if (mejor && mejor.estado !== 'ok' && dist < this.tol * 3 && (mejor.error == null || dist < Math.abs(mejor.error))) mejor.error = t - mejor.t;
     }
     this.alCambiar(e);
+  }
+  // Un ataque fuera del patrón: solo se anota si dejó cuerdas sonando. Cuánto tiene que sonar depende de los golpes buenos,
+  // que se van conociendo mientras toca: por eso la cuenta se rehace con cada uno y queda en firme al terminar.
+  juzgarSuelto(t, fuerza) {
+    if (this.e.terminado || fuerza < ROCE) return;
+    this.sueltos.push({ fuerza, hueco: this.e.huecos.find(x => Math.abs(t - x.t) <= this.vHueco) ?? null });
+    this.contarSueltos(); this.alCambiar(this.e);
+  }
+  contarSueltos() {
+    const f = this.fuerzas.filter(x => x >= ROCE).sort((a, b) => a - b), minimo = f.length >= 3 ? Math.max(ROCE, FUERZA * f[f.length >> 1]) : ROCE;
+    this.e.extras = 0; this.e.huecos.forEach(x => { x.tocado = false; });
+    for (const s of this.sueltos) if (s.fuerza >= minimo) { if (s.hueco) s.hueco.tocado = true; else this.e.extras++; }
   }
   // ¿El golpe apagado sonó seco? Se mira cuando ya pasaron 170 ms, sin llegar al ataque siguiente.
   revisarChasquido(g, cuadro) {
@@ -115,13 +143,15 @@ export class ComprobadorCancion {
     const s = this.e.segmentos[i];
     if (s.ok != null || !s.acorde) return;
     const suma = this.cromas[i].reduce((x, y) => x + y, 0);
-    if (suma > 0) { const r = compararAcordes(this.cromas[i], this.candidatos); s.oido = r[0].acorde; s.parecido = r[0].parecido; }
-    s.ok = s.oido === s.acorde;
+    if (suma <= 0) { s.ok = false; return; }
+    const r = compararAcordes(this.cromas[i], this.candidatos), mio = r.find(x => x.acorde === s.acorde), gana = this.candidatos[r[0].acorde], mia = this.candidatos[s.acorde];
+    s.ok = mio === r[0] || (contiene(gana, mia) && (gana.length === mia.length || r[0].parecido - mio.parecido <= ARMONICOS));
+    const oido = s.ok ? mio : r[0]; s.oido = oido.acorde; s.parecido = oido.parecido;
   }
   terminar() {
     const e = this.e, c = this.cfg;
     if (e.terminado) return;
-    e.segmentos.forEach((_, i) => this.cerrar(i));
+    e.segmentos.forEach((_, i) => this.cerrar(i)); this.contarSueltos();
     const total = e.golpes.length, buenos = e.golpes.filter(g => g.estado === 'ok' && !g.conNotas);
     const ritmo = total ? buenos.length / total : 0;
     const de = l => e.golpes.filter(g => g.letra === l), subidas = de('U'), chasq = de('X');

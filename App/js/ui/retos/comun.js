@@ -2,7 +2,7 @@
 import { h, puas } from '../piezas.js';
 import { icono } from '../iconos.js';
 import { partitura, medidas } from '../../motor/interprete.js';
-import { tocar } from '../reproductor.js';
+import { tocar, clicsMetronomo } from '../reproductor.js';
 import { azar } from '../../dsp/sintesis.js';
 
 // Modo de prueba (solo QA, desde la consola con gc.qa; no está en la interfaz): cómo toca la aplicación
@@ -29,10 +29,12 @@ export function conErrores(part, semilla = Date.now() % 1000) {
   return { ...part, eventos: ev };
 }
 
-// Arranca un reto con tiempo: cuenta atrás con metrónomo, la partitura si toca la aplicación (demostración o modo de prueba), y devuelve el cuadro del primer tiempo.
+// Arranca un reto con tiempo: cuenta atrás con metrónomo, la partitura si toca la aplicación (demostración o modo de prueba), y devuelve el cuadro del primer tiempo
+// y la latencia (número, o función que la mide con la cuenta atrás: ver conLatencia en comprobadores/comun.js).
 // o: { momento, cfg, conMetronomo, cuenta, alFin }
 export async function arrancar(sonido, reto, o = {}) {
   await sonido.preparar();
+  await sonido.revivirMicrofono?.().catch(() => {});
   const demo = o.momento === 'muestra';
   await sonido.demo(demo);
   const conTiempo = reto.bpm != null && ['cancion', 'pulso', 'melodia', 'creacion'].includes(reto.comprobador);
@@ -47,7 +49,10 @@ export async function arrancar(sonido, reto, o = {}) {
   const vacia = { eventos: [], duracion: m ? (Array.isArray(reto.compases) ? reto.compases.length : reto.compases ?? 0) * m.dBar : 0 };
   if (reto.comprobador === 'melodia' && m) vacia.duracion = partitura(reto).duracion;
   const toque = (part || conTiempo) ? tocar(sonido, part || vacia, t0, { sim: true, metronomo: conTiempo && o.conMetronomo !== false ? reto : null, cuenta }) : null;
-  return { cuadro0: Math.round(t0 * sonido.ctx.sampleRate), t0, m, cuenta, latencia: demo ? 0 : sonido.latencia, parar: () => { toque?.parar(); if (demo) sonido.demo(false); } };
+  // Con micrófono y metrónomo, la latencia se mide con los clics de la cuenta atrás, justo antes de empezar (es una función)
+  const sr = sonido.ctx.sampleRate, clics = conTiempo && cuenta && !demo && o.conMetronomo !== false && sonido.fuente === 'mic'
+    ? clicsMetronomo(reto, t0 - cuenta * m.dBar, Math.round(cuenta * m.pulsosPorCompas)).map(c => Math.round(c.t * sr)) : null;
+  return { cuadro0: Math.round(t0 * sr), t0, m, cuenta, latencia: demo ? 0 : clics ? () => sonido.latenciaConClics(clics) : sonido.latencia, parar: () => { toque?.parar(); if (demo) sonido.demo(false); } };
 }
 
 // Tarjeta de resultado

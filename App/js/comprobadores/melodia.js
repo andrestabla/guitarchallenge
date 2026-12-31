@@ -1,8 +1,9 @@
 // Comprobador Melodía: punteo, escalas, arpegios y riffs. Cada ataque se analiza para saber qué nota entró.
 // Con bpm: cada nota tiene su momento y se mide si llegó a tiempo. Sin bpm: solo cuenta el orden.
+// Un roce justo antes de otro ataque (el dedo que se apoya) no gasta un intento ni marca la nota como equivocada.
 import { nombreNota } from '../dsp/notas.js';
 import { notasConTiempo } from '../motor/interprete.js';
-import { oirNota, mismaNota, puasDe, margenSobre, Ataques } from './comun.js';
+import { oirNota, mismaNota, puasDe, margenSobre, Ataques, esPreparacion, conLatencia } from './comun.js';
 
 export class ComprobadorMelodia {
   // cfg: { notas, bpm|null, tolerancia, umbral, repeticiones, latencia }
@@ -16,27 +17,32 @@ export class ComprobadorMelodia {
   iniciar(cuadro0) {
     this.m.emitir('reto', { comprobador: 'melodia', cfg: this.cfg, cuadro0: cuadro0 ?? this.m.fin });
     const sr = this.m.sr;
-    this.t0 = cuadro0 ?? this.m.fin; this.tol = this.cfg.tolerancia ?? 0.12; this.lat = this.cfg.latencia ?? 0;
+    this.t0 = cuadro0 ?? this.m.fin; this.tol = this.cfg.tolerancia ?? 0.12;
     this.quitar = this.m.on('ataque', a => this.alAtaque(a));
-    if (this.conTiempo) {
+    if (!this.conTiempo) this.lat = 0;
+    else conLatencia(this.m, this.cfg.latencia, this.t0, lat => {
+      this.lat = lat;
+      if (this.e.terminado) return;
       this.e.notas.forEach(n => this.m.en(this.t0 + (n.t + this.tol + this.lat + 0.45) * sr, () => {
         if (this.e.terminado) return;
         if (n.estado === 'pendiente') { n.estado = 'falta'; this.alCambiar(this.e); }
       }));
       this.m.en(this.t0 + (this.duracion + this.lat + 1) * sr, () => this.terminar());
-    }
+    });
     this.alCambiar(this.e);
   }
   detener() { this.quitar?.(); this.e.terminado = true; }
   alAtaque(a) {
-    if (this.e.terminado) return;
+    if (this.e.terminado || this.lat == null) return;          // todavía en la cuenta atrás
     this.ataques.sumar(a.cuadro);
     this.m.en(a.cuadro + 0.34 * this.m.sr, () => this.analizar(a));
   }
   analizar(a) {
     const e = this.e, sr = this.m.sr;
     if (e.terminado) return;
-    const r = oirNota(this.m, a.cuadro, this.ataques.despues(a.cuadro), { energiaMin: 0.003, purezaMin: 0.4 });
+    const sig = this.ataques.despues(a.cuadro);
+    if (esPreparacion(this.m, a.cuadro, sig)) return;        // el dedo o la púa se apoyó antes de pulsar: no es un intento
+    const r = oirNota(this.m, a.cuadro, sig, { energiaMin: 0.003, purezaMin: 0.4 });
     if (r.rapido) return;
     if (!this.conTiempo) {
       const n = e.notas[e.i];

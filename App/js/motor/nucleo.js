@@ -1,5 +1,5 @@
 // Núcleo del motor: recibe el sonido por trozos, guarda los últimos segundos y avisa de
-// ataques, alturas y nivel. No toca el navegador, así que también corre en las pruebas.
+// ataques, repiques (ver dsp/ataque.js), alturas y nivel. No toca el navegador, así que también corre en las pruebas.
 // Los comprobadores emiten además 'reto' al empezar ({ comprobador, cfg | item, cuadro0 }): lo usan las tomas de calibración.
 import { DetectorDeAtaques } from '../dsp/ataque.js';
 import { yin } from '../dsp/yin.js';
@@ -32,7 +32,7 @@ export class Motor {
     for (let i = 0; i < x.length; i++) { this.anillo[(((inicio + i) % T) + T) % T] = x[i]; e += x[i] * x[i]; }
     this.fin = inicio + x.length;
     if (this.oyentes.muestras?.size) this.emitir('muestras', { x, inicio });   // solo para grabar (Creación)
-    for (const a of this.ataques.empujar(x, inicio)) this.emitir('ataque', a);
+    for (const a of this.ataques.empujar(x, inicio)) this.emitir(a.repique ? 'repique' : 'ataque', a);
     this.emitir('nivel', { cuadro: this.fin, rms: Math.sqrt(e / x.length) });
     this.acumAltura += x.length;
     if (this.acumAltura >= this.saltoAltura) {

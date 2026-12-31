@@ -32,6 +32,12 @@ export function repetirToma({ sr, muestras, meta }) {
   // Retos que corrían: se crean en el mismo cuadro en que los creó la app
   const retos = marcas.filter(k => k.tipo === 'reto').map(k => ({ ...k, ch: null }));
   let activo = null, sig = 0;
+  // La latencia medida con la cuenta atrás no va en cfg (allí era una función): queda en su propia marca, después de la del reto
+  retos.forEach((r, i) => {
+    if (!r.cfg || typeof r.cfg.latencia === 'number') return;
+    const l = marcas.find(k => k.tipo === 'latencia' && k.cuadro >= r.cuadro && k.cuadro < (retos[i + 1]?.cuadro ?? Infinity));
+    r.cfg = { ...r.cfg, latencia: l?.latencia ?? ajustes?.latencia ?? 0 };
+  });
   const crear = r => {
     activo?.ch?.detener?.();
     r.ch = r.comprobador === 'ubicar' ? new ComprobadorUbicar(m, r.item) : r.comprobador === 'eco' ? new ComprobadorEco(m, r.toca, { octava: r.octava })

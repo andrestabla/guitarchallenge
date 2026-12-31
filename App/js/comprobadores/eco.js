@@ -5,6 +5,7 @@
 //       { acorde: 'E', entre: ['E', 'Em'] } → un rasgueo; gana el acorde de `entre` que más se parece (croma).
 // Mientras la aplicación toca el sonido del ítem no escucha (pausar / reanudar): el parlante no puede responder por ti.
 // alIntento({ ok, nulo?, sono, texto }): ok = respuesta correcta; nulo = no se oyó una respuesta clara (no cuenta como intento).
+import { sonidoNuevo, TRAS_ATAQUE, ROCE } from './comun.js';
 import { leerNotas, frecAMidi, midiAFrec, nombreNota, clasesDeAcorde, ACORDES } from '../dsp/notas.js';
 import { croma, compararAcordes } from '../dsp/croma.js';
 import { N_FFT } from '../motor/nucleo.js';
@@ -43,12 +44,17 @@ export class ComprobadorEco {
 
   alAtaque(a) {
     if (!this.oye(a.cuadro)) return;
-    this.atacado = true; this.reiniciar();
-    if (!this.toca.acorde) return;
-    if (a.cuadro - (this.ultimoGolpe ?? -1e12) < 0.6 * this.m.sr) return;      // la vuelta de la mano no es otro intento
-    this.ultimoGolpe = a.cuadro;
-    const fin = a.cuadro + 0.45 * this.m.sr;
-    this.m.en(fin, () => { if (this.oye(a.cuadro)) this.evaluarAcorde(fin); });
+    this.reiniciar();
+    // Un roce no es una respuesta: si otra cuerda seguía sonando, se tomaría por lo que se acaba de tocar
+    this.m.en(a.cuadro + TRAS_ATAQUE * this.m.sr, () => {
+      if (!this.oye(a.cuadro) || sonidoNuevo(this.m, a.cuadro) < ROCE) return;
+      this.atacado = true;
+      if (!this.toca.acorde) return;
+      if (a.cuadro - (this.ultimoGolpe ?? -1e12) < 0.6 * this.m.sr) return;      // la vuelta de la mano no es otro intento
+      this.ultimoGolpe = a.cuadro;
+      const fin = a.cuadro + 0.45 * this.m.sr;
+      this.m.en(fin, () => { if (this.oye(a.cuadro)) this.evaluarAcorde(fin); });
+    });
   }
   evaluarAcorde(fin) {
     const sr = this.m.sr, largo = 0.35 * sr, v = this.m.ventana(fin, largo);

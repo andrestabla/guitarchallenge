@@ -216,43 +216,44 @@ try {
   comprobar('otra cuenta no ve el avance ajeno', r.status === 200 && Object.keys(r.body.lecciones).length === 0, r.body);
 
   console.log('Partes de la lección y superada al 100 %');
+  // Con lecciones que todavía no tienen video (3.06 y 3.07): al publicarlo, verlo pasa a ser parte y hay que cambiar de lección aquí
   const postB = body => post(cookieB, body);
   const leerB = async () => (await llamar(progreso, { headers: conCookie(cookieB) })).body.lecciones;
   const filaB = async lec => (await sql`SELECT puas, pasos, intentos, practica, superada_en FROM avance WHERE usuario_id = ${idB}::bigint AND leccion = ${lec}`)[0];
-  r = await postB({ leccion: '1.06', pasos: { ensena: '2026-11-20' } });
+  r = await postB({ leccion: '3.06', pasos: { ensena: '2026-11-20' } });
   l = await leerB();
-  comprobar('abrir «Se enseña» se guarda sin púas', r.status === 200 && l['1.06']?.pasos?.ensena === '2026-11-20' && l['1.06'].puas === null && l['1.06'].superada === false, l['1.06']);
-  await postB({ leccion: '1.06', pasos: { muestra: '2026-11-20', practica: '2026-11-21' }, intentos: 2, practica: 0.5 });
+  comprobar('abrir «Se enseña» se guarda sin púas', r.status === 200 && l['3.06']?.pasos?.ensena === '2026-11-20' && l['3.06'].puas === null && l['3.06'].superada === false, l['3.06']);
+  await postB({ leccion: '3.06', pasos: { muestra: '2026-11-20', practica: '2026-11-21' }, intentos: 2, practica: 0.5 });
   l = await leerB();
-  comprobar('las partes se suman y la práctica sin validar no supera', l['1.06']?.pasos?.ensena && l['1.06'].pasos.muestra && l['1.06'].pasos.practica && l['1.06'].intentos === 2 && l['1.06'].superada === false, l['1.06']);
-  comprobar('sin superada_en en la base', (await filaB('1.06')).superada_en === null, await filaB('1.06'));
-  await postB({ leccion: '1.06', intentos: 1, practica: 0.3 });
+  comprobar('las partes se suman y la práctica sin validar no supera', l['3.06']?.pasos?.ensena && l['3.06'].pasos.muestra && l['3.06'].pasos.practica && l['3.06'].intentos === 2 && l['3.06'].superada === false, l['3.06']);
+  comprobar('sin superada_en en la base', (await filaB('3.06')).superada_en === null, await filaB('3.06'));
+  await postB({ leccion: '3.06', intentos: 1, practica: 0.3 });
   l = await leerB();
-  comprobar('práctica: se quedan el máximo de intentos y el mejor puntaje', l['1.06']?.intentos === 2 && l['1.06'].practica === 0.5, l['1.06']);
-  await postB({ leccion: '1.06', puas: 2, puntaje: 0.8, fecha: '2026-11-22' });
+  comprobar('práctica: se quedan el máximo de intentos y el mejor puntaje', l['3.06']?.intentos === 2 && l['3.06'].practica === 0.5, l['3.06']);
+  await postB({ leccion: '3.06', puas: 2, puntaje: 0.8, fecha: '2026-11-22' });
   l = await leerB();
-  comprobar('con las cuatro partes (sin video en la lección) → superada', l['1.06']?.superada === true && l['1.06'].puas === 2, l['1.06']);
-  const sup = (await filaB('1.06')).superada_en;
+  comprobar('con las cuatro partes (sin video en la lección) → superada', l['3.06']?.superada === true && l['3.06'].puas === 2, l['3.06']);
+  const sup = (await filaB('3.06')).superada_en;
   comprobar('superada_en queda fijada', !!sup, sup);
-  await postB({ leccion: '1.06', puas: 3, puntaje: 1 });
-  comprobar('mejorar la marca no cambia superada_en', String((await filaB('1.06')).superada_en) === String(sup) && (await filaB('1.06')).puas === 3, await filaB('1.06'));
-  await postB({ leccion: '1.07', puas: 3, puntaje: 1 });
+  await postB({ leccion: '3.06', puas: 3, puntaje: 1 });
+  comprobar('mejorar la marca no cambia superada_en', String((await filaB('3.06')).superada_en) === String(sup) && (await filaB('3.06')).puas === 3, await filaB('3.06'));
+  await postB({ leccion: '3.07', puas: 3, puntaje: 1 });
   l = await leerB();
-  comprobar('aprobar el reto sin las otras partes no supera', l['1.07']?.puas === 3 && l['1.07'].superada === false, l['1.07']);
-  await postB({ lecciones: { '1.07': { pasos: { ensena: '2026-11-25', muestra: '2026-11-25' } } } });
-  comprobar('falta la práctica → sigue sin superar', (await leerB())['1.07']?.superada === false, (await leerB())['1.07']);
-  await postB({ lecciones: { '1.07': { pasos: { practica: '2026-11-26' } } } });
-  comprobar('con la práctica → superada', (await leerB())['1.07']?.superada === true, (await leerB())['1.07']);
-  await postB({ leccion: '1.06', pasos: { ensena: '2026-01-01', video: '2026-11-23' } });
+  comprobar('aprobar el reto sin las otras partes no supera', l['3.07']?.puas === 3 && l['3.07'].superada === false, l['3.07']);
+  await postB({ lecciones: { '3.07': { pasos: { ensena: '2026-11-25', muestra: '2026-11-25' } } } });
+  comprobar('falta la práctica → sigue sin superar', (await leerB())['3.07']?.superada === false, (await leerB())['3.07']);
+  await postB({ lecciones: { '3.07': { pasos: { practica: '2026-11-26' } } } });
+  comprobar('con la práctica → superada', (await leerB())['3.07']?.superada === true, (await leerB())['3.07']);
+  await postB({ leccion: '3.06', pasos: { ensena: '2026-01-01', video: '2026-11-23' } });
   l = await leerB();
-  comprobar('una parte ya hecha conserva su fecha; el video se suma', l['1.06']?.pasos?.ensena === '2026-11-20' && l['1.06'].pasos.video === '2026-11-23', l['1.06']?.pasos);
-  const [{ act: act1 }] = await sql`SELECT actualizado::text AS act FROM avance WHERE usuario_id = ${idB}::bigint AND leccion = '1.06'`;
-  await postB({ lecciones: { '1.06': (await leerB())['1.06'] } });
-  const [{ act: act2 }] = await sql`SELECT actualizado::text AS act FROM avance WHERE usuario_id = ${idB}::bigint AND leccion = '1.06'`;
+  comprobar('una parte ya hecha conserva su fecha; el video se suma', l['3.06']?.pasos?.ensena === '2026-11-20' && l['3.06'].pasos.video === '2026-11-23', l['3.06']?.pasos);
+  const [{ act: act1 }] = await sql`SELECT actualizado::text AS act FROM avance WHERE usuario_id = ${idB}::bigint AND leccion = '3.06'`;
+  await postB({ lecciones: { '3.06': (await leerB())['3.06'] } });
+  const [{ act: act2 }] = await sql`SELECT actualizado::text AS act FROM avance WHERE usuario_id = ${idB}::bigint AND leccion = '3.06'`;
   comprobar('reenviar lo mismo no toca «actualizado»', act1 === act2, { act1, act2 });
   r = await postB({ leccion: '1.101', pasos: { ensena: '2026-11-27' } });
   comprobar('lección nueva del panel (1.101) → se guarda', r.status === 200 && (await leerB())['1.101']?.pasos?.ensena === '2026-11-27', r.body);
-  r = await postB({ leccion: '1.06', pasos: { otra: '2026-11-27' } });
+  r = await postB({ leccion: '3.06', pasos: { otra: '2026-11-27' } });
   comprobar('paso desconocido → 400', r.status === 400, r);
 
 
@@ -264,12 +265,12 @@ try {
   const { guardarAjuste, olvidar } = await import('../api/_lib/ajustes.js');
   const [videosAntes] = await sql`SELECT valor FROM ajustes WHERE clave = 'videos'`;
   try {
-    await guardarAjuste('videos', { ...(videosAntes?.valor || {}), '1.07': 'abcdefghijk' });
+    await guardarAjuste('videos', { ...(videosAntes?.valor || {}), '3.07': 'abcdefghijk' });
     olvidar();
     l = await leerB();
-    comprobar('video asignado en el panel a una lección ya superada → deja de estar superada', l['1.07']?.superada === false && (await filaB('1.07')).superada_en === null, l['1.07']);
-    await postB({ leccion: '1.07', pasos: { video: '2026-11-30' } });
-    comprobar('y al ver ese video vuelve a estar superada', (await leerB())['1.07']?.superada === true, (await leerB())['1.07']);
+    comprobar('video asignado en el panel a una lección ya superada → deja de estar superada', l['3.07']?.superada === false && (await filaB('3.07')).superada_en === null, l['3.07']);
+    await postB({ leccion: '3.07', pasos: { video: '2026-11-30' } });
+    comprobar('y al ver ese video vuelve a estar superada', (await leerB())['3.07']?.superada === true, (await leerB())['3.07']);
   } finally {
     if (videosAntes) await guardarAjuste('videos', videosAntes.valor); else await sql`DELETE FROM ajustes WHERE clave = 'videos'`;
     olvidar();
@@ -281,7 +282,7 @@ try {
   try {
     r = await postB({ lecciones: { '2.10': { pasos: { ensena: '2026-11-28' } }, '1.08': { pasos: { ensena: '2026-11-28' } } } });
     l = await leerB();
-    comprobar('sin aporte: la lección libre se guarda y la de pago no', r.body.aceptadas === 1 && l['1.08'] && !l['2.10'], { r: r.body, l: Object.keys(l) });
+    comprobar('sin aporte: la lección libre se guarda y la de pago no, y la respuesta lo dice', r.body.aceptadas === 1 && l['1.08'] && !l['2.10'] && r.body.rechazadas.join() === '2.10', { r: r.body, l: Object.keys(l) });
     await sql`INSERT INTO aportes (usuario_id, pasarela, externo, plan, estado, hasta) VALUES (${idB}::bigint, 'cortesia', ${'prueba-' + sufijo}, 'anual', 'activo', now() + interval '30 days')`;
     r = await postB({ lecciones: { '4.20': { pasos: { ensena: '2026-11-28', muestra: '2026-11-28', practica: '2026-11-28' }, puas: 1, puntaje: 0.6 } } });
     l = await leerB();

@@ -1,7 +1,8 @@
 // Avance del estudiante en Postgres (Neon), lección por lección y parte por parte. Requiere sesión (cookie gc_sesion).
 //   GET  /api/progreso  → { lecciones: { "1.01": { puas, puntaje, fecha, pasos, intentos, practica, superada } } }
-//   POST /api/progreso  { leccion, puas?, puntaje?, fecha?, pasos?, intentos?, practica? }  → { ok: true, aceptadas }
-//   POST /api/progreso  { lecciones: { "1.01": {...}, ... } }                               → { ok: true, aceptadas }   (hasta 200)
+//   POST /api/progreso  { leccion, puas?, puntaje?, fecha?, pasos?, intentos?, practica? }  → { ok: true, aceptadas, rechazadas }
+//   POST /api/progreso  { lecciones: { "1.01": {...}, ... } }                               → { ok: true, aceptadas, rechazadas }   (hasta 200)
+// rechazadas: ids que no se guardaron por necesitar un aporte vigente. El navegador las conserva y las vuelve a ofrecer.
 // Nada se pierde: las partes (pasos) se suman, la validación se queda con la mejor marca (más púas o, con las mismas,
 // mayor puntaje) y la práctica con el máximo. Una lección está superada (superada_en) cuando tiene todas sus partes,
 // el video incluido si la lección lo tiene: la definición está en js/progreso-reglas.js y es la misma del navegador.
@@ -105,8 +106,12 @@ export default async function handler(req, res) {
       marcas = [m];
     }
     // Desde la 1.11 solo se guarda el avance con un aporte vigente
-    if (pasarelas().length && !verTodaLaRuta(usuario) && marcas.some(m => !esLibre(m.lec)) && !(await accesoDe(usuario.id)).activo) marcas = marcas.filter(m => esLibre(m.lec));
+    const rechazadas = [];
+    if (pasarelas().length && !verTodaLaRuta(usuario) && marcas.some(m => !esLibre(m.lec)) && !(await accesoDe(usuario.id)).activo) {
+      rechazadas.push(...marcas.filter(m => !esLibre(m.lec)).map(m => m.lec));
+      marcas = marcas.filter(m => esLibre(m.lec));
+    }
     await guardar(usuario.id, marcas);
-    return res.status(200).json({ ok: true, aceptadas: marcas.length });
+    return res.status(200).json({ ok: true, aceptadas: marcas.length, rechazadas });
   } catch (e) { return fallo(res, 'progreso', e); }
 }

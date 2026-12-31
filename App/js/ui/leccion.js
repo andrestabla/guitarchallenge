@@ -6,6 +6,7 @@ import { animacion, animacionDe } from './animacion.js';
 import { reproducir } from './reproductor.js';
 import { montarReto, necesitaSonido, NOMBRE_COMPROBADOR } from './retos/index.js';
 import { nivel, bloqueDe, siguiente, anterior, retoPara } from '../contenido/indice.js';
+import { actividad } from './inactividad.js';
 import * as P from '../progreso.js';
 import { videoDe } from '../sitio.js';
 import { idVideo } from '../progreso-reglas.js';
@@ -86,22 +87,38 @@ function tarjetaVideo(v, lec, c) {
     h('div.video-txt', h('p.sobre', `Canal de YouTube · ${v.minutos} min`), estado, h('h3', v.titulo), h('ul', v.puntos.map(p => h('li', p)))));
 }
 
+// Dónde está guardado el avance, dicho y al día: si algo no llegó a la cuenta, el estudiante lo ve aquí
+const GUARDADO = {
+  guardado: ['Guardado en tu cuenta', 'Tu avance está en tu cuenta: lo ves en cualquier equipo.'],
+  guardando: ['Guardando…', 'Enviando tu avance a tu cuenta.'],
+  pendiente: ['Sin conexión: guardado en este equipo', 'Tu avance está en este navegador y se envía solo a tu cuenta cuando vuelva la conexión. No borres los datos del navegador.'],
+  retenido: ['Guardado solo en este equipo', 'Para guardar en tu cuenta el avance de las lecciones con aporte hace falta un aporte vigente. Al renovarlo se envía solo.'],
+  local: ['Guardado solo en este navegador', 'Entra a tu cuenta para no perder tu avance.']
+};
+function avisoGuardado(alSalir) {
+  const el = h('span.guardado', { role: 'status' });
+  const pintar = s => { const t = GUARDADO[s]; el.hidden = !t; if (t) { el.dataset.s = s; el.textContent = t[0]; el.title = t[1]; } };
+  pintar(P.estadoGuardado()); alSalir(P.alGuardar(pintar));
+  return el;
+}
+
 const NOMBRE_PARTE = { ...Object.fromEntries(MOMENTOS), video: 'Ver el video' };
 const MOMENTO_DE = k => (k === 'video' ? 'ensena' : k);      // el video está en «Se enseña» (y en «Se muestra»)
 
 // Tras aprobar el reto: lección superada (con las cuatro partes) o lo que falta para superarla
-function panelSiguiente(l, n) {
+function panelSiguiente(l, n, alSalir) {
   const sig = siguiente(l.id), faltan = P.faltan(l.id);
   if (faltan.length) {
     return h('div.siguiente.panel',
       h('div', h('p.sobre', 'Reto aprobado'), h('h3', 'Para superar la lección te falta:'),
         h('div.fila.faltan', faltan.map(k => h('a.btn', { href: `#/l/${l.id}/${MOMENTO_DE(k)}` }, NOMBRE_PARTE[k])))),
-      h('p.nota', 'Tus púas quedan guardadas. La lección cuenta como superada cuando completes todas sus partes.'));
+      h('p.nota', 'La lección cuenta como superada cuando completes todas sus partes.'), avisoGuardado(alSalir));
   }
   const completo = l.insignia && n.lecciones.every(x => P.superada(x.id));
   return h('div.siguiente.panel' + (l.insignia ? '.insignia-ganada' : ''),
     l.insignia ? h('div', h('p.sobre', completo ? 'Insignia ganada' : 'Reto de insignia superado'), h('h3.serif', n.insignia),
       h('p', completo ? `Completaste las ${n.lecciones.length} lecciones del nivel ${n.n}.` : 'Para la insignia completa te faltan lecciones de este nivel.')) : h('div', h('p.sobre', 'Lección superada'), h('h3', sig ? `Sigue: ${sig.titulo}` : 'Terminaste el recorrido')),
+    avisoGuardado(alSalir),
     sig ? h('a.btn.primario', { href: `#/l/${sig.id}/ensena` }, 'Siguiente lección') : h('a.btn.primario', { href: '#/' }, 'Volver al mapa'));
 }
 
@@ -138,11 +155,12 @@ export function vistaLeccion(l, momento, ctx) {
         alResultado: r => {
           ctx.sonido.marcar?.({ tipo: 'resultado', id: l.id, momento, aprobado: r.aprobado, puas: r.puas, puntaje: r.puntaje });
           if (!c.registrar) return;
+          actividad();
           if (momento === 'practica') { P.registrarPractica(l.id, r); return; }
           if (momento !== 'valida' || !r.aprobado) return;
           P.registrar(l.id, r);
           caja.querySelector(':scope > .siguiente')?.remove();
-          caja.append(panelSiguiente(l, n));
+          caja.append(panelSiguiente(l, n, c.alSalir));
         } }));
     }
   }
@@ -171,7 +189,7 @@ export function vistaLeccion(l, momento, ctx) {
       h('div.ancho',
         h('nav.migas', { 'aria-label': 'Ubicación' }, h('a', { href: `#/nivel/${n.n}` }, `Nivel ${n.n} · `, h('span.serif', n.insignia)), h('span', '›'), h('span', b?.titulo ?? '')),
         h('div.lec-titulo', h('span.lec-id.num-tab', l.id), h('div', h('h1', l.titulo), texto('p.objetivo', l.objetivo))),
-        h('div.fila.lec-datos', h('span.chip', `${l.minutos} min`), h('span.chip', NOMBRE_COMPROBADOR[l.reto.comprobador]), l.insignia ? h('span.chip.vivo', 'Reto de insignia') : null, estadoChip),
+        h('div.fila.lec-datos', h('span.chip', `${l.minutos} min`), h('span.chip', NOMBRE_COMPROBADOR[l.reto.comprobador]), l.insignia ? h('span.chip.vivo', 'Reto de insignia') : null, estadoChip, c.registrar ? avisoGuardado(c.alSalir) : null),
         nav)),
     h('div.ancho.lec-cuerpo', principal, lateral),
     h('footer.ancho.lec-pie',

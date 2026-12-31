@@ -274,6 +274,8 @@
 .legal-cuerpo ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
 .legal-fecha { font-family: var(--mono); font-size: 14px; color: var(--tinta-3); }
 .pie-legal-enlaces { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+.pie-apoyo { grid-column: 1 / -1; font-size: 13px; color: var(--tinta-3); }
+.pie-apoyo a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* ───────── Aportes ───────── */
 .aportes-cab > div { display: grid; gap: 14px; justify-items: start; max-width: 760px; }

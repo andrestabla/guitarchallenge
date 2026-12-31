@@ -60,8 +60,9 @@ export function fusionar(a, b) {
     practica: x.practica == null ? y.practica : y.practica == null ? x.practica : Math.max(x.practica, y.practica) };
 }
 
-// ¿Agrega b algo que a no tenga?
-export const aporta = (a, b) => JSON.stringify(fusionar(a, b)) !== JSON.stringify(normalizar(a));
+// ¿Agrega b algo que a no tenga? Las fechas no cuentan: el servidor conserva la suya y no habría nada que enviar
+const sinFechas = m => m && JSON.stringify([m.puas, m.puntaje, Object.keys(m.pasos).sort(), m.intentos, m.practica]);
+export const aporta = (a, b) => sinFechas(fusionar(a, b)) !== sinFechas(normalizar(a));
 
 export const parteHecha = (m, parte) => !!m && (parte === 'valida' ? !!m.puas : !!m.pasos?.[parte]);
 export const partesHechas = (m, conVideo = false) => partesDe(conVideo).filter(k => parteHecha(m, k));
