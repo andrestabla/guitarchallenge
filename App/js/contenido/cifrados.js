@@ -13,6 +13,7 @@
 //   oficial. No se copian de ningún sitio de cifrados, y nunca se descarga ni se analiza el audio de
 //   YouTube ni de otro streaming (sus términos lo prohíben). Sin `revisado` (la fecha de esa escucha) no se publica.
 // - video: el oficial del artista o de su sello, en YouTube o Vimeo.
+// - letraEn (opcional): la página de la canción en un sitio con licencia para mostrar letras (Musixmatch). Es solo un enlace.
 // Formato completo: ESQUEMA.md, «Cifrados de canciones comerciales».
 import { leerAcorde, voicings } from '../dsp/voicings.js';
 import { leerCifrado, compasesDeHoja } from '../dsp/cifrado.js';
@@ -53,7 +54,8 @@ export const CIFRADOS = [
     genero: 'rock-es', idioma: 'es', nivel: 1,
     tono: 'Am', capo: 7, compas: 4, bpm: 123, patron: 'D_XU_UXU',
     ritmo: 'Balada rock a 123 ppm: bajada en el 1, chasquido en el 2 y en el 4, y las subidas ligeras entre ellos.',
-    video: 'https://youtu.be/hReAuaAuJOE', transcrito: '2026-12', revisado: '2026-12-31',
+    video: 'https://youtu.be/hReAuaAuJOE', letraEn: 'https://www.musixmatch.com/lyrics/Los-Enanitos-Verdes/Lamento-Boliviano',
+    transcrito: '2026-12', revisado: '2026-12-31',
     consejos: [
       'Toda la canción es una vuelta de ocho compases, menos el Final: Am, Em, Dm, y al cierre un compás de Am y uno de E.',
       'Para el chasquido, baja con la púa y apoya a la vez el canto de la mano: suena seco y corta el acorde.',
@@ -81,7 +83,8 @@ export const CIFRADOS = [
     genero: 'rock-es', idioma: 'es', nivel: 1,
     tono: 'Em', capo: 7, compas: 4, bpm: 124, patron: 'D___D__UD_D_D___',
     ritmo: 'Rock directo a 124 ppm: dos bajadas en el primer acorde, una subida rápida justo antes del cambio y tres bajadas en el segundo.',
-    video: 'https://youtu.be/T_FkEw27XJ0', transcrito: '2026-12', revisado: '2026-12-31',
+    video: 'https://youtu.be/T_FkEw27XJ0', letraEn: 'https://www.musixmatch.com/lyrics/Soda-Stereo/De-m%C3%BAsica-ligera',
+    transcrito: '2026-12', revisado: '2026-12-31',
     consejos: [
       'Hay dos acordes por compás: cambia en el 1 y en el 3. La vuelta Em, C, G, D se repite hasta el Final.',
       'La subida va pegada al 3, casi como un solo gesto con la bajada que sigue: subes con un acorde y bajas con el otro.',
@@ -102,6 +105,36 @@ export const CIFRADOS = [
       { nombre: 'Puente', inicio: '2:42', igual: 'Intro', veces: 2 },
       { nombre: 'Instrumental', inicio: '2:50', igual: 'Intro', veces: 4 },
       { nombre: 'Final', inicio: '3:05', compases: ['Em', '%', '%', 'G+D', 'C+G', 'G', '%', '%'] }
+    ]
+  },
+  // Transcrito del audio comprado por el usuario (÷, 4:23). El video oficial dura 4:42 y la música empieza unos 18 s
+  // después: los minutos ya lo suman. Suena en Ab: con cejilla en el 1, G Em C D. Compás de 6/8, un acorde por compás o
+  // cada dos. Todo confirmado de oído por el usuario.
+  {
+    slug: 'perfect',
+    titulo: 'Perfect', artista: 'Ed Sheeran', autores: 'Ed Sheeran',
+    genero: 'balada', idioma: 'en', nivel: 1,
+    tono: 'G', capo: 1, compas: 6, bpm: 63, patron: 'DDDDDD',
+    ritmo: 'Balada lenta en 6/8: seis bajadas parejas por compás, con el 1 y el 4 un poco más fuertes.',
+    video: 'https://youtu.be/2Vv-BfVoq4g', letraEn: 'https://www.musixmatch.com/lyrics/Ed-Sheeran/Perfect',
+    transcrito: '2026-12', revisado: '2026-12-31',
+    consejos: [
+      'Cuenta seis: el pie marca el 1 y el 4, que suenan un poco más fuertes. Las otras cuatro bajadas van suaves.',
+      'En la primera vuelta del Verso 1 puedes dar una sola bajada por acorde y dejarla sonar; las seis bajadas entran en la segunda.',
+      'En el Verso casi todos los acordes duran dos compases; en el Coro cambian en cada compás, así que prepara el siguiente en la última bajada.',
+      'G y Em comparten la 5.ª cuerda en el traste 2, aunque la pisa otro dedo: lleva la mano primero ahí.',
+      'En el Interludio hay dos acordes por compás. El bajo baja por escalones de G a C: si ya conoces D/F#, úsalo en el primer D.'
+    ],
+    secciones: [
+      { nombre: 'Intro', inicio: '0:17', compases: ['G', '%'] },
+      { nombre: 'Verso 1', inicio: '0:21', compases: ['G', '%', 'Em', '%', 'C', '%', 'D', '%', 'G', '%', 'Em', '%', 'C', '%', 'D', '%', 'G', '%', 'Em', '%', 'C', '%', 'G', 'D', 'G', '%', 'Em', '%', 'C', '%', 'D', '%'] },
+      { nombre: 'Coro', inicio: '1:22', veces: 4, compases: ['Em', 'C', 'G', 'D'] },
+      { nombre: 'Interludio', inicio: '1:52', compases: ['G+D', 'Em+D', 'C', 'D'] },
+      { nombre: 'Verso 2', inicio: '2:00', igual: 'Verso 1' },
+      { nombre: 'Coro', inicio: '3:00', igual: 'Coro' },
+      { nombre: 'Solo', inicio: '3:31', compases: ['G', '%', 'Em', '%', 'C', '%', 'D', '%'] },
+      { nombre: 'Coro', inicio: '3:46', igual: 'Coro' },
+      { nombre: 'Final', inicio: '4:16', compases: ['C', '%', 'D', '%', 'G+D', 'Em+D', 'C', 'D', 'G', '%', '%'] }
     ]
   }
 ];
@@ -166,6 +199,7 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
   no(!(c.bpm >= 40 && c.bpm <= 200), `tempo fuera de 40 a 200 ppm: ${c.bpm}`);
   no(!c.patron || (c.patron.length !== LARGO[c.compas] && !(c.compas === 4 && c.patron.length === 16)) || !/^[DUXBR_]+$/.test(c.patron), `patrón que no cabe en el compás: ${c.patron}`);
   no(!/^(https:\/\/(www\.)?(youtube\.com|youtu\.be|vimeo\.com)\/)/.test(c.video || ''), 'sin video oficial de YouTube o Vimeo');
+  no(c.letraEn != null && !/^https:\/\/www\.musixmatch\.com\/lyrics\/[^/\s]+\/[^/\s]+$/.test(c.letraEn), 'letraEn es la página de la canción en Musixmatch, que tiene licencia para mostrar letras');
   no(!/^\d{4}-\d{2}$/.test(c.transcrito || ''), 'sin mes de transcripción (transcrito: «2026-12»)');
   no(c.revisado != null && !/^\d{4}-\d{2}-\d{2}$/.test(c.revisado), 'revisado es la fecha de la escucha: «2026-12-20»');
   no(!c.borrador && !c.revisado, 'publicado sin revisión de oído: pon revisado con la fecha o déjalo en borrador');

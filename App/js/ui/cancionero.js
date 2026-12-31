@@ -524,7 +524,7 @@ export function vistaCancionero(ruta = '', ctx = {}) {
     if (!c) return { el: noEncontrada(slug) };
     const ss = seccionesDe(c);
     const p = paginaGuia(ctx, { ...c, fuente: c.artista, texto: textoDeCifrado(c),
-      comercial: { autores: c.autores, genero: GENEROS[c.genero], transcrito: c.transcrito, inicios: ss.map(x => segundos(x.inicio)) } });
+      comercial: { autores: c.autores, letraEn: c.letraEn, genero: GENEROS[c.genero], transcrito: c.transcrito, inicios: ss.map(x => segundos(x.inicio)) } });
     return { el: p.el, desmontar() { p.desmontar(); callar(); } };
   }
   const g = cancionCompleta(slug);

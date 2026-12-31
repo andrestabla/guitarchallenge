@@ -158,6 +158,8 @@ titulo('7. Cifrados de canciones comerciales (sin letra)');
   falla({ consejos: ['Canta «una frase» suave.', 'Otro.'] }, /comillas/, 'los consejos no citan la canción');
   falla({ secciones: [{ nombre: 'Intro', compases: ['Am', 'Xm7'] }, ...base.secciones.slice(1)] }, /acorde sin forma/, 'un acorde que no existe no pasa');
   falla({ video: '' }, /video oficial/, 'sin video oficial no pasa');
+  falla({ letraEn: 'https://ejemplo.com/letra' }, /licencia/, '«Ver la letra» solo enlaza a un sitio con licencia');
+  ok(!problemasDeCifrado(con({ letraEn: 'https://www.musixmatch.com/lyrics/Artista/Cancion' })).length, 'con la página de Musixmatch pasa');
   falla({ revisado: undefined }, /sin revisión de oído/, 'no se publica sin la fecha de la revisión de oído');
   ok(!problemasDeCifrado(con({ revisado: undefined, borrador: true })).length, 'en borrador puede faltar la revisión');
   falla({ secciones: [{ nombre: 'Intro', inicio: '0:30', compases: ['Am'] }, { nombre: 'Coro', inicio: '0:10', compases: ['Dm', 'Am', 'E', 'Am'] }, { nombre: 'Final', compases: ['Am', 'E', 'Am', '%'] }] }, /inicio no va después/, 'los minutos del video van en orden');

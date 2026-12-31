@@ -46,7 +46,7 @@ Notas para quien transcribe:
 - **Bésame mucho** es de 1940 y no tiene un video oficial de su autora. Se toma la grabación de Los Panchos que publica su sello (canal Topic, solo audio con portada).
 - **Autores**: los de Antología salen de listas de Wikipedia que no coinciden del todo. Confírmalos en los créditos del disco o en la sociedad de autores (SAYCO, SACM) antes de publicar.
 - **De Música Ligera** la pidió el usuario el 31 de diciembre de 2026. El video oficial dura 3:31: es la versión de estudio de Canción Animal (3:32 en iTunes), no las que se venden en vivo. Autores según Wikipedia: confírmalos en los créditos del disco o en SADAIC antes de publicar.
-- **Perfect** la pidió el usuario el 31 de diciembre de 2026. Falta el audio: la versión de estudio de ÷ (4:23 en iTunes), no la acústica, el dúo, la de en vivo ni los remixes. Autor según Wikipedia: confírmalo en los créditos del disco antes de publicar.
+- **Perfect** la pidió el usuario el 31 de diciembre de 2026. Es la versión de estudio de ÷ (4:23 en iTunes), no la acústica, el dúo, la de en vivo ni los remixes. Autor según Wikipedia: confírmalo en los créditos del disco antes de publicar.
 - **Lamento boliviano** es una versión: el aviso nombra a los autores, no a Enanitos Verdes.
 
 Plantilla para llenar al escuchar cada una (va en `CIFRADOS` de `cifrados.js`, con `borrador: true` hasta la revisión del abogado):
@@ -80,5 +80,9 @@ También se pueden dictar a mano en el chat (por ejemplo «Intro desde 0:00: G, 
   - Se corrigió al escuchar: el rasgueo, que pasó por `D_D_DUD_`, `D_DUDDD_` y `DDXxggD_` hasta `D___D__UD_D_D___` (dos bajadas, una subida una semicorchea antes del 3 y tres bajadas). En ocho casillas esa subida no cabía.
   - Se confirmó sin cambios: el Final, los minutos y los nombres de las secciones.
   - Sin medir: si el primer acorde es Bm o una quinta sin tercera, porque la distorsión no lo deja ver. Se dejó como menor.
+- `perfect` (revisado el 31 de diciembre de 2026 por el usuario; audio comprado en iTunes: ÷ (Deluxe), 4:23). Suena en Ab a 63 ppm en 6/8, 137 compases; con cejilla en el 1 (G, Em, C, D) todo queda en acordes abiertos. La música empieza unos 18 s después en el video (se midió con los tiempos de sus subtítulos).
+  - Se corrigió al escuchar: el rasgueo pasó de `D__DDU` a `DDDDDD`, seis bajadas. En la grabación las seis corcheas tienen ataque, con el 1 y el 4 más fuertes; «Tocar conmigo» las toca iguales.
+  - Simplificado a propósito: en la primera vuelta del Verso 1 basta una bajada por acorde; está en los consejos.
 
 **En borrador, por revisar de oído:** ninguno.
+

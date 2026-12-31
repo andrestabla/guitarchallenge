@@ -148,6 +148,7 @@ Reglas que no se rompen:
 | `genero`, `idioma`, `nivel` | `genero`: una clave de `GENEROS` ('rock-es', 'balada', 'bolero', 'pop-latino', 'vallenato', 'trova'); la portada muestra un botón por cada género que tenga cifrados. `idioma`: 'es', 'en', 'pt' o 'fr'. `nivel`: el del curso cuyos acordes alcanzan (nivel 1: solo los ocho abiertos). |
 | `tono`, `capo`, `compas`, `bpm`, `patron`, `ritmo` | Como en las canciones completas; en 4/4, `patron` puede tener 16 golpes en vez de 8, para los ritmos con semicorcheas (`'D___D__UD_D_D___'`: se dibujan las corcheas y las semicorcheas que suenan). El primer acorde es el del tono. El tono y el tempo se deciden de oído. |
 | `video` | El video oficial (`https://youtu.be/…`). Obligatorio. |
+| `letraEn?` | La página de la canción en Musixmatch, que tiene licencia para mostrar letras. Pone el botón «Ver la letra», que la abre en otra pestaña: la letra nunca se copia aquí. |
 | `transcrito` | Mes de la transcripción, `'2026-12'`. El aviso lo muestra. |
 | `revisado` | Fecha en que alguien lo escuchó contra el video oficial y lo corrigió, `'2026-12-20'`. Obligatorio para quitar `borrador`. |
 | `consejos` | De 2 a 5 frases sobre la guitarra («el cambio de D a Em del coro»), de hasta 160 caracteres. **Sin comillas**: no citan la canción. |

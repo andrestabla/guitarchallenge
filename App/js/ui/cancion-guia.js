@@ -361,9 +361,11 @@ export function paginaGuia(ctx, d) {
     const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     return h('aside.cif-derechos', { 'aria-label': 'Derechos de la canción' },
       h('p', h('b', 'Cifrado del equipo de Guitar Challenge, revisado de oído'), mes ? ` (${MESES[Number(mes[2]) - 1]} de ${mes[1]})` : '', '. ',
-        'Aquí no se publica la letra: escúchala en el video oficial. ',
+        d.comercial.letraEn ? 'Aquí no se publica la letra: el botón la abre en Musixmatch, que tiene licencia para mostrarla. ' : 'Aquí no se publica la letra: escúchala en el video oficial. ',
         `«${d.titulo}» es obra de ${d.comercial.autores || d.fuente}; todos los derechos son de sus autores.`),
-      url ? h('p', h('a', { href: url, target: '_blank', rel: 'noopener' }, 'Ver el video oficial', h('span.bus-oculto', ' (abre en otra pestaña)'))) : null);
+      h('p.cif-derechos-enlaces',
+        d.comercial.letraEn ? h('a.btn.mini', { href: d.comercial.letraEn, target: '_blank', rel: 'noopener noreferrer' }, 'Ver la letra', h('span.bus-oculto', ' en Musixmatch (abre en otra pestaña)'), h('span', { 'aria-hidden': 'true' }, ' ↗')) : null,
+        url ? h('a', { href: url, target: '_blank', rel: 'noopener' }, 'Ver el video oficial', h('span.bus-oculto', ' (abre en otra pestaña)')) : null));
   }
 
   // ----- Armado -----

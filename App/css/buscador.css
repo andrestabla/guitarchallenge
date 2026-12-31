@@ -375,6 +375,7 @@
 .cif-comercial .cif-solo-acordes .cif-acorde, .cif-comercial .cif-repite { min-width: 2.6em; text-align: center; }
 .cif-derechos { margin-top: 16px; padding: 12px 16px; max-width: 62ch; border-left: 4px solid var(--acento); border-radius: 0 6px 6px 0; background: var(--fondo-2); font-size: 15px; display: grid; gap: 6px; }
 .cif-derechos p { margin: 0; }
+.cif-derechos-enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 
 /* Índice: canciones con letra y mis cifrados */
 .can-tarjeta-letra { font-size: 14px; font-weight: 700; color: var(--acento); }
