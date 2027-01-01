@@ -1,7 +1,7 @@
 // Soporte: casos y sugerencias de los usuarios, con o sin cuenta. Cada caso es una conversación.
 //
 //   De la persona (api/sitio.js):   crearCaso · casosDe · verCaso · responderCaso · cerrarCaso
-//   Del equipo (api/admin.js):      listaCasos · detalleCaso · accionCaso · porAtender
+//   Del equipo (api/admin.js):      registrarCaso · listaCasos · detalleCaso · accionCaso · porAtender
 //   De la tarea diaria:             derivarPendientes
 //
 // Cada mensaje de una persona se deriva por correo al buzón del equipo (ajuste «soporte», editable en el panel). El caso se
@@ -14,6 +14,7 @@ import { ajuste, firmar } from './ajustes.js';
 import { avisar, enviarCorreo, notificar, plantilla, renderizar, variables, textoPlano, correoListo } from './correo.js';
 import { frenado, anotarIntento } from './claves.js';
 import { limpiarCorreo, texto as linea } from './perfil.js';
+import { estadoClaude, pedirPropuesta, pedirSiAutomatica, propuestaDe, marcarPropuesta, soltarPedida } from './soporte-claude.js';
 import { TIPOS, ESTADOS, PRIORIDADES, MAX_ASUNTO, MAX_MENSAJE, tipoCorto } from '../../js/soporte-opciones.js';
 
 const error = (status, msg) => Object.assign(new Error(msg), { status });
@@ -53,7 +54,7 @@ const rutaCaso = c => (c.usuario_id ? `/#/soporte/${c.id}` : `/#/soporte/${c.id}
 async function derivar(c, m, primero) {
   try {
     const p = await plantilla('soporte_caso');
-    const contexto = [`Tipo: ${tipoCorto(c.tipo)}`, primero ? null : 'Es una respuesta en un caso que ya existía', c.ruta && `Página: ${c.ruta}`, c.equipo && `Equipo: ${c.equipo}`, c.usuario_id ? 'Con cuenta' : 'Sin cuenta']
+    const contexto = [`Tipo: ${tipoCorto(c.tipo)}`, primero ? null : 'Es una respuesta en un caso que ya existía', c.ruta && `Página: ${c.ruta}`, c.equipo && `Equipo: ${c.equipo}`, c.registrado ? 'Registrado desde administración' : c.usuario_id ? 'Con cuenta' : 'Sin cuenta']
       .filter(Boolean).map(x => `- ${x}`).join('\n');
     const r = renderizar(p.asunto, p.cuerpo, variables({ nombre: plano(c.nombre), email: c.email },
       { caso: String(c.id), asunto: plano(c.asunto), tipo: tipoCorto(c.tipo), mensaje: plano(m.texto), contexto, enlace: `/#/admin/soporte/${c.id}` }));
@@ -67,7 +68,7 @@ async function derivar(c, m, primero) {
 export async function derivarPendientes(max = 50) {
   if (!correoListo()) return 0;
   const filas = await sql`
-    SELECT m.id, m.texto, m.caso_id, c.usuario_id, c.nombre, c.email, c.tipo, c.asunto, c.ruta, c.equipo,
+    SELECT m.id, m.texto, m.caso_id, c.usuario_id, c.nombre, c.email, c.tipo, c.asunto, c.ruta, c.equipo, c.registrado,
       NOT EXISTS (SELECT 1 FROM soporte_mensajes a WHERE a.caso_id = m.caso_id AND a.id < m.id) AS primero
     FROM soporte_mensajes m JOIN soporte_casos c ON c.id = m.caso_id LEFT JOIN envios e ON e.id = m.envio_id
     WHERE m.autor = 'usuario' AND m.creado > now() - interval '7 days' AND (e.id IS NULL OR e.estado = 'fallido')
@@ -86,6 +87,23 @@ async function avisarEquipo(c, primero) {
   } catch (e) { console.error('avisarEquipo', e); }
 }
 
+// Caso y mensaje en una sola sentencia: no puede quedar un caso vacío. Luego se deriva al buzón
+async function guardarCaso(d, mensaje) {
+  const [m] = await sql`
+    WITH c AS (INSERT INTO soporte_casos (usuario_id, nombre, email, tipo, asunto, ruta, equipo, registrado, nuevo_equipo)
+      VALUES (${d.usuario_id}::bigint, ${d.nombre}, ${d.email}, ${d.tipo}, ${d.asunto}, ${d.ruta}, ${d.equipo}, ${d.registrado}::bigint, ${!d.registrado}) RETURNING id)
+    INSERT INTO soporte_mensajes (caso_id, autor, texto) SELECT id, 'usuario', ${mensaje} FROM c RETURNING id, caso_id, texto`;
+  const c = { ...d, id: String(m.caso_id) };
+  await derivar(c, m, true);
+  await pedirSiAutomatica(c.id);
+  return c;
+}
+function limpiarAsunto(v) {
+  const t = linea(v, MAX_ASUNTO).replace(/[\u0000-\u001f\u007f]/g, '');
+  if (t.length < 3) throw error(400, 'Escribe un asunto');
+  return t;
+}
+
 // ---------- La persona ----------
 export async function crearCaso({ yo, b, ip, ua }) {
   if (b.web) throw error(400, 'No pudimos recibir el mensaje. Recarga la página e inténtalo de nuevo.');        // campo trampa: solo lo llenan los robots
@@ -95,21 +113,14 @@ export async function crearCaso({ yo, b, ip, ua }) {
   const nombre = yo ? yo.nombre || yo.email : linea(b.nombre, 100);
   if (!nombre) throw error(400, 'Escribe tu nombre');
   const email = yo ? yo.email : limpiarCorreo(b.email);
-  const asunto = linea(b.asunto, MAX_ASUNTO).replace(/[\u0000-\u001f\u007f]/g, '');
-  if (asunto.length < 3) throw error(400, 'Escribe un asunto');
+  const asunto = limpiarAsunto(b.asunto);
   const mensaje = parrafos(b.mensaje);
   const freno = yo ? `soporte:u:${yo.id}` : `soporte:ip:${ip}`;
   if (await frenado(freno, yo ? 10 : 5, 60)) throw error(429, 'Recibimos varios mensajes tuyos en la última hora. Inténtalo más tarde.');
   await anotarIntento(freno);
   const ruta = typeof b.ruta === 'string' && RUTA.test(b.ruta) ? b.ruta : null;
   const equipo = tipo === 'problema' ? equipoDe(ua) : null;
-  // Caso y mensaje en una sola sentencia: no puede quedar un caso vacío
-  const [m] = await sql`
-    WITH c AS (INSERT INTO soporte_casos (usuario_id, nombre, email, tipo, asunto, ruta, equipo)
-      VALUES (${yo?.id ?? null}::bigint, ${nombre}, ${email}, ${tipo}, ${asunto}, ${ruta}, ${equipo}) RETURNING id)
-    INSERT INTO soporte_mensajes (caso_id, autor, texto) SELECT id, 'usuario', ${mensaje} FROM c RETURNING id, caso_id, texto`;
-  const c = { id: String(m.caso_id), usuario_id: yo?.id ?? null, nombre, email, tipo, asunto, ruta, equipo };
-  await derivar(c, m, true);
+  const c = await guardarCaso({ usuario_id: yo?.id ?? null, nombre, email, tipo, asunto, ruta, equipo, registrado: null }, mensaje);
   await avisarEquipo(c, true);
   // La confirmación por correo va solo a cuentas con el correo confirmado: así nadie usa el formulario para escribirle a otra persona
   if (yo?.emailVerificado) await avisar('soporte_recibido', yo.id, { caso: c.id, asunto: plano(asunto), mensaje: plano(mensaje), enlace: rutaCaso(c) });
@@ -152,6 +163,7 @@ export async function responderCaso({ yo, b, ip }) {
     nuevo_equipo = true, nuevo_usuario = false, actualizado = now() WHERE id = ${c.id}::bigint RETURNING *`;
   await derivar({ ...n, id: String(n.id) }, m, false);
   await avisarEquipo(n, false);
+  await pedirSiAutomatica(c.id);
   return vistaCaso(n);
 }
 export async function cerrarCaso({ yo, b }) {
@@ -164,6 +176,20 @@ export async function cerrarCaso({ yo, b }) {
 export async function porAtender() {
   const [{ n }] = await sql`SELECT count(*)::int AS n FROM soporte_casos WHERE estado IN ('abierto', 'proceso')`;
   return n;
+}
+
+// Un caso que llegó por otro medio (un correo, una red social). A la persona no se le envía nada hasta que se le responda
+export async function registrarCaso(b, yo) {
+  const tipo = claves(TIPOS).find(k => k === b.tipo);
+  if (!tipo) throw error(400, 'Elige el tipo de caso');
+  const nombre = linea(b.nombre, 100);
+  if (!nombre) throw error(400, 'Escribe el nombre de la persona');
+  const email = limpiarCorreo(b.email), asunto = limpiarAsunto(b.asunto), mensaje = parrafos(b.mensaje);
+  const pagina = linea(b.ruta, 100), ruta = /^\d\.\d{2}$/.test(pagina) ? `#/l/${pagina}` : pagina || null;
+  if (ruta && !RUTA.test(ruta)) throw error(400, 'La página debe ser el número de una lección (1.14) o una ruta del sitio (#/cancionero)');
+  const c = await guardarCaso({ usuario_id: null, nombre, email, tipo, asunto, ruta, equipo: null, registrado: yo.id }, mensaje);
+  await anotar(yo.id, 'soporte.registrar', { caso: c.id });
+  return { id: c.id };
 }
 
 export async function listaCasos(q) {
@@ -187,14 +213,14 @@ export async function listaCasos(q) {
     LIMIT ${tam} OFFSET ${pag * tam}`;
   const conteo = await sql`SELECT estado AS k, count(*)::int AS n FROM soporte_casos GROUP BY estado`;
   return { casos: filas.map(({ total, ...f }) => f), total: filas[0]?.total || 0, pag, tam, conteo: Object.fromEntries(conteo.map(f => [f.k, f.n])),
-    correo: ajuste('soporte').correo, correoListo: correoListo() };
+    correo: ajuste('soporte').correo, correoListo: correoListo(), claude: await estadoClaude() };
 }
 
 // cuenta_posible: escribió sin sesión, pero hay una cuenta con ese correo. Puede ser suya; no está comprobado
 export async function detalleCaso(id) {
   if (!ID(id)) throw error(400, 'Falta el caso');
   const [c] = await sql`
-    SELECT c.id::text, c.usuario_id::text, c.nombre, c.email, c.tipo, c.asunto, c.estado, c.prioridad, c.ruta, c.equipo, c.creado, c.actualizado, c.cerrado,
+    SELECT c.id::text, c.usuario_id::text, c.nombre, c.email, c.tipo, c.asunto, c.estado, c.prioridad, c.ruta, c.equipo, c.creado, c.actualizado, c.cerrado, c.registrado IS NOT NULL AS registrado,
       u.estado AS cuenta_estado,
       (SELECT x.id::text FROM usuarios x WHERE c.usuario_id IS NULL AND lower(x.email) = lower(c.email) ORDER BY x.id LIMIT 1) AS cuenta_posible,
       (SELECT count(*) FROM soporte_casos o WHERE o.id <> c.id AND lower(o.email) = lower(c.email))::int AS otros
@@ -204,7 +230,8 @@ export async function detalleCaso(id) {
     SELECT m.id::text, m.autor, m.texto, m.creado, u.nombre AS por, e.estado AS envio, e.detalle AS envio_detalle, e.destino
     FROM soporte_mensajes m LEFT JOIN usuarios u ON u.id = m.por LEFT JOIN envios e ON e.id = m.envio_id WHERE m.caso_id = ${c.id}::bigint ORDER BY m.id`;
   await sql`UPDATE soporte_casos SET nuevo_equipo = false WHERE id = ${c.id}::bigint AND nuevo_equipo`;
-  return { caso: c, mensajes, porAtender: await porAtender() };
+  const [propuesta, claude, n] = await Promise.all([propuestaDe(c.id), estadoClaude(), porAtender()]);
+  return { caso: c, mensajes, propuesta, claude, porAtender: n };
 }
 
 // Respuesta del equipo: correo a la persona (las respuestas a ese correo llegan al buzón del equipo) y, si tiene cuenta, aviso en la campana
@@ -228,6 +255,8 @@ export async function accionCaso(b, yo) {
       const texto = parrafos(b.texto, 8000), estado = b.cerrar ? 'cerrado' : 'respondido';
       const [m] = await sql`INSERT INTO soporte_mensajes (caso_id, autor, por, texto) VALUES (${id}::bigint, 'equipo', ${yo.id}::bigint, ${texto}) RETURNING id, texto`;
       await sql`UPDATE soporte_casos SET estado = ${estado}, cerrado = CASE WHEN ${!!b.cerrar}::boolean THEN now() END, nuevo_usuario = true, nuevo_equipo = false, actualizado = now() WHERE id = ${id}::bigint`;
+      await marcarPropuesta(id, b.propuesta, 'usada');
+      await soltarPedida(id);
       await enviarRespuesta(c, m);
       await anotar(yo.id, 'soporte.responder', { caso: id, ...(b.cerrar ? { cerrado: 'sí' } : {}) }); break;
     }
@@ -238,6 +267,7 @@ export async function accionCaso(b, yo) {
       const estado = elegir(ESTADOS, b.estado, 'Estado');
       if (estado === c.estado) break;
       await sql`UPDATE soporte_casos SET estado = ${estado}, cerrado = CASE WHEN ${estado} = 'cerrado' THEN now() END, actualizado = now() WHERE id = ${id}::bigint`;
+      if (estado === 'cerrado') await soltarPedida(id);
       if (estado === 'cerrado' && c.usuario_id) await avisar('soporte_cerrado', c.usuario_id, { caso: id, asunto: plano(c.asunto), enlace: rutaCaso(c), de: 'Soporte' });
       await anotar(yo.id, 'soporte.estado', { caso: id, de: c.estado, a: estado }); break;
     }
@@ -250,6 +280,11 @@ export async function accionCaso(b, yo) {
       if (m.autor === 'equipo') await enviarRespuesta(c, m, { aviso: false }); else await derivar({ ...c, id }, m, m.primero);
       break;
     }
+    case 'pedir_propuesta':
+      if (!(await estadoClaude()).conectado) throw error(400, 'Primero conecta una sesión de Claude en la sección Soporte');
+      await pedirPropuesta(id, { indicacion: b.indicacion, por: yo.id });
+      break;
+    case 'descartar_propuesta': await marcarPropuesta(id, b.propuesta, 'descartada'); break;
     case 'borrar':
       await sql`DELETE FROM soporte_casos WHERE id = ${id}::bigint`;
       await anotar(yo.id, 'soporte.borrar', { caso: id });

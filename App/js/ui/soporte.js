@@ -67,7 +67,7 @@ function formulario(usuario, ruta, alCrear) {
     donde ? h('label.casilla', conRuta, h('span', `Decir que estaba en ${donde}`)) : null,
     // Campo trampa para robots: fuera de la vista y del teclado
     h('div.sop-trampa', { 'aria-hidden': 'true' }, h('input', { name: 'web', tabindex: -1, autocomplete: 'off' })),
-    h('p.nota', 'Tu mensaje le llega al equipo de Guitar Challenge y queda guardado para darle seguimiento. ', h('a', { href: '/privacidad' }, 'Política de privacidad')),
+    h('p.nota', 'Tu mensaje le llega al equipo de Guitar Challenge y queda guardado para darle seguimiento. Podemos usar inteligencia artificial para preparar la respuesta; siempre la revisa y la envía una persona. ', h('a', { href: '/privacidad' }, 'Política de privacidad')),
     aviso, h('div.fila', boton));
   form.addEventListener('input', guardar);
   tipo.addEventListener('change', pintarPista); pintarPista();

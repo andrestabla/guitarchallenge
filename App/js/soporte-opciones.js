@@ -12,8 +12,10 @@ export const TIPOS = [
 ];
 // abierto: espera al equipo · proceso: el equipo lo está trabajando · respondido: espera a la persona · cerrado
 export const ESTADOS = [['abierto', 'Abierto'], ['proceso', 'En proceso'], ['respondido', 'Respondido'], ['cerrado', 'Cerrado']];
-export const POR_ATENDER = ['abierto', 'proceso'];
 export const PRIORIDADES = [['alta', 'Alta'], ['normal', 'Normal'], ['baja', 'Baja']];
+
+// Qué pasa con la corrección, en la propuesta de Claude
+export const SITUACIONES = [['hecha', 'Ya está corregido'], ['pendiente', 'Hay que corregirlo'], ['decision', 'Falta una decisión'], ['ninguna', 'No hay nada que corregir']];
 
 export const MAX_ASUNTO = 120, MAX_MENSAJE = 4000;
 export const tipoCorto = k => TIPOS.find(t => t[0] === k)?.[2] || k;

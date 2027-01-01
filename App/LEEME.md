@@ -96,6 +96,12 @@ Hay tres roles: **estudiante** (toda cuenta nueva), **profesor** y **administrac
   caso se guarda antes de enviar: si el correo falla, el panel lo marca, deja enviarlo de nuevo y la tarea diaria
   reintenta los que iban al equipo. Responder desde el panel deja la respuesta en el caso; responder desde el buzón
   le llega a la persona, pero no queda registrado. La lógica está en `api/_lib/soporte.js`.
+  «Registrar un caso» guarda los que llegan por otro medio; a la persona no se le escribe hasta que se le responda.
+  **Propuestas de Claude**: una sesión de Claude Code puede proponer la corrección y la respuesta de un caso. Nunca envía
+  nada: una persona la revisa y la envía. Se conecta con «Conectar Claude» (crea una clave que se muestra una vez) y, en el
+  equipo de la sesión, con `node herramientas/soporte-claude.mjs conectar`; la cabecera de ese archivo explica cómo atiende.
+  La sesión solo lee los casos con propuesta pedida, sin apellido, correo, teléfono ni notas internas. Escucha mientras
+  esté abierta; si no, la petición espera. La lógica está en `api/_lib/soporte-claude.js`.
 - La primera cuenta de administración se activa en `#/admin` con el código de la variable
   `CODIGO_ADMIN`. Funciona solo mientras no exista ninguna; después los roles se asignan en Usuarios.
 - `#/profesor` es la vista del profesor: clases con un código de seis letras, avance de cada estudiante

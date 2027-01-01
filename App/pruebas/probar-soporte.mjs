@@ -172,6 +172,66 @@ try {
   correos.length = 0; await s({ ...CASO, asunto: 'Al buzón nuevo' }, beto.sesion);
   ok(correos[0]?.para === 'otro@ejemplo.org', 'al cambiarlo, los casos van al nuevo', correos[0]?.para);
   if (antes) await sql`UPDATE ajustes SET valor = ${JSON.stringify(antes.valor)}::jsonb WHERE clave = 'soporte'`; else await sql`DELETE FROM ajustes WHERE clave = 'soporte'`;
+  (await import('../api/_lib/ajustes.js')).olvidar();
+
+  console.log('Registrar un caso que llegó por otro medio');
+  const NUEVO = { nombre: 'Julia Ríos', email: `julia.${marca}@ejemplo.org`, tipo: 'problema', asunto: 'Problema en la 1.14', ruta: '1.14', mensaje: 'No veo toda la tablatura. Escríbeme a julia@correo.com o al +57 300 123 4567. La 1.14 dura 15 minutos.' };
+  r = await a('soporte_nuevo', { body: NUEVO, sesion: ana.sesion }); ok(r.status === 403, 'solo la administración', r);
+  correos.length = 0; r = await a('soporte_nuevo', { body: NUEVO, sesion: jefa.sesion }); const idJ = r.body.id;
+  ok(r.status === 200 && correos.length === 1 && correos[0].para === 'proyectos@algoritmot.com' && correos[0].responder === NUEVO.email, 'se deriva al equipo y a la persona no se le escribe', correos.map(c => c.para));
+  r = await a('soporte_caso', { q: { id: idJ }, sesion: jefa.sesion });
+  ok(r.body.caso.ruta === '#/l/1.14' && r.body.caso.registrado === true && r.body.mensajes.length === 1 && r.body.propuesta === null, 'queda con la lección y marcado como registrado', r.body.caso);
+  r = await a('soporte_nuevo', { body: { ...NUEVO, ruta: 'https://malo.org' }, sesion: jefa.sesion }); ok(r.status === 400, 'rechaza una página que no es del sitio', r);
+  r = await a('soporte_nuevo', { body: { ...NUEVO, email: 'x' }, sesion: jefa.sesion }); ok(r.status === 400, 'rechaza un correo no válido', r);
+
+  console.log('Propuestas de Claude');
+  const claude = (o, clave, ip = '10.9.0.20') => llamar(sitio, { query: { r: 'soporte_claude', ...(o.caso ? { caso: o.caso } : {}) }, body: o.body, ip, headers: clave ? { authorization: `Bearer ${clave}` } : {} });
+  const panel = body => a('soporte_caso', { body: { id: idJ, ...body }, sesion: jefa.sesion });
+  r = await panel({ accion: 'pedir_propuesta' }); ok(r.status === 400, 'sin conexión no se puede pedir', r);
+  r = await a('soporte_claude', { body: { accion: 'conectar' }, sesion: ana.sesion }); ok(r.status === 403, 'solo la administración conecta a Claude', r);
+  r = await a('soporte_claude', { body: { accion: 'conectar' }, sesion: jefa.sesion }); const llave = r.body.clave;
+  ok(/^gcs_[\w-]{43}$/.test(llave) && r.body.conectado && !r.body.enLinea, 'conectar crea la clave', r.body);
+  const [fila] = await sql`SELECT valor FROM ajustes WHERE clave = 'soporte_claude'`;
+  ok(!JSON.stringify(fila).includes(llave) && !JSON.stringify((await a('soporte', { sesion: jefa.sesion })).body).includes(llave) && !('hash' in (await a('soporte', { sesion: jefa.sesion })).body.claude), 'la clave no queda guardada ni vuelve a salir');
+  r = await claude({}); ok(r.status === 401, 'sin clave no entra', r);
+  r = await claude({}, 'gcs_' + 'x'.repeat(43)); ok(r.status === 401, 'con otra clave no entra', r);
+  const conLlave = await llamar(admin, { query: { r: 'soporte' }, headers: { authorization: `Bearer ${llave}` } });
+  ok(conLlave.status === 401, 'la clave no abre el panel', conLlave);
+  r = await claude({}, llave); ok(r.status === 200 && r.body.cola.length === 0, 'sin peticiones, la cola está vacía', r.body);
+  ok((await a('soporte', { sesion: jefa.sesion })).body.claude.enLinea === true, 'el panel sabe que la sesión está escuchando');
+  r = await claude({ caso: idJ }, llave); ok(r.status === 404, 'no puede leer un caso sin propuesta pedida', r);
+  await panel({ accion: 'nota', texto: 'Nota privada del equipo' });
+  r = await panel({ accion: 'pedir_propuesta', indicacion: 'Mira el último cambio' }); ok(r.body.propuesta?.estado === 'pedida', 'se pide desde el caso', r.body.propuesta);
+  r = await claude({}, llave); ok(r.body.cola.length === 1 && r.body.cola[0].caso === idJ, 'aparece en la cola', r.body);
+  r = await claude({ caso: idJ }, llave); const plano = JSON.stringify(r.body);
+  ok(r.body.indicacion === 'Mira el último cambio' && r.body.caso.nombre === 'Julia' && r.body.caso.ruta === '#/l/1.14' && plano.includes('La 1.14 dura 15 minutos'), 'lee la conversación y la indicación', r.body);
+  ok(!/Ríos|@|300 123|privada/.test(plano), 'sin apellido, correo, teléfono ni notas internas', plano);
+  const PROP = { propuesta: r.body.propuesta, hasta: r.body.hasta, situacion: 'hecha', diagnostico: 'La tablatura iba en una línea.', correccion: 'Ya baja de línea.', respuesta: 'Hola, Julia: ya está corregido.' };
+  r = await claude({ body: { ...PROP, situacion: 'otra' } }, llave); ok(r.status === 400, 'rechaza una situación desconocida', r);
+  r = await claude({ body: { ...PROP, respuesta: ' ' } }, llave); ok(r.status === 400, 'rechaza una propuesta sin respuesta', r);
+  correos.length = 0; r = await claude({ body: PROP }, llave);
+  r = await a('soporte_caso', { q: { id: idJ }, sesion: jefa.sesion });
+  ok(r.body.propuesta.estado === 'lista' && r.body.propuesta.respuesta === PROP.respuesta && r.body.propuesta.vieja === false, 'la propuesta llega al panel', r.body.propuesta);
+  ok(correos.length === 0 && r.body.caso.estado === 'abierto' && r.body.mensajes.filter(m => m.autor === 'equipo').length === 0, 'y no se envía ni cambia el caso');
+  const avisos = async () => (await sql`SELECT count(*)::int AS n FROM notificaciones WHERE usuario_id = ${jefa.id}::bigint AND titulo = ${`Claude dejó una propuesta en el caso ${idJ}`}`)[0].n;
+  ok(await avisos() === 1, 'la campana avisa a quien la pidió');
+  await claude({ body: { ...PROP, diagnostico: 'Corregida.' } }, llave); ok(await avisos() === 1, 'mejorarla no repite el aviso');
+  const paraJulia = { accion: 'responder', id: idJ, t: (await import('../api/_lib/soporte.js')).claveCaso(idJ), mensaje: 'Otra cosa más.' };
+  await s(paraJulia); r = await a('soporte_caso', { q: { id: idJ }, sesion: jefa.sesion }); ok(r.body.propuesta.vieja === true, 'si la persona escribe después, avisa que quedó vieja', r.body.propuesta);
+  await panel({ accion: 'pedir_propuesta' }); r = await claude({ body: PROP }, llave); ok(r.status === 409, 'no acepta una propuesta reemplazada por otra petición', r);
+  r = await panel({ accion: 'responder', texto: 'Hola.' }); ok(r.body.propuesta.estado === 'descartada', 'responder suelta la petición en espera', r.body.propuesta);
+  await panel({ accion: 'pedir_propuesta' }); r = await claude({ caso: idJ }, llave);
+  await claude({ body: { ...PROP, propuesta: r.body.propuesta, hasta: r.body.hasta } }, llave);
+  r = await panel({ accion: 'responder', texto: 'Hola, Julia.', propuesta: r.body.propuesta }); ok(r.body.propuesta.estado === 'usada' && r.body.mensajes.at(-1).texto === 'Hola, Julia.', 'al enviarla queda como usada', r.body.propuesta);
+  await a('soporte_claude', { body: { accion: 'auto', auto: true }, sesion: jefa.sesion });
+  r = await s({ ...CASO, asunto: 'Con propuesta automática' }, beto.sesion); const idA = r.body.id;
+  r = await claude({}, llave); ok(r.body.cola.some(c => c.caso === idA), 'con la opción activa, cada caso nuevo entra solo a la cola', r.body);
+  await a('soporte_caso', { body: { id: idA, accion: 'estado', estado: 'cerrado' }, sesion: jefa.sesion });
+  r = await claude({}, llave); ok(r.body.cola.length === 0, 'cerrar el caso la saca de la cola', r.body);
+  await a('soporte_claude', { body: { accion: 'desconectar' }, sesion: jefa.sesion });
+  r = await claude({}, llave); ok(r.status === 401, 'al desconectar, la clave deja de servir de inmediato', r);
+  for (let i = 0; i < 11; i++) r = await claude({}, 'gcs_' + 'y'.repeat(43), '10.9.0.77');
+  ok(r.status === 429, 'los intentos con claves falsas se frenan', r);
 
   console.log('Freno y borrado');
   let ultimo; for (let i = 0; i < 6; i++) ultimo = await s({ accion: 'crear', tipo: 'pregunta', asunto: 'Repetido', mensaje: 'x', nombre: 'Robot', email: `robot.${marca}@ejemplo.org` }, null, { ip: '10.9.0.66' });
@@ -190,6 +250,7 @@ try {
     ['Mozilla/5.0 (X11; Linux x86_64; rv:142.0) Gecko/20100101 Firefox/142.0', 'Firefox 142 · Linux'], ['', null]]) ok(equipoDe(ua) === e, String(e), equipoDe(ua));
 } catch (e) { mal++; console.error('Error inesperado:', e); }
 finally {
+  await sql`DELETE FROM ajustes WHERE clave IN ('soporte_claude', 'soporte_claude_visto')`;
   await sql`DELETE FROM soporte_casos WHERE email LIKE ${`%${marca}%`}`;
   await sql`DELETE FROM usuarios WHERE google_sub LIKE ${`${marca}-%`}`;
   await sql`DELETE FROM intentos WHERE clave LIKE '%10.9.0.%'`;

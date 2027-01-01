@@ -9,6 +9,8 @@
 //   GET  /api/sitio?r=soporte&id=&t=          → { caso, mensajes }         (con su sesión o con la clave del enlace)
 //   POST /api/sitio?r=soporte { accion: 'crear', tipo, asunto, mensaje, ruta, nombre?, email? } → { id, clave }   (con o sin cuenta)
 //   POST /api/sitio?r=soporte { accion: 'responder' | 'cerrar', id, t?, mensaje }              → { caso, mensajes }
+//   GET  /api/sitio?r=soporte_claude          → { cola } · con &caso= → la conversación   (Authorization: Bearer <clave de la conexión>)
+//   POST /api/sitio?r=soporte_claude { propuesta, hasta, situacion, diagnostico, correccion, respuesta } → deja la propuesta
 //   GET|POST /api/sitio?r=baja&u=&t=          → deja de recibir correos masivos (enlace firmado)
 //   GET  /api/sitio?r=tarea                   → tarea diaria de Vercel Cron (Authorization: Bearer CRON_SECRET)
 import { createHash, timingSafeEqual } from 'node:crypto';
@@ -19,6 +21,7 @@ import { formato, avisar, procesarLote } from './_lib/correo.js';
 import { capa } from './_lib/contenido.js';
 import { ipDe } from './_lib/claves.js';
 import { crearCaso, casosDe, verCaso, responderCaso, cerrarCaso, derivarPendientes } from './_lib/soporte.js';
+import { atenderClaude } from './_lib/soporte-claude.js';
 
 export const config = { maxDuration: 60 };
 
@@ -119,6 +122,16 @@ async function soporte(req, res) {
   }
 }
 
+// La sesión de Claude que prepara propuestas. Sin cookies: entra con la clave que se crea en el panel
+async function soporteClaude(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'GET' && req.method !== 'POST') return metodoNoPermitido(res, 'GET, POST');
+  if (!sql) return sinBD(res);
+  await preparar();
+  try { return res.status(200).json(await atenderClaude(req, { b: cuerpo(req) || {}, ip: ipDe(req) })); }
+  catch (e) { if (e.status && e.status < 600) return res.status(e.status).json({ error: e.message }); throw e; }
+}
+
 const pagina = (titulo, texto) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titulo}</title>
 <link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/sitio.css"></head><body><main class="ancho legal"><article class="legal-cuerpo">
 <p><img src="/img/marca/marca.svg" alt="" width="48" height="48"></p><h1>${titulo}</h1><p>${texto}</p><p><a class="btn" href="/">Volver a Guitar Challenge</a></p></article></main></body></html>`;
@@ -167,6 +180,7 @@ export default async function handler(req, res) {
     if (r === 'v') return await visita(req, res);
     if (r === 'notificaciones') return await notificaciones(req, res);
     if (r === 'soporte') return await soporte(req, res);
+    if (r === 'soporte_claude') return await soporteClaude(req, res);
     if (r === 'baja') return await baja(req, res);
     if (r === 'tarea') return await tarea(req, res);
     return res.status(404).json({ error: 'Ruta desconocida' });

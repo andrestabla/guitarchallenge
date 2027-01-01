@@ -12,7 +12,10 @@
 //   GET  ?r=documentos&t · POST ?r=documento { tipo, contenido, vigente, nota, notificar }
 //   GET  ?r=bitacora&pag
 //   GET  ?r=soporte&q&estado&tipo&prioridad&pag · GET ?r=soporte_caso&id
-//   POST ?r=soporte_caso { id, accion: responder { texto, cerrar } | nota { texto } | estado | tipo | prioridad | reenviar { mensaje } | borrar }
+//   POST ?r=soporte_caso { id, accion: responder { texto, cerrar } | nota { texto } | estado | tipo | prioridad | reenviar { mensaje }
+//                                         | pedir_propuesta { indicacion } | descartar_propuesta { propuesta } | borrar }
+//   POST ?r=soporte_nuevo { nombre, email, tipo, asunto, mensaje, ruta } → registra un caso que llegó por otro medio
+//   POST ?r=soporte_claude { accion: conectar | desconectar | auto { auto } } → conexión con la sesión de Claude que propone
 //   GET  ?r=contenido · GET ?r=versiones&clave · POST ?r=leccion { id, nivel, origen, estado, datos, nota }
 //   POST ?r=contenido_estado { claves, estado } · POST ?r=contenido_original { clave } · POST ?r=contenido_orden { nivel, ids }
 //   POST ?r=nivel { n, datos } · POST ?r=importar { lecciones: [{ id, nivel, origen, datos }] } · POST ?r=version { id }
@@ -24,7 +27,8 @@ import { listarPlantillas, plantilla, PLANTILLAS, VARIABLES, renderizar, variabl
 import { pedirAWS } from './_lib/aws.js';
 import { vigencias, olvidarVigencias } from './_lib/legal.js';
 import { prepararAportes, pasarelas } from './_lib/aportes.js';
-import { porAtender, listaCasos, detalleCaso, accionCaso } from './_lib/soporte.js';
+import { porAtender, listaCasos, detalleCaso, accionCaso, registrarCaso } from './_lib/soporte.js';
+import { conexionClaude } from './_lib/soporte-claude.js';
 import { limpiarLeccion, limpiarNivel, guardar as guardarContenido, ESTADOS, ID_LECCION } from './_lib/contenido.js';
 
 export const config = { maxDuration: 60 };
@@ -583,6 +587,8 @@ export default async function handler(req, res) {
     if (req.method === 'POST') switch (r) {
       case 'usuario': return ok(await accionUsuario(b, yo));
       case 'soporte_caso': return ok(await accionCaso(b, yo));
+      case 'soporte_nuevo': return ok(await registrarCaso(b, yo));
+      case 'soporte_claude': return ok(await conexionClaude(b, yo));
       case 'ajustes': {
         const clave = String(b.clave || ''), val = validarAjuste(clave, b.valor);
         await guardarAjuste(clave, val, yo.id); await anotar(yo.id, `ajustes.${clave}`);

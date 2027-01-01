@@ -290,6 +290,7 @@ export const preparar = () => (tablasListas ??= (async () => {
       prioridad     text        NOT NULL DEFAULT 'normal',
       ruta          text,
       equipo        text,
+      registrado    bigint      REFERENCES usuarios(id) ON DELETE SET NULL,
       nuevo_equipo  boolean     NOT NULL DEFAULT true,
       nuevo_usuario boolean     NOT NULL DEFAULT false,
       creado        timestamptz NOT NULL DEFAULT now(),
@@ -310,6 +311,23 @@ export const preparar = () => (tablasListas ??= (async () => {
       creado   timestamptz NOT NULL DEFAULT now()
     )`;
   await sql`CREATE INDEX IF NOT EXISTS soporte_mensajes_caso ON soporte_mensajes (caso_id, id)`;
+  // Propuestas de Claude (api/_lib/soporte-claude.js): la vigente es la última de cada caso. hasta: último mensaje que leyó
+  await sql`
+    CREATE TABLE IF NOT EXISTS soporte_propuestas (
+      id          bigserial   PRIMARY KEY,
+      caso_id     bigint      NOT NULL REFERENCES soporte_casos(id) ON DELETE CASCADE,
+      estado      text        NOT NULL DEFAULT 'pedida',
+      indicacion  text,
+      pidio       bigint      REFERENCES usuarios(id) ON DELETE SET NULL,
+      situacion   text,
+      diagnostico text,
+      correccion  text,
+      respuesta   text,
+      hasta       bigint,
+      creada      timestamptz NOT NULL DEFAULT now(),
+      lista       timestamptz
+    )`;
+  await sql`CREATE INDEX IF NOT EXISTS soporte_propuestas_caso ON soporte_propuestas (caso_id, id DESC)`;
 })().catch(e => { tablasListas = null; throw e; }));
 
 export async function anotar(usuarioId, accion, detalle = null) {
