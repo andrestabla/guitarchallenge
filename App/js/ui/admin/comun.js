@@ -26,6 +26,10 @@ export function cabecera(titulo, bajada, ...acciones) {
 }
 export const tarjeta = (titulo, ...hijos) => h('section.adm-tarjeta.panel', titulo ? h('h2', titulo) : null, ...hijos);
 
+// Casos de soporte por atender: un solo contador, que el menú del panel muestra y la sección de soporte actualiza
+const nCasos = h('span.adm-nav-n', { hidden: true });
+export const pendientes = { el: nCasos, poner(c) { nCasos.hidden = !c; nCasos.textContent = c > 99 ? '99+' : String(c || ''); nCasos.setAttribute('aria-label', `${c} por atender`); } };
+
 let n = 0;
 // Campo con etiqueta: campo('Nombre', control, 'ayuda')
 export function campo(etiqueta, control, ayuda) {

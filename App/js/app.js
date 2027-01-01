@@ -183,6 +183,7 @@ async function ir() {
   try { await irA(hash); } finally { clearTimeout(espera); }
 }
 async function irA(hash) {
+  if (!/^#\/(soporte|entrar|admin)\b/.test(hash)) ctx.rutaAnterior = hash;          // soporte la usa para decir de dónde venía la persona
   if (/^#\/(l|ruta|nivel)\b/.test(hash)) await capaLista;
   try { desmontar?.(); } catch {}
   desmontar = null; sonido.callar?.();
@@ -210,6 +211,8 @@ async function irA(hash) {
     seccion = 'acordes'; v = await vistaExterna('./ui/buscador.js', 'vistaAcordes', m[1] || ''); document.title = 'Buscador de acordes · Guitar Challenge';
   } else if ((m = /^#\/cancionero(\/.*)?$/.exec(hash))) {
     seccion = 'cancionero'; v = await vistaExterna('./ui/cancionero.js', 'vistaCancionero', m[1] || ''); document.title = 'Cancionero · Guitar Challenge';
+  } else if ((m = /^#\/soporte(\/.*)?$/.exec(hash))) {
+    v = await vistaExterna('./ui/soporte.js', 'vistaSoporte', m[1] || ''); document.title = 'Soporte · Guitar Challenge';
   } else if ((m = /^#\/aportes(\/listo)?$/.exec(hash))) {
     await cuenta.iniciar();
     seccion = 'aportes'; v = vistaAportes(m[1] || ''); document.title = 'Aportes · Guitar Challenge';
@@ -256,7 +259,7 @@ cuenta.alCambiar(e => {
   if (e.listo && ahora !== antes) {
     const entro = ahora && !antes; antes = ahora;
     if (entro && ACCESO.test(location.hash)) location.replace('#/ruta');
-    else if (PRIVADA.test(location.hash) || /^#\/?$/.test(location.hash || '#/')) ir();
+    else if (PRIVADA.test(location.hash) || /^#\/soporte\/\d+$/.test(location.hash) || /^#\/?$/.test(location.hash || '#/')) ir();
   }
 });
 pintarCuenta(ranura, cuenta.estado(), ctx);

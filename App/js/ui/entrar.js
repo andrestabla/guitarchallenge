@@ -58,7 +58,7 @@ export function confirmarBorrado() {
   } }, 'Sí, borrar mi cuenta');
   vaciar(dlg).append(h('form', { method: 'dialog' },
     h('h2', '¿Borrar tu cuenta?'),
-    h('p', 'Se borran tu perfil (nombre, correo, foto y demás datos), todo tu avance (púas, lecciones e insignias) y el registro de tus aportes. No se puede deshacer. Si vuelves a crear una cuenta, empezarás de cero.'),
+    h('p', 'Se borran tu perfil (nombre, correo, foto y demás datos), todo tu avance (púas, lecciones e insignias), tus casos de soporte y el registro de tus aportes. No se puede deshacer. Si vuelves a crear una cuenta, empezarás de cero.'),
     A.estado().acceso?.activo && A.estado().acceso.renueva
       ? h('p.aviso-aporte', h('b', 'Tu aporte se renueva solo. '), 'Borrar la cuenta no cancela la renovación: cancélala primero ',
         A.estado().acceso.gestion ? h('a', { href: A.estado().acceso.gestion, target: '_blank', rel: 'noopener noreferrer' }, 'en la pasarela') : 'en la pasarela donde pagaste', '.')
@@ -85,6 +85,7 @@ export function pintarCuenta(ranura, e) {
     h('a', { href: '#/aportes', role: 'menuitem' }, ico('gratis'), 'Mis aportes'),
     u.rol === 'admin' || u.rol === 'profesor' ? h('a', { href: '#/profesor', role: 'menuitem' }, ico('clases'), 'Mis clases')
       : h('a', { href: '#/clases', role: 'menuitem' }, ico('clases'), 'Mis clases'),
+    h('a', { href: '#/soporte', role: 'menuitem' }, ico('soporte'), 'Soporte'),
     u.rol === 'admin' ? h('a.cuenta-admin', { href: '#/admin', role: 'menuitem' }, ico('panel'), 'Administración') : null,
     // Salir: cierra la sesión en el servidor y recarga el sitio desde cero, para que no quede nada de la cuenta en memoria
     h('button', { type: 'button', role: 'menuitem', onclick: async ev => {

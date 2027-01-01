@@ -277,6 +277,39 @@ export const preparar = () => (tablasListas ??= (async () => {
       creado     timestamptz NOT NULL DEFAULT now()
     )`;
   await sql`CREATE INDEX IF NOT EXISTS aceptaciones_usuario ON aceptaciones (usuario_id, tipo, vigente DESC)`;
+  // Soporte (api/_lib/soporte.js): un caso por asunto, con o sin cuenta, y su conversación. Al borrar la cuenta se borran sus casos
+  await sql`
+    CREATE TABLE IF NOT EXISTS soporte_casos (
+      id            bigserial   PRIMARY KEY,
+      usuario_id    bigint      REFERENCES usuarios(id) ON DELETE CASCADE,
+      nombre        text        NOT NULL,
+      email         text        NOT NULL,
+      tipo          text        NOT NULL,
+      asunto        text        NOT NULL,
+      estado        text        NOT NULL DEFAULT 'abierto',
+      prioridad     text        NOT NULL DEFAULT 'normal',
+      ruta          text,
+      equipo        text,
+      nuevo_equipo  boolean     NOT NULL DEFAULT true,
+      nuevo_usuario boolean     NOT NULL DEFAULT false,
+      creado        timestamptz NOT NULL DEFAULT now(),
+      actualizado   timestamptz NOT NULL DEFAULT now(),
+      cerrado       timestamptz
+    )`;
+  await sql`CREATE INDEX IF NOT EXISTS soporte_casos_estado ON soporte_casos (estado, actualizado DESC)`;
+  await sql`CREATE INDEX IF NOT EXISTS soporte_casos_usuario ON soporte_casos (usuario_id)`;
+  // autor: usuario, equipo o nota (interna, la persona no la ve). envio_id: el correo que llevó el mensaje
+  await sql`
+    CREATE TABLE IF NOT EXISTS soporte_mensajes (
+      id       bigserial   PRIMARY KEY,
+      caso_id  bigint      NOT NULL REFERENCES soporte_casos(id) ON DELETE CASCADE,
+      autor    text        NOT NULL,
+      por      bigint      REFERENCES usuarios(id) ON DELETE SET NULL,
+      texto    text        NOT NULL,
+      envio_id bigint      REFERENCES envios(id) ON DELETE SET NULL,
+      creado   timestamptz NOT NULL DEFAULT now()
+    )`;
+  await sql`CREATE INDEX IF NOT EXISTS soporte_mensajes_caso ON soporte_mensajes (caso_id, id)`;
 })().catch(e => { tablasListas = null; throw e; }));
 
 export async function anotar(usuarioId, accion, detalle = null) {

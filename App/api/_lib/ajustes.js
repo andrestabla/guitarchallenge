@@ -76,6 +76,7 @@ export const DEFECTOS = {
     estudiante: { unirse_clases: true },
   },
   videos: {},
+  soporte: { correo: 'proyectos@algoritmot.com' },        // buzón del equipo al que se deriva cada caso (api/_lib/soporte.js)
 };
 export const PERMISOS = {
   profesor: [

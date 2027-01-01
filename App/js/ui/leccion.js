@@ -194,7 +194,8 @@ export function vistaLeccion(l, momento, ctx) {
     h('div.ancho.lec-cuerpo', principal, lateral),
     h('footer.ancho.lec-pie',
       i > 0 ? h('a.btn', { href: `#/l/${l.id}/${MOMENTOS[i - 1][0]}` }, `← ${MOMENTOS[i - 1][1]}`) : ant ? h('a.btn', { href: `#/l/${ant.id}/ensena` }, `← ${ant.id}`) : h('span'),
-      i < 3 ? h('a.btn.primario', { href: `#/l/${l.id}/${MOMENTOS[i + 1][0]}` }, `${MOMENTOS[i + 1][1]} →`) : sig ? h('a.btn', { href: `#/l/${sig.id}/ensena` }, `${sig.id} · ${sig.titulo} →`) : h('span')));
+      i < 3 ? h('a.btn.primario', { href: `#/l/${l.id}/${MOMENTOS[i + 1][0]}` }, `${MOMENTOS[i + 1][1]} →`) : sig ? h('a.btn', { href: `#/l/${sig.id}/ensena` }, `${sig.id} · ${sig.titulo} →`) : h('span')),
+    h('p.ancho.nota.sop-leccion', '¿Algo no funciona o está mal en esta lección? ', h('a', { href: '#/soporte' }, 'Cuéntanos')));
   return { el, desmontar: () => desmontes.forEach(f => { try { f?.(); } catch {} }) };
 }
 export { vaciar };

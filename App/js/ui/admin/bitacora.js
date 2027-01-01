@@ -11,6 +11,7 @@ const ACCIONES = {
   'usuario.borrar': 'Borró una cuenta', 'usuario.correos': 'Cambió la preferencia de correos', 'usuario.notas': 'Editó las notas de una cuenta',
   'contenido.guardar': 'Guardó una lección', 'contenido.estado': 'Publicó, ocultó o eliminó lecciones', 'contenido.original': 'Devolvió contenido al original o lo borró',
   'contenido.orden': 'Cambió el orden de las lecciones', 'contenido.nivel': 'Cambió los datos de un nivel', 'contenido.importar': 'Importó lecciones', 'contenido.version': 'Recuperó una versión de una lección',
+  'soporte.responder': 'Respondió un caso de soporte', 'soporte.estado': 'Cambió el estado de un caso de soporte', 'soporte.borrar': 'Borró un caso de soporte', 'ajustes.soporte': 'Cambió el correo que recibe los casos de soporte',
   'clase.crear': 'Creó una clase', 'clase.borrar': 'Borró una clase', 'clase.mensaje': 'Escribió a su clase',
 };
 const detalle = d => (d && typeof d === 'object' ? Object.entries(d).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : typeof v === 'object' ? JSON.stringify(v) : v}`).join(' · ') : '');

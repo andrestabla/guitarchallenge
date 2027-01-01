@@ -111,7 +111,7 @@ function filas(lista, { etiqueta = d => d.k, valor = d => d.n, sufijo = '' } = {
   return h('ul.adm-filas', lista.map(d => h('li', h('span.adm-filas-k', etiqueta(d)), h('span.adm-filas-barra', h('i', { style: `width:${(valor(d) / max) * 100}%` })), h('b.num-tab', numero(valor(d)) + sufijo))));
 }
 
-const NOMBRE_RUTA = { '#/': 'Portada', '#/ruta': 'Mi ruta', '#/cancionero': 'Cancionero', '#/acordes': 'Buscador de acordes', '#/afinador': 'Afinador', '#/entrar': 'Entrar', '#/aportes': 'Aportes', '#/aportes/listo': 'Aporte: regreso de la pasarela', '#/preguntas': 'Preguntas frecuentes', '#/profesor': 'Mis clases (profesor)', '#/clases': 'Mis clases' };
+const NOMBRE_RUTA = { '#/': 'Portada', '#/ruta': 'Mi ruta', '#/cancionero': 'Cancionero', '#/acordes': 'Buscador de acordes', '#/afinador': 'Afinador', '#/entrar': 'Entrar', '#/aportes': 'Aportes', '#/aportes/listo': 'Aporte: regreso de la pasarela', '#/preguntas': 'Preguntas frecuentes', '#/profesor': 'Mis clases (profesor)', '#/clases': 'Mis clases', '#/soporte': 'Soporte' };
 function nombreRuta(r) {
   if (NOMBRE_RUTA[r]) return NOMBRE_RUTA[r];
   let m;

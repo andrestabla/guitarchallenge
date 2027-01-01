@@ -11,6 +11,8 @@
 //   GET  ?r=envios&estado&lote&q&pag · GET ?r=lotes
 //   GET  ?r=documentos&t · POST ?r=documento { tipo, contenido, vigente, nota, notificar }
 //   GET  ?r=bitacora&pag
+//   GET  ?r=soporte&q&estado&tipo&prioridad&pag · GET ?r=soporte_caso&id
+//   POST ?r=soporte_caso { id, accion: responder { texto, cerrar } | nota { texto } | estado | tipo | prioridad | reenviar { mensaje } | borrar }
 //   GET  ?r=contenido · GET ?r=versiones&clave · POST ?r=leccion { id, nivel, origen, estado, datos, nota }
 //   POST ?r=contenido_estado { claves, estado } · POST ?r=contenido_original { clave } · POST ?r=contenido_orden { nivel, ids }
 //   POST ?r=nivel { n, datos } · POST ?r=importar { lecciones: [{ id, nivel, origen, datos }] } · POST ?r=version { id }
@@ -22,6 +24,7 @@ import { listarPlantillas, plantilla, PLANTILLAS, VARIABLES, renderizar, variabl
 import { pedirAWS } from './_lib/aws.js';
 import { vigencias, olvidarVigencias } from './_lib/legal.js';
 import { prepararAportes, pasarelas } from './_lib/aportes.js';
+import { porAtender, listaCasos, detalleCaso, accionCaso } from './_lib/soporte.js';
 import { limpiarLeccion, limpiarNivel, guardar as guardarContenido, ESTADOS, ID_LECCION } from './_lib/contenido.js';
 
 export const config = { maxDuration: 60 };
@@ -220,6 +223,11 @@ function validarAjuste(clave, v) {
       if (idv) out[k] = idv;
     }
     return out;
+  }
+  if (clave === 'soporte') {
+    const correo = texto(v.correo, 120).toLowerCase();
+    if (!CORREO.test(correo)) throw error(400, 'Escribe un correo válido para recibir los casos');
+    return { correo };
   }
   throw error(400, 'Ajuste desconocido');
 }
@@ -530,7 +538,7 @@ export default async function handler(req, res) {
     if (!yo) return res.status(401).json({ error: 'Inicia sesión' });
     if (r === 'yo') {
       const [{ n }] = await sql`SELECT count(*)::int AS n FROM usuarios WHERE rol = 'admin'`;
-      return res.status(200).json({ usuario: yo, hayAdmin: n > 0, codigoConfigurado: !!process.env.CODIGO_ADMIN });
+      return res.status(200).json({ usuario: yo, hayAdmin: n > 0, codigoConfigurado: !!process.env.CODIGO_ADMIN, ...(yo.rol === 'admin' ? { porAtender: await porAtender() } : {}) });
     }
     if (r === 'reclamar' && req.method === 'POST') {
       const [{ n }] = await sql`SELECT count(*)::int AS n FROM usuarios WHERE rol = 'admin'`;
@@ -562,6 +570,8 @@ export default async function handler(req, res) {
         return ok({ tipo, versiones });
       }
       case 'aceptaciones': return ok(await reporteAceptaciones(q));
+      case 'soporte': return ok(await listaCasos(q));
+      case 'soporte_caso': return ok(await detalleCaso(q.id));
       case 'contenido': return ok({ filas: await filasContenido() });
       case 'versiones': return ok({ versiones: await sql`SELECT v.id, v.estado, v.nota, v.creado, v.datos IS NOT NULL AS con_datos, u.nombre AS quien
         FROM contenido_versiones v LEFT JOIN usuarios u ON u.id = v.por WHERE v.clave = ${texto(q.clave, 12)} ORDER BY v.creado DESC LIMIT 40` });
@@ -572,6 +582,7 @@ export default async function handler(req, res) {
     }
     if (req.method === 'POST') switch (r) {
       case 'usuario': return ok(await accionUsuario(b, yo));
+      case 'soporte_caso': return ok(await accionCaso(b, yo));
       case 'ajustes': {
         const clave = String(b.clave || ''), val = validarAjuste(clave, b.valor);
         await guardarAjuste(clave, val, yo.id); await anotar(yo.id, `ajustes.${clave}`);
@@ -593,9 +604,9 @@ export default async function handler(req, res) {
       case 'plantilla': { const id = await guardarPlantilla(b); await anotar(yo.id, 'plantilla.guardar', { id }); return ok({ id, plantillas: await listarPlantillas() }); }
       case 'plantilla_restaurar': { await sql`DELETE FROM plantillas WHERE id = ${texto(b.id, 60)} AND ${!!PLANTILLAS[texto(b.id, 60)]}`; return ok({ plantillas: await listarPlantillas() }); }
       case 'plantilla_borrar': { if (PLANTILLAS[b.id]) throw error(400, 'Las plantillas del sistema no se borran: desactívalas'); await sql`DELETE FROM plantillas WHERE id = ${texto(b.id, 60)}`; await anotar(yo.id, 'plantilla.borrar', { id: b.id }); return ok({ plantillas: await listarPlantillas() }); }
-      case 'vista_previa': { const x = renderizar(texto(b.asunto, 200), texto(b.cuerpo, 12000), variables(yo, { plan: 'Un año', hasta: new Date(Date.now() + 365 * 864e5), clase: 'Guitarra los sábados', profesor: 'Laura Gómez', mensaje: 'Esta semana practiquen el rasgueo de la lección 1.08.' }), { baja: b.masivo ? `${SITIO()}/api/sitio?r=baja` : null }); return ok({ asunto: x.asunto, html: x.html }); }
+      case 'vista_previa': { const x = renderizar(texto(b.asunto, 200), texto(b.cuerpo, 12000), variables(yo, { plan: 'Un año', hasta: new Date(Date.now() + 365 * 864e5), clase: 'Guitarra los sábados', profesor: 'Laura Gómez', mensaje: 'Esta semana practiquen el rasgueo de la lección 1.08.', caso: '12', asunto: 'El reto no oye mi guitarra', tipo: 'Problema técnico', contexto: '- Tipo: Problema técnico\n- Página: #/l/1.05/valida\n- Con cuenta' }), { baja: b.masivo ? `${SITIO()}/api/sitio?r=baja` : null }); return ok({ asunto: x.asunto, html: x.html }); }
       case 'prueba': {
-        const x = renderizar(texto(b.asunto, 200), texto(b.cuerpo, 12000), variables(yo, { plan: 'Un año', hasta: new Date(Date.now() + 365 * 864e5), clase: 'Clase de prueba', profesor: yo.nombre, mensaje: 'Mensaje de ejemplo.' }));
+        const x = renderizar(texto(b.asunto, 200), texto(b.cuerpo, 12000), variables(yo, { plan: 'Un año', hasta: new Date(Date.now() + 365 * 864e5), clase: 'Clase de prueba', profesor: yo.nombre, mensaje: 'Mensaje de ejemplo.', caso: '12', asunto: 'El reto no oye mi guitarra', tipo: 'Problema técnico', contexto: '- Tipo: Problema técnico\n- Página: #/l/1.05/valida\n- Con cuenta' }));
         const e = await enviarCorreo({ para: yo.email, asunto: `[Prueba] ${x.asunto}`, html: x.html, texto: x.texto, plantilla: texto(b.id, 60) || 'prueba', usuarioId: yo.id });
         if (!e.ok) throw error(502, e.error);
         return ok({ ok: true, para: yo.email });

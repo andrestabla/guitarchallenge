@@ -33,6 +33,7 @@ export const ICONOS = {
   panel: '<path d="M5 4v16M12 4v16M19 4v16"/><rect class="nota" x="2.8" y="12.5" width="4.4" height="3.2" rx="1"/><rect x="9.8" y="6.5" width="4.4" height="3.2" rx="1"/><rect x="16.8" y="14.5" width="4.4" height="3.2" rx="1"/>',
   clases: '<circle cx="8.5" cy="8" r="3"/><path d="M3 19c.6-3.4 2.7-5.2 5.5-5.2S13.4 15.6 14 19"/><circle class="nota" cx="16.8" cy="9" r="2.4"/><path d="M15.6 13.9c2.6-.4 4.6 1.2 5.2 4.6"/>',
   correo: '<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.6 6.6 8.4 6.6 8.4-6.6"/><circle class="nota" cx="18.6" cy="16" r="1.6"/>',
+  soporte: '<path d="M4 4.5h16v11.5h-8.2L7 20.5V16H4V4.5Z"/><circle class="nota" cx="12" cy="10.2" r="2"/>',
   grafica: '<path d="M3.5 3.5v17h17"/><path d="m7 15 3.6-4.4 3.2 2.6L19 7"/><circle class="nota" cx="19" cy="7" r="1.9"/>',
   paleta: '<path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 1.9-.9 1.6-2-.4-1.4.3-2.5 1.8-2.5h2.1a3 3 0 0 0 3-3A8.6 8.6 0 0 0 12 3.5Z"/><circle cx="7.8" cy="11" r="1.2"/><circle cx="10.6" cy="7.4" r="1.2"/><circle class="nota" cx="15.2" cy="8" r="1.6"/>',
   enchufe: '<path d="M8 3.5V8M16 3.5V8M6 8h12v3.5a6 6 0 0 1-12 0V8Z"/><path d="M12 17.5V21"/><circle class="nota" cx="12" cy="12" r="1.6"/>',

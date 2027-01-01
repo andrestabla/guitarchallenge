@@ -1,10 +1,11 @@
 // Panel de administración: #/admin/<sección>. Cada sección es un módulo que se carga al entrar.
-import { h, vaciar, poner, ico, pedir, API, campo, entrada, accion, estado, decir, cargador } from './comun.js';
+import { h, vaciar, poner, ico, pedir, API, campo, entrada, accion, estado, decir, cargador, pendientes } from './comun.js';
 import * as cuenta from '../../cuenta.js';
 
 export const SECCIONES = [
   ['resumen', 'Resumen', 'grafica', 'Visitas, cuentas, avance y aportes'],
   ['usuarios', 'Usuarios', 'usuarios', 'Cuentas, roles y accesos'],
+  ['soporte', 'Soporte', 'soporte', 'Casos y sugerencias'],
   ['contenido', 'Contenido', 'ruta', 'Niveles, bloques y lecciones de la ruta'],
   ['mensajes', 'Mensajes', 'correo', 'Plantillas, envíos y reportes'],
   ['planes', 'Planes', 'etiqueta', 'Lecciones libres y aportes'],
@@ -36,6 +37,7 @@ let cacheYo = null, cacheT = 0;
 async function quienSoy() {
   if (cacheYo?.usuario?.rol === 'admin' && Date.now() - cacheT < 60_000) return cacheYo;
   cacheYo = await pedir(API('yo')); cacheT = Date.now();
+  pendientes.poner(cacheYo.porAtender || 0);
   return cacheYo;
 }
 
@@ -48,7 +50,7 @@ export async function vistaAdmin({ seccion, resto }) {
   const cuerpo = h('div.adm-cuerpo', cargador());
   const nav = h('nav.adm-nav', { 'aria-label': 'Secciones de administración' },
     h('p.adm-nav-tit', h('span', 'Administración'), h('small', yo.usuario.nombre)),
-    SECCIONES.map(([k, t, i, d]) => h('a', { href: `#/admin/${k}`, 'aria-current': k === seccion ? 'page' : 'false', title: d }, ico(i), h('span', t))),
+    SECCIONES.map(([k, t, i, d]) => h('a', { href: `#/admin/${k}`, 'aria-current': k === seccion ? 'page' : 'false', title: d }, ico(i), h('span', t), k === 'soporte' ? pendientes.el : null)),
     h('a.adm-nav-volver', { href: '#/' }, ico('izquierda'), h('span', 'Volver al sitio')));
   const el = h('div.admin', nav, cuerpo);
   let desmontar = null;

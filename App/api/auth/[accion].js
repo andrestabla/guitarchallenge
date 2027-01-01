@@ -91,7 +91,7 @@ async function entrar(req, res) {
     await anotarIntento(`entrar:u:${id}`); await anotarIntento(`entrar:ip:${ip}`);
     throw error(401, 'Usuario o contraseña incorrectos');
   }
-  if (f.estado !== 'activo') throw error(403, 'Esta cuenta está suspendida. Escríbenos si crees que es un error.');
+  if (f.estado !== 'activo') throw error(403, 'Esta cuenta está suspendida. Si crees que es un error, escríbenos en Soporte, al pie de la página.');
   await limpiarIntentos(`entrar:u:${id}`);
   return { usuario: await abrirSesion(req, res, f.id) };
 }

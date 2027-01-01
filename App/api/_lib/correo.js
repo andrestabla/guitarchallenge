@@ -17,6 +17,7 @@ export const VARIABLES = [
   ['nombre', 'Nombre completo'], ['primer_nombre', 'Primer nombre'], ['correo', 'Correo'], ['sitio', 'Nombre del sitio'],
   ['libres', 'Lecciones libres'], ['plan', 'Plan del aporte'], ['hasta', 'Fecha de vigencia'], ['enlace', 'Enlace principal'],
   ['clase', 'Nombre de la clase'], ['profesor', 'Nombre del profesor'], ['mensaje', 'Texto del mensaje'], ['usuario', 'Usuario'],
+  ['caso', 'Número del caso de soporte'], ['asunto', 'Asunto del caso'], ['tipo', 'Tipo de caso'], ['contexto', 'Datos del caso'],
 ];
 export const PLANTILLAS = {
   bienvenida: { nombre: 'Bienvenida', canal: 'ambos', cuando: 'Al crear la cuenta',
@@ -29,7 +30,7 @@ Las primeras {{libres}} lecciones son libres. Empieza por afinar la guitarra y p
 
 [[Empezar mi ruta|/#/ruta]]
 
-Si en algún momento tienes una pregunta, responde a este correo.` },
+Si en algún momento tienes una pregunta, escríbenos en [Soporte](/#/soporte).` },
   aporte_confirmado: { nombre: 'Aporte confirmado', canal: 'ambos', cuando: 'Cuando una pasarela confirma un aporte',
     asunto: 'Gracias por tu aporte, {{primer_nombre}}',
     cuerpo: `Hola, {{primer_nombre}}:
@@ -103,10 +104,42 @@ Pediste usar este correo en tu cuenta de {{sitio}}. Confírmalo con este botón;
 [[Confirmar este correo|{{enlace}}]]
 
 El enlace vale 48 horas. Si no fuiste tú, ignora este correo.` },
+  soporte_caso: { nombre: 'Soporte: caso para el equipo', canal: 'correo', cuando: 'Cuando alguien envía un caso o responde en él; llega al correo del equipo (siempre se envía)',
+    asunto: '[Caso {{caso}}] {{tipo}}: {{asunto}}',
+    cuerpo: `**{{nombre}}** ({{correo}}) escribió a soporte:
+
+{{mensaje}}
+
+{{contexto}}
+
+[[Abrir el caso en el panel|{{enlace}}]]
+
+Responde desde el panel para que la respuesta quede en el caso. Si respondes a este correo, le llega a la persona pero no queda registrada.` },
+  soporte_recibido: { nombre: 'Soporte: caso recibido', canal: 'correo', cuando: 'Cuando alguien con cuenta envía un caso',
+    asunto: 'Recibimos tu caso {{caso}}: {{asunto}}',
+    cuerpo: `Hola, {{primer_nombre}}:
+
+Recibimos tu mensaje y ya lo tiene el equipo. Te avisaremos por correo y en la app cuando te respondamos.
+
+[[Ver mi caso|{{enlace}}]]
+
+Esto fue lo que nos escribiste:
+
+{{mensaje}}` },
+  soporte_respuesta: { nombre: 'Soporte: respuesta del equipo', canal: 'ambos', cuando: 'Cuando el equipo responde un caso (siempre se envía)',
+    asunto: 'Respuesta a tu caso {{caso}}: {{asunto}}',
+    cuerpo: `Hola, {{primer_nombre}}:
+
+{{mensaje}}
+
+[[Ver el caso y responder|{{enlace}}]]` },
+  soporte_cerrado: { nombre: 'Soporte: caso cerrado', canal: 'app', cuando: 'Cuando el equipo cierra un caso sin escribir una respuesta',
+    asunto: 'Cerramos tu caso {{caso}}: {{asunto}}',
+    cuerpo: `Si todavía necesitas ayuda, responde en el caso y lo abrimos de nuevo.` },
 };
 
 // Plantillas de seguridad: se envían aunque estén desactivadas o la persona haya pedido no recibir correos
-export const SEGURIDAD = ['verificar_correo', 'recuperar_clave', 'correo_nuevo'];
+export const SEGURIDAD = ['verificar_correo', 'recuperar_clave', 'correo_nuevo', 'soporte_caso', 'soporte_respuesta'];
 export async function correoDirecto(id, usuario, para, extra = {}) {
   try {
     await cargar();
@@ -226,8 +259,8 @@ async function ses(ruta, metodo = 'GET', cuerpo) {
 }
 export const cuentaSES = () => ses('/v2/email/account');
 
-async function mandarSES({ para, asunto, html, texto, plantilla, baja }) {
-  const responder = valor('SES_RESPONDER_A');
+async function mandarSES({ para, asunto, html, texto, plantilla, baja, responderA }) {
+  const responder = responderA || valor('SES_RESPONDER_A');
   const cuerpo = {
     FromEmailAddress: valor('SES_REMITENTE'),
     Destination: { ToAddresses: [para] },
@@ -247,8 +280,9 @@ async function mandarSES({ para, asunto, html, texto, plantilla, baja }) {
   }
 }
 
-// Envía un correo ya renderizado y deja el registro. Devuelve { ok, id, error }
-export async function enviarCorreo({ para, asunto, html, texto, plantilla = null, usuarioId = null, loteId = null, envioId = null, baja = null }) {
+// Envía un correo ya renderizado y deja el registro. responderA: quién recibe las respuestas (por omisión, SES_RESPONDER_A).
+// Devuelve { ok, id, error }
+export async function enviarCorreo({ para, asunto, html, texto, plantilla = null, usuarioId = null, loteId = null, envioId = null, baja = null, responderA = null }) {
   await cargar();
   let id = envioId;
   if (!id) [{ id }] = await sql`INSERT INTO envios (lote_id, plantilla, usuario_id, destino, asunto) VALUES (${loteId}, ${plantilla}, ${usuarioId}, ${para}, ${asunto}) RETURNING id`;
@@ -257,7 +291,7 @@ export async function enviarCorreo({ para, asunto, html, texto, plantilla = null
     return { ok: false, id, error: 'El correo saliente no está configurado' };
   }
   try {
-    const mensaje = await mandarSES({ para, asunto, html, texto, plantilla, baja });
+    const mensaje = await mandarSES({ para, asunto, html, texto, plantilla, baja, responderA });
     await sql`UPDATE envios SET estado = 'enviado', mensaje_id = ${mensaje}, asunto = ${asunto}, actualizado = now() WHERE id = ${id}`;
     return { ok: true, id, mensaje };
   } catch (e) {

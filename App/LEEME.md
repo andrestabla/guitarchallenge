@@ -39,6 +39,7 @@ node pruebas/probar-voicings.mjs     # formas de acordes del buscador
 node pruebas/probar-cifrado.mjs      # lector de cifrados y canciones completas del cancionero
 node pruebas/probar-tab.mjs          # reparto de la tablatura en líneas, de 320 a 1280 px
 node pruebas/probar-videos.mjs       # con red: el video de cada canción existe y se deja incrustar
+node --env-file=<archivo> pruebas/probar-soporte.mjs # casos de soporte, con el correo simulado (base local o de pruebas, nunca producción)
 node pruebas/medir-tomas.mjs <carpeta> # tomas de guitarra real grabadas en el Lab
 ```
 
@@ -88,14 +89,22 @@ Hay tres roles: **estudiante** (toda cuenta nueva), **profesor** y **administrac
   versiones de cada lección. Los archivos de `js/contenido/` no se tocan: el panel guarda una capa encima
   (tabla `contenido`) y «Volver al original» la quita. Quien administra abre las lecciones ocultas como
   vista previa.
+- **Soporte** (`#/admin/soporte`): todos los casos y sugerencias, con o sin cuenta. Se filtran y se buscan, se
+  responden, se cierran o se abren de nuevo, y se les cambia el tipo o la prioridad; las notas internas no le llegan
+  a la persona. El usuario escribe y sigue sus casos en `#/soporte` (pie de página, menú de la cuenta y final de cada
+  lección). Cada mensaje suyo se deriva por correo a `proyectos@algoritmot.com` (se cambia en la misma sección). El
+  caso se guarda antes de enviar: si el correo falla, el panel lo marca, deja enviarlo de nuevo y la tarea diaria
+  reintenta los que iban al equipo. Responder desde el panel deja la respuesta en el caso; responder desde el buzón
+  le llega a la persona, pero no queda registrado. La lógica está en `api/_lib/soporte.js`.
 - La primera cuenta de administración se activa en `#/admin` con el código de la variable
   `CODIGO_ADMIN`. Funciona solo mientras no exista ninguna; después los roles se asignan en Usuarios.
 - `#/profesor` es la vista del profesor: clases con un código de seis letras, avance de cada estudiante
   y mensajes a la clase. Los estudiantes se unen en `#/clases` o con el enlace `#/unirse/CÓDIGO`.
 
 Variables del servidor para esto: `CLAVE_CIFRADO` (32 bytes en base64; cifra los secretos del panel y
-firma los enlaces para darse de baja), `CODIGO_ADMIN` y `CRON_SECRET` (protege la tarea diaria
-`/api/sitio?r=tarea`, que avisa de aportes por vencer y termina los envíos pendientes).
+firma los enlaces para darse de baja y los de los casos de quien escribe sin cuenta), `CODIGO_ADMIN` y `CRON_SECRET` (protege la tarea diaria
+`/api/sitio?r=tarea`, que avisa de aportes por vencer, termina los envíos pendientes
+y reintenta los casos de soporte que no llegaron al correo del equipo).
 
 El correo sale por Amazon SES desde `guitarchallenge.org` (DKIM y MAIL FROM `correo.guitarchallenge.org`).
 Las entregas, rebotes y quejas llegan por SNS a `/api/correo/eventos` y alimentan los reportes.

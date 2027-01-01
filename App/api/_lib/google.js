@@ -83,7 +83,7 @@ export function crearManejadorGoogle({ claves, clientId } = {}) {
       }
       const [u] = await sql`SELECT id, nombre, email, foto, rol, estado, usuario, perfil_completo, email_verificado, google_sub,
           (clave_hash IS NOT NULL) AS clave_hash FROM usuarios WHERE id = ${id}`;
-      if (u.estado !== 'activo') return res.status(403).json({ error: 'Esta cuenta está suspendida. Escríbenos si crees que es un error.' });
+      if (u.estado !== 'activo') return res.status(403).json({ error: 'Esta cuenta está suspendida. Si crees que es un error, escríbenos en Soporte, al pie de la página.' });
       const token = await crearSesion(u.id);
       ponerCookie(req, res, token);
       await cargar();

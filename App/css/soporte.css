@@ -1,0 +1,59 @@
+/* Soporte: la página del usuario (js/ui/soporte.js) y las piezas que comparte con el panel (js/ui/admin/soporte.js) */
+.sop-cuerpo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding-block: 28px 72px; }
+.sop-panel { padding: clamp(18px, 3vw, 28px); display: grid; gap: 18px; }
+.sop-panel h2, .sop-lado h2 { font-size: 26px; }
+.sop-lado { display: grid; gap: 32px; }
+.sop-lado section { display: grid; gap: 12px; }
+.sop-cuadro { padding: 12px 16px; line-height: 1.5; resize: vertical; font-family: var(--texto); color: inherit; }
+.sop-pista:empty { display: none; }
+.sop-pista { margin-top: -6px; }
+.sop-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.sop-recibido { display: grid; gap: 14px; }
+.sop-recibido:focus { outline: none; }
+.sop-casos { list-style: none; margin: 0; padding: 0; border-top: var(--filete) solid var(--tinta); }
+.sop-casos a { display: grid; gap: 4px; padding: 12px 4px; border-bottom: 1px solid var(--linea); color: var(--tinta); text-decoration: none; }
+.sop-casos a:hover { background: var(--fondo-2); }
+.sop-casos b { overflow-wrap: anywhere; }
+.sop-casos small { color: var(--tinta-3); font-size: 14px; }
+.sop-caso-cab { display: flex; flex-wrap: wrap; gap: 6px; }
+.sop-estado { display: inline-block; padding: 2px 8px; border-radius: var(--radio-s); font-size: 13px; font-weight: 700; white-space: nowrap; background: var(--fondo-2); color: var(--tinta-2); }
+.sop-estado.abierto { background: var(--aviso-fondo); color: var(--aviso); }
+.sop-estado.proceso { background: color-mix(in srgb, var(--apoyo) 14%, transparent); color: var(--apoyo); }
+.sop-estado.respondido { background: var(--ok-fondo); color: var(--ok); }
+.sop-uno { display: grid; gap: 20px; max-width: calc(820px + 2 * var(--gutter)); margin-inline: 0 auto; padding-block: 24px 72px; }
+.sop .perfil-banda h1 { overflow-wrap: anywhere; }
+.sop-uno .volver { justify-self: start; }
+.sop-responder { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid var(--linea); }
+.sop-responder > label { font-weight: 650; }
+
+/* Conversación */
+.sop-hilo { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.sop-msj { min-width: 0; padding: 12px 16px 14px; border-radius: var(--radio); border: 1px solid var(--linea); background: var(--superficie); display: grid; gap: 6px; }
+.sop-msj.equipo { background: var(--fondo-2); border-color: var(--linea-2); }
+.sop-msj.nota { border-style: dashed; border-color: var(--aviso); background: var(--aviso-fondo); font-size: inherit; color: var(--tinta); }
+.sop-msj-cab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: 14px; }
+.sop-msj-cab time { color: var(--tinta-2); }
+.sop-msj-txt { overflow-wrap: anywhere; display: grid; gap: 10px; }
+.sop-msj-txt.tal-cual { display: block; white-space: pre-wrap; }
+.sop-msj-txt ul { margin: 0; padding-left: 20px; }
+.sop-msj-txt h2 { font-size: 20px; }
+
+/* En la lección: un renglón al final */
+.sop-leccion { padding-bottom: 40px; margin-top: -32px; }
+
+/* Panel */
+.adm-nav-n { margin-left: auto; min-width: 22px; padding: 1px 6px; border-radius: var(--radio-s); background: var(--fiesta); color: #fff; font-size: 13px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+/* El botón de cerrar va en su propio renglón: la conversación usa todo el ancho del cajón */
+.sop-cajon .adm-cajon-cerrar { float: none; display: flex; width: fit-content; margin: 0 0 8px auto; }
+.sop-sin-leer { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 4px; background: var(--acento); vertical-align: 2px; }
+.sop-entrega { font-size: 13px; color: var(--tinta-2); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.sop-entrega.mal { color: var(--mal); font-weight: 600; }
+.sop-entrega .btn.mini { min-height: 30px; padding: 0 9px; font-size: 13px; }
+.sop-buzon { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 15px; color: var(--tinta-2); }
+.sop-buzon .campo { width: min(100%, 320px); min-height: 42px; font-size: 15px; }
+.adm-tabla.casos td:first-child { min-width: 220px; overflow-wrap: anywhere; }
+
+@media (max-width: 860px) {
+  .sop-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .adm-nav-n { margin-left: 2px; }
+}

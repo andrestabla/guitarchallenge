@@ -18,13 +18,14 @@ if (tipo && art) {
     .catch(() => {});
 }
 
-// Correo de contacto: el que está en la identidad del sitio (panel → Identidad)
+// Contacto: el correo de la identidad del sitio (panel → Identidad) o, si no hay, la página de soporte
 fetch('/api/sitio?r=identidad', { headers: { accept: 'application/json' } })
   .then(r => (r.ok ? r.json() : null))
   .then(d => {
     const c = d?.contacto;
-    if (!c || !/^[^\s@<>"]+@[^\s@<>"]+$/.test(c)) return;
+    const hay = c && /^[^\s@<>"]+@[^\s@<>"]+$/.test(c);
     document.querySelectorAll('.dato-contacto').forEach(s => {
+      if (!hay) { const a = document.createElement('a'); a.href = '/#/soporte'; a.textContent = 'Soporte'; s.replaceChildren('en ', a); return; }
       const a = document.createElement('a'); a.href = `mailto:${c}`; a.textContent = c;
       s.replaceChildren('al correo ', a);
     });
