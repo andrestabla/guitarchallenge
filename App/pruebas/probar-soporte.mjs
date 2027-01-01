@@ -61,12 +61,28 @@ try {
   const [av] = await sql`SELECT titulo, enlace FROM notificaciones WHERE usuario_id = ${jefa.id}::bigint`;
   ok(av?.enlace === `/#/admin/soporte/${id}` && !/Ana|reto/.test(av.titulo), 'la campana de administración avisa, sin datos de la persona', av);
 
+  console.log('Correo para responder, con cuenta');
+  const correoDe = async n => (await sql`SELECT email FROM soporte_casos WHERE id = ${n}::bigint`)[0]?.email;
+  ok(await correoDe(id) === ana.email, 'por defecto es el de la cuenta');
+  r = await s({ ...CASO, email: `otra.${marca}@ejemplo.org` }, ana.sesion);
+  const otro = r.body.id;
+  ok(r.status === 200 && await correoDe(otro) === `otra.${marca}@ejemplo.org`, 'si escribe otro, el caso usa ese', r);
+  ok((await sql`SELECT email FROM usuarios WHERE id = ${ana.id}::bigint`)[0].email === ana.email, 'y el de la cuenta no cambia');
+  r = await a('soporte_caso', { q: { id: otro }, sesion: jefa.sesion });
+  ok(r.body.caso?.cuenta_email === ana.email, 'el panel muestra también el de la cuenta', r.body.caso);
+  correos.length = 0;
+  r = await a('soporte_caso', { body: { id: otro, accion: 'responder', texto: 'Listo.' }, sesion: jefa.sesion });
+  ok(r.status === 200 && correos.some(c => c.para === `otra.${marca}@ejemplo.org`) && !correos.some(c => c.para === ana.email), 'la respuesta llega al correo elegido', correos.map(c => c.para));
+  await sql`DELETE FROM soporte_casos WHERE id = ${otro}::bigint`;
+
   console.log('Validación');
   for (const [cambio, estado, que] of [[{ tipo: 'otro' }, 400, 'tipo desconocido'], [{ tipo: ['problema'] }, 400, 'tipo que no es texto'], [{ asunto: ' ' }, 400, 'sin asunto'], [{ mensaje: '\n ' }, 400, 'sin mensaje'], [{ mensaje: 'a'.repeat(4001) }, 400, 'mensaje demasiado largo'], [{ web: 'x' }, 400, 'campo trampa lleno']]) {
     r = await s({ ...CASO, ...cambio }, ana.sesion); ok(r.status === estado, `se rechaza: ${que}`, r);
   }
   r = await s({ ...CASO, conCuenta: true }); ok(r.status === 401, 'si la sesión se cerró mientras escribía, lo dice', r);
   r = await s(CASO); ok(r.status === 400, 'sin cuenta pide el nombre', r);
+  r = await s({ ...CASO, nombre: 'Zoe' }); ok(r.status === 400 && /correo/.test(r.body.error || ''), 'sin cuenta no se envía si falta el correo', r);
+  r = await s({ ...CASO, email: 'ana@' }, ana.sesion); ok(r.status === 400, 'con cuenta, otro correo también debe ser válido', r);
   r = await s({ ...CASO, nombre: 'Zoe', email: 'zoe@' }); ok(r.status === 400, 'sin cuenta pide un correo válido', r);
   r = await s(CASO, ana.sesion, { headers: { origin: 'https://otro.org' } }); ok(r.status === 403, 'se rechaza otro origen', r);
   r = await s({ ...CASO, ruta: '#/clave/' + 'x'.repeat(43) }, ana.sesion);

@@ -90,7 +90,7 @@ async function ficha(id, { alCambiar, alBorrar }) {
       h('div.adm-ficha-cab', h('div', h('h2', c.asunto), h('p.nota', `Caso ${c.id} · ${fecha(c.creado)}`),
         h('div.fila', etiquetaEstado(c.estado), c.prioridad === 'alta' ? h('span.chip.mal', 'Prioridad alta') : null))),
       h('dl.adm-datos',
-        h('div', h('dt', 'Quién'), h('dd', c.nombre)), h('div', h('dt', 'Correo'), h('dd', c.email)),
+        h('div', h('dt', 'Quién'), h('dd', c.nombre)), h('div', h('dt', 'Correo'), h('dd', c.email, c.cuenta_email ? [h('br'), h('small.nota', `Pidió la respuesta aquí. El de su cuenta es ${c.cuenta_email}`)] : null)),
         h('div', h('dt', 'Cuenta'), h('dd', cuentaId ? h('a', { href: `#/admin/usuarios/${cuentaId}` }, c.usuario_id ? 'Ver la cuenta' : 'Hay una con este correo') : c.registrado ? 'Sin cuenta: lo registró la administración' : 'Sin cuenta', c.cuenta_estado === 'suspendido' ? ' (suspendida)' : '')),
         h('div', h('dt', 'Otros casos suyos'), h('dd', c.otros ? h('button.enlace-btn', { type: 'button', onclick: () => alBorrar(c.email) }, numero(c.otros)) : 'Ninguno')),
         c.ruta ? h('div', h('dt', 'Página'), h('dd', h('a', { href: c.ruta }, c.ruta))) : null,

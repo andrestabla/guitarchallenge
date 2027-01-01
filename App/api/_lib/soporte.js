@@ -112,7 +112,7 @@ export async function crearCaso({ yo, b, ip, ua }) {
   if (!tipo) throw error(400, 'Elige de qué se trata');
   const nombre = yo ? yo.nombre || yo.email : linea(b.nombre, 100);
   if (!nombre) throw error(400, 'Escribe tu nombre');
-  const email = yo ? yo.email : limpiarCorreo(b.email);
+  const email = yo && !linea(b.email, 254) ? yo.email : limpiarCorreo(b.email);      // con cuenta, el suyo salvo que escriba otro
   const asunto = limpiarAsunto(b.asunto);
   const mensaje = parrafos(b.mensaje);
   const freno = yo ? `soporte:u:${yo.id}` : `soporte:ip:${ip}`;
@@ -221,7 +221,7 @@ export async function detalleCaso(id) {
   if (!ID(id)) throw error(400, 'Falta el caso');
   const [c] = await sql`
     SELECT c.id::text, c.usuario_id::text, c.nombre, c.email, c.tipo, c.asunto, c.estado, c.prioridad, c.ruta, c.equipo, c.creado, c.actualizado, c.cerrado, c.registrado IS NOT NULL AS registrado,
-      u.estado AS cuenta_estado,
+      u.estado AS cuenta_estado, CASE WHEN lower(u.email) <> lower(c.email) THEN u.email END AS cuenta_email,
       (SELECT x.id::text FROM usuarios x WHERE c.usuario_id IS NULL AND lower(x.email) = lower(c.email) ORDER BY x.id LIMIT 1) AS cuenta_posible,
       (SELECT count(*) FROM soporte_casos o WHERE o.id <> c.id AND lower(o.email) = lower(c.email))::int AS otros
     FROM soporte_casos c LEFT JOIN usuarios u ON u.id = c.usuario_id WHERE c.id = ${ID(id)}::bigint`;

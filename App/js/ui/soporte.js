@@ -1,5 +1,6 @@
 // Soporte: #/soporte (formulario y mis casos) y #/soporte/<id>[/<clave>] (la conversación de un caso).
 // Se puede escribir sin cuenta: entonces pide nombre y correo, y el caso se abre con la clave del enlace.
+// Con cuenta, el correo para responder es el suyo por defecto y se puede cambiar solo para ese caso.
 import { h, poner, ico, pedir, estado, decir, accion, fechaHora, haceCuanto, cargando, formato } from './admin/comun.js';
 import { fld, entrada, alEnviar, tarjetaIngreso } from './acceso.js';
 import { bloqueGoogle } from './entrar.js';
@@ -49,7 +50,7 @@ function formulario(usuario, ruta, alCrear) {
   const asunto = entrada('asunto', { max: MAX_ASUNTO, value: d.asunto });
   const mensaje = cuadro(); mensaje.value = d.mensaje || '';
   const nombre = usuario ? null : entrada('nombre', { autocomplete: 'name', max: 100 });
-  const correo = usuario ? null : entrada('email', { type: 'email', autocomplete: 'email', max: 254, inputmode: 'email' });
+  const correo = entrada('email', { type: 'email', autocomplete: 'email', max: 254, inputmode: 'email', autocapitalize: 'none', spellcheck: 'false', value: usuario?.email });
   const conRuta = h('input', { type: 'checkbox', name: 'conRuta', checked: true });
   const pista = h('p.nota.sop-pista', { role: 'status' });
   const pintarPista = () => { pista.textContent = {
@@ -61,9 +62,10 @@ function formulario(usuario, ruta, alCrear) {
   const boton = h('button.btn.primario', { type: 'submit' }, 'Enviar');
   const aviso = h('p.form-aviso', { role: 'alert' });
   const form = h('form.form-cuenta', { novalidate: true },
+    usuario ? fld('Tu correo', correo, 'Ahí te respondemos. Es el de tu cuenta; si escribes otro, vale solo para este caso.')
+      : h('div.fld-par', fld('Tu nombre', nombre), fld('Tu correo', correo, 'Ahí te respondemos.')),
     fld('¿De qué se trata?', tipo), pista,
     fld('Asunto', asunto), fld('Mensaje', mensaje),
-    usuario ? null : h('div.fld-par', fld('Tu nombre', nombre), fld('Tu correo', correo, 'Ahí te respondemos.')),
     donde ? h('label.casilla', conRuta, h('span', `Decir que estaba en ${donde}`)) : null,
     // Campo trampa para robots: fuera de la vista y del teclado
     h('div.sop-trampa', { 'aria-hidden': 'true' }, h('input', { name: 'web', tabindex: -1, autocomplete: 'off' })),
@@ -72,23 +74,23 @@ function formulario(usuario, ruta, alCrear) {
   form.addEventListener('input', guardar);
   tipo.addEventListener('change', pintarPista); pintarPista();
   alEnviar(form, boton, aviso, async f => {
-    const falta = [[tipo, 'Elige de qué se trata'], [asunto, 'Escribe un asunto'], [mensaje, 'Escribe el mensaje'], [nombre, 'Escribe tu nombre'], [correo, 'Escribe tu correo']].find(([c]) => c && !c.value.trim());
+    const falta = [[nombre, 'Escribe tu nombre'], [correo, 'Escribe tu correo'], [tipo, 'Elige de qué se trata'], [asunto, 'Escribe un asunto'], [mensaje, 'Escribe el mensaje']].find(([c]) => c && !c.value.trim());
     if (falta) { falta[0].focus(); throw new Error(falta[1]); }
     const r = await pedir(API, { accion: 'crear', tipo: tipo.value, asunto: asunto.value, mensaje: mensaje.value, web: f.get('web') || undefined, conCuenta: !!usuario,
-      ruta: donde && conRuta.checked ? ruta : null, ...(usuario ? {} : { nombre: nombre.value, email: correo.value }) });
+      ruta: donde && conRuta.checked ? ruta : null, email: correo.value, ...(usuario ? {} : { nombre: nombre.value }) });
     borrador.borrar();
-    alCrear(r, correo?.value);
+    alCrear(r, correo.value.trim());
   }, { texto: 'Enviando…' });
   return form;
 }
 
-function recibido(r, correo) {
+function recibido(r, correo, conCuenta) {
   const el = h('div.sop-recibido', { role: 'status', tabindex: -1 },
     h('h2', `Recibimos tu caso ${r.id}`),
-    correo ? h('p', 'Te responderemos a ', h('b', correo), '. El correo trae un enlace para seguir la conversación.') : h('p', 'Te avisaremos por correo y en la campana cuando te respondamos.'),
-    h('div.fila', correo && !r.clave ? null : h('a.btn.primario', { href: `#/soporte/${r.id}${r.clave ? '/' + r.clave : ''}` }, 'Ver el caso'),
+    h('p', 'Te responderemos a ', h('b', correo), conCuenta ? ' y te avisaremos en la campana.' : '. El correo trae un enlace para seguir la conversación.'),
+    h('div.fila', !conCuenta && !r.clave ? null : h('a.btn.primario', { href: `#/soporte/${r.id}${r.clave ? '/' + r.clave : ''}` }, 'Ver el caso'),
       h('button.btn', { type: 'button', onclick: () => window.dispatchEvent(new HashChangeEvent('hashchange')) }, 'Enviar otro')),
-    correo && r.clave ? h('p.nota', 'Guarda el enlace del caso si quieres volver antes de que te respondamos.') : null);
+    r.clave ? h('p.nota', 'Guarda el enlace del caso si quieres volver antes de que te respondamos.') : null);
   return el;
 }
 
@@ -106,7 +108,7 @@ async function misCasos(caja) {
 function inicio(ctx) {
   const usuario = cuenta.estado().usuario, zona = h('section.panel.sop-panel'), casos = h('div');
   poner(zona, h('h2', 'Escríbenos'), formulario(usuario, ctx?.rutaAnterior, (r, correo) => {
-    const el = recibido(r, correo); poner(zona, el); el.focus();
+    const el = recibido(r, correo, !!usuario); poner(zona, el); el.focus();
     if (usuario) misCasos(casos);
   }));
   if (usuario) misCasos(casos);
