@@ -14,8 +14,10 @@
 //   YouTube ni de otro streaming (sus términos lo prohíben). Sin `revisado` (la fecha de esa escucha) no se publica.
 // - video: el oficial del artista o de su sello, en YouTube o Vimeo.
 // - letraEn (opcional): la página de la canción en un sitio con licencia para mostrar letras (Musixmatch). Es solo un enlace.
+// - patron y acentos valen para toda la canción; una sección puede llevar los suyos (patron, acentos) si su rasgueo es otro.
+// - formas (opcional): cómo se pisa un acorde en esta canción ('320033', de la 6.ª a la 1.ª). Es una forma de acorde, no una tablatura.
 // Formato completo: ESQUEMA.md, «Cifrados de canciones comerciales».
-import { leerAcorde, voicings } from '../dsp/voicings.js';
+import { leerAcorde, voicings, formaEscrita, notasDeForma } from '../dsp/voicings.js';
 import { leerCifrado, compasesDeHoja } from '../dsp/cifrado.js';
 
 // Género de cada cifrado (campo `genero`): la portada muestra un botón por cada género que tenga cifrados
@@ -136,6 +138,44 @@ export const CIFRADOS = [
       { nombre: 'Coro', inicio: '3:46', igual: 'Coro' },
       { nombre: 'Final', inicio: '4:16', compases: ['C', '%', 'D', '%', 'G+D', 'Em+D', 'C', 'D', 'G', '%', '%'] }
     ]
+  },
+  // Transcrito del audio comprado por el usuario (Falta Amor, 4:10 con el final que se apaga). Suena en G sin cejilla. El
+  // video oficial empieza con unos 4 s sin música: los minutos ya los suman. El acompañamiento sale de la guitarra de la
+  // grabación, separada con Demucs y medida cuerda por cuerda en cada corchea. En la Intro, el Verso y el Final toca el acorde
+  // entero solo en el 1 y después puntea la 3.ª cuerda, con la 2.ª más suave, en la y del 2, del 3 y del 4 (la última, al aire
+  // mientras cambia de acorde). En el Pre-coro, el Coro, el Puente y el Solo llena las corcheas; en el Interludio deja sonar.
+  // El G lleva D en la 2.ª cuerda, y el C la recibe en el segundo golpe. El rasgueo de los dos tutoriales (D_DU_UDU) es un
+  // arreglo para una sola guitarra. El tempo lleva un decimal para no adelantarse al video. El usuario lo revisó de oído el 31 de
+  // diciembre de 2026.
+  {
+    slug: 'rayando-el-sol',
+    titulo: 'Rayando el sol', artista: 'Maná', autores: 'Fher Olvera y Alex González',
+    genero: 'rock-es', idioma: 'es', nivel: 3,
+    tono: 'G', capo: 0, compas: 4, bpm: 112.7, patron: 'D__P_P_A', acentos: [0, 3], formas: { G: '320033', C: ['x32010', 'x32030'] },
+    ritmo: 'Balada rock a 113 ppm. El Verso va punteado: el acorde en el 1 y las cuerdas 3 y 2 en las y del 2, 3 y 4. Desde el Pre-coro, corcheas rasgueadas.',
+    video: 'https://youtu.be/8lbsQyMhMT8', letraEn: 'https://www.musixmatch.com/lyrics/Man%C3%A1/Rayando-el-sol',
+    transcrito: '2026-12', revisado: '2026-12-31',
+    consejos: [
+      'En el Verso rasguea una sola vez, en el 1, y déjalo sonar. Después puntea la 3.ª cuerda con la 2.ª más suave: la y del 2 es la más fuerte.',
+      'Pisa el G con la 2.ª cuerda en el traste 3. En el C, pon ahí el dedo 4 para el segundo golpe: esa nota que se queda da el color de la canción.',
+      'El Bm lleva cejilla en el traste 2. Si todavía no te suena limpio, toca solo las tres cuerdas delgadas en los trastes 4, 3 y 2.',
+      'En el Coro cambias de acorde en cada compás y tocas más fuerte. En la y del 4 levanta los dedos: la 3.ª cuerda al aire te da tiempo para llegar.'
+    ],
+    secciones: [
+      { nombre: 'Intro', inicio: '0:04', compases: ['G', 'D', 'Em', 'C', 'G', 'Bm', 'C', 'D'] },
+      { nombre: 'Interludio', inicio: '0:21', patron: 'D__P____', acentos: [0, 3], compases: ['Em', '%'] },
+      { nombre: 'Verso 1', inicio: '0:26', veces: 2, compases: ['G', 'C', 'D', 'C'] },
+      { nombre: 'Pre-coro', inicio: '0:43', veces: 2, patron: 'DUDUDUDA', acentos: [0], compases: ['Bm', 'C', 'D', '%'] },
+      { nombre: 'Coro', inicio: '1:00', veces: 2, patron: 'DUDUDUDA', acentos: [0], compases: ['G', 'D', 'Em', 'C', 'G', 'Bm', 'C', 'D'] },
+      { nombre: 'Interludio', inicio: '1:34', igual: 'Interludio' },
+      { nombre: 'Verso 2', inicio: '1:38', igual: 'Verso 1' },
+      { nombre: 'Pre-coro', inicio: '1:55', igual: 'Pre-coro' },
+      { nombre: 'Coro', inicio: '2:12', igual: 'Coro' },
+      { nombre: 'Puente', inicio: '2:46', patron: 'DUDUDUDA', acentos: [0], compases: ['C', '%', 'D', '%', 'Bm', 'C', 'D', '%'] },
+      { nombre: 'Solo', inicio: '3:03', veces: 2, patron: 'DUDUDUDA', acentos: [0], compases: ['Em', 'Bm', 'C', 'D'] },
+      { nombre: 'Coro', inicio: '3:20', igual: 'Coro' },
+      { nombre: 'Final', inicio: '3:54', compases: ['G', 'D', 'Em', 'C'] }
+    ]
   }
 ];
 
@@ -147,12 +187,14 @@ export function segundos(inicio) {
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 }
 
-// Secciones con `igual` resuelto: [{ nombre, inicio, compases, veces }]
+// Secciones con `igual` resuelto: [{ nombre, inicio, compases, veces, patron, acentos }]. El patrón propio de una sección no
+// hereda los acentos de la canción: son casillas de otro patrón.
 export function seccionesDe(c) {
   const vistas = new Map();
   return (c.secciones || []).map(s => {
     const base = s.igual ? vistas.get(s.igual) : null;
-    const r = { nombre: s.nombre, inicio: s.inicio ?? null, compases: [...(base?.compases || s.compases || [])], veces: s.veces ?? base?.veces ?? 1 };
+    const r = { nombre: s.nombre, inicio: s.inicio ?? null, compases: [...(base?.compases || s.compases || [])], veces: s.veces ?? base?.veces ?? 1,
+      patron: s.patron ?? base?.patron ?? c.patron, acentos: s.acentos ?? (s.patron ? [] : base?.acentos ?? c.acentos ?? []) };
     if (!s.igual && !vistas.has(s.nombre)) vistas.set(s.nombre, r);
     return r;
   });
@@ -182,6 +224,8 @@ const ABIERTOS = new Set(['C', 'D', 'E', 'G', 'A', 'Am', 'Em', 'Dm']);   // los 
 const NOMBRE_RE = new RegExp(`^(${PARTES_CIFRADO.join('|')})( [1-9])?$`);
 const CITA = /[«»“”"„]/;
 const LARGO = { 3: 6, 4: 8, 6: 6 };
+// Acentos: casillas del patrón donde hay un golpe, en orden y sin repetir
+const acentosMal = (acentos, patron) => !Array.isArray(acentos) || acentos.some((k, i) => !Number.isInteger(k) || !/[DUAPXBR]/.test(patron?.[k] || '') || (i > 0 && k <= acentos[i - 1]));
 
 // Lista de problemas de un cifrado (vacía si está bien). otrosSlugs: los slugs ya vistos.
 export function problemasDeCifrado(c, otrosSlugs = new Set()) {
@@ -197,7 +241,8 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
   no(!Number.isInteger(c.capo) || c.capo < 0 || c.capo > 9, 'cejilla fuera de 0 a 9');
   no(!LARGO[c.compas], `compás raro: ${c.compas}`);
   no(!(c.bpm >= 40 && c.bpm <= 200), `tempo fuera de 40 a 200 ppm: ${c.bpm}`);
-  no(!c.patron || (c.patron.length !== LARGO[c.compas] && !(c.compas === 4 && c.patron.length === 16)) || !/^[DUXBR_]+$/.test(c.patron), `patrón que no cabe en el compás: ${c.patron}`);
+  no(!c.patron || (c.patron.length !== LARGO[c.compas] && !(c.compas === 4 && c.patron.length === 16)) || !/^[DUAPXBR_]+$/.test(c.patron), `patrón que no cabe en el compás: ${c.patron}`);
+  no(c.acentos != null && acentosMal(c.acentos, c.patron), 'acentos: las casillas del patrón que suenan más fuerte, en orden ([0, 3])');
   no(!/^(https:\/\/(www\.)?(youtube\.com|youtu\.be|vimeo\.com)\/)/.test(c.video || ''), 'sin video oficial de YouTube o Vimeo');
   no(c.letraEn != null && !/^https:\/\/www\.musixmatch\.com\/lyrics\/[^/\s]+\/[^/\s]+$/.test(c.letraEn), 'letraEn es la página de la canción en Musixmatch, que tiene licencia para mostrar letras');
   no(!/^\d{4}-\d{2}$/.test(c.transcrito || ''), 'sin mes de transcripción (transcrito: «2026-12»)');
@@ -218,7 +263,7 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
   ss.forEach((s, i) => {
     const q = `sección ${i + 1} (${s.nombre})`;
     no(!NOMBRE_RE.test(s.nombre || ''), `${q}: nombre que no es una parte (${PARTES_CIFRADO.join(', ')}, con número opcional)`);
-    for (const k of Object.keys(s)) no(!['nombre', 'inicio', 'compases', 'igual', 'veces'].includes(k), `${q}: campo «${k}» no permitido`);
+    for (const k of Object.keys(s)) no(!['nombre', 'inicio', 'compases', 'igual', 'veces', 'patron', 'acentos'].includes(k), `${q}: campo «${k}» no permitido`);
     if (s.igual) { no(!nombres.has(s.igual), `${q}: igual a «${s.igual}», que no está antes`); no('compases' in s, `${q}: lleva igual y compases`); }
     else {
       no(!Array.isArray(s.compases) || !s.compases.length, `${q}: sin compases`);
@@ -233,6 +278,7 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
       });
       nombres.add(s.nombre);
     }
+    no(s.patron != null && (s.patron.length !== c.patron?.length || !/^[DUAPXBR_]+$/.test(s.patron)), `${q}: el patrón propio tiene el mismo largo que el de la canción: ${s.patron}`);
     if (s.veces != null) no(!Number.isInteger(s.veces) || s.veces < 2 || s.veces > 8, `${q}: veces de 2 a 8`);
     if (s.inicio != null) {
       const t = segundos(s.inicio);
@@ -242,11 +288,18 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
     }
   });
   const rs = seccionesDe(c);
+  rs.forEach((s, i) => no(acentosMal(s.acentos, s.patron), `sección ${i + 1} (${s.nombre}): acentos en casillas sin golpe`));
   no(rs.some(s => s.veces > 1 && s.compases.length > 8), 'una sección con veces tiene más de 8 compases: escríbela entera');
   no(totalCompases(c) < 8, 'menos de 8 compases');
   const acordes = acordesDe(c);
   no(c.nivel === 1 && acordes.some(a => !ABIERTOS.has(a)), `nivel 1 con acordes que no son los ocho abiertos: ${acordes.filter(a => !ABIERTOS.has(a)).join(' ')}`);
   no(acordes[0] && c.tono && leerAcorde(acordes[0])?.raiz !== leerAcorde(c.tono)?.raiz, `el primer acorde (${acordes[0]}) no es el tono (${c.tono})`);
+  for (const [a, fs] of Object.entries(c.formas || {})) {
+    const lista = [].concat(fs), x = leerAcorde(a);
+    no(!acordes.includes(a), `formas: ${a} no suena en la canción`);
+    no(!lista.length || lista.length > 3 || lista.some(f => !formaEscrita(f)), `formas de ${a}: de una a tres, como '320033', que quepan en la mano`);
+    no(x && formaEscrita(lista[0]) && notasDeForma(formaEscrita(lista[0])).some(n => !x.clases.includes(n.midi % 12)), `formas: ${lista[0]} tiene notas que no son de ${a}`);
+  }
   // El texto que se genera se lee igual: una parte por sección, sin letra, y los compases que suenan
   if (!p.length) {
     const hoja = leerCifrado(textoDeCifrado(c));

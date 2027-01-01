@@ -14,7 +14,7 @@
 import { h, vaciar, diagramaAcorde, botonSonido } from './piezas.js';
 import { casillas } from './figuras.js';
 import { ACORDES } from '../dsp/notas.js';
-import { leerAcorde, voicings, transponer, clavesDe, notasDeForma } from '../dsp/voicings.js';
+import { leerAcorde, voicings, transponer, clavesDe, notasDeForma, formaEscrita } from '../dsp/voicings.js';
 import { leerCifrado, mostrarAcorde, conBemoles, compasesDeHoja, compasesPorLineaDe } from '../dsp/cifrado.js';
 import { metronomo, reproducir } from './reproductor.js';
 import { animacion, animacionDeRitmo } from './animacion.js';
@@ -86,15 +86,16 @@ const guardarPref = p => { try { localStorage.setItem(PREF, JSON.stringify(p)); 
 const ICONO = {
   D: '<svg viewBox="0 0 24 44" aria-hidden="true"><path d="M12 3v34M4 28l8 10 8-10"/></svg>',
   U: '<svg viewBox="0 0 24 44" aria-hidden="true"><path d="M12 41V7M4 16l8-10 8 10"/></svg>',
+  A: '<svg viewBox="0 0 24 44" aria-hidden="true"><path d="M12 27V7M4 16l8-10 8 10"/><circle cx="12" cy="37" r="4.5"/></svg>',
   R: '<svg viewBox="0 0 24 44" aria-hidden="true"><path d="M12 13v24M5 29l7 9 7-9"/></svg>'
 };
-const NOMBRE_GOLPE = { D: 'abajo', U: 'arriba', X: 'golpe apagado', B: 'bajo del acorde', R: 'resto del acorde', _: 'la mano pasa sin tocar' };
-export const LEYENDA = [['D', '↓', 'abajo'], ['U', '↑', 'arriba'], ['X', '✕', 'golpe apagado'], ['B', 'B', 'bajo del acorde'], ['R', 'R', 'resto del acorde']];
+const NOMBRE_GOLPE = { D: 'abajo', U: 'arriba', A: 'arriba con las cuerdas al aire', X: 'golpe apagado', B: 'bajo del acorde', R: 'resto del acorde', P: 'cuerdas 3 y 2', _: 'la mano pasa sin tocar' };
+export const LEYENDA = [['D', '↓', 'abajo'], ['U', '↑', 'arriba'], ['A', '↑○', 'arriba con las cuerdas al aire'], ['P', '3·2', 'puntea las cuerdas 3 y 2'], ['X', '✕', 'golpe apagado'], ['B', 'B', 'bajo del acorde'], ['R', 'R', 'resto del acorde']];
 export function patronDibujo(patron, compas) {
   const ver = casillas(patron, compas);
   return h('ol.can-patron', { 'aria-label': 'Patrón de rasgueo: ' + [...patron].map(x => NOMBRE_GOLPE[x] || x).join(', ') },
     ver.map(({ letra: x, s: k, cuenta }) => h('li.can-golpe' + (x === '_' ? '.nada' : '') + (k % (compas === 6 ? 3 : patron.length === 16 ? 4 : 2) === 0 ? '.tiempo' : ''), { 'aria-hidden': 'true' },
-      h('span.can-golpe-ico', x === 'D' || x === 'U' || x === 'R' ? { html: ICONO[x] } : null, x === 'X' ? '✕' : x === 'B' ? 'B' : x === '_' ? '·' : null),
+      h('span.can-golpe-ico', ICONO[x] ? { html: ICONO[x] } : null, { X: '✕', B: 'B', P: '3·2', _: '·' }[x] ?? null),
       x === 'R' ? h('span.can-golpe-letra', 'R') : null,
       h('span.can-golpe-cuenta', cuenta))));
 }
@@ -102,6 +103,9 @@ export function patronDibujo(patron, compas) {
 // ---------- Página ----------
 // d: { titulo, fuente, tono?, capo?, compas?, bpm?, patron?, ritmo?, consejos?, texto, nivel?, idioma?,
 //      propia?: { id } (mi cifrado), curso?: { slug, id } (pieza del curso con el mismo título),
+//      ritmos?: [{ patron, acentos } por parte] (si la canción cambia de rasgueo según la parte),
+//      formas?: { G: '320033', C: ['x32010', 'x32030'] } (cómo se pisa un acorde en esta canción; en lista, una por golpe del compás),
+//      voz?: promesa del tarareo de la canción, o de null si no hay,
 //      comercial?: { autores, genero, transcrito, inicios: [segundos o null por parte] } (cifrado comercial, sin letra) }
 export function paginaGuia(ctx, d) {
   const s = ctx?.sonido;
@@ -121,7 +125,11 @@ export function paginaGuia(ctx, d) {
   const forma = sim => mostrarAcorde(sim, desplaz(), { simple, bemoles: tono0 ? conBemoles(tono0, desplaz()) : undefined });
   const suena = sim => mostrarAcorde(sim, semis + capo0, { simple, bemoles: tono0 ? conBemoles(tono0, semis + capo0) : undefined });
   const memoForma = new Map();
-  const dibujoDe = sim => {
+  // La forma propia de la canción vale mientras no se transporte ni se mueva la cejilla: después, la del buscador
+  const formaPropia = (sim, golpe = 0) => { const fs = desplaz() === 0 && d.formas?.[sim]; return fs ? formaEscrita([].concat(fs).at(Math.min(golpe, [].concat(fs).length - 1))) : null; };
+  const dibujoDe = (sim, golpe) => {
+    const propia = formaPropia(sim, golpe);
+    if (propia) return propia;
     if (memoForma.has(sim)) return memoForma.get(sim);
     const a = leerAcorde(sim), f = a ? voicings(a, 1)[0] ?? null : null;
     memoForma.set(sim, f);
@@ -292,7 +300,7 @@ export function paginaGuia(ctx, d) {
     btnMetro.setAttribute('aria-pressed', 'true');
   }
   function pararMetro() { try { metro?.parar(); } catch {} metro = null; btnMetro.setAttribute('aria-pressed', 'false'); }
-  const pintarBpm = () => { bpmTxt.textContent = `${bpm} ppm`; };
+  const pintarBpm = () => { bpmTxt.textContent = `${Math.round(bpm)} ppm`; };
   const cambiarBpm = dl => { bpm = Math.max(30, Math.min(200, bpm + dl)); pintarBpm(); if (metro) { pararMetro(); sonarMetro(); } };
   limpiar.push(pararMetro);
   pintarBpm();
@@ -341,15 +349,25 @@ export function paginaGuia(ctx, d) {
   }
   limpiar.push(() => anim?.parar());
 
+  // Partes con otro rasgueo: un dibujo por patrón, con los nombres de las partes que lo llevan («Coro, Puente»)
+  function otrosRitmos() {
+    const grupos = new Map();
+    d.ritmos?.forEach((r, i) => { if (r.patron !== d.patron) grupos.set(r.patron, (grupos.get(r.patron) ?? new Set()).add((hoja.partes[i]?.nombre || '').replace(/ \d+$/, ''))); });
+    if (!grupos.size) return null;
+    return h('div.cif-otros-ritmos', [...grupos].map(([patron, partes]) => h('div.cif-otro-ritmo', h('h3', `En ${new Intl.ListFormat('es').format([...partes])}`), patronDibujo(patron, compas))));
+  }
+
   // ----- Tocar conmigo: el acompañante flotante, que toca la canción entera parte por parte -----
   const patronAcomp = d.patron || (compas === 3 ? 'D_DUDU' : 'D_DU_UDU');
   acomp = acompanante({
-    s, hojaEl, compas, patron: patronAcomp,
+    s, hojaEl, compas, patron: patronAcomp, patrones: d.ritmos?.map(r => r.patron), acentos: d.ritmos?.map(r => r.acentos),
     compases: compasesDeHoja(hoja, { porLinea: compasesPorLineaDe(compas, d.compasesPorLinea) }),
     partes: hoja.partes.map(pt => pt.nombre),
     bpm: () => bpm, cambiarBpm,
     forma, nombre: bonito, clave: claveDe,
-    notas: f => { const v = dibujoDe(f); return v ? notasDeForma(v).map(n => ({ ...n, midi: n.midi + capo })) : []; },
+    voz: d.voz, semis: () => semis,
+    aire: () => (desplaz() === 0 ? notasDeForma({ t: [0, 0, 0, 0, 0, 0] }).map(n => ({ ...n, midi: n.midi + capo })) : null),
+    notas: (f, golpe) => { const v = dibujoDe(f, golpe); return v ? notasDeForma(v).map(n => ({ ...n, midi: n.midi + capo })) : []; },
     alAbrir: () => { pararDesplazar(); pararMetro(); try { ritmoDemo?.parar(); } catch {} vista?.classList.add('con-acomp'); },
     alCerrar: () => vista?.classList.remove('con-acomp')
   });
@@ -375,7 +393,7 @@ export function paginaGuia(ctx, d) {
     tono0 ? h('li', capo0 ? `Suena en ${bonito(mostrarAcorde(tono0, capo0))} · formas de ${bonito(tono0)}` : `Tono ${bonito(tono0)}`) : null,
     h('li', capo0 ? `Cejilla en el traste ${capo0}` : 'Sin cejilla'),
     d.compas ? h('li', `Compás ${compasTxt(d.compas)}`) : null,
-    d.bpm ? h('li', `${d.bpm} ppm`) : null,
+    d.bpm ? h('li', `${Math.round(d.bpm)} ppm`) : null,
     hoja.afinacion ? h('li', `Afinación: ${hoja.afinacion}`) : null,
     h('li', `${new Set(hoja.acordes).size} acordes`));
 
@@ -418,8 +436,8 @@ export function paginaGuia(ctx, d) {
             h('div.cif-ritmo-cab', h('h2.can-h2', { id: 'cif-ritmo-t' }, 'Ritmo'), h('div.fila', s ? botonSonido('Oír el ritmo', oirRitmo) : null, botonAcomp('.mini'))),
             h('p.nota.cif-acomp-nota', '«Tocar conmigo» abre un acompañante flotante: toca la canción entera, parte por parte, marca la línea y el acorde que van y lleva la página.'),
             d.ritmo ? h('p.cif-ritmo', d.ritmo) : null,
-            ritmoCaja,
-            h('ul.can-leyenda', LEYENDA.filter(([letra]) => d.patron.includes(letra)).map(([, sim, t]) => h('li', h('b', sim), ' ', t)))) : null,
+            ritmoCaja, otrosRitmos(),
+            h('ul.can-leyenda', LEYENDA.filter(([letra]) => (d.patron + (d.ritmos?.map(r => r.patron).join('') ?? '')).includes(letra)).map(([, sim, t]) => h('li', h('b', sim), ' ', t)))) : null,
           estructura,
           sinAcordes ? h('p.cif-aviso', 'No encontré acordes en este texto. Revisa que los acordes estén en su propia línea, encima de la letra, o entre corchetes: [Am].') : null,
           hojaEl,

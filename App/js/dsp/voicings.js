@@ -310,6 +310,13 @@ function dedos(t) {
   return n > 4 ? null : { d, n, cejilla };
 }
 
+// Una forma escrita de la 6.ª a la 1.ª («320033», «x32010»), con sus dedos. null si no es una forma o no cabe en la mano.
+export function formaEscrita(texto) {
+  if (!/^[x0-9]{6}$/.test(texto || '')) return null;
+  const t = [...texto].map(c => (c === 'x' ? -1 : Number(c))), mano = dedos(t);
+  return mano && { t, d: mano.d, base: baseDe(t) };
+}
+
 // Busca digitaciones sin mirar ACORDES. o.relajado: también admite silenciar cuerdas agudas.
 export function buscarVoicings(acorde, max = 4, o = {}) {
   const a = leerAcorde(acorde);

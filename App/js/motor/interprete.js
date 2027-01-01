@@ -15,9 +15,16 @@ const cuerdasDe = k => notasDeAcorde(k).map((midi, cuerda) => (midi == null ? nu
 // Un golpe de mano derecha sobre unas notas: [{ midi, cuerda }] de la 6.ª a la 1.ª (la forma no tiene que estar en ACORDES).
 // X (golpe apagado): la mano cae sobre las cuerdas, así que calla las que sonaban (corta) y queda solo el chasquido,
 // con un pico parejo al de una bajada (gan 0,75, ×3 la cuerda apagada).
+// P (punteo): solo las cuerdas 3 y 2 del acorde, con más peso en la 3.ª, para acompañamientos que no rasguean todo el compás.
+// A (cuerdas al aire): la mano izquierda se levanta para cambiar de acorde y la subida roza las cuerdas 4, 3 y 2 sin pisar;
+// manda la 3.ª. o.aire: las seis cuerdas al aire ya con la cejilla; si es null (la canción se transportó y esas notas no caben), suena como una U.
+const GAN_AIRE = { 2: 0.05, 3: 0.22, 4: 0.05 }, GAN_PUNTEO = { 3: 0.15, 4: 0.08 };
 export function golpeDeNotas(c, letra, t, o = {}) {
   const g = o.gan ?? 1;
+  if (letra === 'A' && o.aire === null) letra = 'U';
   switch (letra) {
+    case 'A': return (o.aire ?? AIRE.map((midi, cuerda) => ({ midi, cuerda }))).filter(n => GAN_AIRE[n.cuerda]).reverse().map((n, k) => ({ t: t + k * 0.011, ...n, gan: GAN_AIRE[n.cuerda] * g }));
+    case 'P': return c.filter(n => GAN_PUNTEO[n.cuerda]).map((n, k) => ({ t: t + k * 0.011, ...n, gan: GAN_PUNTEO[n.cuerda] * g }));
     case 'D': return c.map((n, k) => ({ t: t + k * 0.012, ...n, gan: 0.2 * g }));
     case 'U': return c.slice(-4).reverse().map((n, k) => ({ t: t + k * 0.011, ...n, gan: 0.14 * g }));
     case 'X': return [{ t, apagada: true, corta: true, gan: 0.75 * g }];
@@ -31,6 +38,8 @@ export const golpe = (acorde, letra, t, o = {}) => golpeDeNotas(cuerdasDe(acorde
 // Rejilla de una canción o un pulso, en segundos desde el primer tiempo: golpes esperados, huecos (casillas «_», donde
 // la mano pasa por el aire) y segmentos de acorde. pesoAcorde: cuánto pesa el sonido del golpe al reconocer el acorde
 // (la subida toca solo las cuerdas agudas; el golpe apagado no tiene notas).
+// patrones?: un patrón por compás, del mismo largo que `patron` (canciones que cambian de rasgueo según la parte).
+// acentos?: por compás, las casillas que suenan más fuerte ([0, 3]); esos golpes salen con fuerte: true.
 export function rejilla(cfg) {
   const m = medidas(cfg);
   const barras = Array.isArray(cfg.compases) ? leerCompases(cfg.compases) : Array.from({ length: cfg.compases }, () => [null]);
@@ -39,11 +48,11 @@ export function rejilla(cfg) {
     const t0 = b * m.dBar;
     acs.forEach((k, j) => segmentos.push({ b, acorde: k, desde: t0 + j * m.dBar / acs.length, hasta: t0 + (j + 1) * m.dBar / acs.length }));
     if (!acs.length) return;
-    [...cfg.patron].forEach((letra, s) => {
+    [...(cfg.patrones?.[b] ?? cfg.patron)].forEach((letra, s) => {
       const t = t0 + s * m.dSlot;
       if (letra === '_') { huecos.push({ b, s, t }); return; }
       const acorde = acs[Math.min(acs.length - 1, Math.floor(s / (m.L / acs.length)))];
-      golpes.push({ k: golpes.length, b, s, t, letra, acorde, pesoAcorde: letra === 'U' ? 0.5 : letra === 'X' ? 0 : 1 });
+      golpes.push({ k: golpes.length, b, s, t, letra, acorde, ...(cfg.acentos?.[b]?.includes(s) ? { fuerte: true } : {}), pesoAcorde: letra === 'U' || letra === 'P' ? 0.5 : letra === 'X' || letra === 'A' ? 0 : 1 });
     });
   });
   return { ...m, barras, golpes, huecos, segmentos, duracion: barras.length * m.dBar };

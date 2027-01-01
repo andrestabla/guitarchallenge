@@ -146,7 +146,9 @@ Reglas que no se rompen:
 | `slug` | Dirección, en minúsculas y con guiones. Única entre los cifrados. |
 | `titulo`, `artista`, `autores` | `artista`: quien la canta. `autores`: quienes la compusieron, con el año («Consuelo Velázquez (1940)»); el aviso dice que la obra es suya. |
 | `genero`, `idioma`, `nivel` | `genero`: una clave de `GENEROS` ('rock-es', 'balada', 'bolero', 'pop-latino', 'vallenato', 'trova'); la portada muestra un botón por cada género que tenga cifrados. `idioma`: 'es', 'en', 'pt' o 'fr'. `nivel`: el del curso cuyos acordes alcanzan (nivel 1: solo los ocho abiertos). |
-| `tono`, `capo`, `compas`, `bpm`, `patron`, `ritmo` | Como en las canciones completas; en 4/4, `patron` puede tener 16 golpes en vez de 8, para los ritmos con semicorcheas (`'D___D__UD_D_D___'`: se dibujan las corcheas y las semicorcheas que suenan). El primer acorde es el del tono. El tono y el tempo se deciden de oído. |
+| `tono`, `capo`, `compas`, `bpm`, `patron`, `ritmo` | Como en las canciones completas; en 4/4, `patron` puede tener 16 golpes en vez de 8, para los ritmos con semicorcheas (`'D___D__UD_D_D___'`: se dibujan las corcheas y las semicorcheas que suenan). Además de D, U, X, B y R, `P` puntea solo las cuerdas 3 y 2 del acorde y `A` es una subida con las cuerdas al aire (4, 3 y 2), al levantar la mano para cambiar de acorde. `bpm` puede llevar un decimal si la grabación lo pide; en pantalla se redondea. El primer acorde es el del tono. El tono y el tempo se deciden de oído. |
+| `formas?` | Cómo se pisa un acorde en esta canción, de la 6.ª cuerda a la 1.ª: `{ G: '320033', C: ['x32010', 'x32030'] }`. En lista, una forma por cada golpe del compás, en orden (la última se repite); la primera es la del diagrama y solo lleva notas del acorde. Es una forma de acorde: no se usa para escribir la melodía ni un punteo. Si el estudiante transporta la canción, vuelve la forma del buscador. |
+| `acentos?` | Casillas del patrón que suenan más fuerte en «Tocar conmigo», contadas desde 0 y en orden: `[0, 3]`. |
 | `video` | El video oficial (`https://youtu.be/…`). Obligatorio. |
 | `letraEn?` | La página de la canción en Musixmatch, que tiene licencia para mostrar letras. Pone el botón «Ver la letra», que la abre en otra pestaña: la letra nunca se copia aquí. |
 | `transcrito` | Mes de la transcripción, `'2026-12'`. El aviso lo muestra. |
@@ -155,12 +157,15 @@ Reglas que no se rompen:
 | `secciones` | Lista en el orden en que suena la canción. Cada una: `{ nombre, inicio?, compases, veces? }` o `{ nombre, inicio?, igual }`. |
 | `borrador?` | `true`: solo se ve en `localhost` o con `localStorage.setItem('gc-borradores', '1')` (para revisarlo en la vista previa de una rama). |
 
+**Melodía (solo en localhost)**: si existe `App/local/voz-<slug>.json`, «Tocar conmigo» suma el botón «Melodía». Con `notas: [{ t, d, m, g }]` (pulso, duración en pulsos, nota MIDI y fuerza de 0 a 1) la toca un piano, una octava arriba. Sin ellas, la canta. Formato: `{ paso, frases: [{ t, f, g, s? }], notas? }`, con `t` en pulsos desde el primer compás, `paso` valores por pulso, `f` el tono en centésimas de semitono MIDI, `g` la fuerza de 0 a 100 y `s` los valores donde empieza cada sílaba. Con `App/local/timbre.json` (ver `leerTimbre` en `js/dsp/sintesis.js`) canta con «na»; sin él, tararea. Nunca lleva la letra. La melodía de una canción protegida es de sus autores: la carpeta está en `.gitignore` y `.vercelignore`, y no se publica sin licencia.
+
 **Secciones**:
 
 - `nombre`: Intro, Verso, Pre-coro, Coro, Puente, Solo, Interludio, Instrumental o Final, con un número opcional («Verso 2»).
 - `compases`: un acorde por compás, como en el comprobador `cancion`: `['G', '%', 'D', 'Em+C']`. `'%'` repite el compás anterior (así se lee cuánto dura cada acorde) y `'Em+C'` es medio compás cada uno. Acordes con forma en el buscador (los símbolos, no las claves `_c`).
 - `veces`: la sección es esa progresión repetida (2 a 8 veces, de hasta 8 compases). Se muestra en una línea con «(x2)» y «Tocar conmigo» la repite.
 - `igual: 'Verso 1'`: los mismos compases (y veces) de una sección anterior con ese nombre. Para el segundo verso o el coro que vuelve.
+- `patron`, `acentos`: solo si el rasgueo de esa parte es otro. El patrón tiene el mismo largo que el de la canción. Una sección con `igual` hereda los de la sección que repite. «Tocar conmigo» cambia de rasgueo al entrar a la parte, y la guía dibuja el patrón con los nombres de las partes que lo llevan.
 - `inicio`: minuto del video oficial donde empieza la sección, `'1:05'`, en orden. Opcional. La guía pone un botón «▶ 1:05» que carga el video desde ahí, para tocar junto al video oficial. Sale del minuto del análisis más el desfase entre el audio y el video (en qué segundo del video empieza a sonar la canción), y se confirma mirando el video, nunca analizando su audio.
 
 Ejemplo (el de `cifrados.js`, sin canción real):

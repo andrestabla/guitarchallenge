@@ -429,6 +429,11 @@
 .cif-ritmo-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .cif-ritmo-bloque .cif-ritmo { margin: 4px 0 12px; }
 .cif-ritmo-bloque .can-leyenda { margin-top: 8px; }
+/* Partes con otro rasgueo */
+.cif-otros-ritmos { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 16px 0 8px; }
+.cif-otro-ritmo { flex: 1 1 260px; max-width: 360px; }
+.cif-otro-ritmo h3 { margin: 0; font-size: 15px; }
+.cif-otro-ritmo .can-patron { margin-top: 6px; }
 
 /* Video de la canción: portada propia (nada de YouTube ni Vimeo se carga hasta tocarla) y marco 16:9 */
 .cif-ranura-video:empty { display: none; }

@@ -33,9 +33,10 @@ export function animacionDe(l) {
 // Ritmo de una canción del cancionero (sin lección): el patrón sobre sus primeros acordes, uno por compás.
 // acordes: claves de ACORDES (las desconocidas se ignoran); sin ninguna, rasguea las seis al aire.
 // compases: la canción entera, un elemento por compás ('G' o 'G+D7', claves de ACORDES o '?'), para el acompañante.
-export function animacionDeRitmo({ patron, bpm, compas = 4, acordes = [], compases = null }) {
+// patrones: un patrón por compás, si la canción cambia de rasgueo según la parte.
+export function animacionDeRitmo({ patron, patrones = null, bpm, compas = 4, acordes = [], compases = null }) {
   if (!patron || !bpm) return null;
-  if (compases?.length) return lineaRitmo({ patron, bpm, compas, compases, todos: true }, []);
+  if (compases?.length) return lineaRitmo({ patron, patrones, bpm, compas, compases, todos: true }, []);
   const ks = acordes.filter(k => ACORDES[k]).slice(0, 4);
   return lineaRitmo({ patron, bpm, compas, compases: ks.length ? ks : 2, acordes: ks.slice(0, 1) }, []);
 }
@@ -58,7 +59,7 @@ const celda = (letra, cuenta, icono) => ({ clase: CLASE_GOLPE[letra] || 'nada', 
 function lineaRitmo(cfg, dedos) {
   const compases = Array.isArray(cfg.compases) ? (cfg.todos ? cfg.compases : cfg.compases.slice(0, 4)) : Math.min(2, cfg.compases || 2);
   const r = rejilla({ ...cfg, compases }), fijo = cfg.acordes?.[0] ?? null;
-  const conDedos = dedos.length > 0 || /[BR]/.test(cfg.patron);
+  const conDedos = dedos.length > 0 || /[BR]/.test(cfg.patron + (cfg.patrones?.join('') ?? ''));
   const golpes = [], pulsos = [], izq = [], rotulos = [];
   let n = 0;
   for (const g of r.golpes) {
@@ -75,7 +76,7 @@ function lineaRitmo(cfg, dedos) {
       cs.forEach((c, j) => pulsos.push({ t, dedo: 'ima'[j], cuerda: c }));
       golpes.push({ t, dur: 0.45, cuerdas: cs.map(c => ({ c, ts: t })) });
     } else {
-      const orden = g.letra === 'U' ? suenan.filter(c => c <= 4).reverse() : suenan;
+      const orden = g.letra === 'A' ? [2, 3, 4] : g.letra === 'P' ? suenan.filter(c => c === 3 || c === 2) : g.letra === 'U' ? suenan.filter(c => c <= 4).reverse() : suenan;
       golpes.push({ t, dur: 0.45, apagado: g.letra === 'X', cuerdas: orden.map((c, j) => ({ c, ts: t + BARRIDO * j / Math.max(1, orden.length - 1) })) });
     }
   }
@@ -85,13 +86,18 @@ function lineaRitmo(cfg, dedos) {
     rotulos.push({ t: s.desde, texto: nombreAcorde(k) });
   }
   let m = 0;
-  const vistas = casillas(cfg.patron, r.compas);
-  const celdas = vistas.map(({ letra: l, cuenta }) => (dedos.length && l !== '_' ? celda('D', cuenta, `<b>${dedos[m++ % dedos.length].dedo}</b>`) : celda(l, cuenta)));
+  const filaDe = p => {
+    const vistas = casillas(p, r.compas);
+    return { en: vistas.map(x => x.s), celdas: vistas.map(({ letra: l, cuenta }) => (dedos.length && l !== '_' ? celda('D', cuenta, `<b>${dedos[m++ % dedos.length].dedo}</b>`) : celda(l, cuenta))) };
+  };
+  // Con un patrón por compás, la fila de golpes cambia al entrar a la parte nueva (las filas iguales se comparten)
+  const filas = new Map(), filaUnica = p => { if (!filas.has(p)) filas.set(p, filaDe(p)); return filas.get(p); };
+  const porCompas = cfg.patrones?.map(p => filaUnica(p ?? cfg.patron)) ?? null;
   const trastes = izq.flatMap(x => x.mano.dedos.map(d => d.traste));
   return {
     dur: r.duracion, golpes, pulsos, izq, rotulos, trastes,
-    vaiven: conDedos ? null : { dSlot: r.dSlot, L: r.L, patron: cfg.patron },
-    cuenta: { dSlot: r.dSlot, L: r.L, celdas, en: vistas.map(x => x.s) },
+    vaiven: conDedos ? null : { dSlot: r.dSlot, L: r.L, patron: cfg.patron, patrones: cfg.patrones ?? null },
+    cuenta: { dSlot: r.dSlot, L: r.L, ...filaUnica(cfg.patron), porCompas },
     descripcion: `Animación del patrón ${cfg.patron}${fijo || r.golpes[0]?.acorde ? ` sobre ${(r.golpes[0]?.acorde ?? fijo).replace('_c', '')}` : ''}`
   };
 }
@@ -278,6 +284,9 @@ function dibujarIzq(g, m) {
 }
 
 const PUA = 'M0,-11 C8,-11 11,-5 7,3 L0,12 L-7,3 C-11,-5 -8,-11 0,-11Z';
+// Letra del patrón en la casilla s, contada desde el comienzo (la misma vuelta siempre, o un patrón por compás)
+// La A (cuerdas al aire) y la P (punteo) se mueven como una subida
+const letraEn = ({ patron, patrones, L }, s) => { const x = (patrones?.[Math.floor(s / L)] ?? patron)[((s % L) + L) % L] ?? '_'; return x === 'A' || x === 'P' ? 'U' : x; };
 const DESFASE = { pua: 0, p: -24, i: 0, m: 9, a: 18 };
 
 // o.reloj: () => segundos de un reloj externo (el acompañante); entonces la animación no lleva tiempo propio ni se repite
@@ -291,7 +300,9 @@ export function animacion(spec, o = {}) {
   const cuerdas = Object.fromEntries([...svg.querySelectorAll('.an-cuerda')].map(el => [el.dataset.c, el]));
   const marcas = Object.fromEntries([...svg.querySelectorAll('.an-mano')].map(el => [el.dataset.m, el]));
   const porMano = Object.fromEntries(manos.map(m => [m, spec.pulsos.filter(p => p.dedo === m)]));
-  const fila = spec.cuenta ? h('div.fig-ritmo.an-cuenta', { 'aria-hidden': 'true' }, spec.cuenta.celdas.map(c => h('div.golpe-r.' + c.clase, h('i', { html: c.icono }), h('span', c.cuenta)))) : null;
+  const casillasDe = f => f.celdas.map(c => h('div.golpe-r.' + c.clase, h('i', { html: c.icono }), h('span', c.cuenta)));
+  let filaPuesta = spec.cuenta?.porCompas?.[0] ?? spec.cuenta;
+  const fila = spec.cuenta ? h('div.fig-ritmo.an-cuenta', { 'aria-hidden': 'true' }, casillasDe(filaPuesta)) : null;
   const rotulo = h('span.chip.an-acorde');
 
   let claveIzq = null;
@@ -307,16 +318,16 @@ export function animacion(spec, o = {}) {
     }
     for (const c in cuerdas) cuerdas[c].setAttribute('class', 'an-cuerda' + (estado[c] ? ' ' + estado[c] : ''));
     // Mano derecha
-    const enSemis = spec.vaiven?.L === 16 && spec.vaiven.patron[Math.floor(τ / spec.vaiven.dSlot) % 16] === '_';
+    const enSemis = spec.vaiven?.L === 16 && letraEn(spec.vaiven, Math.floor(τ / spec.vaiven.dSlot)) === '_';
     if (enSemis) {
       // Semicorcheas: entre golpes la púa no va y viene; espera donde quedó o vuelve por el aire a donde empieza el siguiente
-      const { dSlot, patron } = spec.vaiven, x = τ / dSlot, s = Math.floor(x);
-      let a = s, z = s; while (patron[((a % 16) + 16) % 16] === '_') a--; while (patron[z % 16] === '_') z++;
-      const yA = g.y(6) - 16, yB = g.y(1) + 16, de = patron[((a % 16) + 16) % 16] === 'U' ? yA : yB, hasta = patron[z % 16] === 'U' ? yB : yA;
+      const { dSlot } = spec.vaiven, x = τ / dSlot, s = Math.floor(x), letra = k => letraEn(spec.vaiven, k);
+      let a = s, z = s; while (letra(a) === '_') a--; while (letra(z) === '_') z++;
+      const yA = g.y(6) - 16, yB = g.y(1) + 16, de = letra(a) === 'U' ? yA : yB, hasta = letra(z) === 'U' ? yB : yA;
       const p = suave((x - a - 1) / (z - a - 1)), vuelve = de !== hasta;
       mover(marcas.pua, g.xB + (vuelve ? 34 * Math.sin(Math.PI * p) : 0), lerp(de, hasta, p), vuelve);
     } else if (spec.vaiven) {
-      const { dSlot, L, patron } = spec.vaiven, s = Math.floor(τ / dSlot), letra = patron[s % L] ?? '_';
+      const { dSlot } = spec.vaiven, s = Math.floor(τ / dSlot), letra = letraEn(spec.vaiven, s);
       const p = suave(Math.min(1, (τ - s * dSlot) / Math.min(BARRIDO * 1.6, dSlot * 0.8))), abajo = letra === '_' ? s % 2 === 0 : letra !== 'U';
       const yA = g.y(6) - 16, yB = g.y(1) + 16, aire = letra === '_';
       mover(marcas.pua, g.xB + (aire ? 34 * Math.sin(Math.PI * p) : 0), abajo ? lerp(yA, yB, p) : lerp(yB, yA, p), aire);
@@ -336,7 +347,9 @@ export function animacion(spec, o = {}) {
       }
     }
     if (fila) {
-      const s = Math.floor(τ / spec.cuenta.dSlot) % spec.cuenta.L, en = spec.cuenta.en, i = en ? en.findLastIndex(x => x <= s) : s;
+      const total = Math.floor(τ / spec.cuenta.dSlot), s = total % spec.cuenta.L, va = spec.cuenta.porCompas?.[Math.floor(total / spec.cuenta.L)] ?? spec.cuenta;
+      if (va !== filaPuesta && va.celdas !== filaPuesta.celdas) { filaPuesta = va; fila.replaceChildren(...casillasDe(va)); }
+      const en = va.en, i = en ? en.findLastIndex(x => x <= s) : s;
       [...fila.children].forEach((el, k) => el.classList.toggle('aqui', k === i));
     }
     const r = spec.rotulos.length ? ultimo(spec.rotulos, τ).texto : '';
@@ -364,7 +377,7 @@ export function animacion(spec, o = {}) {
   const partes = ['Así la ves al tocar: la 6.ª cuerda arriba.'];
   if (spec.izq.some(x => x.mano.dedos.length || x.mano.mov)) partes.push('Los números son los dedos de la mano izquierda.');
   if (manos.some(m => m !== 'pua')) partes.push('p, i, m y a son pulgar, índice, medio y anular de la mano derecha.');
-  if (spec.vaiven && /_/.test(spec.vaiven.patron)) partes.push(spec.vaiven.L === 16 ? 'Entre golpes, la púa vuelve por fuera de las cuerdas o espera al siguiente.' : 'La púa no se detiene: cuando pasa por fuera de las cuerdas, no suena.');
+  if (spec.vaiven && /_/.test(spec.vaiven.patron + (spec.vaiven.patrones?.join('') ?? ''))) partes.push(spec.vaiven.L === 16 ? 'Entre golpes, la púa vuelve por fuera de las cuerdas o espera al siguiente.' : 'La púa no se detiene: cuando pasa por fuera de las cuerdas, no suena.');
   const el = h('figure.animacion',
     h('div.an-cab', h('h3', 'Así se mueve'), rotulo, o.reloj ? null : h('div.fila', btnLento, btnPausa)),
     lienzo, fila, h('figcaption.an-pie', partes.join(' ')));

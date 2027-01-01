@@ -1,6 +1,6 @@
 // Reproductor: toca partituras del intérprete, el metrónomo y los ejemplos «Así suena» de las lecciones.
 // Programa los sonidos poco a poco (1,5 s por delante) sobre el reloj del AudioContext.
-import { cuerdaCurva, cuerdaPalma, armonico } from '../dsp/sintesis.js';
+import { cuerdaCurva, cuerdaPalma, armonico, tarareo, canto, piano } from '../dsp/sintesis.js';
 import { midiAFrec, notasDeAcorde, leerNotas } from '../dsp/notas.js';
 import { partitura, medidas, golpeDeNotas } from '../motor/interprete.js';
 
@@ -10,6 +10,15 @@ const ADELANTE = 1.5;
 function sonarEvento(s, e, en, sim) {
   const gan = (e.gan ?? 0.25) / 0.25, sr = s.ctx.sampleRate;
   if (e.apagada) return s.apagada({ en, sim, gan, corta: e.corta });
+  if (e.piano) {
+    const b = s.bufer(`t${e.midi}:${e.piano}`, () => piano(midiAFrec(e.midi), sr, { gan: 0.25, dur: e.piano }));
+    return s.sonar(b, { en, sim, gan });
+  }
+  if (e.voz) {
+    const v = e.voz, datos = v.timbre ? canto(v.f, v.g, v.paso, sr, v.timbre, { gan: 0.25, semis: v.semis, silabas: v.s }) : tarareo(v.f, v.g, v.paso, sr, { gan: 0.25, semis: v.semis }), b = s.ctx.createBuffer(1, datos.length, sr);
+    b.copyToChannel(datos, 0);
+    return s.sonar(b, { en, sim, gan });
+  }
   if (e.curva) {
     const datos = cuerdaCurva(midiAFrec(e.midi), e.curva, sr, { gan: 0.25, dur: e.dur, golpes: e.golpes });
     const b = s.ctx.createBuffer(1, datos.length, sr); b.copyToChannel(datos, 0);
@@ -43,7 +52,23 @@ export function clicsMetronomo(cfg, desde, pulsos) {
 
 // Un golpe del patrón con las notas de una forma cualquiera (no hace falta que el acorde esté en ACORDES).
 // notas: [{ midi, cuerda }] de la 6.ª a la 1.ª, como las da notasDeForma
-export const golpeConForma = (notas, letra, t) => golpeDeNotas(notas, letra, t);
+// fuerte: el golpe lleva acento; la subida y el punteo, que tocan menos cuerdas y más suave, suben más para igualar a una bajada
+// aire: las cuerdas al aire para la letra A (ver golpeDeNotas)
+export const golpeConForma = (notas, letra, t, fuerte = false, aire) => golpeDeNotas(notas, letra, t, { aire, ...(fuerte ? { gan: letra === 'U' || letra === 'P' ? 1.6 : 1.15 } : {}) });
+
+// Las frases de un tarareo que suenan desde el pulso `desde`, como eventos. voz: { paso: valores por pulso, frases: [{ t (pulso), f, g, s? (sílabas) }], timbre? }
+// (ver tarareo y canto en js/dsp/sintesis.js: con timbre, canta). Una frase empezada se recorta. pulso: segundos; semis: cuánto se transportó la canción.
+// Con notas: [{ t, d (pulsos), m (midi), g (0 a 1) }] la melodía va al piano, una octava arriba de la voz y con la de abajo suave.
+export function eventosDeVoz(voz, desde, pulso, semis = 0, gan = voz.notas ? 0.25 : voz.timbre ? 0.5 : 0.3) {
+  if (voz.notas) return voz.notas.filter(n => n.t >= desde - 0.1).flatMap(n => {
+    const t = Math.max(0, (n.t - desde) * pulso), dur = Math.ceil((n.d * pulso + 0.14) * 20) / 20, a = gan * (0.55 + 0.6 * n.g);
+    return [{ t, midi: n.m + 12 + semis, gan: a, piano: dur }, { t, midi: n.m + semis, gan: a * 0.35, piano: dur }];
+  });
+  return voz.frases.flatMap(fr => {
+    const quita = Math.max(0, Math.ceil((desde - fr.t) * voz.paso)), f = fr.f.slice(quita), g = fr.g.slice(quita);
+    return f.length < 3 ? [] : [{ t: Math.max(0, (fr.t + quita / voz.paso - desde) * pulso), gan, voz: { f, g, paso: pulso / voz.paso, semis, ...(voz.timbre ? { timbre: voz.timbre, s: [0, ...(fr.s ?? []).map(i => i - quita).filter(i => i > 0)] } : {}) } }];
+  });
+}
 
 // Toca una partitura que empieza en t0. o: { sim, metronomo: cfg de tiempo, cuenta: compases de cuenta atrás }
 export function tocar(s, part, t0, o = {}) {

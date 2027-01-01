@@ -6,3 +6,6 @@ node_modules/
 ._*
 *.log
 .claude/settings.local.json
+
+# Melodías de canciones con derechos para ensayar en el equipo: no se publican
+App/local/

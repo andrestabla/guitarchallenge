@@ -20,6 +20,7 @@ import { CANCIONES, IDIOMAS, TEMAS, cancionCompleta } from '../contenido/cancion
 import { CIFRADOS, GENEROS, textoDeCifrado, seccionesDe, segundos, acordesDe } from '../contenido/cifrados.js';
 import { paginaGuia, vistaPegar, misCifrados, miCifrado, patronDibujo, LEYENDA, enlacePegado, pegarDesdeEnlace, avisoEnlace } from './cancion-guia.js';
 import { leerCifrado } from '../dsp/cifrado.js';
+import { leerTimbre } from '../dsp/sintesis.js';
 
 const sinTildes = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '');
 const normal = s => sinTildes(s).toLowerCase().replace(/\s+/g, ' ').trim();
@@ -75,6 +76,10 @@ function fichasGuia() {
 
 // Cifrados comerciales que se ven: los borradores solo en localhost o con gc-borradores = 1
 const verBorradores = () => { try { return ['localhost', '127.0.0.1'].includes(location.hostname) || localStorage.getItem('gc-borradores') === '1'; } catch { return false; } };
+// Melodía cantada o tarareada de una canción con derechos: la melodía es de sus autores, así que vive en App/local/, que no está en git ni se
+// publica. Solo se busca en localhost, para ensayar y decidir; en el sitio no existe.
+const vozLocal = slug => (['localhost', '127.0.0.1'].includes(location.hostname) ? Promise.all([`voz-${slug}`, 'timbre'].map(a => fetch(`/local/${a}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null)))
+  .then(([voz, timbre]) => voz && { ...voz, timbre: timbre && leerTimbre(timbre) }) : null);
 const cifradosVisibles = () => CIFRADOS.filter(c => !c.borrador || verBorradores());
 const cifradoVisible = slug => cifradosVisibles().find(c => c.slug === slug) ?? null;
 function fichasCifrado() {
@@ -140,7 +145,7 @@ function indice(ctx) {
     c.tipo !== 'melodia'
       ? h('p.can-tarjeta-acordes', c.acordes.slice(0, 7).map(a => h('span', bonito(leerAcorde(a)?.simbolo || a))), c.acordes.length > 7 ? h('span.mas', `+${c.acordes.length - 7}`) : null)
       : h('p.can-tarjeta-acordes.melodia', h('span', 'Melodía en tablatura')),
-    h('p.can-tarjeta-pie', c.bpm ? `${c.bpm} ppm` : 'A tu ritmo', c.tipo !== 'melodia' ? ` · ${compasTxt(c.compas)}` : '',
+    h('p.can-tarjeta-pie', c.bpm ? `${Math.round(c.bpm)} ppm` : 'A tu ritmo', c.tipo !== 'melodia' ? ` · ${compasTxt(c.compas)}` : '',
       c.tipo === 'completa' ? (c.pieza ? ` · lección ${c.pieza.id}` : '') : c.tipo === 'cifrado' ? ` · ${GENEROS[c.genero] || ''}` : ` · lección ${c.id}`)));
   function pintar() {
     chipsNivel.forEach((b, k) => b.setAttribute('aria-pressed', String((k === 0 ? 0 : NIVELES[k - 1].n) === estado.nivel)));
@@ -456,7 +461,7 @@ function pagina(ctx, c) {
       h('ul.can-datos',
         h('li', esCancion ? 'Acompañamiento' : 'Melodía'),
         esCancion ? h('li', `Compás ${compasTxt(c.compas)}`) : null,
-        h('li', c.bpm ? `${c.bpm} ppm` : 'A tu ritmo'),
+        h('li', c.bpm ? `${Math.round(c.bpm)} ppm` : 'A tu ritmo'),
         esCancion ? h('li', `${c.compases.length} compases`) : h('li', `${tokens.filter(n => !n.silencio).length} notas${c.repeticiones > 1 ? ` · ×${c.repeticiones}` : ''}`),
         nota ? h('li.can-sin-letra', nota) : null),
       h('div.fila.can-cab-acciones',
@@ -523,7 +528,7 @@ export function vistaCancionero(ruta = '', ctx = {}) {
     const c = cifradoVisible(slug.slice(8));
     if (!c) return { el: noEncontrada(slug) };
     const ss = seccionesDe(c);
-    const p = paginaGuia(ctx, { ...c, fuente: c.artista, texto: textoDeCifrado(c),
+    const p = paginaGuia(ctx, { ...c, fuente: c.artista, texto: textoDeCifrado(c), voz: vozLocal(c.slug), ritmos: ss.map(x => ({ patron: x.patron, acentos: x.acentos })),
       comercial: { autores: c.autores, letraEn: c.letraEn, genero: GENEROS[c.genero], transcrito: c.transcrito, inicios: ss.map(x => segundos(x.inicio)) } });
     return { el: p.el, desmontar() { p.desmontar(); callar(); } };
   }

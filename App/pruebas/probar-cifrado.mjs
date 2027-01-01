@@ -1,12 +1,15 @@
 // Pruebas del lector de cifrados (js/dsp/cifrado.js) y de las canciones completas del cancionero (js/contenido/canciones.js).
 // Uso: node pruebas/probar-cifrado.mjs
 import { leerCifrado, acordeDeTexto, simplificar, mostrarAcorde, compasesDeHoja, compasesPorLineaDe } from '../js/dsp/cifrado.js';
-import { leerAcorde, voicings } from '../js/dsp/voicings.js';
+import { leerAcorde, voicings, formaEscrita } from '../js/dsp/voicings.js';
 import { CANCIONES, IDIOMAS, TEMAS } from '../js/contenido/canciones.js';
 import { readdirSync, readFileSync } from 'node:fs';
 import { leerVideo } from '../js/ui/video.js';
-import { rejilla } from '../js/motor/interprete.js';
+import { rejilla, golpeDeNotas } from '../js/motor/interprete.js';
 import { casillas } from '../js/ui/figuras.js';
+import { golpeConForma, eventosDeVoz } from '../js/ui/reproductor.js';
+import { tarareo, canto, leerTimbre, piano } from '../js/dsp/sintesis.js';
+import { animacionDeRitmo } from '../js/ui/animacion.js';
 import { CIFRADOS, problemasDeCifrado, textoDeCifrado, seccionesDe, segundos, totalCompases } from '../js/contenido/cifrados.js';
 
 let bien = 0, mal = 0;
@@ -173,6 +176,61 @@ titulo('7. Cifrados de canciones comerciales (sin letra)');
   ok(r16.golpes.map(g => g.acorde).join() === 'Em,Em,Em,C,C,C', 'la subida antes del 3 toca todavía el primer acorde');
   ok(casillas(P16, 4).map(x => x.cuenta).join('') === '1y2ya3y4y', 'se dibujan las corcheas y solo las semicorcheas que suenan');
   ok(casillas('D_DU_UDU', 4).length === 8 && casillas('D_DUDU', 3).length === 6, 'los patrones en corcheas se dibujan igual que antes');
+  // Rasgueo y acentos por sección
+  const S = base.secciones, porParte = con({ patron: 'D__U___U', acentos: [0, 3], secciones: [S[0], { ...S[1], patron: 'D__U____' }, { ...S[2], acentos: [0, 7] }, S[3]] }), rs = seccionesDe(porParte);
+  ok(!problemasDeCifrado(porParte).length, `una sección puede llevar su patrón y sus acentos: ${problemasDeCifrado(porParte).join('; ') || 'sin problemas'}`);
+  ok(rs.map(x => x.patron).join() === 'D__U___U,D__U____,D__U___U,D__U____', 'cada parte toca su patrón, y «igual» hereda el de la sección que repite');
+  ok(JSON.stringify(rs.map(x => x.acentos)) === '[[0,3],[],[0,7],[]]', 'los acentos son los de la parte; un patrón propio no hereda los de la canción');
+  falla({ secciones: [{ ...S[0], patron: 'D___D__UD_D_D___' }, ...S.slice(1)] }, /mismo largo/, 'el patrón de una sección tiene el largo del de la canción');
+  falla({ acentos: [1] }, /acentos/, 'un acento en una casilla sin golpe no pasa');
+  falla({ secciones: [{ ...S[0], patron: 'D_______', acentos: [3] }, ...S.slice(1)] }, /acentos en casillas sin golpe/, 'tampoco en una sección');
+  const rp = rejilla({ bpm: 120, compas: 4, patron: 'D__U___U', patrones: ['D__U___U', 'D_______'], acentos: [[3], []], compases: ['Am', 'E'] });
+  ok(rp.golpes.map(g => g.t).join() === '0,0.75,1.75,2' && rp.golpes.map(g => !!g.fuerte).join() === 'false,true,false,false', 'la rejilla cambia de patrón en su compás y marca el golpe fuerte');
+  const nn = [40, 45, 50, 55, 59, 64].map((midi, cuerda) => ({ midi, cuerda }));
+  // Cuerdas al aire (A) y formas propias
+  const al = golpeDeNotas([{ midi: 48, cuerda: 1 }], 'A', 0), con2 = golpeDeNotas([], 'A', 0, { aire: [40, 45, 50, 55, 59, 64].map((m, cuerda) => ({ midi: m + 2, cuerda })) });
+  ok(al.map(n => n.midi).join() === '59,55,50' && al[1].gan > 2 * al[0].gan && con2.map(n => n.midi).join() === '61,57,52', 'la A roza las cuerdas 2, 3 y 4 al aire, manda la 3.ª y sigue a la cejilla');
+  ok(golpeDeNotas([{ midi: 48, cuerda: 1 }], 'A', 0, { aire: null })[0].midi === 48, 'en una canción transportada, la A suena como una subida del acorde');
+  const pu = golpeDeNotas(nn, 'P', 0);
+  ok(pu.map(n => n.cuerda).join() === '3,4' && pu[0].gan > pu[1].gan, 'la P puntea las cuerdas 3 y 2, con más peso en la 3.ª');
+  const fe = formaEscrita('320033');
+  ok(fe.t.join() === '3,2,0,0,3,3' && fe.d.join() === '2,1,0,0,3,4' && formaEscrita('x32010').t[0] === -1 && !formaEscrita('32003') && !formaEscrita('123456'), 'una forma escrita da trastes y dedos; si no cabe en la mano, no pasa');
+  ok(!problemasDeCifrado(con({ formas: { Dm: 'xx0231', Am: ['x02210', 'x02213'] } })).length, 'un cifrado puede decir cómo se pisa un acorde, también por golpe');
+  falla({ formas: { G: '320003' } }, /no suena en la canción/, 'la forma de un acorde que no está no pasa');
+  falla({ formas: { Am: 'x32010' } }, /notas que no son/, 'la forma principal lleva solo notas del acorde');
+  const r1 = rejilla({ bpm: 120, compas: 4, patron: 'D_DU_UDU', compases: ['Am', 'E'] });
+  ok(r1.golpes.length === 12 && !r1.golpes.some(g => 'fuerte' in g), 'sin patrón por parte, la rejilla es la de siempre');
+  ok(golpeConForma(nn, 'U', 0, true)[0].gan > golpeConForma(nn, 'U', 0)[0].gan && golpeConForma(nn, 'D', 0)[0].gan === 0.2, 'el golpe fuerte suena más; los demás, igual que antes');
+  const an = animacionDeRitmo({ patron: 'D__U___U', patrones: ['D__U___U', 'D_______', 'D__U___U'], bpm: 120, compases: ['Am', 'E', 'Am'] }).cuenta;
+  ok(an.porCompas.length === 3 && an.porCompas[0] === an.porCompas[2] && an.porCompas[1].celdas.filter(x => x.clase !== 'nada').length === 1, 'la animación muestra los golpes de la parte que suena');
+}
+
+// Tarareo de «Tocar conmigo»: una escala inventada (la melodía de una canción protegida no entra al repositorio)
+{
+  const voz = { paso: 24, frases: [{ t: 4, f: Array(48).fill(6900), g: Array(48).fill(80) }, { t: 8, f: Array(24).fill(7100), g: Array(24).fill(80) }] };
+  const todo = eventosDeVoz(voz, 0, 0.5), medio = eventosDeVoz(voz, 5, 0.5), fin = eventosDeVoz(voz, 8, 0.5, 2);
+  ok(todo.length === 2 && todo[0].t === 2 && todo[1].t === 4, 'el tarareo entra en su pulso');
+  ok(medio.length === 2 && medio[0].t === 0 && medio[0].voz.f.length === 24, 'si se empieza a mitad de una frase, suena lo que falta');
+  ok(fin.length === 1 && fin[0].voz.semis === 2, 'las frases que ya pasaron no suenan, y el tono sigue al transporte');
+  const sr = 44100, y = tarareo(Array(24).fill(6900), Array(24).fill(80), 1 / 24, sr), fuerza = q => { let a = 0, b = 0; for (let i = 8000; i < 38000; i++) { a += y[i] * Math.cos(6.2831853 * q * i / sr); b += y[i] * Math.sin(6.2831853 * q * i / sr); } return Math.hypot(a, b); };
+  ok(y.length === sr && y.every(Number.isFinite) && Math.max(...y.subarray(0, 20000)) < 1, 'el tarareo dura lo pedido y no satura');
+  ok(fuerza(440) > 20 * fuerza(415) && fuerza(440) > 20 * fuerza(466), 'el tarareo suena en la nota escrita');
+  // Canto con un timbre inventado: tres granos que son un pulso que se apaga
+  const largo = 600, q = new Int16Array(largo * 3); for (let i = 0; i < q.length; i++) q[i] = 20000 * Math.exp(-(i % largo) / 60) * Math.cos((i % largo) * 0.1);
+  const timbre = leerTimbre({ sr, largo, datos: Buffer.from(q.buffer).toString('base64') });
+  ok(timbre.granos.length === 3 && timbre.granos[0].length === largo, 'el timbre se lee entero');
+  for (const s2 of [44100, 48000]) {
+    const z = canto(Array(24).fill(6900), Array(24).fill(80), 1 / 24, s2, timbre, { silabas: [0, 12] }), F = h => { let a = 0, b = 0; for (let i = 8000; i < 20000; i++) { a += z[i] * Math.cos(6.2831853 * h * i / s2); b += z[i] * Math.sin(6.2831853 * h * i / s2); } return Math.hypot(a, b); };
+    ok(z.every(Number.isFinite) && z.length > s2 && F(440) > 5 * F(415) && F(440) > 5 * F(466), `el canto suena en la nota escrita a ${s2} Hz`);
+  }
+  // Piano: una nota inventada
+  const pi = piano(440, sr, { dur: 1 }), Fp = h => { let a = 0, b = 0; for (let i = 4000; i < 34000; i++) { a += pi[i] * Math.cos(6.2831853 * h * i / sr); b += pi[i] * Math.sin(6.2831853 * h * i / sr); } return Math.hypot(a, b); };
+  ok(pi.length === sr && pi.every(Number.isFinite) && Math.max(...pi) < 1 && Math.abs(pi.at(-1)) < 1e-3, 'la nota de piano dura lo pedido, no satura y termina sin chasquido');
+  ok(Fp(440) > 10 * Fp(415) && Fp(440) > 10 * Fp(466), 'el piano suena en la nota escrita');
+  const enPiano = eventosDeVoz({ ...voz, notas: [{ t: 4, d: 1, m: 60, g: 0.8 }, { t: 6, d: 1, m: 62, g: 0.8 }] }, 5, 0.5, 2);
+  ok(enPiano.length === 2 && enPiano[0].t === 0.5 && enPiano[0].midi === 76 && enPiano[1].midi === 64, 'con notas, la melodía va al piano en dos octavas y sigue el transporte');
+  const con = eventosDeVoz({ ...voz, timbre, frases: [{ ...voz.frases[0], s: [0, 20, 30] }] }, 5, 0.5)[0].voz;
+  ok(con.s.join() === '0,6' && !('s' in todo[0].voz), 'al empezar a mitad de frase, las sílabas se corren con ella');
 }
 
 console.log(`\n${bien} de ${bien + mal} comprobaciones pasaron.`);

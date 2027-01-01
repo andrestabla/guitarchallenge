@@ -21,7 +21,7 @@ Decisión del usuario (13 de diciembre de 2026): los Shorts de canciones comerci
 - **Solo canciones que ya estén aquí**, transcritas de oído y publicadas (sin `borrador`, con la revisión del abogado).
 - **En pantalla**: título, artista, diagramas, la progresión por secciones y la animación del rasgueo. Nunca la letra, la melodía, el riff ni una tablatura de la canción.
 - **Audio**: solo la guitarra del sintetizador de la app tocando la progresión con el patrón. Nunca la grabación original, ni unos segundos, ni la voz cantando.
-- **Descripción**: artista y autores, «cifrado del equipo de Guitar Challenge, sin letra», el enlace al video oficial y el de `guitarchallenge.org/#/cancionero/cifrado/<slug>`. Así el Short lleva tráfico al cancionero y las visitas de esa ruta miden la demanda.
+- **Descripción**: artista y autores, «cifrado del equipo de Guitar Challenge» (sin la frase «sin letra», por pedido del usuario del 31 de diciembre de 2026), el enlace al video oficial y el de `guitarchallenge.org/#/cancionero/cifrado/<slug>`. Así el Short lleva tráfico al cancionero y las visitas de esa ruta miden la demanda.
 - **Content ID**: una progresión sola no suele coincidir con la grabación, pero si llega un reclamo se anota en la bitácora del canal y no se disputa sin revisarlo con el usuario.
 
 Las reglas de los Shorts viven en la skill `contenido-canal-gc`, que hoy dice «nunca una canción protegida». Hay que actualizarla desde la sesión principal (las sesiones laterales no escriben en `.claude/`).
@@ -70,7 +70,7 @@ También se pueden dictar a mano en el chat (por ejemplo «Intro desde 0:00: G, 
 
 `ejemplo-del-formato` es la plantilla (borrador, sin canción real).
 
-**Publicados** el 31 de diciembre de 2026, por decisión del usuario. La revisión del abogado sigue pendiente; para retirar uno basta con volver a ponerle `borrador: true`.
+**Publicados** desde el 31 de diciembre de 2026, por decisión del usuario. La revisión del abogado sigue pendiente; para retirar uno basta con volver a ponerle `borrador: true`.
 
 - `lamento-boliviano` (revisado el 31 de diciembre de 2026 por el usuario; audio comprado en iTunes: Grandes Éxitos, 3:43). Suena en Em a 123 ppm, 114 compases. Se escribió con cejilla en el 7 (Am, Em, Dm, E), que deja todo en acordes abiertos; el analizador sugería la 2, con Gm. Un ciclo de 8 compases explica 100 de los 114; el Final es distinto.
   - Se corrigió al escuchar: el rasgueo pasó de `D_DU_UDU` a `D_XU_UXU` (abajo, chasquido, arriba, arriba, chasquido, arriba).
@@ -83,6 +83,15 @@ También se pueden dictar a mano en el chat (por ejemplo «Intro desde 0:00: G, 
 - `perfect` (revisado el 31 de diciembre de 2026 por el usuario; audio comprado en iTunes: ÷ (Deluxe), 4:23). Suena en Ab a 63 ppm en 6/8, 137 compases; con cejilla en el 1 (G, Em, C, D) todo queda en acordes abiertos. La música empieza unos 18 s después en el video (se midió con los tiempos de sus subtítulos).
   - Se corrigió al escuchar: el rasgueo pasó de `D__DDU` a `DDDDDD`, seis bajadas. En la grabación las seis corcheas tienen ataque, con el 1 y el 4 más fuertes; «Tocar conmigo» las toca iguales.
   - Simplificado a propósito: en la primera vuelta del Verso 1 basta una bajada por acorde; está en los consejos.
-
-**En borrador, por revisar de oído:** ninguno.
+- `rayando-el-sol` (publicado el 1 de enero de 2027; revisado el 31 de diciembre de 2026 por el usuario; audio comprado en iTunes: Falta Amor, 4:10). Suena en G a 113 ppm, sin cejilla. El video empieza unos 3,9 s después: se midió con el primer golpe de la mano que se ve y con los tiempos de los subtítulos. Cómo se resolvió:
+  - el acompañamiento: se propusieron `DUDUDUDU`, `D_DU_UDU` (el de los dos tutoriales que envió el usuario; solo se miró la imagen) y `D__U___U` (los ataques de la guitarra separada con Demucs, en el equipo y sin subir nada), y ninguno le sonó. El error de la última fue medir cuándo ataca la guitarra y no qué cuerdas suenan. Medida cuerda por cuerda, en la Intro y el Verso da el acorde solo en el 1 y después puntea la 3.ª, con la 2.ª más suave: `D__P_P_A`. Entre todas las figuras de hasta cuatro golpes, esa es la que más se parece en el Verso. En el Pre-coro, el Coro, el Puente y el Solo llena las corcheas: `DUDUDUDA`. En el Interludio deja sonar. Comparando notas y ritmo a la vez (1 sería idéntico), toda la canción pasa de 0,28 a 0,39; el de los tutoriales da 0,33;
+  - las formas: el G suena con D en la 2.ª cuerda (`320033`) y el C la recibe en el segundo golpe (`x32030`). Em, D y Bm son las formas de siempre;
+  - lo que no se reproduce: en la grabación suenan varias guitarras a la vez, sobre todo en el Coro y el Puente (donde menos se parece, 0,30), y aquí toca una. El sonido tampoco dice si un golpe baja o sube;
+  - la revisión de oído: el usuario confirmó el acompañamiento el 31 de diciembre de 2026 («sí, ya suena»). El 1 de enero de 2027 pidió publicarla, sin la melodía;
+  - la melodía: la toca un piano, elegido por el usuario el 31 de diciembre de 2026 («el piano será la voz»), y tiene que ser fiel a la grabación. Sale solo de la voz del centro del estéreo, porque en los Coros y el Final hay segundas voces a los lados. El tono se mide con dos métodos (CREPE y pYIN): coincide el 92 % de las notas sostenidas (76 % en la primera versión) y el 96 % de las sílabas entra a menos de 0,08 s. El usuario la revisó de oído el 31 de diciembre de 2026 («sí, es fiel»). Antes se probó la voz: por pedido del usuario, «Tocar conmigo» puede cantar la melodía con sílabas neutras («na»), sacada de la voz de su audio. El color sale de las locuciones propias de los videos, no del cantante. La melodía es de los autores, así que **no se publica**: vive en `App/local/voz-rayando-el-sol.json`, fuera de git y de Vercel, y solo suena en localhost. Publicarla pide licencia de la editora;
+  - el tempo: 112,7 ppm medido. Con 113 se adelantaba 0,6 s al final;
+  - la afinación: la grabación está unas 15 centésimas de semitono por encima de la estándar;
+  - el tercer compás del Coro: Em con un B en el bajo; el analizador a veces lo dio como Bm;
+  - los nombres Interludio (los dos compases de Em) y Puente se eligieron por la estructura;
+  - el Final se corta a los cuatro compases, donde se apaga el video; el audio sigue otros cuatro, casi sin volumen.
 
