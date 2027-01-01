@@ -4,6 +4,7 @@
 //   izq: R la nota del bajo · O esa nota y su octava de abajo · Q la quinta (o el bajo, si el acorde no la tiene) · _ nada
 //   der: A el acorde entero · 1, 2, 3 sus notas de grave a aguda · 4 la primera, una octava arriba · _ nada
 // Las notas del acorde son las que suenan en la guitarra: siguen el tono, la cejilla y «Simplificar».
+import { acordeEn } from './interprete.js';
 const IZQ = /^[ROQ_]+$/, DER = /^[A1234_]+$/;
 export const manosMal = (p, largo) => !p || typeof p !== 'object' || Object.keys(p).some(k => k !== 'izq' && k !== 'der')
   || p.izq?.length !== largo || p.der?.length !== largo || !IZQ.test(p.izq) || !DER.test(p.der) || !/[^_]/.test(p.izq + p.der);
@@ -29,9 +30,8 @@ export function eventosDePiano(compases, manos, m, gan = 0.25) {
   const ev = []; let antes = null, clave = '';
   compases.forEach((acordes, b) => {
     const p = manos[b]; if (!p) return;
-    const porAcorde = m.L / acordes.length;
     for (let s = 0; s < m.L; s++) {
-      const j = Math.min(acordes.length - 1, Math.floor(s / porAcorde)), ns = acordes[j];
+      const j = acordeEn(m, acordes.length, s), ns = acordes[j];
       if (!ns?.length || (p.izq[s] === '_' && p.der[s] === '_')) continue;
       const clases = ns.map(n => n.midi % 12), bajo = ns.reduce((x, n) => (n.midi < x ? n.midi : x), Infinity) % 12, k = [bajo, ...clases].join();
       if (k !== clave) { antes = acordeDeMano(clases, antes); clave = k; }

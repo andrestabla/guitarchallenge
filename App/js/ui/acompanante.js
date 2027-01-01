@@ -4,12 +4,13 @@
 // página. Los compases salen de compasesDeHoja (js/dsp/cifrado.js). Lo usa la guía de la canción (cancion-guia.js).
 import { h } from './piezas.js';
 import { tocar, golpeConForma, eventosDeVoz } from './reproductor.js';
-import { rejilla, medidas } from '../motor/interprete.js';
+import { rejilla, medidas, patronEn } from '../motor/interprete.js';
 import { eventosDePiano } from '../motor/piano.js';
 import { animacion, animacionDeRitmo } from './animacion.js';
 
 // o: { s, hojaEl, compases, partes: [nombre de cada parte], patron, compas,
-//      patrones?, acentos?: uno por parte, si la canción cambia de rasgueo (ver cifrados.js),
+//      patrones?, acentos?: uno por parte, si la canción cambia de rasgueo (ver cifrados.js); un patrón puede ser una lista, uno por compás,
+//      adelanto?: casillas que se adelanta el segundo acorde de un compás,
 //      pianos?: { izq, der } o null por parte: acompañamiento de piano (js/motor/piano.js); pianoNivel?: su volumen (1),
 //      voz?: promesa de un tarareo o null (ver eventosDeVoz), semis?: () => semitonos que se transportó,
 //      bpm: () => ppm, cambiarBpm: ±n => void, forma: símbolo escrito → forma que se pisa, notas: (forma, orden del golpe en el compás) → [{ midi, cuerda }] (ya con la cejilla),
@@ -70,11 +71,12 @@ export function acompanante(o) {
     parar(false);
     desde = Math.max(0, Math.min(compases.length - 1, k));
     await s.preparar(); s.callar();
-    const bpm = o.bpm(), cfg = { bpm, compas: o.compas }, m = medidas(cfg);
+    const bpm = o.bpm(), cfg = { bpm, compas: o.compas }, m = medidas({ ...cfg, patron: o.patron, adelanto: o.adelanto });
     const { tokens, formas, claves } = armar(desde);
     const deParte = lista => lista && compases.slice(desde).map(c => lista[c.parte]);
-    const patrones = deParte(o.patrones), acentos = deParte(o.acentos);
-    const rj = rejilla({ patron: o.patron, patrones, acentos, compas: o.compas, bpm, compases: tokens.map(t => (t === '-' ? '%' : t)) });
+    const inicioDe = compases.map((c, i) => compases.findIndex(x => x.parte === c.parte));   // dónde empieza la parte de cada compás
+    const patrones = deParte(o.patrones)?.map((p, i) => patronEn(p, desde + i - inicioDe[desde + i])), acentos = deParte(o.acentos);
+    const rj = rejilla({ patron: o.patron, patrones, acentos, adelanto: o.adelanto, compas: o.compas, bpm, compases: tokens.map(t => (t === '-' ? '%' : t)) });
     const primero = [];   // el primer golpe de cada compás, para saber el orden de los demás
     rj.golpes.forEach(g => { primero[g.b] ??= g.k; });
     const aire = o.aire?.();
@@ -92,7 +94,7 @@ export function acompanante(o) {
     sonando = true; btnTocar.textContent = 'Pausar';
     // La animación sigue el mismo reloj del sonido
     anim?.parar(); cuerpo.replaceChildren();
-    const spec = animacionDeRitmo({ patron: o.patron, patrones, bpm, compas: o.compas, compases: tokens.map(t => t.split('+').map(x => claves[x] ?? '?').join('+')) });
+    const spec = animacionDeRitmo({ patron: o.patron, patrones, adelanto: o.adelanto, bpm, compas: o.compas, compases: tokens.map(t => t.split('+').map(x => claves[x] ?? '?').join('+')) });
     if (spec) { anim = animacion(spec, { reloj: () => s.ahora - t0 }); cuerpo.append(anim.el); }
     const paso = () => {
       if (!sonando) return;

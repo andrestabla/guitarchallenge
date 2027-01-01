@@ -34,9 +34,9 @@ export function animacionDe(l) {
 // acordes: claves de ACORDES (las desconocidas se ignoran); sin ninguna, rasguea las seis al aire.
 // compases: la canción entera, un elemento por compás ('G' o 'G+D7', claves de ACORDES o '?'), para el acompañante.
 // patrones: un patrón por compás, si la canción cambia de rasgueo según la parte.
-export function animacionDeRitmo({ patron, patrones = null, bpm, compas = 4, acordes = [], compases = null }) {
+export function animacionDeRitmo({ patron, patrones = null, adelanto = 0, bpm, compas = 4, acordes = [], compases = null }) {
   if (!patron || !bpm) return null;
-  if (compases?.length) return lineaRitmo({ patron, patrones, bpm, compas, compases, todos: true }, []);
+  if (compases?.length) return lineaRitmo({ patron, patrones, adelanto, bpm, compas, compases, todos: true }, []);
   const ks = acordes.filter(k => ACORDES[k]).slice(0, 4);
   return lineaRitmo({ patron, bpm, compas, compases: ks.length ? ks : 2, acordes: ks.slice(0, 1) }, []);
 }
@@ -59,7 +59,7 @@ const celda = (letra, cuenta, icono) => ({ clase: CLASE_GOLPE[letra] || 'nada', 
 function lineaRitmo(cfg, dedos) {
   const compases = Array.isArray(cfg.compases) ? (cfg.todos ? cfg.compases : cfg.compases.slice(0, 4)) : Math.min(2, cfg.compases || 2);
   const r = rejilla({ ...cfg, compases }), fijo = cfg.acordes?.[0] ?? null;
-  const conDedos = dedos.length > 0 || /[BR]/.test(cfg.patron + (cfg.patrones?.join('') ?? ''));
+  const conDedos = dedos.length > 0 || /[BRL1-6]/.test(cfg.patron + (cfg.patrones?.join('') ?? ''));
   const golpes = [], pulsos = [], izq = [], rotulos = [];
   let n = 0;
   for (const g of r.golpes) {
@@ -68,7 +68,10 @@ function lineaRitmo(cfg, dedos) {
       const d = dedos[n++ % dedos.length], c = d.cuerda ?? (d.dedo === 'p' ? suenan[0] : suenan.at(-1));
       pulsos.push({ t, dedo: d.dedo, cuerda: c });
       golpes.push({ t, dur: 0.45, cuerdas: [{ c, ts: t }] });
-    } else if (g.letra === 'B') {
+    } else if (/[1-6]/.test(g.letra)) {   // arpegio: el pulgar en las cuerdas 6, 5 y 4; i, m y a en la 3, la 2 y la 1
+      const c = Number(g.letra);
+      if (suenan.includes(c)) { pulsos.push({ t, dedo: c > 3 ? 'p' : 'ami'[c - 1], cuerda: c }); golpes.push({ t, dur: 0.45, cuerdas: [{ c, ts: t }] }); }
+    } else if (g.letra === 'B' || g.letra === 'L') {
       pulsos.push({ t, dedo: 'p', cuerda: suenan[0] });
       golpes.push({ t, dur: 0.45, cuerdas: [{ c: suenan[0], ts: t }] });
     } else if (g.letra === 'R') {

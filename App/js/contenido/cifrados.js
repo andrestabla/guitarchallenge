@@ -15,6 +15,8 @@
 // - video: el oficial del artista o de su sello, en YouTube o Vimeo.
 // - letraEn (opcional): la página de la canción en un sitio con licencia para mostrar letras (Musixmatch). Es solo un enlace.
 // - patron y acentos valen para toda la canción; una sección puede llevar los suyos (patron, acentos) si su rasgueo es otro.
+//   Un patrón puede ser una lista, uno por compás, que se repite: los arpegios que cambian con cada acorde.
+// - adelanto (opcional): casillas que se adelanta el segundo acorde de un compás ('Am+C'), si la canción lo sincopa.
 // - formas (opcional): cómo se pisa un acorde en esta canción ('320033', de la 6.ª a la 1.ª). Es una forma de acorde, no una tablatura.
 // - piano (opcional): { izq, der }, un acompañamiento propio hecho con los acordes (js/motor/piano.js). Nunca la melodía. Una
 //   sección puede llevar el suyo. pianoNivel (1 si falta): su volumen, para que no tape una guitarra que toca poco.
@@ -179,6 +181,34 @@ export const CIFRADOS = [
       { nombre: 'Coro', inicio: '3:20', igual: 'Coro' },
       { nombre: 'Final', inicio: '3:54', piano: { izq: 'R_______', der: 'A_______' }, compases: ['G', 'D', 'Em', 'C'] }
     ]
+  },
+  {
+    slug: 'eres',
+    titulo: 'Eres', artista: 'Café Tacvba', autores: 'Emmanuel del Real',
+    genero: 'balada', idioma: 'es', nivel: 2,
+    tono: 'Am', capo: 0, compas: 4, bpm: 75, patron: '5_43_2_5_341_3L_', adelanto: 1, piano: { izq: 'R______R________', der: 'A______A________' }, pianoNivel: 0.8, formas: { E7: '020130' },
+    ritmo: 'Balada a 75 ppm con arpegio: una cuerda a la vez y dos acordes por compás. El segundo entra un poquito antes del 3. El Coro va rasgueado.',
+    video: 'https://youtu.be/98Akpf1ph2o', letraEn: 'https://www.musixmatch.com/lyrics/Caf%C3%A9-Tacvba/Eres',
+    transcrito: '2027-01', revisado: '2027-01-01',
+    consejos: [
+      'Toca el arpegio con los dedos: el pulgar en las cuerdas 5 y 4, el índice en la 3.ª, el medio en la 2.ª y el anular en la 1.ª.',
+      'De E a E7 levanta el dedo 3 de la 4.ª cuerda y pon el meñique en la 2.ª, traste 3: es la primera nota del E7.',
+      'Al final del C suelta el bajo: la 5.ª cuerda al aire te da tiempo para llegar al E.',
+      'En el compás de Dm levanta el dedo de la 1.ª cuerda: así queda el Dsus2. Nada más se mueve.',
+      'El último E del Coro se corta en seco: apoya la mano sobre las cuerdas y espera el compás siguiente.'
+    ],
+    secciones: [
+      { nombre: 'Intro', inicio: '0:02', veces: 4, patron: ['5_43_2_5_341_3L_', '5_43_2_2_341_3A_'], compases: ['Am+C', 'E+E7'] },
+      { nombre: 'Verso 1', inicio: '0:27', patron: ['5_43_2_5_341_3L_', '5_43_2_2_341_3A_', '5_43_2_5_341_3L_', '5_43_2_2_341_3A_', '4__3_1_1__34_1__', '5_43_2_2_341_3A_', '5_43_2_5_341_3L_', '5_43_2_2_341_3A_'], compases: ['Am+C', 'E+E7', 'Am+C', 'E+E7', 'Dm+Dsus2', 'E+E7', 'Am+C', 'E+E7'] },
+      { nombre: 'Verso 2', inicio: '0:53', igual: 'Verso 1' },
+      { nombre: 'Coro', inicio: '1:19', patron: ['D___D__U__D_D___', 'D___D__U__D_D___', 'D___D__U__D_D___', 'D___D__U__D_D___', 'D___D__U__D_D___', 'D___D__U__D_D___', 'D_DUX___________'], piano: { izq: 'R_______R_______', der: 'A_______A_______' }, compases: ['Dm', 'E', 'Am', 'Dsus2', 'G+E7', 'Dsus4', 'E'] },
+      { nombre: 'Instrumental', inicio: '1:41', veces: 5, patron: ['5_43_2_5_341_3L_', '5_43_2_2_341_3A_'], compases: ['Am+C', 'E+E7'] },
+      { nombre: 'Puente', inicio: '2:13', patron: ['5_43_2__________', '2___2__1____1__2', '2___2__1____1__2', '2___2__1____1__2', '2___2__1____1__2', '2___2__1____1__2', '2___2__1____1__2', '5_43_2_2_341_3A_'], piano: { izq: '________________', der: 'A___A__A____A__A' }, compases: ['Am', 'E7', '%', '%', 'E7', '%', '%', '%'] },
+      { nombre: 'Verso 3', inicio: '2:39', igual: 'Verso 1' },
+      { nombre: 'Coro', inicio: '3:04', igual: 'Coro' },
+      { nombre: 'Final', inicio: '3:27', veces: 8, patron: ['5_43_2_5_3_L_43_', '4_32_1_2_3451_3_'], compases: ['Am+C', 'Fmaj7+E'] },
+      { nombre: 'Final 2', inicio: '4:18', patron: ['D_______________', '________________'], piano: { izq: 'R_______________', der: 'A_______________' }, compases: ['Am', '%'] }
+    ]
   }
 ];
 
@@ -227,8 +257,9 @@ const ABIERTOS = new Set(['C', 'D', 'E', 'G', 'A', 'Am', 'Em', 'Dm']);   // los 
 const NOMBRE_RE = new RegExp(`^(${PARTES_CIFRADO.join('|')})( [1-9])?$`);
 const CITA = /[«»“”"„]/;
 const LARGO = { 3: 6, 4: 8, 6: 6 };
+const GOLPE = /^[DUAPXBRL1-6]$/, PATRON = /^[DUAPXBRL1-6_]+$/;
 // Acentos: casillas del patrón donde hay un golpe, en orden y sin repetir
-const acentosMal = (acentos, patron) => !Array.isArray(acentos) || acentos.some((k, i) => !Number.isInteger(k) || !/[DUAPXBR]/.test(patron?.[k] || '') || (i > 0 && k <= acentos[i - 1]));
+const acentosMal = (acentos, patron) => !Array.isArray(acentos) || acentos.some((k, i) => !Number.isInteger(k) || !GOLPE.test(patron?.[k] || '') || (i > 0 && k <= acentos[i - 1]));
 
 // Lista de problemas de un cifrado (vacía si está bien). otrosSlugs: los slugs ya vistos.
 export function problemasDeCifrado(c, otrosSlugs = new Set()) {
@@ -244,7 +275,8 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
   no(!Number.isInteger(c.capo) || c.capo < 0 || c.capo > 9, 'cejilla fuera de 0 a 9');
   no(!LARGO[c.compas], `compás raro: ${c.compas}`);
   no(!(c.bpm >= 40 && c.bpm <= 200), `tempo fuera de 40 a 200 ppm: ${c.bpm}`);
-  no(!c.patron || (c.patron.length !== LARGO[c.compas] && !(c.compas === 4 && c.patron.length === 16)) || !/^[DUAPXBR_]+$/.test(c.patron), `patrón que no cabe en el compás: ${c.patron}`);
+  no(!c.patron || (c.patron.length !== LARGO[c.compas] && !(c.compas === 4 && c.patron.length === 16)) || !PATRON.test(c.patron), `patrón que no cabe en el compás: ${c.patron}`);
+  no(c.adelanto != null && !(Number.isInteger(c.adelanto) && c.adelanto > 0 && c.adelanto < c.patron?.length / 4), 'adelanto: de una casilla a menos de un cuarto del compás');
   no(c.acentos != null && acentosMal(c.acentos, c.patron), 'acentos: las casillas del patrón que suenan más fuerte, en orden ([0, 3])');
   no(c.pianoNivel != null && !(c.piano && c.pianoNivel >= 0.3 && c.pianoNivel <= 1.5), 'pianoNivel: de 0.3 a 1.5, y solo con piano');
   no(c.piano != null && manosMal(c.piano, c.patron?.length), `piano: { izq, der } con una letra por casilla (ver js/motor/piano.js)`);
@@ -284,7 +316,7 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
       nombres.add(s.nombre);
     }
     no(s.piano != null && manosMal(s.piano, c.patron?.length), `${q}: piano { izq, der } con una letra por casilla`);
-    no(s.patron != null && (s.patron.length !== c.patron?.length || !/^[DUAPXBR_]+$/.test(s.patron)), `${q}: el patrón propio tiene el mismo largo que el de la canción: ${s.patron}`);
+    no(s.patron != null && (![].concat(s.patron).length || [].concat(s.patron).some(x => x.length !== c.patron?.length || !PATRON.test(x))), `${q}: el patrón propio tiene el mismo largo que el de la canción: ${s.patron}`);
     if (s.veces != null) no(!Number.isInteger(s.veces) || s.veces < 2 || s.veces > 8, `${q}: veces de 2 a 8`);
     if (s.inicio != null) {
       const t = segundos(s.inicio);
@@ -294,7 +326,7 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
     }
   });
   const rs = seccionesDe(c);
-  rs.forEach((s, i) => no(acentosMal(s.acentos, s.patron), `sección ${i + 1} (${s.nombre}): acentos en casillas sin golpe`));
+  rs.forEach((s, i) => no(Array.isArray(s.patron) ? s.acentos.length > 0 : acentosMal(s.acentos, s.patron), `sección ${i + 1} (${s.nombre}): acentos en casillas sin golpe`));
   no(rs.some(s => s.veces > 1 && s.compases.length > 8), 'una sección con veces tiene más de 8 compases: escríbela entera');
   no(totalCompases(c) < 8, 'menos de 8 compases');
   const acordes = acordesDe(c);

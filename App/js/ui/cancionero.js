@@ -489,7 +489,7 @@ function pagina(ctx, c) {
         h('aside.can-lado',
           h('div.can-bloque', h('h2.can-h2', 'Acordes'), h('p.nota', 'Toca un diagrama para oírlo.'), diagramas),
           c.patron ? h('div.can-bloque', h('h2.can-h2', 'Patrón de rasgueo'), patronDibujo(c.patron, c.compas),
-            h('ul.can-leyenda', LEYENDA.filter(([letra]) => c.patron.includes(letra)).map(([, sim, t]) => h('li', h('b', sim), ' ', t)))) : null,
+            h('ul.can-leyenda', LEYENDA.filter(([letras]) => [...letras].some(x => c.patron.includes(x))).map(([, sim, t]) => h('li', h('b', sim), ' ', t)))) : null,
           h('div.can-bloque', h('h2.can-h2', 'Calculadora de cejilla'),
             h('label.can-capo-campo', { for: 'can-capo' }, 'Pon la cejilla (capo) en'), selCapo, capoSalida))));
   } else {

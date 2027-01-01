@@ -42,8 +42,9 @@ El usuario aprobó la lista. Faltan los acordes: hace falta el audio de cada una
 
 Notas para quien transcribe:
 
-- **Antología** no tiene video de estudio: el oficial de shakiraVEVO es en vivo. El tono y el tempo pueden no ser los del disco. Se transcribe la versión del video, porque los minutos de cada parte son de ese video.
-- **Bésame mucho** es de 1940 y no tiene un video oficial de su autora. Se toma la grabación de Los Panchos que publica su sello (canal Topic, solo audio con portada).
+- **Antología** no tiene video de estudio. El oficial en vivo (`pWgVRK_Ggww`, 4:51) no coincide con ninguna grabación que se venda. Propuesta del 1 de enero de 2027: la versión del aniversario, con video en shakiraVEVO (`MFRpfoIP2eQ`, 3:50) y audio en iTunes (Anniversary Version, 3:44). Falta que el usuario la elija. Si prefiere la de estudio (Pies Descalzos, 4:14), hace falta otro video.
+- **Bésame mucho** es de 1940 y no tiene un video oficial de su autora. Hay muchas grabaciones de Los Panchos: la que se compra y la del video tienen que ser la misma. Propuesta del 1 de enero de 2027: la del álbum Contigo (℗ 2008 Classic Themes), con 3:05 en iTunes y en el canal Topic (`3y_gQioG-6U`), en lugar de `kjYyblq-hX4`.
+- **Eres**: la de estudio, Cuatro Caminos (4:27 en iTunes). El video oficial dura 4:24.
 - **Autores**: los de Antología salen de listas de Wikipedia que no coinciden del todo. Confírmalos en los créditos del disco o en la sociedad de autores (SAYCO, SACM) antes de publicar.
 - **De Música Ligera** la pidió el usuario el 31 de diciembre de 2026. El video oficial dura 3:31: es la versión de estudio de Canción Animal (3:32 en iTunes), no las que se venden en vivo. Autores según Wikipedia: confírmalos en los créditos del disco o en SADAIC antes de publicar.
 - **Perfect** la pidió el usuario el 31 de diciembre de 2026. Es la versión de estudio de ÷ (4:23 en iTunes), no la acústica, el dúo, la de en vivo ni los remixes. Autor según Wikipedia: confírmalo en los créditos del disco antes de publicar.
@@ -97,4 +98,12 @@ También se pueden dictar a mano en el chat (por ejemplo «Intro desde 0:00: G, 
   - el tercer compás del Coro: Em con un B en el bajo; el analizador a veces lo dio como Bm;
   - los nombres Interludio (los dos compases de Em) y Puente se eligieron por la estructura;
   - el Final se corta a los cuatro compases, donde se apaga el video; el audio sigue otros cuatro, casi sin volumen.
-
+- `eres` (publicado el 1 de enero de 2027; revisado el mismo día por el usuario; audio comprado en iTunes: Cuatro Caminos, 4:27). Suena en Am a 75 ppm exactos, sin cejilla, 82 compases. El analizador dio 99 ppm; se midió con los instrumentos separados (Demucs, en el equipo). Cómo se resolvió:
+  - la guitarra hace un arpegio, no un rasgueo. Para tocarlo se sumaron al formato los números de cuerda, la `L`, los patrones por compás y `adelanto` (en `ESQUEMA.md`): el segundo acorde de cada compás entra una semicorchea antes del 3;
+  - el parecido con la grabación (1 sería idéntico): ataques 0,52 y notas 0,72, contra 0,36 y 0,65 de un rasgueo corriente. El Coro es lo más flojo en ataques (0,42 a 0,46);
+  - lo que no suena igual: en el Puente la guitarra casi calla y lleva el ritmo un teclado. Aquí lo marca la guitarra con las cuerdas 2 y 1, y el piano;
+  - el E7 del Puente: el teclado toca E, B y D, sin la tercera, y al comienzo todavía suena un bajo en A. Se dejó E7 por lo que lo rodea. El usuario aprobó la canción sin cambios;
+  - el piano es un arreglo propio hecho con los acordes: queda entre 9 y 10 dB por debajo de la guitarra, y a 5 dB en el Puente, donde reemplaza al teclado;
+  - los minutos suponen que el video empieza junto con el audio: el video dura 4:23,7 y el audio deja de oírse en 4:23,7. El video no trae subtítulos para confirmarlo;
+  - los nombres de las partes se eligieron por la estructura;
+  - los autores: la prensa nombra a Emmanuel del Real; la ficha de iTunes, a los cuatro integrantes del grupo. Confírmalo en los créditos del disco o en SACM.

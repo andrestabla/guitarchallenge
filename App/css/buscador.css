@@ -434,6 +434,7 @@
 .cif-otro-ritmo { flex: 1 1 260px; max-width: 360px; }
 .cif-otro-ritmo h3 { margin: 0; font-size: 15px; }
 .cif-otro-ritmo .can-patron { margin-top: 6px; }
+.cif-compases { margin: 10px 0 0; font-size: 13px; color: var(--tinta-3); }
 
 /* Video de la canción: portada propia (nada de YouTube ni Vimeo se carga hasta tocarla) y marco 16:9 */
 .cif-ranura-video:empty { display: none; }
