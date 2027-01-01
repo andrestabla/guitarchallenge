@@ -37,6 +37,7 @@ node pruebas/probar-progreso.mjs     # guardado del avance en el navegador: sin 
 node pruebas/validar-contenido.mjs 1 # contenido del nivel 1 (también 2, 3 y 4)
 node pruebas/probar-voicings.mjs     # formas de acordes del buscador
 node pruebas/probar-cifrado.mjs      # lector de cifrados y canciones completas del cancionero
+node pruebas/probar-tab.mjs          # reparto de la tablatura en líneas, de 320 a 1280 px
 node pruebas/probar-videos.mjs       # con red: el video de cada canción existe y se deja incrustar
 node pruebas/medir-tomas.mjs <carpeta> # tomas de guitarra real grabadas en el Lab
 ```

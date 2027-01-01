@@ -121,19 +121,32 @@ export function montarMelodia(caja, { cfg, momento, sonido, alResultado }) {
   const ui = esqueleto(caja, sonido, momento, cfg, empezar);
   const tab = tablatura(texto, { paso: 30 });
   const marca = (k, clase) => tab.querySelectorAll(`[data-i="${indices[k]}"]`).forEach(x => { x.classList.remove('ok', 'destiempo', 'otra', 'falta', 'actual'); if (clase) x.classList.add(clase); });
+  // La tab sigue a la nota: cuando la melodía pasa a otra línea, esa línea sube, y debajo se ve la que viene
+  const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  let lineaVista = null;
+  const seguir = k => {
+    const l = tab.querySelector(`[data-i="${indices[k]}"]`)?.closest('.tab-linea-c');
+    if (!l || l === lineaVista) return;
+    lineaVista = l;
+    const hasta = l.nextElementSibling ?? l;
+    if (l.offsetTop < tab.scrollTop || hasta.offsetTop + hasta.offsetHeight > tab.scrollTop + tab.clientHeight) tab.scrollTo({ top: l.offsetTop, behavior: suave });
+  };
   ui.vivo.append(h('div.melodia-vivo', cfg.titulo ? h('p.sobre', cfg.titulo) : null, tab, h('div.fila.leyenda', h('span.l-ok', 'a tiempo'), conTiempo ? h('span.l-destiempo', 'a destiempo') : null, h('span.l-otra', 'otra nota'), conTiempo ? h('span.l-falta', 'no sonó') : null)));
   const { notas } = notasConTiempo(cfg);
   const animar = () => {
     if (!arr) return;
     const t = sonido.ahora - arr.t0;
     pintarCuenta(ui.cuenta, t, arr.m);
+    if (!conTiempo) return;                                // a tu ritmo: la luz no corre con el reloj; espera a la nota (ver `pintar`)
     const k = notas.findIndex((n, j) => t >= n.t - 0.05 && (j === notas.length - 1 || t < notas[j + 1].t - 0.05));
     tab.querySelectorAll('.actual').forEach(x => x.classList.remove('actual'));
+    if (k >= 0) seguir(k);
     if (k >= 0 && ch && ch.e.notas[k]?.estado === 'pendiente') tab.querySelectorAll(`[data-i="${indices[k]}"]`).forEach(x => x.classList.add('actual'));
     raf = requestAnimationFrame(animar);
   };
   const pintar = e => {
     e.notas.forEach((n, k) => marca(k, n.estado === 'pendiente' ? (!conTiempo && k === e.i ? 'actual' : null) : n.estado));
+    if (!conTiempo && !e.terminado) seguir(e.i);
     const u = e.ultimo;
     ui.estado.textContent = !u ? (conTiempo ? 'Toca cada nota cuando llegue la luz.' : 'Toca la nota marcada; avanza cuando suene bien.')
       : u.estado === 'ok' ? 'Bien.' : u.estado === 'destiempo' ? 'Nota correcta, fuera de tiempo.' : u.estado === 'apagada' ? 'No sonó clara: pisa firme, cerca del traste.' : `Sonó ${u.nombre ?? 'otra nota'}.`;
@@ -152,6 +165,7 @@ export function montarMelodia(caja, { cfg, momento, sonido, alResultado }) {
   async function empezar() {
     detener(); ui.final.replaceChildren();
     indices.forEach((_, k) => marca(k, null));
+    lineaVista = null; tab.scrollTo({ top: 0 }); ui.vivo.scrollIntoView({ block: 'nearest', behavior: suave });
     arr = await arrancar(sonido, cfg, { momento });
     ch = new ComprobadorMelodia(sonido.motor, { ...cfg, latencia: arr.latencia }, pintar); ch.iniciar(arr.cuadro0);
     ui.btn.hidden = true; ui.parar.hidden = !conTiempo && false; ui.parar.hidden = false;

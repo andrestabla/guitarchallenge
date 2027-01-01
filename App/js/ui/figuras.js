@@ -2,6 +2,7 @@
 // Todas devuelven un elemento; los SVG usan las variables de color del tema.
 import { h, diagramaAcorde } from './piezas.js';
 import { ACORDES, leerNotas, midiDe, nombreNota, clasesDeEscala, ESCALAS } from '../dsp/notas.js';
+import { repartirTab } from './tab-lineas.js';
 
 const svg = (vb, cuerpo, clase = '', etiqueta = '') => h('div.svgfig' + (clase ? '.' + clase : ''), { html: `<svg viewBox="${vb}" role="img"${etiqueta ? ` aria-label="${etiqueta}"` : ''}>${cuerpo}</svg>` });
 
@@ -20,24 +21,40 @@ export function fichaAcorde(k) {
   return h('div.ficha-acorde', h('div', { html: diagramaAcorde(k) }), h('b', k.replace('_c', '')), h('span', a?.es ?? k));
 }
 
-// Tablatura: cuerda 1 arriba. Las notas se separan según su duración.
-export function tablatura(txt, o = {}) {
-  const ns = leerNotas(txt), paso = o.paso ?? 26, x0 = 34, y0 = 16, dy = 16;
-  const ancho = Math.max(240, x0 + 14 + ns.reduce((s, n) => s + Math.max(1, n.pulsos * 1.6) * paso, 0));
-  let s = '', x = x0 + 10;
-  for (let c = 1; c <= 6; c++) s += `<line x1="${x0 - 6}" y1="${y0 + (c - 1) * dy}" x2="${ancho - 4}" y2="${y0 + (c - 1) * dy}" class="tab-linea"/>`;
+// Tablatura: cuerda 1 arriba. Las notas se separan según su duración y los compases que no caben bajan a otra línea.
+// Se vuelve a repartir cuando cambia el ancho. Cada línea es un `div.tab-linea-c`, y las notas llevan data-i con su índice.
+const TAB = { escala: 1.27, x0: 34, y0: 16, dy: 16, alto: 110 };   // escala: píxeles por unidad del dibujo
+function lineaDeTab(ns, l, anchoU, k, total) {
+  const { x0, y0, dy, alto } = TAB, izq = x0 + 10, fin = izq + l.ancho - l.paso / 2;
+  let s = '';
+  for (let c = 1; c <= 6; c++) s += `<line x1="${x0 - 6}" y1="${y0 + (c - 1) * dy}" x2="${fin}" y2="${y0 + (c - 1) * dy}" class="tab-linea"/>`;
   s += `<text x="10" y="${y0 + 2.5 * dy + 6}" class="tab-clave">TAB</text>`;
-  const pulsosPorCompas = o.compas ?? 4; let acum = 0;
-  ns.forEach((n, i) => {
-    if (!n.silencio) (n.juntas || [n]).forEach(p => {
+  l.barras.forEach(b => { const x = izq + b - l.paso / 2; s += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0 + 5 * dy}" class="tab-barra"/>`; });
+  l.xs.forEach((dx, j) => {
+    const i = l.desde + j, n = ns[i], x = izq + dx;
+    if (n.silencio) { s += `<text x="${x}" y="${y0 + 2.5 * dy + 5}" class="tab-silencio">𝄽</text>`; return; }
+    (n.juntas || [n]).forEach(p => {
       const y = y0 + (p.cuerda - 1) * dy;
       s += `<rect x="${x - 8}" y="${y - 8}" width="16" height="16" rx="4" class="tab-fondo" data-i="${i}"/><text x="${x}" y="${y + 5}" class="tab-num" data-i="${i}">${p.traste}</text>`;
     });
-    else s += `<text x="${x}" y="${y0 + 2.5 * dy + 5}" class="tab-silencio">𝄽</text>`;
-    acum += n.pulsos; x += Math.max(1, n.pulsos * 1.6) * paso;
-    if (Math.abs(acum % pulsosPorCompas) < 1e-6 && i < ns.length - 1) s += `<line x1="${x - paso / 2}" y1="${y0}" x2="${x - paso / 2}" y2="${y0 + 5 * dy}" class="tab-barra"/>`;
   });
-  return h('div.desliza', svg(`0 0 ${ancho} ${y0 + 5 * dy + 14}`, s, 'tab', 'Tablatura'));
+  const el = svg(`0 0 ${anchoU} ${alto}`, s, 'tab', total > 1 ? `Tablatura, línea ${k + 1} de ${total}` : 'Tablatura');
+  el.classList.add('tab-linea-c');
+  return el;
+}
+export function tablatura(txt, o = {}) {
+  const ns = leerNotas(txt), caja = h('div.tab-lineas');
+  let ultimo = 0;
+  const pintar = px => {
+    ultimo = px;
+    const estados = new Map([...caja.querySelectorAll('.tab-num[data-i]')].map(x => [x.dataset.i, [...x.classList].filter(c => c !== 'tab-num')]));
+    const anchoU = px / TAB.escala, lineas = repartirTab(ns, { ancho: Math.max(60, anchoU - TAB.x0 - 12), paso: o.paso ?? 26, compas: o.compas ?? 4 });
+    caja.replaceChildren(...lineas.map((l, k) => lineaDeTab(ns, l, anchoU, k, lineas.length)));
+    estados.forEach((cs, i) => { if (cs.length) caja.querySelectorAll(`[data-i="${i}"]`).forEach(x => x.classList.add(...cs)); });
+  };
+  pintar(640);                                              // todavía no está en la página: al entrar se mide y se reparte
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w > 0 && w !== ultimo) pintar(w); }).observe(caja);
+  return caja;
 }
 
 // Mástil horizontal con puntos en las posiciones pedidas

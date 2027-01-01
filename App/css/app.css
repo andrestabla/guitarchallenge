@@ -327,7 +327,11 @@ div.op { cursor: default; }
 
 /* Melodía y tablatura */
 .svgfig svg { width: 100%; height: auto; display: block; }
-.svgfig.tab svg { min-width: 100%; width: auto; max-width: none; height: 140px; }
+.tab-lineas { position: relative; display: grid; gap: 4px; min-width: 0; }
+/* En el reto, la tab cabe en la pantalla y se desplaza sola de línea en línea */
+.melodia-vivo { min-width: 0; }
+.melodia-vivo .tab-lineas { max-height: 60vh; overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; }
+.escenario > .lectura { scroll-margin-block: 130px 16px; }
 .tab-linea { stroke: var(--linea-2); stroke-width: 1.4; }
 .tab-barra { stroke: var(--tinta-3); stroke-width: 1.4; }
 .tab-clave { font: 600 12px var(--mono); fill: var(--tinta-3); writing-mode: vertical-rl; }
