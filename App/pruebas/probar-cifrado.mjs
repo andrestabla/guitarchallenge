@@ -191,6 +191,8 @@ titulo('7. Cifrados de canciones comerciales (sin letra)');
   ok(seccionesDe(base)[0].piano === null, 'sin piano, las partes no lo llevan');
   falla({ piano: { izq: 'R___', der: 'A___' } }, /piano/, 'un piano que no cabe en el compás no pasa');
   falla({ piano: { ...manos, melodia: 'C4' } }, /piano/, 'el piano no admite otros campos, como una melodía');
+  ok(!problemasDeCifrado(con({ piano: manos, pianoNivel: 0.7 })).length, 'el piano puede llevar su volumen');
+  falla({ pianoNivel: 0.7 }, /pianoNivel/, 'un volumen sin piano no pasa');
   ok(manosMal({ izq: '________', der: '________' }, 8) && manosMal({ izq: 'X_______', der: 'A_______' }, 8), 'un piano vacío o con otra letra no pasa');
   const deMidi = (...ms) => ms.map(midi => ({ midi })), Am = deMidi(45, 52, 57, 60, 64), E = deMidi(40, 47, 52, 56, 59, 64), mp = medidas({ bpm: 120, compas: 4, patron: 'D_______' });
   const evp = eventosDePiano([[Am], [Am, E], [Am]], [manos, { izq: 'R___R___', der: 'A___A___' }, null], mp);

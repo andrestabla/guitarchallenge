@@ -10,12 +10,14 @@ import { animacion, animacionDeRitmo } from './animacion.js';
 
 // o: { s, hojaEl, compases, partes: [nombre de cada parte], patron, compas,
 //      patrones?, acentos?: uno por parte, si la canción cambia de rasgueo (ver cifrados.js),
-//      pianos?: { izq, der } o null por parte: acompañamiento de piano (js/motor/piano.js),
+//      pianos?: { izq, der } o null por parte: acompañamiento de piano (js/motor/piano.js); pianoNivel?: su volumen (1),
 //      voz?: promesa de un tarareo o null (ver eventosDeVoz), semis?: () => semitonos que se transportó,
 //      bpm: () => ppm, cambiarBpm: ±n => void, forma: símbolo escrito → forma que se pisa, notas: (forma, orden del golpe en el compás) → [{ midi, cuerda }] (ya con la cejilla),
 //      aire?: () => las seis cuerdas al aire con la cejilla, o null si la canción se transportó,
 //      clave: forma → clave de ACORDES o null, nombre: forma → texto para mostrar, alAbrir, alCerrar }
-const GUITARRA_CON_PIANO = 0.5;   // la guitarra baja: se oyen los dos y la suma casi no pasa del tope (medido con Perfect)
+// La guitarra es el instrumento principal: con piano casi no baja (solo lo justo para que la suma no pase del tope) y el piano
+// queda de fondo, unos 9 dB por debajo (medido con Perfect y Rayando el sol)
+const GUITARRA_CON_PIANO = 0.75, PIANO_DE_FONDO = 0.15;
 export function acompanante(o) {
   const { s, compases } = o;
   let desde = 0, t0 = 0, rep = null, anim = null, raf = 0, sonando = false, clic = true, linea = null, acorde = null, ultimo = -1;
@@ -79,7 +81,7 @@ export function acompanante(o) {
     const eventos = rj.golpes.flatMap(g => golpeConForma(formas[g.acorde] ? o.notas(formas[g.acorde], g.k - primero[g.b]) : [], g.letra, g.t, g.fuerte, aire));
     if (hayPiano && conPiano) {
       eventos.forEach(e => { e.gan *= GUITARRA_CON_PIANO; });
-      eventos.push(...eventosDePiano(rj.barras.map(b => b.map(x => (formas[x] ? o.notas(formas[x], 0) : []))), deParte(o.pianos), m));
+      eventos.push(...eventosDePiano(rj.barras.map(b => b.map(x => (formas[x] ? o.notas(formas[x], 0) : []))), deParte(o.pianos), m, PIANO_DE_FONDO * (o.pianoNivel ?? 1)));
     }
     // Con voz, la guitarra baja: así se oye el canto y la suma no pasa del tope (medido con Rayando el sol).
     // voz.guitarra: otro nivel, para una canción que rasguea más lleno

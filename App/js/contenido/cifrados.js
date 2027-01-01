@@ -17,7 +17,7 @@
 // - patron y acentos valen para toda la canción; una sección puede llevar los suyos (patron, acentos) si su rasgueo es otro.
 // - formas (opcional): cómo se pisa un acorde en esta canción ('320033', de la 6.ª a la 1.ª). Es una forma de acorde, no una tablatura.
 // - piano (opcional): { izq, der }, un acompañamiento propio hecho con los acordes (js/motor/piano.js). Nunca la melodía. Una
-//   sección puede llevar el suyo.
+//   sección puede llevar el suyo. pianoNivel (1 si falta): su volumen, para que no tape una guitarra que toca poco.
 // Formato completo: ESQUEMA.md, «Cifrados de canciones comerciales».
 import { leerAcorde, voicings, formaEscrita, notasDeForma } from '../dsp/voicings.js';
 import { leerCifrado, compasesDeHoja } from '../dsp/cifrado.js';
@@ -154,7 +154,7 @@ export const CIFRADOS = [
     slug: 'rayando-el-sol',
     titulo: 'Rayando el sol', artista: 'Maná', autores: 'Fher Olvera y Alex González',
     genero: 'rock-es', idioma: 'es', nivel: 3,
-    tono: 'G', capo: 0, compas: 4, bpm: 112.7, patron: 'D__P_P_A', acentos: [0, 3], formas: { G: '320033', C: ['x32010', 'x32030'] },
+    tono: 'G', capo: 0, compas: 4, bpm: 112.7, patron: 'D__P_P_A', acentos: [0, 3], piano: { izq: 'R_______', der: 'A___A___' }, pianoNivel: 0.72, formas: { G: '320033', C: ['x32010', 'x32030'] },
     ritmo: 'Balada rock a 113 ppm. El Verso va punteado: el acorde en el 1 y las cuerdas 3 y 2 en las y del 2, 3 y 4. Desde el Pre-coro, corcheas rasgueadas.',
     video: 'https://youtu.be/8lbsQyMhMT8', letraEn: 'https://www.musixmatch.com/lyrics/Man%C3%A1/Rayando-el-sol',
     transcrito: '2026-12', revisado: '2026-12-31',
@@ -166,18 +166,18 @@ export const CIFRADOS = [
     ],
     secciones: [
       { nombre: 'Intro', inicio: '0:04', compases: ['G', 'D', 'Em', 'C', 'G', 'Bm', 'C', 'D'] },
-      { nombre: 'Interludio', inicio: '0:21', patron: 'D__P____', acentos: [0, 3], compases: ['Em', '%'] },
+      { nombre: 'Interludio', inicio: '0:21', patron: 'D__P____', acentos: [0, 3], piano: { izq: 'R_______', der: 'A_______' }, compases: ['Em', '%'] },
       { nombre: 'Verso 1', inicio: '0:26', veces: 2, compases: ['G', 'C', 'D', 'C'] },
-      { nombre: 'Pre-coro', inicio: '0:43', veces: 2, patron: 'DUDUDUDA', acentos: [0], compases: ['Bm', 'C', 'D', '%'] },
-      { nombre: 'Coro', inicio: '1:00', veces: 2, patron: 'DUDUDUDA', acentos: [0], compases: ['G', 'D', 'Em', 'C', 'G', 'Bm', 'C', 'D'] },
+      { nombre: 'Pre-coro', inicio: '0:43', veces: 2, patron: 'DUDUDUDA', acentos: [0], piano: { izq: 'R___Q___', der: 'A_A_A_A_' }, compases: ['Bm', 'C', 'D', '%'] },
+      { nombre: 'Coro', inicio: '1:00', veces: 2, patron: 'DUDUDUDA', acentos: [0], piano: { izq: 'O___Q___', der: '12343232' }, compases: ['G', 'D', 'Em', 'C', 'G', 'Bm', 'C', 'D'] },
       { nombre: 'Interludio', inicio: '1:34', igual: 'Interludio' },
-      { nombre: 'Verso 2', inicio: '1:38', igual: 'Verso 1' },
+      { nombre: 'Verso 2', inicio: '1:38', igual: 'Verso 1', piano: { izq: 'R___Q___', der: 'A_2_A_2_' } },
       { nombre: 'Pre-coro', inicio: '1:55', igual: 'Pre-coro' },
       { nombre: 'Coro', inicio: '2:12', igual: 'Coro' },
-      { nombre: 'Puente', inicio: '2:46', patron: 'DUDUDUDA', acentos: [0], compases: ['C', '%', 'D', '%', 'Bm', 'C', 'D', '%'] },
-      { nombre: 'Solo', inicio: '3:03', veces: 2, patron: 'DUDUDUDA', acentos: [0], compases: ['Em', 'Bm', 'C', 'D'] },
+      { nombre: 'Puente', inicio: '2:46', patron: 'DUDUDUDA', acentos: [0], piano: { izq: 'R___Q___', der: 'A_A_A_A_' }, compases: ['C', '%', 'D', '%', 'Bm', 'C', 'D', '%'] },
+      { nombre: 'Solo', inicio: '3:03', veces: 2, patron: 'DUDUDUDA', acentos: [0], piano: { izq: 'R___Q___', der: '12343232' }, compases: ['Em', 'Bm', 'C', 'D'] },
       { nombre: 'Coro', inicio: '3:20', igual: 'Coro' },
-      { nombre: 'Final', inicio: '3:54', compases: ['G', 'D', 'Em', 'C'] }
+      { nombre: 'Final', inicio: '3:54', piano: { izq: 'R_______', der: 'A_______' }, compases: ['G', 'D', 'Em', 'C'] }
     ]
   }
 ];
@@ -246,6 +246,7 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
   no(!(c.bpm >= 40 && c.bpm <= 200), `tempo fuera de 40 a 200 ppm: ${c.bpm}`);
   no(!c.patron || (c.patron.length !== LARGO[c.compas] && !(c.compas === 4 && c.patron.length === 16)) || !/^[DUAPXBR_]+$/.test(c.patron), `patrón que no cabe en el compás: ${c.patron}`);
   no(c.acentos != null && acentosMal(c.acentos, c.patron), 'acentos: las casillas del patrón que suenan más fuerte, en orden ([0, 3])');
+  no(c.pianoNivel != null && !(c.piano && c.pianoNivel >= 0.3 && c.pianoNivel <= 1.5), 'pianoNivel: de 0.3 a 1.5, y solo con piano');
   no(c.piano != null && manosMal(c.piano, c.patron?.length), `piano: { izq, der } con una letra por casilla (ver js/motor/piano.js)`);
   no(!/^(https:\/\/(www\.)?(youtube\.com|youtu\.be|vimeo\.com)\/)/.test(c.video || ''), 'sin video oficial de YouTube o Vimeo');
   no(c.letraEn != null && !/^https:\/\/www\.musixmatch\.com\/lyrics\/[^/\s]+\/[^/\s]+$/.test(c.letraEn), 'letraEn es la página de la canción en Musixmatch, que tiene licencia para mostrar letras');

@@ -360,7 +360,7 @@ export function paginaGuia(ctx, d) {
   // ----- Tocar conmigo: el acompañante flotante, que toca la canción entera parte por parte -----
   const patronAcomp = d.patron || (compas === 3 ? 'D_DUDU' : 'D_DU_UDU');
   acomp = acompanante({
-    s, hojaEl, compas, patron: patronAcomp, patrones: d.ritmos?.map(r => r.patron), acentos: d.ritmos?.map(r => r.acentos), pianos: d.ritmos?.map(r => r.piano),
+    s, hojaEl, compas, patron: patronAcomp, patrones: d.ritmos?.map(r => r.patron), acentos: d.ritmos?.map(r => r.acentos), pianos: d.ritmos?.map(r => r.piano), pianoNivel: d.pianoNivel,
     compases: compasesDeHoja(hoja, { porLinea: compasesPorLineaDe(compas, d.compasesPorLinea) }),
     partes: hoja.partes.map(pt => pt.nombre),
     bpm: () => bpm, cambiarBpm,
