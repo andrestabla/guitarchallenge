@@ -24,7 +24,13 @@ const cuerdasDe = k => notasDeAcorde(k).map((midi, cuerda) => (midi == null ? nu
 // manda la 3.ª. o.aire: las seis cuerdas al aire ya con la cejilla; si es null (la canción se transportó y esas notas no caben), suena como una U.
 // 1 a 6: solo esa cuerda del acorde, para los arpegios (calla si el acorde no la toca). L: el bajo del acorde, con la cuerda al aire;
 // en una canción transportada suena el bajo pisado.
+// Q (segundo bajo): la quinta del acorde, para alternar el bajo del bolero, el vals o la ranchera (ver bajoAlterno).
 const GAN_AIRE = { 2: 0.05, 3: 0.22, 4: 0.05 }, GAN_PUNTEO = { 3: 0.15, 4: 0.08 };
+// El segundo bajo de un acorde: la quinta. Con el bajo en la 6.ª cuerda está en la 5.ª, dos trastes arriba; con el bajo en
+// otra, en el mismo traste de la cuerda de al lado (el dedo del bajo solo cambia de cuerda). Si la nota más grave no es la
+// fundamental o el acorde no lleva quinta justa (Em/G, F#m7b5), se repite el bajo.
+export const bajoAlterno = c => !c.some(n => (n.midi - c[0].midi) % 12 === 7) || c[0].cuerda > 3 ? c[0]
+  : c[0].cuerda ? { ...c[0], midi: c[0].midi - 5, cuerda: c[0].cuerda - 1 } : { ...c[0], midi: c[0].midi + 7, cuerda: 1 };
 export function golpeDeNotas(c, letra, t, o = {}) {
   const g = o.gan ?? 1;
   if (letra === 'A' && o.aire === null) letra = 'U';
@@ -36,6 +42,7 @@ export function golpeDeNotas(c, letra, t, o = {}) {
     case 'U': return c.slice(-4).reverse().map((n, k) => ({ t: t + k * 0.011, ...n, gan: 0.14 * g }));
     case 'X': return [{ t, apagada: true, corta: true, gan: 0.75 * g }];
     case 'L': return c.length ? [{ t, ...(o.aire === null ? c[0] : { midi: (o.aire ?? AIRE.map(midi => ({ midi })))[c[0].cuerda].midi, cuerda: c[0].cuerda }), gan: 0.22 * g }] : [];
+    case 'Q': return c.length ? [{ t, ...bajoAlterno(c), gan: 0.25 * g }] : [];
     case 'B': return c.length ? [{ t, ...c[0], gan: 0.25 * g }] : [];
     case 'R': return c.slice(1).map((n, k) => ({ t: t + k * 0.015, ...n, gan: 0.17 * g }));
     default: return [];
@@ -48,6 +55,7 @@ export const golpe = (acorde, letra, t, o = {}) => golpeDeNotas(cuerdasDe(acorde
 // (la subida toca solo las cuerdas agudas; el golpe apagado no tiene notas).
 // patrones?: un patrón por compás, del mismo largo que `patron` (canciones que cambian de rasgueo según la parte).
 // adelanto?: casillas que se adelanta el segundo acorde de un compás (ver acordeEn).
+// Una Q que estrena acorde a mitad de compás suena como B: primero va el bajo del acorde nuevo.
 // acentos?: por compás, las casillas que suenan más fuerte ([0, 3]); esos golpes salen con fuerte: true.
 export function rejilla(cfg) {
   const m = medidas(cfg);
@@ -57,14 +65,24 @@ export function rejilla(cfg) {
     const t0 = b * m.dBar;
     acs.forEach((k, j) => segmentos.push({ b, acorde: k, desde: t0 + j * m.dBar / acs.length - (j ? m.adelanto * m.dSlot : 0), hasta: t0 + (j + 1) * m.dBar / acs.length - (j + 1 < acs.length ? m.adelanto * m.dSlot : 0) }));
     if (!acs.length) return;
+    let antes = acs[0];
     [...(cfg.patrones?.[b] ?? cfg.patron)].forEach((letra, s) => {
       const t = t0 + s * m.dSlot;
       if (letra === '_') { huecos.push({ b, s, t }); return; }
       const acorde = acs[acordeEn(m, acs.length, s)];
+      if (letra === 'Q' && (acorde !== antes || !s)) letra = 'B';
+      antes = acorde;
       golpes.push({ k: golpes.length, b, s, t, letra, acorde, ...(cfg.acentos?.[b]?.includes(s) ? { fuerte: true } : {}), pesoAcorde: letra === 'U' || letra === 'P' ? 0.5 : letra === 'X' || letra === 'A' ? 0 : 1 });
     });
   });
   return { ...m, barras, golpes, huecos, segmentos, duracion: barras.length * m.dBar };
+}
+
+// Golpes cortos (bolero): segundos que suena el golpe k antes de que la mano lo apague, o undefined si se deja sonar.
+// corto: parte de la casilla (0.3 a 1); el bajo dura el doble. Un golpe seguido de un hueco, o el último, se deja sonar.
+export function duraGolpe({ golpes, dSlot }, k, corto) {
+  const g = golpes[k], sig = golpes[k + 1];
+  return corto && sig && sig.t - g.t < 1.5 * dSlot ? corto * dSlot * (/[BQL]/.test(g.letra) ? 2 : 1) : undefined;
 }
 
 const ARMONICO = { 12: 12, 7: 19, 19: 19, 5: 24, 4: 28, 9: 28 };
@@ -87,7 +105,10 @@ export function partitura(reto, o = {}) {
   switch (r.comprobador) {
     case 'cancion': case 'pulso': {
       const rj = rejilla(r);
-      rj.golpes.forEach(g => ev.push(...golpe(g.acorde || r.acorde || 'Em', g.letra, g.t + (o.desvio?.(g) ?? 0))));
+      rj.golpes.forEach(g => {
+        const notas = golpe(g.acorde || r.acorde || 'Em', g.letra, g.t + (o.desvio?.(g) ?? 0)), corto = duraGolpe(rj, g.k, r.corto);
+        ev.push(...(corto ? notas.map(e => ({ ...e, corto })) : notas));
+      });
       return { eventos: ev, duracion: rj.duracion, conPulso: true };
     }
     case 'melodia': {

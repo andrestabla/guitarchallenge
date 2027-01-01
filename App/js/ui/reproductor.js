@@ -1,6 +1,6 @@
 // Reproductor: toca partituras del intérprete, el metrónomo y los ejemplos «Así suena» de las lecciones.
 // Programa los sonidos poco a poco (1,5 s por delante) sobre el reloj del AudioContext.
-import { cuerdaCurva, cuerdaPalma, armonico, tarareo, canto, piano } from '../dsp/sintesis.js';
+import { cuerdaCurva, cuerdaPalma, armonico, tarareo, canto, piano, maraca } from '../dsp/sintesis.js';
 import { midiAFrec, notasDeAcorde, leerNotas } from '../dsp/notas.js';
 import { partitura, medidas, golpeDeNotas } from '../motor/interprete.js';
 
@@ -10,6 +10,8 @@ const ADELANTE = 1.5;
 function sonarEvento(s, e, en, sim) {
   const gan = (e.gan ?? 0.25) / 0.25, sr = s.ctx.sampleRate;
   if (e.apagada) return s.apagada({ en, sim, gan, corta: e.corta });
+  // La sacudida llega a su pico a los 12 ms: sale ese poco antes, para que caiga en el tiempo
+  if (e.maraca != null) return s.sonar(s.bufer('maraca' + e.maraca, () => maraca(sr, { gan: 0.25 })), { en: en - 0.01, sim, gan });
   if (e.piano) {
     const b = s.bufer(`t${e.midi}:${e.piano}`, () => piano(midiAFrec(e.midi), sr, { gan: 0.25, dur: e.piano }));
     return s.sonar(b, { en, sim, gan });
@@ -26,7 +28,7 @@ function sonarEvento(s, e, en, sim) {
   }
   if (e.palma) return s.sonar(s.bufer('p' + e.midi, () => cuerdaPalma(midiAFrec(e.midi), sr, { gan: 0.25 })), { en, sim, gan, cuerda: e.cuerda });
   if (e.armonico) return s.sonar(s.bufer('a' + e.midi, () => armonico(midiAFrec(e.midi), sr, { gan: 0.25 })), { en, sim, gan, cuerda: e.cuerda });
-  return s.nota(e.midi, { en, sim, gan, cuerda: e.cuerda });
+  return s.nota(e.midi, { en, sim, gan, cuerda: e.cuerda, corto: e.corto });
 }
 
 // Programador común: lista de tareas { t (s, reloj del contexto), hacer(t) }
@@ -101,7 +103,7 @@ export function partituraDeSonido(son) {
   const patron = son.patron || son.ritmo || 'D_D_D_D_';
   const compas = son.compas ?? (patron.length === 8 ? 4 : 3);
   const compases = son.progresion || Array.from({ length: son.compases ?? 2 }, () => son.acorde || 'Em');
-  return partitura({ comprobador: 'cancion', bpm: son.bpm ?? 80, compas, patron, compases });
+  return partitura({ comprobador: 'cancion', bpm: son.bpm ?? 80, compas, patron, compases, corto: son.corto });
 }
 export function tiempoDeSonido(son) {
   const patron = son.patron || son.ritmo;

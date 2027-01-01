@@ -114,6 +114,19 @@ export function cuerdaApagada(sr, o = {}) {
   for (let i = 0; i < largo; i++) { lp += 0.12 * ((rand() * 2 - 1) - lp); y[i] = gan * 2.2 * lp * Math.exp(-i / (0.02 * sr)); }
   return y;
 }
+// Una sacudida de maraca: ruido entre 1 y 6 kHz que sube en 12 ms (las semillas llegan a la pared) y cae enseguida, con una cola corta
+export function maraca(sr, o = {}) {
+  const rand = o.rand ?? Math.random, gan = o.gan ?? 0.25, largo = Math.floor(sr * 0.2), y = new Float32Array(largo);
+  const a = 1 - Math.exp(-2 * Math.PI * 5500 / sr), b = 1 - Math.exp(-2 * Math.PI * 1200 / sr), sube = 0.012 * sr;
+  let l1 = 0, l2 = 0, grave = 0, pico = 0;
+  for (let i = 0; i < largo; i++) {
+    l1 += a * ((rand() * 2 - 1) - l1); l2 += a * (l1 - l2); grave += b * (l2 - grave);
+    const d = (i - sube) / sr, env = d < 0 ? (i / sube) ** 2 : 0.85 * Math.exp(-d / 0.017) + 0.15 * Math.exp(-d / 0.06);
+    y[i] = (l2 - grave) * env; pico = Math.max(pico, Math.abs(y[i]));
+  }
+  for (let i = 0; i < largo; i++) y[i] *= gan / (pico || 1);
+  return y;
+}
 // Clic de metrónomo: tono corto y agudo
 export function clic(sr, frec = 7500, gan = 0.3) {
   const largo = Math.floor(sr * 0.025), y = new Float32Array(largo);

@@ -6,8 +6,8 @@
 // de la lección (ver ESQUEMA.md). Con «reducir movimiento» no arranca sola: queda quieta y se puede reproducir.
 import { h } from './piezas.js';
 import { CUENTA, ICONO_GOLPE, CLASE_GOLPE, casillas } from './figuras.js';
-import { ACORDES, leerNotas } from '../dsp/notas.js';
-import { rejilla } from '../motor/interprete.js';
+import { ACORDES, AIRE, leerNotas } from '../dsp/notas.js';
+import { rejilla, bajoAlterno } from '../motor/interprete.js';
 import { retoPara } from '../contenido/indice.js';
 
 const PRACTICOS = new Set(['pulso', 'cancion', 'melodia', 'nota', 'acorde', 'tecnica']);
@@ -43,6 +43,7 @@ export function animacionDeRitmo({ patron, patrones = null, adelanto = 0, bpm, c
 
 // Cuerdas que suenan en un acorde, de la 6.ª a la 1.ª (sin acorde: las seis al aire)
 const cuerdasDe = k => (ACORDES[k] ? ACORDES[k].t.map((t, i) => (t >= 0 ? 6 - i : null)).filter(Boolean) : [6, 5, 4, 3, 2, 1]);
+const segundoBajo = k => (ACORDES[k] ? 6 - bajoAlterno(ACORDES[k].t.flatMap((t, cuerda) => (t < 0 ? [] : [{ cuerda, midi: AIRE[cuerda] + t }]))).cuerda : 6);
 const nombreAcorde = k => (k ? `${k.replace('_c', '')} · ${ACORDES[k]?.es ?? ''}` : '');
 function manoDeAcorde(k) {
   const a = ACORDES[k];
@@ -59,7 +60,7 @@ const celda = (letra, cuenta, icono) => ({ clase: CLASE_GOLPE[letra] || 'nada', 
 function lineaRitmo(cfg, dedos) {
   const compases = Array.isArray(cfg.compases) ? (cfg.todos ? cfg.compases : cfg.compases.slice(0, 4)) : Math.min(2, cfg.compases || 2);
   const r = rejilla({ ...cfg, compases }), fijo = cfg.acordes?.[0] ?? null;
-  const conDedos = dedos.length > 0 || /[BRL1-6]/.test(cfg.patron + (cfg.patrones?.join('') ?? ''));
+  const conDedos = dedos.length > 0 || /[BRLQ1-6]/.test(cfg.patron + (cfg.patrones?.join('') ?? ''));
   const golpes = [], pulsos = [], izq = [], rotulos = [];
   let n = 0;
   for (const g of r.golpes) {
@@ -74,6 +75,10 @@ function lineaRitmo(cfg, dedos) {
     } else if (g.letra === 'B' || g.letra === 'L') {
       pulsos.push({ t, dedo: 'p', cuerda: suenan[0] });
       golpes.push({ t, dur: 0.45, cuerdas: [{ c: suenan[0], ts: t }] });
+    } else if (g.letra === 'Q') {   // el segundo bajo está en la cuerda de al lado (si no alterna, en la misma)
+      const c = segundoBajo(k);
+      pulsos.push({ t, dedo: 'p', cuerda: c });
+      golpes.push({ t, dur: 0.45, cuerdas: [{ c, ts: t }] });
     } else if (g.letra === 'R') {
       const cs = [3, 2, 1].filter(c => suenan.includes(c));
       cs.forEach((c, j) => pulsos.push({ t, dedo: 'ima'[j], cuerda: c }));

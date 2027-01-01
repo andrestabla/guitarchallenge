@@ -4,21 +4,25 @@
 // página. Los compases salen de compasesDeHoja (js/dsp/cifrado.js). Lo usa la guía de la canción (cancion-guia.js).
 import { h } from './piezas.js';
 import { tocar, golpeConForma, eventosDeVoz } from './reproductor.js';
-import { rejilla, medidas, patronEn } from '../motor/interprete.js';
+import { rejilla, medidas, patronEn, duraGolpe } from '../motor/interprete.js';
 import { eventosDePiano } from '../motor/piano.js';
+import { eventosDeMaracas, maracasPorCompas } from '../motor/maracas.js';
 import { animacion, animacionDeRitmo } from './animacion.js';
 
 // o: { s, hojaEl, compases, partes: [nombre de cada parte], patron, compas,
 //      patrones?, acentos?: uno por parte, si la canción cambia de rasgueo (ver cifrados.js); un patrón puede ser una lista, uno por compás,
 //      adelanto?: casillas que se adelanta el segundo acorde de un compás,
+//      corto?: parte de la casilla que suena cada golpe antes de apagarse (ver duraGolpe),
 //      pianos?: { izq, der } o null por parte: acompañamiento de piano (js/motor/piano.js); pianoNivel?: su volumen (1),
+//      maracas?: patrón o null por parte (js/motor/maracas.js),
 //      voz?: promesa de un tarareo o null (ver eventosDeVoz), semis?: () => semitonos que se transportó,
 //      bpm: () => ppm, cambiarBpm: ±n => void, forma: símbolo escrito → forma que se pisa, notas: (forma, orden del golpe en el compás) → [{ midi, cuerda }] (ya con la cejilla),
 //      aire?: () => las seis cuerdas al aire con la cejilla, o null si la canción se transportó,
 //      clave: forma → clave de ACORDES o null, nombre: forma → texto para mostrar, alAbrir, alCerrar }
 // La guitarra es el instrumento principal: con piano casi no baja (solo lo justo para que la suma no pase del tope) y el piano
 // queda de fondo, unos 9 dB por debajo (medido con Perfect y Rayando el sol)
-const GUITARRA_CON_PIANO = 0.75, PIANO_DE_FONDO = 0.15;
+// Las maracas, más atrás todavía, unos 18 dB por debajo (en la grabación de Bésame mucho van a unos 14); con ellas todo baja un poco, también para no pasar del tope.
+const GUITARRA_CON_PIANO = 0.75, PIANO_DE_FONDO = 0.15, MARACAS_DE_FONDO = 0.22, TODO_CON_MARACAS = 0.9;
 export function acompanante(o) {
   const { s, compases } = o;
   let desde = 0, t0 = 0, rep = null, anim = null, raf = 0, sonando = false, clic = true, linea = null, acorde = null, ultimo = -1;
@@ -36,6 +40,8 @@ export function acompanante(o) {
   // Piano: acompaña con los acordes, si la canción trae su parte
   const hayPiano = !!o.pianos?.some(Boolean); let conPiano = true;
   const btnPiano = h('button.btn.mini.cif-alterna', { type: 'button', hidden: !hayPiano, 'aria-pressed': 'true', onclick: () => { conPiano = !conPiano; btnPiano.setAttribute('aria-pressed', String(conPiano)); if (sonando) empezar(actual()); } }, 'Piano');
+  const hayMaracas = !!o.maracas?.some(Boolean); let conMaracas = true;
+  const btnMaracas = h('button.btn.mini.cif-alterna', { type: 'button', hidden: !hayMaracas, 'aria-pressed': 'true', onclick: () => { conMaracas = !conMaracas; btnMaracas.setAttribute('aria-pressed', String(conMaracas)); if (sonando) empezar(actual()); } }, 'Maracas');
   const btnVer = h('button.btn.mini.acomp-ver', { type: 'button', 'aria-expanded': 'true', title: 'Ver u ocultar la animación del rasgueo', onclick: () => plegar(!el.classList.contains('plegado')) }, 'Animación');
   const el = h('aside.acomp', { 'aria-label': 'Tocar conmigo: la canción completa', hidden: true },
     h('div.acomp-cab',
@@ -45,7 +51,7 @@ export function acompanante(o) {
       btnTocar, btnInicio,
       h('span.acomp-tempo', h('button.btn.mini.can-paso', { type: 'button', 'aria-label': 'Más lento', onclick: () => tempo(-4) }, '−'), bpmTxt,
         h('button.btn.mini.can-paso', { type: 'button', 'aria-label': 'Más rápido', onclick: () => tempo(4) }, '+')),
-      btnClic, btnPiano, btnVoz, btnVer)
+      btnClic, btnPiano, btnMaracas, btnVoz, btnVer)
       : h('p.nota', 'Elige con qué vas a sonar (arriba, en la barra) para que la app toque la canción contigo.'),
     cuerpo);
   const plegar = si => { el.classList.toggle('plegado', si); btnVer.setAttribute('aria-expanded', String(!si)); };
@@ -80,10 +86,17 @@ export function acompanante(o) {
     const primero = [];   // el primer golpe de cada compás, para saber el orden de los demás
     rj.golpes.forEach(g => { primero[g.b] ??= g.k; });
     const aire = o.aire?.();
-    const eventos = rj.golpes.flatMap(g => golpeConForma(formas[g.acorde] ? o.notas(formas[g.acorde], g.k - primero[g.b]) : [], g.letra, g.t, g.fuerte, aire));
+    const eventos = rj.golpes.flatMap(g => {
+      const corto = duraGolpe(rj, g.k, o.corto);
+      return golpeConForma(formas[g.acorde] ? o.notas(formas[g.acorde], g.k - primero[g.b]) : [], g.letra, g.t, g.fuerte, aire).map(e => (corto ? { ...e, corto } : e));
+    });
     if (hayPiano && conPiano) {
       eventos.forEach(e => { e.gan *= GUITARRA_CON_PIANO; });
       eventos.push(...eventosDePiano(rj.barras.map(b => b.map(x => (formas[x] ? o.notas(formas[x], 0) : []))), deParte(o.pianos), m, PIANO_DE_FONDO * (o.pianoNivel ?? 1)));
+    }
+    if (hayMaracas && conMaracas) {
+      eventos.forEach(e => { e.gan *= TODO_CON_MARACAS; });
+      eventos.push(...eventosDeMaracas(maracasPorCompas(deParte(o.maracas), i => desde + i - inicioDe[desde + i]), m.dBar, MARACAS_DE_FONDO));
     }
     // Con voz, la guitarra baja: así se oye el canto y la suma no pasa del tope (medido con Rayando el sol).
     // voz.guitarra: otro nivel, para una canción que rasguea más lleno

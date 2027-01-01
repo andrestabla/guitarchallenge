@@ -92,9 +92,9 @@ export function ritmo(patron, compas) {
   return h('div.fig-ritmo', { role: 'img', 'aria-label': `Patrón ${patron}` }, casillas(patron, compas).map(({ letra: l, cuenta }) => h('div.golpe-r.' + (CLASE_GOLPE[l] || 'nada'),
     h('i', { html: ICONO_GOLPE[l] || '' }), h('span', cuenta))));
 }
-export const CLASE_GOLPE = { D: 'abajo', U: 'arriba', A: 'arriba', P: 'resto', X: 'apagado', B: 'bajo', R: 'resto', L: 'bajo', 1: 'resto', 2: 'resto', 3: 'resto', 4: 'bajo', 5: 'bajo', 6: 'bajo', _: 'nada' };
+export const CLASE_GOLPE = { D: 'abajo', U: 'arriba', A: 'arriba', P: 'resto', X: 'apagado', B: 'bajo', R: 'resto', L: 'bajo', Q: 'bajo', 1: 'resto', 2: 'resto', 3: 'resto', 4: 'bajo', 5: 'bajo', 6: 'bajo', _: 'nada' };
 const flecha = abajo => `<svg viewBox="0 0 24 40" aria-hidden="true"><path d="${abajo ? 'M12 3v28M4 24l8 10 8-10' : 'M12 37V9M4 16l8-10 8 10'}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-export const ICONO_GOLPE = { D: flecha(true), U: flecha(false), A: '<svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 24V5M5 12l7-8 7 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="33" r="4.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>', X: '<svg viewBox="0 0 24 40" aria-hidden="true"><path d="M5 12l14 16M19 12L5 28" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>', B: '<b>B</b>', R: '<b>R</b>', P: '<b>3·2</b>', L: '<b>○</b>', ...Object.fromEntries([1, 2, 3, 4, 5, 6].map(n => [n, `<b>${n}</b>`])), _: '' };
+export const ICONO_GOLPE = { D: flecha(true), U: flecha(false), A: '<svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 24V5M5 12l7-8 7 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="33" r="4.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>', X: '<svg viewBox="0 0 24 40" aria-hidden="true"><path d="M5 12l14 16M19 12L5 28" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>', B: '<b>B</b>', R: '<b>R</b>', P: '<b>3·2</b>', L: '<b>○</b>', Q: '<b>B2</b>', ...Object.fromEntries([1, 2, 3, 4, 5, 6].map(n => [n, `<b>${n}</b>`])), _: '' };
 
 // Fotografías de banco (Magnific, licencias en el registro de medios). Sin rostros.
 const FOTOS = {

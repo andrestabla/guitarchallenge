@@ -36,14 +36,14 @@ El usuario aprobó la lista. Faltan los acordes: hace falta el audio de cada una
 | 2 | `rayando-el-sol` | Rayando el sol | Maná (1990) | Fher Olvera y Alex González | rock-es | https://youtu.be/8lbsQyMhMT8 (OficialMana) |
 | 3 | `antologia` | Antología | Shakira (1995) | Shakira y Luis Fernando Ochoa | balada | https://youtu.be/MFRpfoIP2eQ (shakiraVEVO, versión del aniversario) |
 | 4 | `eres` | Eres | Café Tacvba (2003) | Emmanuel del Real | balada | https://youtu.be/98Akpf1ph2o (CafeTacubaVEVO) |
-| 5 | `besame-mucho` | Bésame mucho | Trío Los Panchos | Consuelo Velázquez (1940) | bolero | https://youtu.be/kjYyblq-hX4 (Los Panchos - Topic) |
+| 5 | `besame-mucho` | Bésame mucho | Los Panchos | Consuelo Velázquez (1940) | bolero | https://youtu.be/3y_gQioG-6U (Los Panchos - Topic) |
 | 6 | `de-musica-ligera` | De Música Ligera | Soda Stereo (1990) | Gustavo Cerati y Zeta Bosio | rock-es | https://youtu.be/T_FkEw27XJ0 (SodaStereoVEVO) |
 | 7 | `perfect` | Perfect | Ed Sheeran (2017) | Ed Sheeran | balada | https://youtu.be/2Vv-BfVoq4g (Ed Sheeran) |
 
 Notas para quien transcribe:
 
 - **Antología**: el usuario eligió la versión del aniversario, con video en shakiraVEVO (`MFRpfoIP2eQ`, 3:50) y audio en iTunes (Anniversary Version, 3:44). La de estudio (Pies Descalzos, 4:14) no tiene video oficial.
-- **Bésame mucho** es de 1940 y no tiene un video oficial de su autora. Hay muchas grabaciones de Los Panchos: la que se compra y la del video tienen que ser la misma. Propuesta del 1 de enero de 2027: la del álbum Contigo (℗ 2008 Classic Themes), con 3:05 en iTunes y en el canal Topic (`3y_gQioG-6U`), en lugar de `kjYyblq-hX4`.
+- **Bésame mucho** es de 1940 y no tiene un video oficial de su autora. Los Panchos la grabaron varias veces. Se usa la del álbum Contigo (℗ 2008 Classic Themes), de 3:05: es la que se compró en iTunes y la del canal Topic (`3y_gQioG-6U`), así que los minutos coinciden.
 - **Eres**: la de estudio, Cuatro Caminos (4:27 en iTunes). El video oficial dura 4:24.
 - **Autores**: los de Antología salen de listas de Wikipedia que no coinciden del todo. Confírmalos en los créditos del disco o en la sociedad de autores (SAYCO, SACM) antes de publicar.
 - **De Música Ligera** la pidió el usuario el 31 de diciembre de 2026. El video oficial dura 3:31: es la versión de estudio de Canción Animal (3:32 en iTunes), no las que se venden en vivo. Autores según Wikipedia: confírmalos en los créditos del disco o en SADAIC antes de publicar.
@@ -118,3 +118,19 @@ También se pueden dictar a mano en el chat (por ejemplo «Intro desde 0:00: G, 
   - el video empieza 2 s después: se midió con el golpe del final de la Intro, que se ve en la mano del guitarrista;
   - los nombres de las partes se eligieron por la estructura;
   - los autores salen de la ficha de iTunes: Shakira y Luis Fernando Ochoa. Falta confirmarlos en los créditos.
+
+**En borrador**, a la espera de la revisión de oído:
+
+- `besame-mucho` (publicado el 1 de enero de 2027; revisado el mismo día por el usuario; audio comprado en iTunes: Los Panchos, álbum Contigo, 3:05). Suena en F#m, 91 compases, a 121 ppm casi fijas (119 a 123). Cómo se resolvió:
+  - el pulso se siguió corchea por corchea. En la primera versión el seguimiento se corrió una corchea a los 22 s y volvió a los 93 s, y de ahí salió un rasgueo equivocado: si un compás «respira» sin que se oiga, primero hay que dudar de la rejilla;
+  - los acordes se sacaron por medio compás, con los instrumentos separados (Demucs, en el equipo), y se promediaron entre las partes que se repiten. Se volvieron a comprobar con la rejilla corregida y no cambió ninguno;
+  - la cejilla en el 2 (formas de Em, Am y B7) deja los bajos donde están en la grabación;
+  - el rasgueo es `BURUQUQU` en toda la canción: el bajo en el 1, el 3 y el 4, con la quinta en el 3 y el 4 (`Q`), y el acorde en el 2 y en las «y». Los golpes son cortos (`corto: 0.6`), como en la grabación;
+  - parecido medio en ataques, con la misma rejilla: 0,59; el rasgueo anterior da 0,39. La grabación consigo misma, cuando repite una parte, da entre 0,4 y 0,85;
+  - medido pero con menos certeza: el E7 de los Versos 1 y 2 (en el Verso 3 no se distingue y quedó Em) y el C de la Intro;
+  - lo que no suena igual: el requinto de la Intro y el Interludio no está, porque es melodía. En Am la grabación sube A, C, E con el pulgar y aquí va de A a E;
+  - el Final va a tempo fijo, y en la grabación la voz lo estira a su gusto;
+  - el piano es un arreglo propio hecho con los acordes, unos 9 dB por debajo de la guitarra;
+  - las maracas siguen lo medido en la grabación: fuerte en los cuatro tiempos, suave entre ellos y una semicorchea antes del 2. En el Final paran a mitad del primer compás, cuando queda la voz. El sonido es sintetizado y va unos 18 dB por debajo de la guitarra (en la grabación, unos 14);
+  - los nombres de las partes se eligieron por la estructura;
+  - la ficha de iTunes dice «Velazquez»: es Consuelo Velázquez.

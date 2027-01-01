@@ -17,13 +17,15 @@
 // - patron y acentos valen para toda la canción; una sección puede llevar los suyos (patron, acentos) si su rasgueo es otro.
 //   Un patrón puede ser una lista, uno por compás, que se repite: los arpegios que cambian con cada acorde.
 // - adelanto (opcional): casillas que se adelanta el segundo acorde de un compás ('Am+C'), si la canción lo sincopa.
+// - corto (opcional, 0.3 a 1): golpes que la mano apaga, como en el bolero; es la parte de la casilla que suena cada acorde.
 // - formas (opcional): cómo se pisa un acorde en esta canción ('320033', de la 6.ª a la 1.ª). Es una forma de acorde, no una tablatura.
 // - piano (opcional): { izq, der }, un acompañamiento propio hecho con los acordes (js/motor/piano.js). Nunca la melodía. Una
-//   sección puede llevar el suyo. pianoNivel (1 si falta): su volumen, para que no tape una guitarra que toca poco.
+//   sección puede llevar el suyo. maracas (opcional): 'M_mmM_m_M_m_M_m_' (js/motor/maracas.js), igual por sección. pianoNivel (1 si falta): su volumen, para que no tape una guitarra que toca poco.
 // Formato completo: ESQUEMA.md, «Cifrados de canciones comerciales».
 import { leerAcorde, voicings, formaEscrita, notasDeForma } from '../dsp/voicings.js';
 import { leerCifrado, compasesDeHoja } from '../dsp/cifrado.js';
 import { manosMal } from '../motor/piano.js';
+import { maracasMal } from '../motor/maracas.js';
 
 // Género de cada cifrado (campo `genero`): la portada muestra un botón por cada género que tenga cifrados
 export const GENEROS = { 'rock-es': 'Rock en español', balada: 'Balada', bolero: 'Bolero', 'pop-latino': 'Pop latino', vallenato: 'Vallenato', trova: 'Trova y canción de autor' };
@@ -235,6 +237,33 @@ export const CIFRADOS = [
       { nombre: 'Coro 2', inicio: '2:10', veces: 4, piano: { izq: 'O___Q___', der: '12343232' }, compases: ['G', '%', 'Em', '%', 'C', '%', 'D', '%'] },
       { nombre: 'Final', inicio: '3:23', patron: ['D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_______', '________'], acentos: [0, 3], compases: ['G', '%', 'Em', '%', 'C', '%', 'D', '%'] }
     ]
+  },
+  {
+    slug: 'besame-mucho',
+    titulo: 'Bésame mucho', artista: 'Los Panchos', autores: 'Consuelo Velázquez',
+    genero: 'bolero', idioma: 'es', nivel: 3,
+    tono: 'Em', capo: 2, compas: 4, bpm: 121, patron: 'BURUQUQU', acentos: [0, 1, 3, 5, 6, 7], corto: 0.6, piano: { izq: 'R___Q_Q_', der: '_A___A__' }, pianoNivel: 0.9, maracas: 'M_mmM_m_M_m_M_m_',
+    formas: { 'F#m7b5': '2x2210', 'B7/F#': '2x1202' },
+    ritmo: 'Bolero a 121 ppm. El pulgar toca el bajo en el 1, el 3 y el 4; el acorde baja en el 2 y sube entre tiempos. Golpes cortos: la mano los apaga enseguida.',
+    video: 'https://youtu.be/3y_gQioG-6U', letraEn: 'https://www.musixmatch.com/lyrics/Los-Panchos/B%C3%A9same-Mucho',
+    transcrito: '2027-01', revisado: '2027-01-01',
+    consejos: [
+      'Empieza solo con el pulgar: 1, 3 y 4. El segundo bajo está en la cuerda de al lado: en Em pasa de la 6.ª a la 5.ª, y en Am, de la 5.ª a la 6.ª.',
+      'Para el B7/F# deja puesto el B7 y mueve solo el dedo medio: pasa de la 5.ª a la 6.ª cuerda, en el mismo traste 2.',
+      'El F#m7b5 es casi un Am: agrega el bajo en el traste 2 de la 6.ª cuerda y no toques la 5.ª.',
+      'En el Puente el bajo cambia cada medio compás. Ve despacio y cuida que el cambio caiga justo en el 3.',
+      'En el Final la guitarra se calla dos compases mientras la voz termina. Cuenta por dentro y cierra con dos Em largos.'
+    ],
+    secciones: [
+      { nombre: 'Intro', inicio: '0:00', compases: ['Am', 'Em', 'Am', 'Em', 'Am', 'Em', 'A', 'D7', 'Am', 'Em', 'F#m+B7', 'Em+C', 'Em+C'] },
+      { nombre: 'Verso 1', inicio: '0:26', compases: ['Em', 'Em', 'Am', 'Am', 'Am+Em', 'Am+B7', 'Em', 'Em', 'Em', 'E7', 'Am', 'Am+F#m7b5', 'Em', 'B7/F#', 'Em', 'Em'] },
+      { nombre: 'Puente', inicio: '0:57', compases: ['Am+B7/F#', 'Em/G+Em', 'B7/F#+B7/D#', 'Em', 'Am+F#m7b5', 'Em/G+Em', 'F#7', 'B7'] },
+      { nombre: 'Verso 2', inicio: '1:13', compases: ['Em', 'Em', 'Am', 'Am', 'Am+Em', 'Am+B7', 'Em', 'Em', 'Em', 'E7', 'Am', 'Am+F#m7b5', 'Em', 'B7/F#', 'Em'] },
+      { nombre: 'Interludio', inicio: '1:43', igual: 'Intro' },
+      { nombre: 'Puente', inicio: '2:08', igual: 'Puente' },
+      { nombre: 'Verso 3', inicio: '2:24', compases: ['Em', 'Em', 'Am', 'Am', 'Am+Em', 'Am+B7', 'Em', 'Em', 'Em', 'Em', 'Am', 'Am+F#m7b5', 'Em'] },
+      { nombre: 'Final', inicio: '2:50', patron: ['BURUQUQU', '________', '________', 'B___R___', 'D_______'], acentos: [1, 3, 5, 7], piano: { izq: 'R_______', der: '__A_____' }, maracas: ['M_mmM_m_m_______', ...Array(4).fill('________________')], compases: ['B7/F#+B7', '%', '%', 'Em', 'Em'] }
+    ]
   }
 ];
 
@@ -246,14 +275,14 @@ export function segundos(inicio) {
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 }
 
-// Secciones con `igual` resuelto: [{ nombre, inicio, compases, veces, patron, acentos, piano }]. El patrón propio de una sección no
+// Secciones con `igual` resuelto: [{ nombre, inicio, compases, veces, patron, acentos, piano, maracas }]. El patrón propio de una sección no
 // hereda los acentos de la canción: son casillas de otro patrón.
 export function seccionesDe(c) {
   const vistas = new Map();
   return (c.secciones || []).map(s => {
     const base = s.igual ? vistas.get(s.igual) : null;
     const r = { nombre: s.nombre, inicio: s.inicio ?? null, compases: [...(base?.compases || s.compases || [])], veces: s.veces ?? base?.veces ?? 1,
-      patron: s.patron ?? base?.patron ?? c.patron, acentos: s.acentos ?? (s.patron ? [] : base?.acentos ?? c.acentos ?? []), piano: s.piano ?? base?.piano ?? c.piano ?? null };
+      patron: s.patron ?? base?.patron ?? c.patron, acentos: s.acentos ?? (s.patron ? [] : base?.acentos ?? c.acentos ?? []), piano: s.piano ?? base?.piano ?? c.piano ?? null, maracas: s.maracas ?? base?.maracas ?? c.maracas ?? null };
     if (!s.igual && !vistas.has(s.nombre)) vistas.set(s.nombre, r);
     return r;
   });
@@ -283,7 +312,7 @@ const ABIERTOS = new Set(['C', 'D', 'E', 'G', 'A', 'Am', 'Em', 'Dm']);   // los 
 const NOMBRE_RE = new RegExp(`^(${PARTES_CIFRADO.join('|')})( [1-9])?$`);
 const CITA = /[«»“”"„]/;
 const LARGO = { 3: 6, 4: 8, 6: 6 };
-const GOLPE = /^[DUAPXBRL1-6]$/, PATRON = /^[DUAPXBRL1-6_]+$/;
+const GOLPE = /^[DUAPXBRLQ1-6]$/, PATRON = /^[DUAPXBRLQ1-6_]+$/;
 // Acentos: casillas del patrón donde hay un golpe, en orden y sin repetir
 const acentosMal = (acentos, patron) => !Array.isArray(acentos) || acentos.some((k, i) => !Number.isInteger(k) || ![].concat(patron).some(p => GOLPE.test(p?.[k] || '')) || (i > 0 && k <= acentos[i - 1]));
 
@@ -304,8 +333,11 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
   no(!c.patron || (c.patron.length !== LARGO[c.compas] && !(c.compas === 4 && c.patron.length === 16)) || !PATRON.test(c.patron), `patrón que no cabe en el compás: ${c.patron}`);
   no(c.adelanto != null && !(Number.isInteger(c.adelanto) && c.adelanto > 0 && c.adelanto < c.patron?.length / 4), 'adelanto: de una casilla a menos de un cuarto del compás');
   no(c.acentos != null && acentosMal(c.acentos, c.patron), 'acentos: las casillas del patrón que suenan más fuerte, en orden ([0, 3])');
+  no(c.corto != null && !(c.corto >= 0.3 && c.corto <= 1), 'corto: de 0.3 a 1');
   no(c.pianoNivel != null && !(c.piano && c.pianoNivel >= 0.3 && c.pianoNivel <= 1.5), 'pianoNivel: de 0.3 a 1.5, y solo con piano');
   no(c.piano != null && manosMal(c.piano, c.patron?.length), `piano: { izq, der } con una letra por casilla (ver js/motor/piano.js)`);
+  const casillas = [LARGO[c.compas], 2 * LARGO[c.compas]];
+  no(c.maracas != null && maracasMal(c.maracas, casillas), `maracas: M, m o _ por casilla, en ${casillas.join(' o ')} casillas (ver js/motor/maracas.js)`);
   no(!/^(https:\/\/(www\.)?(youtube\.com|youtu\.be|vimeo\.com)\/)/.test(c.video || ''), 'sin video oficial de YouTube o Vimeo');
   no(c.letraEn != null && !/^https:\/\/www\.musixmatch\.com\/lyrics\/[^/\s]+\/[^/\s]+$/.test(c.letraEn), 'letraEn es la página de la canción en Musixmatch, que tiene licencia para mostrar letras');
   no(!/^\d{4}-\d{2}$/.test(c.transcrito || ''), 'sin mes de transcripción (transcrito: «2026-12»)');
@@ -326,7 +358,7 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
   ss.forEach((s, i) => {
     const q = `sección ${i + 1} (${s.nombre})`;
     no(!NOMBRE_RE.test(s.nombre || ''), `${q}: nombre que no es una parte (${PARTES_CIFRADO.join(', ')}, con número opcional)`);
-    for (const k of Object.keys(s)) no(!['nombre', 'inicio', 'compases', 'igual', 'veces', 'patron', 'acentos', 'piano'].includes(k), `${q}: campo «${k}» no permitido`);
+    for (const k of Object.keys(s)) no(!['nombre', 'inicio', 'compases', 'igual', 'veces', 'patron', 'acentos', 'piano', 'maracas'].includes(k), `${q}: campo «${k}» no permitido`);
     if (s.igual) { no(!nombres.has(s.igual), `${q}: igual a «${s.igual}», que no está antes`); no('compases' in s, `${q}: lleva igual y compases`); }
     else {
       no(!Array.isArray(s.compases) || !s.compases.length, `${q}: sin compases`);
@@ -342,6 +374,7 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
       nombres.add(s.nombre);
     }
     no(s.piano != null && manosMal(s.piano, c.patron?.length), `${q}: piano { izq, der } con una letra por casilla`);
+    no(s.maracas != null && maracasMal(s.maracas, casillas), `${q}: maracas con M, m o _ por casilla`);
     no(s.patron != null && (![].concat(s.patron).length || [].concat(s.patron).some(x => x.length !== c.patron?.length || !PATRON.test(x))), `${q}: el patrón propio tiene el mismo largo que el de la canción: ${s.patron}`);
     if (s.veces != null) no(!Number.isInteger(s.veces) || s.veces < 2 || s.veces > 8, `${q}: veces de 2 a 8`);
     if (s.inicio != null) {
@@ -357,7 +390,8 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
   no(totalCompases(c) < 8, 'menos de 8 compases');
   const acordes = acordesDe(c);
   no(c.nivel === 1 && acordes.some(a => !ABIERTOS.has(a)), `nivel 1 con acordes que no son los ocho abiertos: ${acordes.filter(a => !ABIERTOS.has(a)).join(' ')}`);
-  no(acordes[0] && c.tono && leerAcorde(acordes[0])?.raiz !== leerAcorde(c.tono)?.raiz, `el primer acorde (${acordes[0]}) no es el tono (${c.tono})`);
+  const finales = (seccionesDe(c).at(-1)?.compases || []).flatMap(x => String(x).split('+')).filter(x => x !== '%');   // un bolero puede empezar en el iv y cerrar en el tono
+  no(acordes[0] && c.tono && ![acordes[0], finales.at(-1)].some(a => a && leerAcorde(a)?.raiz === leerAcorde(c.tono)?.raiz), `ni el primer acorde (${acordes[0]}) ni el último (${finales.at(-1)}) son el tono (${c.tono})`);
   for (const [a, fs] of Object.entries(c.formas || {})) {
     const lista = [].concat(fs), x = leerAcorde(a);
     no(!acordes.includes(a), `formas: ${a} no suena en la canción`);

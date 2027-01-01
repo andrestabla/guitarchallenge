@@ -7,6 +7,7 @@ import { midiAFrec, notasDeAcorde } from '../dsp/notas.js';
 import { medirRetraso, FREC_CLIC } from '../dsp/retraso.js';
 
 const esperar = ms => new Promise(r => setTimeout(r, ms));
+const APAGA = 0.035;    // segundos: lo que tarda la mano en apagar una cuerda en un golpe corto
 const MAX_TOMA = 600;   // segundos: tope de una toma de calibración (unos 115 MB en memoria a 48 kHz)
 
 export class Sonido {
@@ -181,7 +182,10 @@ export class Sonido {
   sonar(buf, o = {}) {
     const c = this.ctx, t = Math.max(o.en ?? c.currentTime, c.currentTime), bus = o.sim ? this.busSim : this.busRef;
     const src = c.createBufferSource(), g = c.createGain(), gan = o.gan ?? 1;
-    src.buffer = buf; g.gain.value = gan; src.connect(g); g.connect(bus); src.start(t);
+    src.buffer = buf; g.gain.value = gan; g.connect(bus); src.start(t);
+    if (o.corto) {                              // la mano apaga la cuerda a los `corto` segundos (en otro nodo, para no chocar con el corte de abajo)
+      const f = c.createGain(); f.gain.setValueAtTime(1, t + o.corto); f.gain.setTargetAtTime(0, t + o.corto, APAGA); src.connect(f); f.connect(g);
+    } else src.connect(g);
     this.vivas.add(src); src.onended = () => this.vivas.delete(src);
     if (o.cuerda != null) {                     // la misma cuerda vuelve a sonar: corta la nota anterior
       const k = (o.sim ? 's' : 'r') + o.cuerda, ant = this.voces[k];
