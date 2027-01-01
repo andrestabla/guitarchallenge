@@ -1,5 +1,5 @@
 // Valida los archivos de nivel contra ESQUEMA.md. Uso: node pruebas/validar-contenido.mjs [1 2 3 4]
-import { ACORDES, leerNotas, leerCompases, ESCALAS, esTonica } from '../js/dsp/notas.js';
+import { ACORDES, leerNotas, leerCompases, ESCALAS, esTonica, clasesDeEscala } from '../js/dsp/notas.js';
 import { FOTOS } from '../js/contenido/fotos.js';
 import { animacionDe } from '../js/ui/animacion.js';
 import { CIFRADOS, problemasDeCifrado, totalCompases } from '../js/contenido/cifrados.js';
@@ -161,6 +161,17 @@ for (const n of niveles) {
       if (b.t === 'tabla' && (!Array.isArray(b.cab) || !Array.isArray(b.filas))) mal(db, 'tabla mal formada');
     });
     if (l.muestra && typeof l.muestra !== 'object') mal(d, 'muestra');
+    if (l.reto?.comprobador === 'creacion') {                            // la demostración tiene que durar lo que el reto y cumplir lo que pide
+      const m = l.muestra || {}, r = l.reto, esc = r.requisitos?.escala;
+      if (Array.isArray(m.compases) && m.compases.length !== r.compases) mal(d, `muestra.compases: ${m.compases.length} acordes para ${r.compases} compases`);
+      if (m.patrones && m.patrones.length !== r.compases) mal(d, `muestra.patrones: ${m.patrones.length} para ${r.compases} compases`);
+      if (esc && !m.notas) mal(d, 'muestra.notas: un reto con escala necesita una melodía de ejemplo');
+      if (m.notas) {
+        const ns = leerNotas(m.notas), pulsos = ns.reduce((x, n) => x + n.pulsos, 0), dentro = esc ? new Set(clasesDeEscala(esc.tonica, esc.tipo)) : null;
+        if (Math.abs(pulsos - r.compases * (r.compas ?? 4)) > 0.02) mal(d, `muestra.notas: ${pulsos} pulsos para ${r.compases} compases`);
+        if (dentro && ns.filter(n => !n.silencio).flatMap(n => n.juntas || [n]).some(n => !dentro.has(n.midi % 12))) mal(d, 'muestra.notas: hay notas fuera de la escala');
+      }
+    }
     if (!l.practica || !texto(l.practica.texto)) mal(d, 'practica sin texto');
     // Animación del movimiento: false la quita; un objeto solo puede cambiar lo que se dibuja
     if (l.animacion != null && l.animacion !== false) {

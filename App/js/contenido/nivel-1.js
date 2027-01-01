@@ -1469,13 +1469,13 @@ export const NIVEL = {
           'Practica el cambio Dm → C sin ritmo, diez veces.',
           'Fíjate: cada dedo se queda en su mismo traste y solo cambia de cuerda. El dedo 3 es el que más viaja, de la 2.ª a la 5.ª.',
           'Toca la tabla con negras a 54 ppm (pulsos por minuto).',
-          'Cuando salga, sube a 64 ppm con la pista.'
+          'Cuando salga, sube a 64 ppm con el metrónomo.'
         ] },
         { t: 'tip', x: 'Atención al bajo: Dm empieza en la 4.ª cuerda y C en la 5.ª. Ajusta dónde arranca la púa.' },
         { t: 'oir', etiqueta: 'La canción completa a 64 ppm', suena: { progresion: ['Dm', 'Dm', 'C', 'C', 'Dm', 'Dm', 'C', 'Dm', 'Dm', 'Dm', 'C', 'C', 'Dm', 'Dm', 'C', 'Dm'], bpm: 64, patron: 'D_D_D_D_' } }
       ],
       muestra: { texto: 'Mira cómo cada dedo cambia de cuerda sin moverse de su traste. El pulso nunca se detiene.' },
-      practica: { texto: 'Toca la canción con la pista a 54 ppm.', ajustes: { bpm: 54 } },
+      practica: { texto: 'Toca la canción con el metrónomo a 54 ppm.', ajustes: { bpm: 54 } },
       reto: {
         comprobador: 'cancion',
         consigna: 'Acompaña la canción completa, estrofa y coro, con cuatro golpes abajo por compás a 64 ppm.',
@@ -1517,13 +1517,13 @@ export const NIVEL = {
           'Practica los cambios por separado: G → D, D → G, G → C y C → G.',
           'Toca la estrofa con negras a 56 ppm (pulsos por minuto).',
           'Toca el coro. Empieza en C: prepara ese cambio desde el compás 8 de la estrofa.',
-          'Une estrofa y coro a 66 ppm con la pista.'
+          'Une estrofa y coro a 66 ppm con el metrónomo.'
         ] },
         { t: 'tip', x: 'De G a C, la forma en diagonal de los dedos de arriba (traste 3 y traste 2) baja una cuerda. Piensa en la forma, no en cada dedo.' },
         { t: 'oir', etiqueta: 'La canción completa a 66 ppm', suena: { progresion: ['G', 'G', 'G', 'D', 'G', 'G', 'D', 'G', 'C', 'C', 'G', 'D', 'G', 'G', 'D', 'G'], bpm: 66, patron: 'D_D_D_D_' } }
       ],
-      muestra: { texto: 'Escucha la canción con la pista y fíjate en el regreso de Re a Sol al final de cada parte.' },
-      practica: { texto: 'Toca la canción con la pista a 56 ppm.', ajustes: { bpm: 56 } },
+      muestra: { texto: 'Escucha la canción y fíjate en el regreso de Re a Sol al final de cada parte.' },
+      practica: { texto: 'Toca la canción con el metrónomo a 56 ppm.', ajustes: { bpm: 56 } },
       reto: {
         comprobador: 'cancion',
         consigna: 'Acompaña «Oh! Susanna» completa, estrofa y coro, con cuatro golpes abajo por compás a 66 ppm.',
@@ -1573,7 +1573,7 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'La canción completa en corcheas a 60 ppm', suena: { progresion: ['A', 'A', 'A', 'A', 'A', 'A', 'E', 'E', 'A', 'A', 'D', 'D', 'A', 'E', 'A', 'A'], bpm: 60, patron: 'DDDDDDDD' } }
       ],
       muestra: { texto: 'Mira el golpe corto de la muñeca y cómo los cambios caen en el 1 de cada compás.' },
-      practica: { texto: 'Toca la canción en corcheas con la pista a 50 ppm.', ajustes: { bpm: 50 } },
+      practica: { texto: 'Toca la canción en corcheas con el metrónomo a 50 ppm.', ajustes: { bpm: 50 } },
       reto: {
         comprobador: 'cancion',
         consigna: 'Acompaña la canción completa con ocho golpes abajo por compás a 60 ppm.',
@@ -1618,7 +1618,7 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'El reto completo a 60 ppm', suena: { progresion: ['Em', 'Am', 'Em', 'Am', 'Em', 'Am', 'Em', 'Am'], bpm: 60, patron: 'D_D_D_D_' } }
       ],
       muestra: { texto: 'Mira los ocho compases completos: el pie marca el pulso y los dedos 2 y 3 se mueven juntos en cada cambio.' },
-      practica: { texto: 'Toca el reto con la pista a 50 ppm, las veces que quieras. Verás qué golpes faltaron, si llegas antes o tarde y en qué compases sonó otro acorde.', ajustes: { bpm: 50 } },
+      practica: { texto: 'Toca el reto con el metrónomo a 50 ppm, las veces que quieras. Verás qué golpes faltaron, si llegas antes o tarde y en qué compases sonó otro acorde.', ajustes: { bpm: 50 } },
       reto: {
         comprobador: 'cancion',
         consigna: 'Toca Em y Am, un compás cada uno, con cuatro golpes abajo por compás a 60 ppm durante 8 compases.',

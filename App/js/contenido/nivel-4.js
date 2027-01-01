@@ -857,7 +857,7 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'Una frase de dos compases que cierra en La', suena: { notas: '1-8 1-5 2-8 2-5 3-7 3-5 4-7/2', bpm: 80 } },
         { t: 'tip', x: 'Grábate y escucha: si suenas a escala que sube y baja, te faltan silencios y repeticiones. Una idea repetida tres veces ya es una frase.' }
       ],
-      muestra: { texto: 'Escucha la pista con una improvisación de ejemplo: frases cortas, silencios y cierres en La.', compases: BLUES_LA, bpm: 80 },
+      muestra: { texto: 'Escucha la pista con una improvisación de ejemplo: frases cortas, silencios y cierres en La.', compases: BLUES_LA, bpm: 80, notas: '3-5 3-7 3-5 4-7/2 r/3 2-5 2-8 2-5 3-7 3-5 4-7 r/2 3-7 3-8 3-7 3-5 3-7/2 r/2 2-5 3-7 3-5 4-5 4-7/2 r/2 2-5 2-8 2-5/2 3-7 3-5 3-7/2 3-5 4-5 4-7/2 2-5 r/3' },
       practica: { texto: 'Improvisa sobre la pista sin presión. Empieza con tres notas y agrega una en cada vuelta.', ajustes: { bpm: 70 } },
       reto: {
         comprobador: 'creacion',
@@ -950,7 +950,7 @@ export const NIVEL = {
         ] },
         { t: 'tip', x: 'Si te quedas sin ideas, responde con el ritmo exacto de la pregunta y cambia solo las notas. El oyente reconoce la conversación por el ritmo.' }
       ],
-      muestra: { texto: 'Escucha cuatro parejas de pregunta y respuesta sobre un vamp de Am7.', compases: VAMP_LA_MENOR, bpm: 80 },
+      muestra: { texto: 'Escucha cuatro parejas de pregunta y respuesta sobre un vamp de Am7.', compases: VAMP_LA_MENOR, bpm: 80, notas: '3-5 3-7 2-5 2-8 2-5/2 r/2 3-7 3-5 4-7 3-5 4-7/2 r/2 3-5 3-7 2-5 2-8 3-7/2 r/2 3-5 3-7 3-5 4-5 4-7/2 r/2 1-5 2-8 2-5 3-7 2-8/2 r/2 1-5 2-8 2-5 3-7 4-7/2 r/2 2-5 2-8 1-5 2-8 2-5/2 r/2 3-7 2-5 3-7 3-5 4-7/2 r/2' },
       practica: { texto: 'Improvisa parejas sobre la pista sin grabar. Di en voz baja «pregunta» y «respuesta» para no perderte.', ajustes: { compases: 8 } },
       reto: {
         comprobador: 'creacion',
@@ -1051,7 +1051,7 @@ export const NIVEL = {
         ] },
         { t: 'tip', x: 'No sostengas Fa natural: no está en el modo, convierte el sonido en menor natural y choca con el Fa♯ del D.' }
       ],
-      muestra: { texto: 'Escucha una improvisación dórica de ejemplo. Fíjate en que el Fa♯ suena casi siempre sobre el D.', compases: VAMP_DORICO, bpm: 90 },
+      muestra: { texto: 'Escucha una improvisación dórica de ejemplo. Fíjate en que el Fa♯ suena casi siempre sobre el D.', compases: VAMP_DORICO, bpm: 90, notas: '3-5 3-7 2-5/2 2-7 2-5 3-7/2 2-5 2-8 2-5 3-5 2-7/2 r/2 2-5 2-8 1-5/2 2-7/2 3-7 r 3-4 3-5 3-7 2-5 2-7 3-7/2 r 3-5 3-7 2-5/2 2-7 2-8 2-7/2 1-5 2-8 2-5/2 2-7 2-5 3-7/2 2-5 3-7 3-5 3-4 2-7 3-7/2 r 3-5 3-4 4-5 3-5 4-7/3 r' },
       practica: { texto: 'Improvisa sobre el vamp a menor velocidad. Primero solo pentatónica; luego suma Fa♯ y Si.', ajustes: { bpm: 76 } },
       reto: {
         comprobador: 'creacion',
@@ -1103,11 +1103,11 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'Un ejemplo con dos sorpresas', suena: { progresion: ['G', 'B7', 'Em', 'C', 'G', 'Cm', 'D', 'G'], bpm: 80, patron: 'D_DU_UDU' } },
         { t: 'tip', x: 'Las progresiones genéricas no tienen dueño: nadie es propietario de I–V–vi–IV. Lo que hace tuya una canción es la melodía, el ritmo y el arreglo.' }
       ],
-      muestra: { texto: 'Escucha el ejemplo y fíjate en las dos sorpresas: B7 antes de Em y Cm antes de D.' },
-      practica: { texto: 'Toca varias versiones de tu progresión en bucle antes de escogerla. Graba la que más te guste en el editor.', ajustes: { bpm: 70 } },
+      muestra: { texto: 'Escucha el ejemplo y fíjate en las dos sorpresas: B7 antes de Em y Cm antes de D.', compases: ['G', 'B7', 'Em', 'C', 'G', 'Cm', 'D', 'G'] },
+      practica: { texto: 'Toca varias versiones de tu progresión en bucle antes de escogerla. Anota la que más te guste en tu cuaderno.', ajustes: { bpm: 70 } },
       reto: {
         comprobador: 'creacion',
-        consigna: 'Compón una progresión de 8 compases en Sol mayor, escríbela en el editor y tócala a tiempo con un rasgueo que conozcas.',
+        consigna: 'Compón una progresión de 8 compases en Sol mayor, escríbela en tu cuaderno y tócala a tiempo con un rasgueo que conozcas.',
         criterio: 'Usas al menos 4 acordes distintos de la familia de Sol, 80 % de los golpes a tiempo y todas las casillas de la lista marcadas.',
         bpm: 80,
         compas: 4,
@@ -1160,11 +1160,11 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'Sincopado, sobre G', suena: { ritmo: 'D__UD_DU', acorde: 'G', bpm: 85, compases: 2 } },
         { t: 'tip', x: 'Un buen patrón se puede decir con sílabas. Si no lo puedes cantar con «pa» y «ta», todavía no lo tienes claro.' }
       ],
-      muestra: { texto: 'Escucha cómo un patrón inventado se escribe con letras, se cuenta y se toca.' },
+      muestra: { texto: 'Escucha cómo un patrón inventado se escribe con letras, se cuenta y se toca.', compases: ['Am', 'G', 'Am', 'G', 'Am', 'G', 'Am', 'G'], patron: 'D_XU_UXU' },
       practica: { texto: 'Toca tu patrón sobre un solo acorde hasta que no tengas que pensarlo. Luego agrega el cambio de acorde.', ajustes: { bpm: 72 } },
       reto: {
         comprobador: 'creacion',
-        consigna: 'Inventa un patrón de rasgueo en 4/4, escríbelo con letras en el editor y tócalo 8 compases sobre dos acordes de tu progresión.',
+        consigna: 'Inventa un patrón de rasgueo en 4/4, escríbelo con letras en tu cuaderno y tócalo 8 compases sobre dos acordes de tu progresión.',
         criterio: '85 % de los golpes a tiempo frente a tu patrón, al menos 2 acordes y todas las casillas de la lista marcadas.',
         bpm: 85,
         compas: 4,
@@ -1212,11 +1212,11 @@ export const NIVEL = {
         { t: 'p', x: '**Rango**: una melodía cantable cabe en una octava y media. Si saltas más de una 5.ª, compensa volviendo por pasos en dirección contraria.' },
         { t: 'tip', x: 'Si la vas a cantar, pruébala con sílabas neutras (na, da, la) antes de pensar en palabras. Así cuidas el ritmo desde el principio.' }
       ],
-      muestra: { texto: 'Escucha el ejemplo sobre la pista. En cada cambio de acorde la melodía cae en una nota del acorde nuevo.', compases: ['C', 'Am', 'F', 'G', 'C', 'Am', 'F', 'G'], bpm: 80 },
+      muestra: { texto: 'Escucha el ejemplo sobre la pista. En cada cambio de acorde la melodía cae en una nota del acorde nuevo.', compases: ['C', 'Am', 'F', 'G', 'C', 'Am', 'F', 'G'], bpm: 80, notas: '2-1 1-0 1-3/2 2-1 1-0 1-5/2 1-5 1-1 2-1/2 2-3 2-0 1-3/2 2-1 1-0 1-3/2 1-0 2-3 2-1/2 2-1 3-2 2-1/2 2-3 2-0 2-1/2' },
       practica: { texto: 'Improvisa melodías sobre la pista hasta que una se repita en tu cabeza. Esa es la que escribes.', ajustes: { bpm: 70 } },
       reto: {
         comprobador: 'creacion',
-        consigna: 'Compón una melodía de 8 compases en Do mayor sobre C–Am–F–G, escríbela en el editor y tócala sobre la pista.',
+        consigna: 'Compón una melodía de 8 compases en Do mayor sobre C–Am–F–G, escríbela en tu cuaderno y tócala sobre la pista.',
         criterio: '8 compases con 90 % de las notas en Do mayor y todas las casillas de la lista marcadas.',
         bpm: 80,
         compas: 4,
@@ -1396,7 +1396,7 @@ export const NIVEL = {
         { t: 'oir', etiqueta: 'Pista de un coro que empieza en IV', suena: { progresion: ['F', 'G', 'Em', 'Am', 'F', 'G', 'C', 'C'], bpm: 84, patron: 'D_DU_UDU' } },
         { t: 'tip', x: 'Menos es más: los ganchos más fuertes usan pocas notas. Si el tuyo tiene más de seis, intenta quitar la mitad.' }
       ],
-      muestra: { texto: 'Escucha el coro de ejemplo: el gancho aparece en los compases 1, 3 y 5, y el 7 cierra en Do.', compases: ['F', 'G', 'Em', 'Am', 'F', 'G', 'C', 'C'], bpm: 84 },
+      muestra: { texto: 'Escucha el coro de ejemplo: el gancho aparece en los compases 1, 3 y 5, y el 7 cierra en Do.', compases: ['F', 'G', 'Em', 'Am', 'F', 'G', 'C', 'C'], bpm: 84, notas: '1-3 1-5 1-3 1-0 2-1/2 r/2 1-3 1-5 1-3 1-0 2-3/2 r/2 1-3 1-5 1-3 1-0 2-1/2 r/2 1-0 2-3 2-1/2 2-1/4' },
       practica: { texto: 'Canta y toca tu gancho sobre la pista hasta que salga igual cada vez.', ajustes: { bpm: 72 } },
       reto: {
         comprobador: 'creacion',
@@ -1500,7 +1500,7 @@ export const NIVEL = {
         ] },
         { t: 'tip', x: 'Grábate con el celular quieto y a la misma distancia. Si en la grabación no se oye la diferencia, exagera: lo que a ti te parece mucho, al oyente le llega a medias.' }
       ],
-      muestra: { texto: 'Escucha 8 compases suaves con bajo y acorde, el crescendo y 8 compases fuertes con corcheas abiertas.', compases: ['C', 'Am', 'F', 'G', 'C', 'Am', 'F', 'G', 'C', 'Am', 'F', 'G', 'C', 'Am', 'F', 'G'], bpm: 80 },
+      muestra: { texto: 'Escucha 8 compases suaves con bajo y acorde, el crescendo y 8 compases fuertes con corcheas abiertas.', compases: ['C', 'Am', 'F', 'G', 'C', 'Am', 'F', 'G', 'C', 'Am', 'F', 'G', 'C', 'Am', 'F', 'G'], bpm: 80, patrones: [...Array(8).fill('B_R_B_R_'), ...Array(8).fill('D_DUDUDU')] },
       practica: { texto: 'Practica el paso del compás 8 al 9 hasta que el pulso no se mueva.', ajustes: { bpm: 70 } },
       reto: {
         comprobador: 'creacion',
@@ -1602,11 +1602,11 @@ export const NIVEL = {
         ] },
         { t: 'tip', x: 'La melodía manda. Si el acompañamiento la tapa, quítale notas al acompañamiento; no se las agregues a la melodía.' }
       ],
-      muestra: { texto: 'Escucha una versión instrumental de ejemplo: intro, melodía con bajo, segunda vuelta una octava arriba y final.' },
+      muestra: { texto: 'Escucha una versión instrumental de ejemplo: intro, melodía con bajo, segunda vuelta una octava arriba y final.', notas: '5-3 4-2 3-0 2-1 5-3+2-1/4 5-3+2-1 2-1 2-1 2-3 5-3+1-0/2 6-3+2-3/2 5-3+2-1 1-0 6-3+2-3 2-3 5-3+2-1/4 4-10+1-8 1-8 1-8 1-10 4-10+1-12/2 5-10+1-10/2 4-10+1-8 1-12 5-10+1-10 1-10 4-10+1-8/4 5-3+2-1 2-1 2-1 2-3 5-3+1-0/2 6-3+2-3/2 5-3+2-1 1-0 6-3+2-3 2-3 5-3+2-1/4 6-3 3-0 2-0 2-3 5-3+2-1/4' },
       practica: { texto: 'Toca tu arreglo por secciones, sin grabar. Une las secciones cuando cada una salga sola.', ajustes: { bpm: 60 } },
       reto: {
         comprobador: 'creacion',
-        consigna: 'Arregla y toca una versión instrumental de 16 compases de tu coro o de una melodía tradicional en Do mayor, con bajo y melodía o melodía sobre la pista.',
+        consigna: 'Arregla y toca una versión instrumental de 16 compases de tu coro o de una melodía tradicional en Do mayor, con bajo y melodía, o solo la melodía con su arreglo.',
         criterio: '16 compases con 90 % de las notas en Do mayor y todas las casillas de la lista marcadas.',
         bpm: 72,
         compas: 4,
@@ -1658,7 +1658,7 @@ export const NIVEL = {
           'Una nota corta por pieza: qué aprendiste y qué cambiarías.',
           'Tu obra es tuya desde que la creas. En Colombia puedes registrarla ante la Dirección Nacional de Derecho de Autor; el registro no es obligatorio, pero sirve como prueba de autoría.'
         ] },
-        { t: 'tip', x: 'La aplicación analiza tu sonido en el dispositivo y solo guarda una grabación cuando tú decides llevarla al portafolio.' }
+        { t: 'tip', x: 'La aplicación analiza tu sonido en el dispositivo y no guarda grabaciones: para tu portafolio, graba la toma con el celular.' }
       ],
       muestra: { texto: 'Mira un ejemplo resuelto: una toma con graves que retumban y cómo se corrige moviendo el celular.' },
       practica: { texto: 'Haz una toma de prueba en tu cuarto siguiendo los pasos y escúchala con audífonos antes de responder.', ajustes: {
@@ -1730,13 +1730,14 @@ export const NIVEL = {
       muestra: {
         texto: 'La demostración toca la canción de ejemplo de 24 compases: intro, verso, coro y final. Fíjate en el contraste entre verso y coro.',
         compases: ['Gmaj7', 'Cmaj7', 'Gmaj7', 'Cmaj7', 'G', 'Em', 'C', 'D', 'G', 'Em', 'C', 'D', 'C', 'D', 'Em', 'Em', 'C', 'D', 'G', 'G', 'C', 'Cm', 'G', 'G'],
+        patrones: [...Array(4).fill('B_R_B_R_'), ...Array(8).fill('D_D_D_DU'), ...Array(8).fill('D_DU_UDU'), ...Array(4).fill('B_R_B_R_')],
         bpm: 90
       },
       practica: { texto: 'Toca tu canción completa sin grabar las veces que quieras. Ajusta lo que no fluya antes del reto.', ajustes: { bpm: 80 } },
       reto: {
         comprobador: 'creacion',
-        consigna: 'Escribe tu canción en el editor y tócala completa a 90 ppm (pulsos por minuto): 24 compases con intro, verso, coro y final. La aplicación la graba.',
-        criterio: 'Al menos 4 acordes distintos, 80 % de los golpes a tiempo y todas las casillas de la autoevaluación marcadas. La grabación queda en tu portafolio.',
+        consigna: 'Escribe tu canción en tu cuaderno y tócala completa a 90 ppm (pulsos por minuto): 24 compases con intro, verso, coro y final. Al terminar puedes escuchar tu toma.',
+        criterio: 'Al menos 4 acordes distintos, 80 % de los golpes a tiempo y todas las casillas de la autoevaluación marcadas.',
         bpm: 90,
         compas: 4,
         compases: 24,

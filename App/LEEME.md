@@ -46,6 +46,7 @@ node pruebas/medir-tomas.mjs <carpeta> # tomas de guitarra real grabadas en el L
 
 - El motor pasa el banco de pruebas con guitarra sintetizada.
 - Los retos se recorrieron en el navegador con el modo de prueba de QA (la aplicación toca por ti).
+- `pruebas/banco.mjs` toca los retos que se responden con la guitarra (también nota, técnica, creación y las preguntas con `toca`), y comprueba que la demostración y la práctica de cada lección se pueden completar. En las creaciones, lo artístico lo marca el estudiante: la aplicación solo mide escala, acordes y ritmo.
 - Con guitarra real hay una sola prueba: el reto de la 1.05 oyó 26 de 32 golpes a tiempo y 33 de más. Los de más eran los roces del dedo al apoyarse antes de pulsar, y ya no cuentan; falta repetirla con esa guitarra. Los umbrales de `js/comprobadores/` son valores de partida que habrá que calibrar con tomas del Lab (`pruebas/medir-tomas.mjs`).
 - El banco sintético incluye condiciones duras: cuarto con eco, ruido y micrófono de celular sin graves (`sala`, `ruido` y `pasaAltos` en `pruebas/sim.mjs`).
 - **Roces y voz**: apoyar el dedo o la púa antes de pulsar, y contar en voz alta, no cuentan como golpes de más. Un golpe de más tiene que dejar sonido nuevo en la cuerda 30 a 60 ms después (`sonidoNuevo` y `ROCE` en `js/comprobadores/comun.js`). `pruebas/banco.mjs` toca así todos los retos que se validan tocando, y además desfasado y sin parar, para ver que eso siga sin aprobar.

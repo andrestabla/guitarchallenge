@@ -356,6 +356,8 @@ div.op { cursor: default; }
 .cr-barras { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
 .cr-barra { display: grid; justify-items: center; gap: 2px; padding: 10px 4px; border-radius: 6px; border: 1.5px solid var(--linea); background: var(--superficie); }
 .cr-barra span { font-size: 11px; font-weight: 700; color: var(--tinta-3); }
+.cr-barra b { font: 800 condensed 17px var(--display); }
+.cr-barra b + em { font-size: 13px; color: var(--tinta-2); min-height: 16px; }
 .cr-barra em { font: 800 condensed 17px var(--display); font-style: normal; min-height: 22px; }
 .cr-barra.ahora { border-color: var(--vivo); background: color-mix(in srgb, var(--vivo) 15%, var(--superficie)); }
 .cr-barra.pasada { border-color: var(--linea-2); }

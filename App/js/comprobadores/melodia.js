@@ -1,5 +1,6 @@
 // Comprobador Melodía: punteo, escalas, arpegios y riffs. Cada ataque se analiza para saber qué nota entró.
 // Con bpm: cada nota tiene su momento y se mide si llegó a tiempo. Sin bpm: solo cuenta el orden.
+// Sin bpm, si una nota no se reconoce pero las dos siguientes llegan bien, esa queda como error y el reto sigue desde ahí.
 // Un roce justo antes de otro ataque (el dedo que se apoya) no gasta un intento ni marca la nota como equivocada.
 import { nombreNota } from '../dsp/notas.js';
 import { notasConTiempo } from '../motor/interprete.js';
@@ -48,10 +49,18 @@ export class ComprobadorMelodia {
       const n = e.notas[e.i];
       if (!n) return;
       n.intentos++;
+      const es = (x, midi) => x && midi != null && x.midis.some(m => mismaNota(midi, m)), oida = r.limpia ? r.midi : null, antes = this.anterior;
+      this.anterior = null;
       if (r.limpia && n.midis.some(m => mismaNota(r.midi, m))) {
         n.estado = 'ok'; n.oida = r.midi; e.ultimo = { estado: 'ok', k: n.k }; e.i++;
         if (e.i >= e.notas.length) return this.terminar();
+      } else if (es(e.notas[e.i + 1], antes) && es(e.notas[e.i + 2], oida)) {   // quien toca ya siguió: no se queda esperando la nota perdida
+        n.estado = 'otra';
+        [antes, oida].forEach((midi, j) => Object.assign(e.notas[e.i + 1 + j], { estado: 'ok', oida: midi, intentos: 1 }));
+        e.ultimo = { estado: 'ok', k: n.k + 2 }; e.i += 3;
+        if (e.i >= e.notas.length) return this.terminar();
       } else {
+        this.anterior = oida;
         n.estado = 'otra'; n.oida = r.limpia ? r.midi : null;
         e.ultimo = { estado: r.limpia ? 'otra' : 'apagada', k: n.k, nombre: r.limpia ? nombreNota(r.midi) : null };
       }

@@ -64,10 +64,18 @@ export function retoPara(l, momento) {
   const r = { ...l.reto };
   if (momento === 'practica') Object.assign(r, l.practica?.ajustes || {});
   if (momento === 'muestra') {
-    for (const k of ['notas', 'acordes', 'compases', 'bpm', 'items']) if (l.muestra?.[k] != null) r[k] = l.muestra[k];
+    for (const k of ['notas', 'acordes', 'compases', 'patron', 'patrones', 'bpm', 'items']) if (l.muestra?.[k] != null) r[k] = l.muestra[k];
     // En los cuestionarios, el ejemplo resuelto sale de las preguntas de práctica: así no se adelanta una pregunta del reto
     const k = r.comprobador === 'saber' ? 'preguntas' : r.comprobador === 'oido' ? 'items' : null;
     if (k && l.muestra?.[k] == null && l.practica?.ajustes?.[k]) r[k] = l.practica.ajustes[k];
   }
+  // En una creación o una melodía, los acordes de «muestra» son la pista (progresion); en una creación, sus notas son el ejemplo
+  // que toca la aplicación, y `compases` sigue siendo cuántos se graban
+  const pista = l.muestra?.compases;
+  if (Array.isArray(pista) && ['creacion', 'melodia'].includes(r.comprobador)) {
+    r.progresion = pista;
+    if (r.compases === pista) { if (r.comprobador === 'creacion') r.compases = pista.length; else delete r.compases; }
+  }
+  if (r.comprobador === 'creacion' && l.muestra?.notas) r.notas = l.muestra.notas;
   return r;
 }

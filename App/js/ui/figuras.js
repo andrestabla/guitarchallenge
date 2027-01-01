@@ -53,7 +53,7 @@ export function tablatura(txt, o = {}) {
     estados.forEach((cs, i) => { if (cs.length) caja.querySelectorAll(`[data-i="${i}"]`).forEach(x => x.classList.add(...cs)); });
   };
   pintar(640);                                              // todavía no está en la página: al entrar se mide y se reparte
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w > 0 && w !== ultimo) pintar(w); }).observe(caja);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w > 0 && w !== ultimo) requestAnimationFrame(() => pintar(w)); }).observe(caja);
   return caja;
 }
 

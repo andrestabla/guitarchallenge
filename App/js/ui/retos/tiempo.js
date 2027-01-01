@@ -1,7 +1,7 @@
 // Vistas de los retos con metrónomo: Canción y Pulso (rasgueo a tiempo), Melodía (punteo, escalas, riffs)
 // y Creación (grabar, revisar requisitos y autoevaluarse).
 import { h, vaciar } from '../piezas.js';
-import { ACORDES, leerNotas, nombreNota } from '../../dsp/notas.js';
+import { ACORDES, leerNotas, leerCompases, nombreNota } from '../../dsp/notas.js';
 import { rejilla, notasConTiempo } from '../../motor/interprete.js';
 import { ComprobadorCancion } from '../../comprobadores/cancion.js';
 import { ComprobadorMelodia } from '../../comprobadores/melodia.js';
@@ -186,6 +186,7 @@ export function montarCreacion(caja, { cfg, momento, sonido, alResultado }) {
   let ch = null, arr = null, raf = 0, grabacion = null, voz = null;
   const req = cfg.requisitos || {};
   const ui = esqueleto(caja, sonido, momento, cfg, empezar);
+  const acordes = cfg.progresion && req.escala ? leerCompases(cfg.progresion) : null;
   const reqs = [
     req.acordesDe?.length ? `Acordes disponibles: ${req.acordesDe.join(' ')}` : null,
     req.minAcordes ? `Usa al menos ${req.minAcordes} acordes distintos` : null,
@@ -193,8 +194,11 @@ export function montarCreacion(caja, { cfg, momento, sonido, alResultado }) {
     req.ritmoMin ? `Golpes a tiempo: ${pct(req.ritmoMin)}` : null,
     `Graba ${cfg.compases} compases a ${cfg.bpm} ppm`
   ].filter(Boolean);
-  const barras = Array.from({ length: cfg.compases }, (_, b) => h('div.cr-barra', h('span', b + 1), h('em')));
-  ui.vivo.append(h('div.creacion-vivo', h('ul.requisitos', reqs.map(r => h('li', r))), h('div.cr-barras', barras)));
+  const barras = Array.from({ length: cfg.compases }, (_, b) => h('div.cr-barra', h('span', b + 1), acordes ? h('b', acordes[b % acordes.length].join(' ')) : null, h('em')));
+  // La pista, si el reto se toca sobre una progresión: con parlante, el micrófono oiría la pista además de la guitarra
+  const conPista = acordes && momento !== 'muestra' ? h('input', { type: 'checkbox' }) : null;
+  ui.vivo.append(h('div.creacion-vivo', h('ul.requisitos', reqs.map(r => h('li', r))), h('div.cr-barras', barras),
+    conPista ? h('label.check', conPista, h('span', 'Oír la pista mientras toco. ', h('small', 'Solo con audífonos: con parlante, el micrófono la oiría junto a tu guitarra.'))) : null));
   const animar = () => {
     if (!arr) return;
     const t = sonido.ahora - arr.t0;
@@ -222,7 +226,7 @@ export function montarCreacion(caja, { cfg, momento, sonido, alResultado }) {
   }
   async function empezar() {
     detener(); ui.final.replaceChildren(); barras.forEach(x => { x.classList.remove('ahora', 'pasada'); x.querySelector('em').textContent = ''; });
-    arr = await arrancar(sonido, { ...cfg, comprobador: 'creacion' }, { momento });
+    arr = await arrancar(sonido, { ...cfg, comprobador: 'creacion' }, { momento, pista: conPista?.checked });
     ch = new ComprobadorCreacion(sonido.motor, { ...cfg, latencia: arr.latencia }, pintar); ch.iniciar(arr.cuadro0);
     ui.btn.hidden = true; ui.parar.hidden = false; ui.estado.textContent = 'Grabando con el metrónomo. Toca tu idea de principio a fin.';
     animar();

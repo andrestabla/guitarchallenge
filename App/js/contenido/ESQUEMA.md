@@ -28,7 +28,7 @@ export const NIVEL = {
   objetivo: 'Afinas tu guitarra con el afinador de la aplicación.',   // segunda persona, presente, una frase
   minutos: 15,                 // tiempo estimado de la lección completa
   ensena: [ bloques de contenido ],            // 4 a 9 bloques
-  muestra: { texto: 'Qué mirar en la demostración.' },     // opcional: notas | acordes | compases | bpm para tocar otra cosa que el reto
+  muestra: { texto: 'Qué mirar en la demostración.' },     // opcional: notas | acordes | compases | patron | patrones | bpm para tocar otra cosa que el reto
   practica: { texto: 'Consigna de práctica.', ajustes: { bpm: 50 } },   // ajustes sobrescriben parámetros del reto
   animacion: { dedos: ['p6', 'i3'] },   // opcional: ver «Animación del movimiento»; false la quita
   reto: { comprobador: '…', consigna: '…', criterio: '…', …parámetros },
@@ -91,7 +91,7 @@ Cada reto declara `comprobador` y sus parámetros. Todos los retos llevan `consi
 | `cancion` | Rasgueo con acordes a tiempo, canciones en tiempo real | `bpm`, `compas`, `patron`, `compases: ['Em','Am',…]` (el acorde oído en cada compás se elige entre los de la canción y los ocho abiertos del nivel 1, así que un acorde ajeno no cuenta; `otros: [...]` cambia esa lista; no distingue el bajo: C y C/G valen igual), `tolerancia`, `umbralRitmo` (0.75 a 0.9), `umbralAcordes` (fracción de compases con el acorde correcto, 0.7 a 0.9), `titulo?`, `fuente?`, `secciones?: [{ nombre: 'Verso', desde: 0 }]`, `cuentaAtras` (compases de cuenta, 1 por defecto). |
 | `melodia` | Punteo, escalas, arpegios, riffs, melodías | `notas: '…'`, `bpm` (null = a tu ritmo, solo cuenta el orden), `tolerancia` (s), `umbral` (fracción de notas correctas, 0.8 a 0.95), `repeticiones` (1 por defecto), `titulo?`, `fuente?`. Arpegio: escribe cada nota del arpegio en orden; las anteriores pueden seguir sonando. |
 | `tecnica` | Técnicas de mano izquierda | `tipo: 'bend' | 'vibrato' | 'ligado' | 'slide' | 'palm' | 'armonico'`, `desde: '3-7'`, `hasta: '3-9'` (destino para bend, ligado y slide), `repeticiones` (3 a 5). `palm`: notas apagadas con la palma, en `desde`. `armonico`: `desde` es la cuerda y el traste del armónico natural (5, 7 o 12). |
-| `creacion` | Componer, improvisar, crear | `bpm`, `compas`, `compases` (cuántos se graban), `requisitos: { acordesDe?: [...], minAcordes?, escala?: { tonica, tipo }, enEscala? (fracción), ritmoMin? (fracción) }`, `lista: ['Mi canción tiene …', …]` (autoevaluación que el estudiante marca). |
+| `creacion` | Componer, improvisar, crear | `bpm`, `compas`, `compases` (cuántos se graban), `requisitos: { acordesDe?: [...], minAcordes?, escala?: { tonica, tipo }, enEscala? (fracción), ritmoMin? (fracción) }`, `lista: ['Mi canción tiene …', …]` (autoevaluación que el estudiante marca). En `muestra`: `compases: ['C', 'Am', …]` es la progresión de ejemplo; si el reto pide una escala, es también la pista (sus acordes se ven en cada compás y se puede oír de fondo con audífonos) y `notas` es la melodía que toca la demostración, tan larga como el reto. `patron` o `patrones` cambian el rasgueo de la demostración. |
 
 ### Responder tocando
 

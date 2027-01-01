@@ -36,7 +36,8 @@ export class ComprobadorCreacion {
         if (this.e.terminado || a.cuadro < desde - 0.1 * sr || a.cuadro > hasta) return;
         m.en(a.cuadro + TRAS_ATAQUE * sr, () => {                 // un roce no es un golpe: no cuenta ni a favor ni en contra
           if (this.e.terminado || sonidoNuevo(m, a.cuadro) < ROCE) return;
-          const t = (a.cuadro - desde) / sr, b = Math.min(this.cfg.compases - 1, Math.max(0, Math.floor(t / md.dBar)));
+          // Una nota del tiempo 1 tocada un poco antes es de ese compás, no del anterior
+          const t = (a.cuadro - desde) / sr, b = Math.min(this.cfg.compases - 1, Math.max(0, Math.floor((t + Math.min(0.1, md.dBar / md.L * 0.35)) / md.dBar)));
           this.e.ataques.push(t); this.e.compases[b].ataques++;
           this.alCambiar(this.e);
         });

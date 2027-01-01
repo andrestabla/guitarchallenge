@@ -92,6 +92,9 @@ export class ComprobadorTecnica {
         return { ok: true, cents: Math.round(amp), hz: vel };
       }
       case 'ligado': case 'slide': {
+        // Al volver a empezar, la nota de llegada del intento anterior puede seguir sonando un instante (o volver con el eco): ese resto no cuenta
+        const sale = pts.findIndex(p => cerca(p.midi, b, 0.4));
+        if (sale > 0 && pts[sale].t < 0.3) pts = pts.slice(sale);
         const tA = sostenido(b, 0.4), tB = sostenido(h, 0.4);
         if (tA < 0.06) return { ok: false, motivo: 'empieza', cents: Math.round((inicio - b) * 100) };
         if (tB < 0.12) return { ok: false, motivo: 'llega' };

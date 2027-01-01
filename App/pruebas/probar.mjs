@@ -257,6 +257,10 @@ for (const sr of process.argv.includes('--rapido') ? [48000] : [48000, 44100]) {
     const libre = { comprobador: 'melodia', notas: '1-0 1-1 1-3 2-0 2-1 2-3', bpm: null, umbral: 0.85 };
     e = correrReto(ComprobadorMelodia, libre);
     ok(r(e).aprobado && r(e).ok === 6, `a tu ritmo (sin metrónomo), seis notas → aprueba: ${fmt(e)}`);
+    e = correrReto(ComprobadorMelodia, libre, { cambiar: ev => ev.map((x, k) => (k === 2 ? { ...x, midi: x.midi + 1 } : x)) });
+    ok(e.terminado && e.resultado.otras === 1 && e.resultado.ok === e.notas.length - 1, `melodía sin metrónomo con una nota mal y sin parar → retoma y solo cuenta esa: ${fmt(e)}`);
+    e = correrReto(ComprobadorMelodia, libre, { cambiar: ev => ev.map(x => ({ ...x, midi: x.midi + 1 })) });
+    ok(!r(e)?.aprobado && !e.notas.some(n => n.estado === 'ok'), `melodía sin metrónomo, toda un semitono arriba → no avanza: nota ${e.i + 1} de ${e.notas.length}`);
   }
 
   titulo('8. Comprobador Técnica: bend, vibrato, ligado, slide, palm mute, armónico');
@@ -284,6 +288,12 @@ for (const sr of process.argv.includes('--rapido') ? [48000] : [48000, 44100]) {
     ok(!e.terminado && e.exitos === 0, `nota abierta en lugar de palm mute → no cuenta: ${fmt(e)}`);
     e = correrReto(ComprobadorTecnica, { comprobador: 'tecnica', tipo: 'armonico', desde: '3-12', repeticiones: 3 }, { cambiar: ev => ev.map(x => ({ ...x, armonico: false, midi: 55 })) });
     ok(!e.terminado && e.exitos === 0, `cuerda al aire en vez del armónico → no cuenta: ${fmt(e)}`);
+    // Al volver a empezar, la nota de llegada anterior sigue sonando un instante: no es un slide al revés
+    const slide = { comprobador: 'tecnica', tipo: 'slide', desde: '4-5', hasta: '4-7', repeticiones: 3 };
+    e = correrReto(ComprobadorTecnica, slide, { cambiar: ev => ev.flatMap(x => [{ t: x.t - 0.15, midi: 57, cuerda: 2, gan: 0.12 }, x]) });
+    ok(e.terminado && e.exitos === e.intentos, `slide con un resto de la nota anterior → cuenta: ${fmt(e)}`);
+    e = correrReto(ComprobadorTecnica, slide, { cambiar: ev => ev.map(x => ({ ...x, curva: tt => (tt < 0.4 ? 2 : tt < 0.55 ? 2 - (tt - 0.4) / 0.15 * 2 : 0) })) });
+    ok(!e.terminado && e.exitos === 0 && e.ultimo?.motivo === 'orden', `slide al revés → no cuenta: ${fmt(e)}`);
   }
 
   titulo('9. Comprobadores Nota (notas del diapasón) y Creación');
@@ -305,6 +315,8 @@ for (const sr of process.argv.includes('--rapido') ? [48000] : [48000, 44100]) {
     ok(r(e).aprobado, `improvisación en La pentatónica menor → aprueba: ${fmt(e)}`);
     e = correrReto(ComprobadorCreacion, impro, { cambiar: () => notasPenta.map((midi, k) => ({ t: 1.2 + k * 0.75, midi: midi + (k % 2), cuerda: k % 3, gan: 0.25 })) });
     ok(!r(e).aprobado, `la mitad de las notas fuera de la escala → no aprueba: ${fmt(e)}`);
+    e = correrReto(ComprobadorCreacion, impro, { cambiar: () => [57, 60, 62, 64].map((midi, b) => ({ t: 1.2 + b * 3 - 0.03, midi, cuerda: b, gan: 0.25 })) });
+    ok(r(e).chequeos[0].valor === 1, `una nota por compás, 30 ms antes del tiempo 1 → cuenta en su compás: ${fmt(e)}`);
   }
 
   titulo('12. Comprobador Acorde: rasgueado');

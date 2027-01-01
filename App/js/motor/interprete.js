@@ -99,6 +99,14 @@ export function notasConTiempo(cfg) {
   return { notas: salida, duracion: t };
 }
 
+// Una progresión repetida hasta llenar n compases; «%» se escribe como el acorde que repite
+const ciclo = (acs, n) => { const c = leerCompases(acs); return Array.from({ length: n }, (_, b) => c[b % c.length].join('+') || '-'); };
+// La pista de acompañamiento de un reto con `progresion`: bajo y acorde, más suave que quien toca encima
+export function pista(r, n) {
+  const compas = r.compas ?? 4, p = partitura({ comprobador: 'cancion', bpm: r.bpm, compas, patron: compas === 4 ? 'B_R_B_R_' : 'B_R_R_', compases: ciclo(r.progresion, n) });
+  return { ...p, eventos: p.eventos.map(e => ({ ...e, gan: e.gan * 0.6 })) };
+}
+
 // Partitura completa de la versión bien tocada de un reto
 export function partitura(reto, o = {}) {
   const r = { ...reto, ...(o.ajustes || {}) }, ev = [];
@@ -148,9 +156,11 @@ export function partitura(reto, o = {}) {
       return { eventos: ev, duracion: (ult?.t ?? 0) + (ult?.dur ?? 1.2) };
     }
     case 'creacion': {
-      const acs = r.requisitos?.acordesDe?.length ? r.requisitos.acordesDe : ['G', 'C', 'D', 'Em'];
-      const cfg = { bpm: r.bpm, compas: r.compas ?? 4, patron: (r.compas ?? 4) === 4 ? 'D_DU_UDU' : 'D_DUDU', compases: Array.from({ length: r.compases }, (_, b) => acs[b % acs.length]) };
-      return { ...partitura({ ...cfg, comprobador: 'cancion' }), conPulso: true };
+      const cfg = { bpm: r.bpm, compas: r.compas ?? 4 }, duracion = r.compases * medidas(cfg).dBar;
+      // Con notas, la improvisación o la melodía de ejemplo; si no, la progresión con su rasgueo
+      if (r.notas) return { eventos: partitura({ ...cfg, comprobador: 'melodia', notas: r.notas }).eventos.filter(e => e.t < duracion - 0.01), duracion, conPulso: true };
+      const acs = r.progresion ?? (r.requisitos?.acordesDe?.length ? r.requisitos.acordesDe : ['G', 'C', 'D', 'Em']);
+      return { ...partitura({ ...cfg, comprobador: 'cancion', patron: r.patron ?? (cfg.compas === 4 ? 'D_DU_UDU' : 'D_DUDU'), patrones: r.patrones, compases: ciclo(acs, r.compases) }), conPulso: true };
     }
     default: return { eventos: [], duracion: 0 };
   }
