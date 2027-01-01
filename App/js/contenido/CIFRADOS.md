@@ -34,7 +34,7 @@ El usuario aprobó la lista. Faltan los acordes: hace falta el audio de cada una
 |---|---|---|---|---|---|---|
 | 1 | `lamento-boliviano` | Lamento boliviano | Enanitos Verdes (1994) | Natalio Faingold y Raúl Federico Gómez «Dimi Bass» (Alcohol Etílico, años 80) | rock-es | https://youtu.be/hReAuaAuJOE (EnanitosVerdesVEVO) |
 | 2 | `rayando-el-sol` | Rayando el sol | Maná (1990) | Fher Olvera y Alex González | rock-es | https://youtu.be/8lbsQyMhMT8 (OficialMana) |
-| 3 | `antologia` | Antología | Shakira (1995) | Shakira y Luis Fernando Ochoa | balada | https://youtu.be/pWgVRK_Ggww (shakiraVEVO) |
+| 3 | `antologia` | Antología | Shakira (1995) | Shakira y Luis Fernando Ochoa | balada | https://youtu.be/MFRpfoIP2eQ (shakiraVEVO, versión del aniversario) |
 | 4 | `eres` | Eres | Café Tacvba (2003) | Emmanuel del Real | balada | https://youtu.be/98Akpf1ph2o (CafeTacubaVEVO) |
 | 5 | `besame-mucho` | Bésame mucho | Trío Los Panchos | Consuelo Velázquez (1940) | bolero | https://youtu.be/kjYyblq-hX4 (Los Panchos - Topic) |
 | 6 | `de-musica-ligera` | De Música Ligera | Soda Stereo (1990) | Gustavo Cerati y Zeta Bosio | rock-es | https://youtu.be/T_FkEw27XJ0 (SodaStereoVEVO) |
@@ -42,7 +42,7 @@ El usuario aprobó la lista. Faltan los acordes: hace falta el audio de cada una
 
 Notas para quien transcribe:
 
-- **Antología** no tiene video de estudio. El oficial en vivo (`pWgVRK_Ggww`, 4:51) no coincide con ninguna grabación que se venda. Propuesta del 1 de enero de 2027: la versión del aniversario, con video en shakiraVEVO (`MFRpfoIP2eQ`, 3:50) y audio en iTunes (Anniversary Version, 3:44). Falta que el usuario la elija. Si prefiere la de estudio (Pies Descalzos, 4:14), hace falta otro video.
+- **Antología**: el usuario eligió la versión del aniversario, con video en shakiraVEVO (`MFRpfoIP2eQ`, 3:50) y audio en iTunes (Anniversary Version, 3:44). La de estudio (Pies Descalzos, 4:14) no tiene video oficial.
 - **Bésame mucho** es de 1940 y no tiene un video oficial de su autora. Hay muchas grabaciones de Los Panchos: la que se compra y la del video tienen que ser la misma. Propuesta del 1 de enero de 2027: la del álbum Contigo (℗ 2008 Classic Themes), con 3:05 en iTunes y en el canal Topic (`3y_gQioG-6U`), en lugar de `kjYyblq-hX4`.
 - **Eres**: la de estudio, Cuatro Caminos (4:27 en iTunes). El video oficial dura 4:24.
 - **Autores**: los de Antología salen de listas de Wikipedia que no coinciden del todo. Confírmalos en los créditos del disco o en la sociedad de autores (SAYCO, SACM) antes de publicar.
@@ -107,3 +107,14 @@ También se pueden dictar a mano en el chat (por ejemplo «Intro desde 0:00: G, 
   - los minutos suponen que el video empieza junto con el audio: el video dura 4:23,7 y el audio deja de oírse en 4:23,7. El video no trae subtítulos para confirmarlo;
   - los nombres de las partes se eligieron por la estructura;
   - los autores: la prensa nombra a Emmanuel del Real; la ficha de iTunes, a los cuatro integrantes del grupo. Confírmalo en los créditos del disco o en SACM.
+- `antologia` (publicado el 1 de enero de 2027; revisado el mismo día por el usuario; audio comprado en iTunes: Anniversary Version, 3:44). Suena en B a 105 ppm exactos, 96 compases. Cómo se resolvió:
+  - el tempo y las notas se midieron con los instrumentos separados (Demucs, en el equipo). El analizador dio 103 ppm;
+  - la cejilla en el 4 (G, Em, C, D, Am) deja todo en acordes abiertos. Las notas graves de la grabación apuntan a que allí se toca sin cejilla, con la guitarra afinada medio tono abajo y formas de C: con la cejilla, el C y el D suenan una octava más agudos en el bajo;
+  - el rasgueo es `D_DU_UDU`, con más peso en el 1 y la y del 2. Parecido con la grabación (1 sería idéntico): ataques 0,65 y notas 0,73. Otros cuatro rasgueos dieron entre 0,41 y 0,61 en ataques;
+  - el giro del D en la Intro y los Versos: la guitarra toca B con F# en el bajo, lo suspende y resuelve. Son G/D, Dsus4 y D;
+  - los cortes: un solo golpe al final de la Intro y de los Pre-coros, y en el penúltimo compás;
+  - lo que no suena igual: los adornos de la guitarra en la Intro, y que en el Coro el D de la grabación no lleva tercera;
+  - el piano es un arreglo propio hecho con los acordes, entre 8 y 10 dB por debajo de la guitarra;
+  - el video empieza 2 s después: se midió con el golpe del final de la Intro, que se ve en la mano del guitarrista;
+  - los nombres de las partes se eligieron por la estructura;
+  - los autores salen de la ficha de iTunes: Shakira y Luis Fernando Ochoa. Falta confirmarlos en los créditos.

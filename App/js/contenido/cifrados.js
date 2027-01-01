@@ -209,6 +209,32 @@ export const CIFRADOS = [
       { nombre: 'Final', inicio: '3:27', veces: 8, patron: ['5_43_2_5_3_L_43_', '4_32_1_2_3451_3_'], compases: ['Am+C', 'Fmaj7+E'] },
       { nombre: 'Final 2', inicio: '4:18', patron: ['D_______________', '________________'], piano: { izq: 'R_______________', der: 'A_______________' }, compases: ['Am', '%'] }
     ]
+  },
+  {
+    slug: 'antologia',
+    titulo: 'Antología', artista: 'Shakira', autores: 'Shakira y Luis Fernando Ochoa',
+    genero: 'balada', idioma: 'es', nivel: 2,
+    tono: 'G', capo: 4, compas: 4, bpm: 105, patron: 'D_DU_UDU', acentos: [0, 3], piano: { izq: 'R___Q___', der: 'A___A___' }, pianoNivel: 0.75,
+    ritmo: 'Balada a 105 ppm, en la versión del aniversario. Un solo rasgueo para toda la canción: abajo, abajo, arriba, arriba, abajo, arriba.',
+    video: 'https://youtu.be/MFRpfoIP2eQ', letraEn: 'https://www.musixmatch.com/lyrics/Shakira/Antolog%C3%ADa',
+    transcrito: '2027-01', revisado: '2027-01-01',
+    consejos: [
+      'Con la cejilla en el 4 todo queda en acordes abiertos. Casi siempre cada acorde dura dos compases; en el Pre-coro, uno.',
+      'Marca un poco más el 1 y la y del 2: esos dos golpes llevan la canción.',
+      'Antes del D pasa por G/D y Dsus4. Son tres formas casi iguales sobre la 4.ª cuerda al aire: mueve solo los dedos que cambian.',
+      'En el segundo Em del Verso levanta el dedo de la 4.ª cuerda a mitad del compás: queda el Em7, que lleva al C.',
+      'En los cortes da un solo golpe y déjalo sonar hasta que entre la parte siguiente.'
+    ],
+    secciones: [
+      { nombre: 'Intro', inicio: '0:02', patron: ['D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_______'], acentos: [0, 3], compases: ['G', 'G', 'Em', 'Em', 'C/G', 'C/G', 'G/D+Dsus4', 'D'] },
+      { nombre: 'Verso 1', inicio: '0:20', patron: ['D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU____'], acentos: [0, 3], compases: ['G', 'G', 'Em', 'Em+Em7', 'C', 'C', 'G/D+Dsus4', 'D'] },
+      { nombre: 'Verso 2', inicio: '0:38', compases: ['G', 'G', 'Em', 'Em+Em7', 'C', 'C', 'G/D+Dsus4', 'D'] },
+      { nombre: 'Pre-coro', inicio: '0:56', patron: ['D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_______'], acentos: [0, 3], compases: ['Em', 'C', 'G/B', 'D', 'Em', 'C', 'Am', 'D'] },
+      { nombre: 'Coro', inicio: '1:15', veces: 2, piano: { izq: 'O___Q___', der: '12343232' }, compases: ['G', '%', 'Em', '%', 'C', '%', 'D', '%'] },
+      { nombre: 'Pre-coro', inicio: '1:51', igual: 'Pre-coro' },
+      { nombre: 'Coro 2', inicio: '2:10', veces: 4, piano: { izq: 'O___Q___', der: '12343232' }, compases: ['G', '%', 'Em', '%', 'C', '%', 'D', '%'] },
+      { nombre: 'Final', inicio: '3:23', patron: ['D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_DU_UDU', 'D_______', '________'], acentos: [0, 3], compases: ['G', '%', 'Em', '%', 'C', '%', 'D', '%'] }
+    ]
   }
 ];
 
@@ -259,7 +285,7 @@ const CITA = /[«»“”"„]/;
 const LARGO = { 3: 6, 4: 8, 6: 6 };
 const GOLPE = /^[DUAPXBRL1-6]$/, PATRON = /^[DUAPXBRL1-6_]+$/;
 // Acentos: casillas del patrón donde hay un golpe, en orden y sin repetir
-const acentosMal = (acentos, patron) => !Array.isArray(acentos) || acentos.some((k, i) => !Number.isInteger(k) || !GOLPE.test(patron?.[k] || '') || (i > 0 && k <= acentos[i - 1]));
+const acentosMal = (acentos, patron) => !Array.isArray(acentos) || acentos.some((k, i) => !Number.isInteger(k) || ![].concat(patron).some(p => GOLPE.test(p?.[k] || '')) || (i > 0 && k <= acentos[i - 1]));
 
 // Lista de problemas de un cifrado (vacía si está bien). otrosSlugs: los slugs ya vistos.
 export function problemasDeCifrado(c, otrosSlugs = new Set()) {
@@ -326,7 +352,7 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
     }
   });
   const rs = seccionesDe(c);
-  rs.forEach((s, i) => no(Array.isArray(s.patron) ? s.acentos.length > 0 : acentosMal(s.acentos, s.patron), `sección ${i + 1} (${s.nombre}): acentos en casillas sin golpe`));
+  rs.forEach((s, i) => no(acentosMal(s.acentos, s.patron), `sección ${i + 1} (${s.nombre}): acentos en casillas sin golpe`));
   no(rs.some(s => s.veces > 1 && s.compases.length > 8), 'una sección con veces tiene más de 8 compases: escríbela entera');
   no(totalCompases(c) < 8, 'menos de 8 compases');
   const acordes = acordesDe(c);

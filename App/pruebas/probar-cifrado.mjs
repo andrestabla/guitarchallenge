@@ -227,6 +227,8 @@ titulo('7. Cifrados de canciones comerciales (sin letra)');
   const S16 = base.secciones.map(s => ({ ...s })), dos = ['5_43_2_5_341_3L_', 'D_______________'], porC = con({ patron: PA, adelanto: 1, secciones: [{ ...S16[0], patron: dos }, ...S16.slice(1)] });
   ok(!problemasDeCifrado(porC).length && seccionesDe(porC)[0].patron === dos && patronEn(dos, 3) === dos[1] && patronEn(PA, 3) === PA, `una sección puede llevar un patrón por compás: ${problemasDeCifrado(porC).join('; ') || 'sin problemas'}`);
   falla({ patron: PA, secciones: [{ ...S16[0], patron: [PA, 'D_______'] }, ...S16.slice(1)] }, /mismo largo/, 'todos los patrones de la lista tienen el largo del de la canción');
+  ok(!problemasDeCifrado(con({ patron: PA, adelanto: 1, secciones: [{ ...S16[0], patron: dos, acentos: [0, 2] }, ...S16.slice(1)] })).length, 'los acentos de una lista valen si algún compás tiene ese golpe');
+  falla({ patron: PA, secciones: [{ ...S16[0], patron: dos, acentos: [1] }, ...S16.slice(1)] }, /acentos en casillas sin golpe/, 'y no pasan si ninguno lo tiene');
   falla({ adelanto: 4 }, /adelanto/, 'un adelanto de medio compás no pasa');
   const aa = animacionDeRitmo({ patron: PA, adelanto: 1, bpm: 75, compases: ['Am+C'] });
   ok(aa.pulsos.map(p => p.dedo + p.cuerda).join() === 'p5,p4,i3,m2,p5,i3,p4,a1,i3,p5' && !aa.vaiven, 'la animación del arpegio usa los dedos p, i, m y a, sin púa');

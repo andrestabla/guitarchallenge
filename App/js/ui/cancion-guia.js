@@ -350,7 +350,7 @@ export function paginaGuia(ctx, d) {
   }
   limpiar.push(() => anim?.parar());
 
-  const porCompas = ps => (ps.length === 1 ? patronDibujo(ps[0], compas) : [...new Set(ps)].map(p => {
+  const porCompas = ps => (ps.length === 1 ? patronDibujo(ps[0], compas) : [...new Set(ps)].filter(p => /[^_]/.test(p)).map(p => {   // un compás que solo deja sonar no se dibuja
     const ks = ps.flatMap((x, i) => (x === p ? [i + 1] : []));
     return [h('p.cif-compases', `${ks.length > 1 ? 'Compases' : 'Compás'} ${new Intl.ListFormat('es').format(ks.map(String))}`), patronDibujo(p, compas)];
   }));
