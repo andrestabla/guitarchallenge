@@ -421,7 +421,7 @@ try {
   console.log('Políticas: aceptación y versiones');
   const acept = async id => sql`SELECT tipo, origen, to_char(vigente, 'YYYY-MM-DD') AS v FROM aceptaciones WHERE usuario_id = ${id}::bigint ORDER BY id`;
   let ac = await acept(idC);
-  comprobar('el registro guarda la aceptación de las dos políticas', ac.length === 2 && ac.every(a => a.origen === 'registro' && a.v === BASE.privacidad), ac);
+  comprobar('el registro guarda la aceptación de las dos políticas', ac.length === 2 && ac.every(a => a.origen === 'registro' && a.v === BASE[a.tipo]), ac);
   r = await llamar(yo, { headers: conCookie(cookieC3) });
   comprobar('/yo de quien se registró → politicasAlDia', r.status === 200 && r.body.usuario?.politicasAlDia === true, r.body);
   r = await llamar(google, { method: 'POST', body: { credential: await token({ sub: SUB_E, email: 'eva.prueba@gmail.com', name: 'Eva Prueba' }) } });

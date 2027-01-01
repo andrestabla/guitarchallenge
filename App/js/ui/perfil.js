@@ -92,6 +92,7 @@ const leer = () => h('p.perfil-legal-leer',
 const ESENCIAL = [
   ['Tus datos son para tu ruta. ', 'Guardamos tu perfil y tu avance para mostrarte tu ruta y adaptarla. No los vendemos, no los compartimos con fines comerciales y no hay publicidad.'],
   ['El micrófono no graba. ', 'El sonido se analiza en tu equipo y nunca sale de él.'],
+  ['Si escribes a Soporte, ', 'guardamos la conversación. Podemos usar inteligencia artificial para preparar la respuesta; siempre la revisa y la envía una persona.'],
   ['Las 10 primeras lecciones son libres. ', 'Desde la 1.11 la ruta sigue con un aporte; los planes se renuevan solos hasta que canceles la renovación.'],
   ['Tú decides. ', 'Ves, corriges y borras tus datos desde «Mi perfil», cuando quieras.'],
   ['Menores de edad, ', 'con el permiso y el acompañamiento de su madre, padre o acudiente.'],
@@ -100,10 +101,12 @@ const ESENCIAL = [
 function bloqueAceptar(pol) {
   const casilla = h('input', { type: 'checkbox', name: 'acepto', id: 'perfil-acepto', required: true });
   const cambio = pol && (pol.privacidad || pol.condiciones);
+  // Solo los documentos cuya versión vigente todavía no aceptó
+  const nuevas = cambio ? [['privacidad', 'la política de privacidad'], ['condiciones', 'las condiciones del servicio']].filter(([k]) => !pol[k] || pol[k].version < pol.vigentes[k]) : [];
   const el = h('section.perfil-legal',
-    h('h2', cambio ? 'Actualizamos la privacidad y las condiciones' : 'Privacidad y condiciones'),
+    h('h2', cambio ? `Actualizamos ${nuevas.map(x => x[1]).join(' y ')}` : 'Privacidad y condiciones'),
     h('p.nota', cambio
-      ? `Hay versiones nuevas: la política de privacidad del ${largaFecha(pol.vigentes.privacidad)} y las condiciones del ${largaFecha(pol.vigentes.condiciones)}. Léelas y acéptalas para seguir con tu ruta.`
+      ? `Hay una versión nueva de ${nuevas.map(([k, t]) => `${t}, del ${largaFecha(pol.vigentes[k])}`).join(', y de ')}. Léela y acéptala para seguir con tu ruta. Lo esencial:`
       : 'Antes de seguir, lee la política de privacidad y las condiciones del servicio. Lo esencial:'),
     h('ul.perfil-legal-lista', ESENCIAL.map(([b, t]) => h('li', h('b', b), t))),
     leer(),

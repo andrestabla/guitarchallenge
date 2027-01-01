@@ -4,7 +4,7 @@
 import { sql } from './bd.js';
 
 export const TIPOS = ['privacidad', 'condiciones'];
-export const BASE = { privacidad: '2026-12-02', condiciones: '2026-12-02' };     // fecha de privacidad.html y condiciones.html
+export const BASE = { privacidad: '2027-01-01', condiciones: '2026-12-02' };     // fecha de privacidad.html y condiciones.html
 
 let guardadas = null, cuando = 0;
 export async function vigencias() {
