@@ -5,14 +5,17 @@
 import { h } from './piezas.js';
 import { tocar, golpeConForma, eventosDeVoz } from './reproductor.js';
 import { rejilla, medidas } from '../motor/interprete.js';
+import { eventosDePiano } from '../motor/piano.js';
 import { animacion, animacionDeRitmo } from './animacion.js';
 
 // o: { s, hojaEl, compases, partes: [nombre de cada parte], patron, compas,
 //      patrones?, acentos?: uno por parte, si la canción cambia de rasgueo (ver cifrados.js),
+//      pianos?: { izq, der } o null por parte: acompañamiento de piano (js/motor/piano.js),
 //      voz?: promesa de un tarareo o null (ver eventosDeVoz), semis?: () => semitonos que se transportó,
 //      bpm: () => ppm, cambiarBpm: ±n => void, forma: símbolo escrito → forma que se pisa, notas: (forma, orden del golpe en el compás) → [{ midi, cuerda }] (ya con la cejilla),
 //      aire?: () => las seis cuerdas al aire con la cejilla, o null si la canción se transportó,
 //      clave: forma → clave de ACORDES o null, nombre: forma → texto para mostrar, alAbrir, alCerrar }
+const GUITARRA_CON_PIANO = 0.5;   // la guitarra baja: se oyen los dos y la suma casi no pasa del tope (medido con Perfect)
 export function acompanante(o) {
   const { s, compases } = o;
   let desde = 0, t0 = 0, rep = null, anim = null, raf = 0, sonando = false, clic = true, linea = null, acorde = null, ultimo = -1;
@@ -27,6 +30,9 @@ export function acompanante(o) {
   let voz = null, conVoz = true;
   const btnVoz = h('button.btn.mini.cif-alterna', { type: 'button', hidden: true, 'aria-pressed': 'true', onclick: () => { conVoz = !conVoz; btnVoz.setAttribute('aria-pressed', String(conVoz)); if (sonando) empezar(actual()); } }, 'Melodía');
   o.voz?.then(v => { if (v?.frases?.length) { voz = v; btnVoz.hidden = false; } });
+  // Piano: acompaña con los acordes, si la canción trae su parte
+  const hayPiano = !!o.pianos?.some(Boolean); let conPiano = true;
+  const btnPiano = h('button.btn.mini.cif-alterna', { type: 'button', hidden: !hayPiano, 'aria-pressed': 'true', onclick: () => { conPiano = !conPiano; btnPiano.setAttribute('aria-pressed', String(conPiano)); if (sonando) empezar(actual()); } }, 'Piano');
   const btnVer = h('button.btn.mini.acomp-ver', { type: 'button', 'aria-expanded': 'true', title: 'Ver u ocultar la animación del rasgueo', onclick: () => plegar(!el.classList.contains('plegado')) }, 'Animación');
   const el = h('aside.acomp', { 'aria-label': 'Tocar conmigo: la canción completa', hidden: true },
     h('div.acomp-cab',
@@ -36,7 +42,7 @@ export function acompanante(o) {
       btnTocar, btnInicio,
       h('span.acomp-tempo', h('button.btn.mini.can-paso', { type: 'button', 'aria-label': 'Más lento', onclick: () => tempo(-4) }, '−'), bpmTxt,
         h('button.btn.mini.can-paso', { type: 'button', 'aria-label': 'Más rápido', onclick: () => tempo(4) }, '+')),
-      btnClic, btnVoz, btnVer)
+      btnClic, btnPiano, btnVoz, btnVer)
       : h('p.nota', 'Elige con qué vas a sonar (arriba, en la barra) para que la app toque la canción contigo.'),
     cuerpo);
   const plegar = si => { el.classList.toggle('plegado', si); btnVer.setAttribute('aria-expanded', String(!si)); };
@@ -71,8 +77,13 @@ export function acompanante(o) {
     rj.golpes.forEach(g => { primero[g.b] ??= g.k; });
     const aire = o.aire?.();
     const eventos = rj.golpes.flatMap(g => golpeConForma(formas[g.acorde] ? o.notas(formas[g.acorde], g.k - primero[g.b]) : [], g.letra, g.t, g.fuerte, aire));
-    // Con voz, la guitarra baja: así se oye el canto y la suma no pasa del tope (medido con Rayando el sol)
-    if (voz && conVoz) eventos.forEach(e => { e.gan *= 0.55; });
+    if (hayPiano && conPiano) {
+      eventos.forEach(e => { e.gan *= GUITARRA_CON_PIANO; });
+      eventos.push(...eventosDePiano(rj.barras.map(b => b.map(x => (formas[x] ? o.notas(formas[x], 0) : []))), deParte(o.pianos), m));
+    }
+    // Con voz, la guitarra baja: así se oye el canto y la suma no pasa del tope (medido con Rayando el sol).
+    // voz.guitarra: otro nivel, para una canción que rasguea más lleno
+    if (voz && conVoz) eventos.forEach(e => { e.gan *= voz.guitarra ?? 0.55; });
     if (voz && conVoz) eventos.push(...eventosDeVoz(voz, desde * m.dBar / m.pulso, m.pulso, o.semis?.() ?? 0));
     t0 = s.ahora + 0.25 + m.dBar;
     rep = tocar(s, { eventos, duracion: rj.duracion }, t0, { ...(clic ? { metronomo: cfg } : {}), cuenta: clic ? 1 : 0, alFin: () => { parar(false); desde = 0; pintar(-1); estado.textContent = 'Fin de la canción.'; } });

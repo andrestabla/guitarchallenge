@@ -16,9 +16,12 @@
 // - letraEn (opcional): la página de la canción en un sitio con licencia para mostrar letras (Musixmatch). Es solo un enlace.
 // - patron y acentos valen para toda la canción; una sección puede llevar los suyos (patron, acentos) si su rasgueo es otro.
 // - formas (opcional): cómo se pisa un acorde en esta canción ('320033', de la 6.ª a la 1.ª). Es una forma de acorde, no una tablatura.
+// - piano (opcional): { izq, der }, un acompañamiento propio hecho con los acordes (js/motor/piano.js). Nunca la melodía. Una
+//   sección puede llevar el suyo.
 // Formato completo: ESQUEMA.md, «Cifrados de canciones comerciales».
 import { leerAcorde, voicings, formaEscrita, notasDeForma } from '../dsp/voicings.js';
 import { leerCifrado, compasesDeHoja } from '../dsp/cifrado.js';
+import { manosMal } from '../motor/piano.js';
 
 // Género de cada cifrado (campo `genero`): la portada muestra un botón por cada género que tenga cifrados
 export const GENEROS = { 'rock-es': 'Rock en español', balada: 'Balada', bolero: 'Bolero', 'pop-latino': 'Pop latino', vallenato: 'Vallenato', trova: 'Trova y canción de autor' };
@@ -116,7 +119,7 @@ export const CIFRADOS = [
     slug: 'perfect',
     titulo: 'Perfect', artista: 'Ed Sheeran', autores: 'Ed Sheeran',
     genero: 'balada', idioma: 'en', nivel: 1,
-    tono: 'G', capo: 1, compas: 6, bpm: 63, patron: 'DDDDDD',
+    tono: 'G', capo: 1, compas: 6, bpm: 63.34, patron: 'DDDDDD', acentos: [0, 3], piano: { izq: 'R_____', der: 'A__A__' },
     ritmo: 'Balada lenta en 6/8: seis bajadas parejas por compás, con el 1 y el 4 un poco más fuertes.',
     video: 'https://youtu.be/2Vv-BfVoq4g', letraEn: 'https://www.musixmatch.com/lyrics/Ed-Sheeran/Perfect',
     transcrito: '2026-12', revisado: '2026-12-31',
@@ -130,13 +133,13 @@ export const CIFRADOS = [
     secciones: [
       { nombre: 'Intro', inicio: '0:17', compases: ['G', '%'] },
       { nombre: 'Verso 1', inicio: '0:21', compases: ['G', '%', 'Em', '%', 'C', '%', 'D', '%', 'G', '%', 'Em', '%', 'C', '%', 'D', '%', 'G', '%', 'Em', '%', 'C', '%', 'G', 'D', 'G', '%', 'Em', '%', 'C', '%', 'D', '%'] },
-      { nombre: 'Coro', inicio: '1:22', veces: 4, compases: ['Em', 'C', 'G', 'D'] },
-      { nombre: 'Interludio', inicio: '1:52', compases: ['G+D', 'Em+D', 'C', 'D'] },
-      { nombre: 'Verso 2', inicio: '2:00', igual: 'Verso 1' },
+      { nombre: 'Coro', inicio: '1:22', veces: 4, piano: { izq: 'O__Q__', der: '123432' }, compases: ['Em', 'C', 'G', 'D'] },
+      { nombre: 'Interludio', inicio: '1:52', piano: { izq: 'R__R__', der: 'A__A__' }, compases: ['G+D', 'Em+D', 'C', 'D'] },
+      { nombre: 'Verso 2', inicio: '2:00', igual: 'Verso 1', piano: { izq: 'R__Q__', der: 'A_2A_2' } },
       { nombre: 'Coro', inicio: '3:00', igual: 'Coro' },
-      { nombre: 'Solo', inicio: '3:31', compases: ['G', '%', 'Em', '%', 'C', '%', 'D', '%'] },
+      { nombre: 'Solo', inicio: '3:31', piano: { izq: 'R__Q__', der: '123432' }, compases: ['G', '%', 'Em', '%', 'C', '%', 'D', '%'] },
       { nombre: 'Coro', inicio: '3:46', igual: 'Coro' },
-      { nombre: 'Final', inicio: '4:16', compases: ['C', '%', 'D', '%', 'G+D', 'Em+D', 'C', 'D', 'G', '%', '%'] }
+      { nombre: 'Final', inicio: '4:16', piano: { izq: 'R__R__', der: 'A__A__' }, compases: ['C', '%', 'D', '%', 'G+D', 'Em+D', 'C', 'D', 'G', '%', '%'] }
     ]
   },
   // Transcrito del audio comprado por el usuario (Falta Amor, 4:10 con el final que se apaga). Suena en G sin cejilla. El
@@ -187,14 +190,14 @@ export function segundos(inicio) {
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 }
 
-// Secciones con `igual` resuelto: [{ nombre, inicio, compases, veces, patron, acentos }]. El patrón propio de una sección no
+// Secciones con `igual` resuelto: [{ nombre, inicio, compases, veces, patron, acentos, piano }]. El patrón propio de una sección no
 // hereda los acentos de la canción: son casillas de otro patrón.
 export function seccionesDe(c) {
   const vistas = new Map();
   return (c.secciones || []).map(s => {
     const base = s.igual ? vistas.get(s.igual) : null;
     const r = { nombre: s.nombre, inicio: s.inicio ?? null, compases: [...(base?.compases || s.compases || [])], veces: s.veces ?? base?.veces ?? 1,
-      patron: s.patron ?? base?.patron ?? c.patron, acentos: s.acentos ?? (s.patron ? [] : base?.acentos ?? c.acentos ?? []) };
+      patron: s.patron ?? base?.patron ?? c.patron, acentos: s.acentos ?? (s.patron ? [] : base?.acentos ?? c.acentos ?? []), piano: s.piano ?? base?.piano ?? c.piano ?? null };
     if (!s.igual && !vistas.has(s.nombre)) vistas.set(s.nombre, r);
     return r;
   });
@@ -243,6 +246,7 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
   no(!(c.bpm >= 40 && c.bpm <= 200), `tempo fuera de 40 a 200 ppm: ${c.bpm}`);
   no(!c.patron || (c.patron.length !== LARGO[c.compas] && !(c.compas === 4 && c.patron.length === 16)) || !/^[DUAPXBR_]+$/.test(c.patron), `patrón que no cabe en el compás: ${c.patron}`);
   no(c.acentos != null && acentosMal(c.acentos, c.patron), 'acentos: las casillas del patrón que suenan más fuerte, en orden ([0, 3])');
+  no(c.piano != null && manosMal(c.piano, c.patron?.length), `piano: { izq, der } con una letra por casilla (ver js/motor/piano.js)`);
   no(!/^(https:\/\/(www\.)?(youtube\.com|youtu\.be|vimeo\.com)\/)/.test(c.video || ''), 'sin video oficial de YouTube o Vimeo');
   no(c.letraEn != null && !/^https:\/\/www\.musixmatch\.com\/lyrics\/[^/\s]+\/[^/\s]+$/.test(c.letraEn), 'letraEn es la página de la canción en Musixmatch, que tiene licencia para mostrar letras');
   no(!/^\d{4}-\d{2}$/.test(c.transcrito || ''), 'sin mes de transcripción (transcrito: «2026-12»)');
@@ -263,7 +267,7 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
   ss.forEach((s, i) => {
     const q = `sección ${i + 1} (${s.nombre})`;
     no(!NOMBRE_RE.test(s.nombre || ''), `${q}: nombre que no es una parte (${PARTES_CIFRADO.join(', ')}, con número opcional)`);
-    for (const k of Object.keys(s)) no(!['nombre', 'inicio', 'compases', 'igual', 'veces', 'patron', 'acentos'].includes(k), `${q}: campo «${k}» no permitido`);
+    for (const k of Object.keys(s)) no(!['nombre', 'inicio', 'compases', 'igual', 'veces', 'patron', 'acentos', 'piano'].includes(k), `${q}: campo «${k}» no permitido`);
     if (s.igual) { no(!nombres.has(s.igual), `${q}: igual a «${s.igual}», que no está antes`); no('compases' in s, `${q}: lleva igual y compases`); }
     else {
       no(!Array.isArray(s.compases) || !s.compases.length, `${q}: sin compases`);
@@ -278,6 +282,7 @@ export function problemasDeCifrado(c, otrosSlugs = new Set()) {
       });
       nombres.add(s.nombre);
     }
+    no(s.piano != null && manosMal(s.piano, c.patron?.length), `${q}: piano { izq, der } con una letra por casilla`);
     no(s.patron != null && (s.patron.length !== c.patron?.length || !/^[DUAPXBR_]+$/.test(s.patron)), `${q}: el patrón propio tiene el mismo largo que el de la canción: ${s.patron}`);
     if (s.veces != null) no(!Number.isInteger(s.veces) || s.veces < 2 || s.veces > 8, `${q}: veces de 2 a 8`);
     if (s.inicio != null) {

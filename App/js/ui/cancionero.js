@@ -528,7 +528,7 @@ export function vistaCancionero(ruta = '', ctx = {}) {
     const c = cifradoVisible(slug.slice(8));
     if (!c) return { el: noEncontrada(slug) };
     const ss = seccionesDe(c);
-    const p = paginaGuia(ctx, { ...c, fuente: c.artista, texto: textoDeCifrado(c), voz: vozLocal(c.slug), ritmos: ss.map(x => ({ patron: x.patron, acentos: x.acentos })),
+    const p = paginaGuia(ctx, { ...c, fuente: c.artista, texto: textoDeCifrado(c), voz: vozLocal(c.slug), ritmos: ss.map(x => ({ patron: x.patron, acentos: x.acentos, piano: x.piano })),
       comercial: { autores: c.autores, letraEn: c.letraEn, genero: GENEROS[c.genero], transcrito: c.transcrito, inicios: ss.map(x => segundos(x.inicio)) } });
     return { el: p.el, desmontar() { p.desmontar(); callar(); } };
   }

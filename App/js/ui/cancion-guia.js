@@ -103,7 +103,7 @@ export function patronDibujo(patron, compas) {
 // ---------- Página ----------
 // d: { titulo, fuente, tono?, capo?, compas?, bpm?, patron?, ritmo?, consejos?, texto, nivel?, idioma?,
 //      propia?: { id } (mi cifrado), curso?: { slug, id } (pieza del curso con el mismo título),
-//      ritmos?: [{ patron, acentos } por parte] (si la canción cambia de rasgueo según la parte),
+//      ritmos?: [{ patron, acentos, piano } por parte] (si la canción cambia de rasgueo según la parte),
 //      formas?: { G: '320033', C: ['x32010', 'x32030'] } (cómo se pisa un acorde en esta canción; en lista, una por golpe del compás),
 //      voz?: promesa del tarareo de la canción, o de null si no hay,
 //      comercial?: { autores, genero, transcrito, inicios: [segundos o null por parte] } (cifrado comercial, sin letra) }
@@ -360,7 +360,7 @@ export function paginaGuia(ctx, d) {
   // ----- Tocar conmigo: el acompañante flotante, que toca la canción entera parte por parte -----
   const patronAcomp = d.patron || (compas === 3 ? 'D_DUDU' : 'D_DU_UDU');
   acomp = acompanante({
-    s, hojaEl, compas, patron: patronAcomp, patrones: d.ritmos?.map(r => r.patron), acentos: d.ritmos?.map(r => r.acentos),
+    s, hojaEl, compas, patron: patronAcomp, patrones: d.ritmos?.map(r => r.patron), acentos: d.ritmos?.map(r => r.acentos), pianos: d.ritmos?.map(r => r.piano),
     compases: compasesDeHoja(hoja, { porLinea: compasesPorLineaDe(compas, d.compasesPorLinea) }),
     partes: hoja.partes.map(pt => pt.nombre),
     bpm: () => bpm, cambiarBpm,
